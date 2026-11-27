@@ -55,6 +55,11 @@ const COMPONENT_PROP_CHECKS: Array<{
     componentName: "VdTabs",
     expectedProps: ["tabs", "modelValue", "animated", "duration"],
   },
+  {
+    page: "src/pages/components/Tooltip.vue",
+    componentName: "VdTooltip",
+    expectedProps: ["text", "position"],
+  },
 ];
 
 describe("docs component API prop contract", () => {

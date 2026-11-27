@@ -8,7 +8,7 @@ useTooltips(root);
 
 // Engine-specific wiring (the markup, classes and data-* are identical).
 const vue3Wiring = `import { ref } from 'vue';
-import { useTooltips } from "@vanduo-oss/vd3";
+import { useTooltips, VdTooltip } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 
@@ -16,7 +16,12 @@ const root = ref<HTMLElement | null>(null);
 useTooltips(root);
 
 // …or dwell 520ms before showing (dock and toolbar chrome)
-useTooltips(root, { showDelay: 520 });`;
+useTooltips(root, { showDelay: 520 });
+
+// …or wrap a single trigger with the SFC wrapper component:
+// <VdTooltip text="Save changes" position="top">
+//   <button class="vd-btn vd-btn-primary">Save</button>
+// </VdTooltip>`;
 
 const vue3Api: [string, string][] = [
   [
@@ -26,6 +31,10 @@ const vue3Api: [string, string][] = [
   [
     "options.showDelay",
     "Hover dwell in ms before a tooltip appears. Default 0 (immediate). Any trigger can override it with data-tooltip-delay.",
+  ],
+  [
+    "VdTooltip",
+    "SFC wrapper component — wraps its default slot in an inline <span> and wires useTooltips automatically. Props: text (required string) and position ('top' | 'bottom' | 'left' | 'right', default 'top').",
   ],
   [
     "(dynamic triggers)",
@@ -65,7 +74,7 @@ const variantsHtml = `<!-- Color variants -->
 
 const delayHtml = `<!-- Composable default: useTooltips(root, { showDelay: 520 }) -->
 
-<!-- Per-trigger override wins over the composable default -->
+<!-- Per-trigger delay takes precedence over the composable default -->
 <button data-tooltip="Immediate" data-tooltip-delay="0">0ms</button>
 <button data-tooltip="Waited 520ms" data-tooltip-delay="520">520ms</button>
 
@@ -212,7 +221,9 @@ const dataAttrs: [string, string][] = [
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card vd-card-glow demo-card">
-          <div class="vd-card-header"><h6>Placements</h6></div>
+          <div class="vd-card-header">
+            <h6>Placements</h6>
+          </div>
           <div
             class="vd-card-body"
             style="
@@ -259,7 +270,9 @@ const dataAttrs: [string, string][] = [
 
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card vd-card-glow demo-card">
-          <div class="vd-card-header"><h6>Variants &amp; Sizes</h6></div>
+          <div class="vd-card-header">
+            <h6>Variants &amp; Sizes</h6>
+          </div>
           <div
             class="vd-card-body"
             style="
@@ -395,7 +408,9 @@ const dataAttrs: [string, string][] = [
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
         <div class="vd-card vd-card-glow demo-card">
-          <div class="vd-card-header"><h6>HTML Content</h6></div>
+          <div class="vd-card-header">
+            <h6>HTML Content</h6>
+          </div>
           <div
             class="vd-card-body"
             style="
@@ -423,7 +438,9 @@ const dataAttrs: [string, string][] = [
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
         <div class="vd-card vd-card-glow demo-card">
-          <div class="vd-card-header"><h6>CSS Variables</h6></div>
+          <div class="vd-card-header">
+            <h6>CSS Variables</h6>
+          </div>
           <div class="vd-card-body">
             <div class="vd-table-responsive">
               <table class="vd-table vd-table-striped">
