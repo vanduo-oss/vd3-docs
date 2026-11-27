@@ -108,7 +108,7 @@ interface EcosystemPkg {
 const ecosystemPackages: EcosystemPkg[] = [
   {
     name: "@vanduo-oss/vd3",
-    version: "v1.9.2",
+    version: "v1.9.3",
     icon: "ph-cube",
     meta: `${VD3_COMPONENT_EXPORTS} components · ${VD3_COMPOSABLE_MODULES} composables`,
     summary:
@@ -117,7 +117,7 @@ const ecosystemPackages: EcosystemPkg[] = [
   },
   {
     name: "@vanduo-oss/vd3-charts",
-    version: "v1.2.0",
+    version: "v1.2.1",
     icon: "ph-chart-bar",
     meta: "6 SVG chart types · 0 deps",
     summary:
@@ -126,7 +126,7 @@ const ecosystemPackages: EcosystemPkg[] = [
   },
   {
     name: "@vanduo-oss/vd3-flowchart",
-    version: "v1.6.0",
+    version: "v1.6.1",
     icon: "ph-flow-arrow",
     meta: "Interactive diagram editor",
     summary:

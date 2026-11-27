@@ -58,6 +58,171 @@ useAffix(root);
             The standalone Vue 3 design system &amp; component library.
           </p>
         </div>
+        <article class="version-card" id="vd3-1-9-3">
+          <header class="version-header">
+            <span
+              class="vd-badge vd-badge-primary"
+              style="font-size: 1rem; padding: 0.5rem 1rem"
+              >v1.9.3</span
+            >
+            <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
+              <i class="ph ph-calendar mr-1"></i>November 2026
+            </span>
+            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
+              >Latest</span
+            >
+          </header>
+          <div class="version-body">
+            <div class="vd-row">
+              <div class="vd-col-12">
+                <p class="vd-text-muted" style="margin: 0 0 1.25rem">
+                  <strong
+                    >Stable named tab panels, motion persistence &amp; overlay
+                    lifecycle hardening</strong
+                  >
+                  — backward-compatible <code>#panel-&lt;id&gt;</code> slots and
+                  <code>stable</code> prop on <code>VdTabs</code>, stored motion
+                  preference preservation in <code>VanduoVue</code>,
+                  reference-counted scroll locking and focus trapping for
+                  <code>VdSidenav</code> and <code>VdOffcanvas</code>, chip and
+                  code-snippet accessibility fixes, and multi-line motion token
+                  checks.
+                </p>
+                <div class="change-group">
+                  <h5>Added</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <i
+                        class="ph ph-layout"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong
+                          >Backward-compatible <code>VdTabs</code> named panel
+                          slots (<code>#panel-&lt;id&gt;</code>) &amp;
+                          <code>stable</code> prop</strong
+                        >
+                        <p>
+                          Enables CSS Grid tallest-pane height stacking (<code
+                            >.vd-tabs-stable</code
+                          >
+                          and inside
+                          <RouterLink to="/components/modal"
+                            ><code>.vd-modal</code></RouterLink
+                          >) for SFC
+                          <RouterLink to="/components/tabs"
+                            ><code>VdTabs</code></RouterLink
+                          >
+                          consumers while keeping default
+                          <code>&lt;slot /&gt;</code> behavior unchanged.
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="change-group">
+                  <h5>Fixed</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <i
+                        class="ph ph-wave-sine"
+                        style="color: var(--vd-color-info)"
+                      ></i>
+                      <div>
+                        <strong
+                          >Plugin <code>motion</code> option persistence</strong
+                        >
+                        <p>
+                          <code>VanduoVue</code> now initializes stored motion
+                          preferences before applying
+                          <code>options.motion</code> (with
+                          <code>{ persist: false }</code>), so stored user
+                          choices are no longer overwritten on install, and
+                          <code>initMotion(true)</code> deduplicates
+                          <code>matchMedia</code> listeners. See
+                          <RouterLink to="/core/motion">Motion</RouterLink>.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-sidebar"
+                        style="color: var(--vd-color-info)"
+                      ></i>
+                      <div>
+                        <strong
+                          >Overlay scroll-lock, focus trap &amp;
+                          lifecycle</strong
+                        >
+                        <p>
+                          Added reference-counted body scroll locking across
+                          <RouterLink to="/components/sidenav"
+                            ><code>VdSidenav</code></RouterLink
+                          >,
+                          <RouterLink to="/components/offcanvas"
+                            ><code>VdOffcanvas</code></RouterLink
+                          >, and <code>useSidenav</code>; added focus trapping
+                          and Escape handling to <code>VdSidenav</code>; guarded
+                          async <code>nextTick()</code> paths in
+                          <code>VdModal</code> and <code>VdOffcanvas</code>
+                          against unmount races; deferred focus restoration to
+                          <code>after-leave</code>; and cleaned up detached
+                          roving-tab DOM refs.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-wheelchair"
+                        style="color: var(--vd-color-success)"
+                      ></i>
+                      <div>
+                        <strong>Accessibility &amp; copy feedback</strong>
+                        <p>
+                          Eliminated nested interactive
+                          <code>&lt;button&gt;</code> inside
+                          <code>role="button"</code> when
+                          <RouterLink to="/components/chip"
+                            ><code>VdChip</code></RouterLink
+                          >
+                          is both <code>clickable</code> and
+                          <code>dismissible</code>; added
+                          <code>aria-live="polite"</code> copy status, failure
+                          handling, and unmount timer cleanup in
+                          <RouterLink to="/components/code-snippet"
+                            ><code>VdCodeSnippet</code></RouterLink
+                          >.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-timer"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong>Multi-line motion token guard</strong>
+                        <p>
+                          Updated
+                          <code>scripts/check-motion-tokens.mjs</code> to
+                          inspect full multi-line CSS declarations and tokenized
+                          remaining raw durations and delays in
+                          <code>dock.css</code>
+                          (<RouterLink to="/components/dock"
+                            >Oola Dock</RouterLink
+                          >) and <code>theme-customizer.css</code> (<RouterLink
+                            to="/components/theme-customizer"
+                            >Theme Customizer</RouterLink
+                          >).
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
         <article class="version-card" id="vd3-1-9-2">
           <header class="version-header">
             <span
@@ -68,9 +233,6 @@ useAffix(root);
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
               <i class="ph ph-calendar mr-1"></i>November 2026
             </span>
-            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
-              >Latest</span
-            >
           </header>
           <div class="version-body">
             <div class="vd-row">
@@ -2738,6 +2900,130 @@ useAffix(root);
             Dedicated SVG charts package — bar, line, area, scatter, donut, pie.
           </p>
         </div>
+        <article class="version-card" id="charts-1-2-1">
+          <header class="version-header">
+            <span
+              class="vd-badge vd-badge-primary"
+              style="font-size: 1rem; padding: 0.5rem 1rem"
+              >v1.2.1</span
+            >
+            <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
+              <i class="ph ph-calendar mr-1"></i>November 2026
+            </span>
+            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
+              >Latest</span
+            >
+          </header>
+          <div class="version-body">
+            <div class="vd-row">
+              <div class="vd-col-12">
+                <p class="vd-text-muted" style="margin: 0 0 1.25rem">
+                  <strong
+                    >Field color scales, plot clipping, responsive polar legends
+                    &amp; accessibility polish</strong
+                  >
+                  — field-name <code>color</code> scales on line and area
+                  charts, clamped area baselines with plot
+                  <code>&lt;clipPath&gt;</code>, narrow top-legend fallback and
+                  touch-aware tooltips, scale domain pins, and roving-tabindex
+                  accessibility.
+                </p>
+                <div class="change-group">
+                  <h5>Fixed</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <i
+                        class="ph ph-palette"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong
+                          >Line &amp; Area <code>color</code> field
+                          support</strong
+                        >
+                        <p>
+                          <code>LineChart</code> and <code>AreaChart</code> now
+                          color points using field-name <code>color</code>
+                          scales as well as callbacks. See
+                          <RouterLink to="/canvas/charts">Charts</RouterLink>.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-frame-corners"
+                        style="color: var(--vd-color-info)"
+                      ></i>
+                      <div>
+                        <strong
+                          >Area baseline clamping &amp; plot
+                          <code>&lt;clipPath&gt;</code></strong
+                        >
+                        <p>
+                          Clamped area baselines into
+                          <code>[yDomain[0], yDomain[1]]</code> and clipped
+                          <code>.vd-chart-marks</code> and
+                          <code>.vd-chart-annotations</code> to the plot box so
+                          out-of-domain fills and annotations never escape the
+                          axes.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-chart-pie"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong
+                          >Narrow polar legends &amp; tooltip ergonomics</strong
+                        >
+                        <p>
+                          <code>PieChart</code> and <code>DonutChart</code> fall
+                          back to a top legend below <code>520px</code> instead
+                          of hiding it; tooltips clamp to the chart box
+                          accounting for their CSS transform (flipping below
+                          near the top edge) and dismiss on outside touch taps.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-wheelchair"
+                        style="color: var(--vd-color-success)"
+                      ></i>
+                      <div>
+                        <strong
+                          >Scale pins, empty data tables &amp;
+                          accessibility</strong
+                        >
+                        <p>
+                          <code>BarChart</code> honors
+                          <code>yIncludeZero: false</code>;
+                          <code>scaleTime</code> honors
+                          <code>xMin</code>/<code>xMax</code>;
+                          <code>PieChart</code> treats <code>null</code>/<code
+                            >NaN</code
+                          >
+                          <code>innerRadiusRatio</code> as default
+                          <code>0</code>; empty charts still render
+                          <code>.vd-chart-data-table</code>; line and area paths
+                          expose <code>role="graphics-symbol"</code> when
+                          <code>points: false</code>; visual text labels,
+                          legends, and titles use
+                          <code>aria-hidden="true"</code>; marks use roving
+                          <code>tabindex</code>; and
+                          <code>destroy()</code> cancels pending theme frames
+                          and restores container positioning.
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
         <article class="version-card" id="charts-1-2-0">
           <header class="version-header">
             <span
@@ -2748,9 +3034,6 @@ useAffix(root);
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
               <i class="ph ph-calendar mr-1"></i>November 2026
             </span>
-            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
-              >Latest</span
-            >
           </header>
           <div class="version-body">
             <div class="vd-row">
@@ -3242,6 +3525,130 @@ useAffix(root);
             Dedicated SVG flowchart editor — nodes, edges, layout, undo/redo.
           </p>
         </div>
+        <article class="version-card" id="flowchart-1-6-1">
+          <header class="version-header">
+            <span
+              class="vd-badge vd-badge-primary"
+              style="font-size: 1rem; padding: 0.5rem 1rem"
+              >v1.6.1</span
+            >
+            <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
+              <i class="ph ph-calendar mr-1"></i>November 2026
+            </span>
+            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
+              >Latest</span
+            >
+          </header>
+          <div class="version-body">
+            <div class="vd-row">
+              <div class="vd-col-12">
+                <p class="vd-text-muted" style="margin: 0 0 1.25rem">
+                  <strong
+                    >Vue <code>@history</code> forwarding, locked-node guards
+                    &amp; theme-aware SVG export</strong
+                  >
+                  — forwards core <code>history</code> events from
+                  <code>VdFlowchart</code>, protects locked nodes during cut and
+                  distribute operations, resolves dark-theme variables and edge
+                  animation keyframes in <code>exportSvg()</code>, and cleans up
+                  mid-drag <code>readonly</code> transitions and teardown
+                  listeners. Document format stays <code>1.3.0</code>.
+                </p>
+                <div class="change-group">
+                  <h5>Added</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <i
+                        class="ph ph-arrows-clockwise"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong
+                          >Vue <code>@history</code> event forwarding</strong
+                        >
+                        <p>
+                          <RouterLink to="/canvas/flowchart"
+                            ><code>VdFlowchart</code></RouterLink
+                          >
+                          now forwards core <code>history</code> events in
+                          <code>FORWARDED_EVENTS</code> and
+                          <code>VdFlowchartEmits</code>.
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="change-group">
+                  <h5>Fixed</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <i
+                        class="ph ph-lock-key"
+                        style="color: var(--vd-color-info)"
+                      ></i>
+                      <div>
+                        <strong
+                          >Locked node <code>cutSelection()</code> and
+                          <code>distributeNodes()</code></strong
+                        >
+                        <p>
+                          Cutting locked nodes no longer overwrites the
+                          clipboard (and mixed selections cut only unlocked
+                          nodes); distributing nodes respects locked middle
+                          nodes' actual coordinates instead of advancing on
+                          phantom slots.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-moon-stars"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong
+                          >Dark-theme and animated
+                          <code>exportSvg()</code></strong
+                        >
+                        <p>
+                          <code>exportSvg({ background: 'theme' })</code> now
+                          resolves live computed theme surface and
+                          <code>--vd-flowchart-palette-*</code> variables (with
+                          dark fallbacks when dark mode is active), and inlines
+                          <code>@keyframes vd-flowchart-edge-flow</code> plus
+                          <code>prefers-reduced-motion</code> when animated
+                          edges are present.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-shield-check"
+                        style="color: var(--vd-color-success)"
+                      ></i>
+                      <div>
+                        <strong
+                          >Mid-drag <code>readonly</code> teardown, load
+                          rounding &amp; cleanup</strong
+                        >
+                        <p>
+                          Switching to <code>readonly: true</code> mid-drag
+                          cleanly reverts uncommitted in-flight geometry and
+                          releases pointer capture;
+                          <code>normalizeNode</code> and
+                          <code>normalizeViewport</code> round coordinates to 2
+                          decimal places; and <code>destroy()</code> removes the
+                          delete button listener and cancels any pending
+                          readiness <code>requestAnimationFrame</code>.
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
         <article class="version-card" id="flowchart-1-6-0">
           <header class="version-header">
             <span
@@ -3252,9 +3659,6 @@ useAffix(root);
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
               <i class="ph ph-calendar mr-1"></i>November 2026
             </span>
-            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
-              >Latest</span
-            >
           </header>
           <div class="version-body">
             <div class="vd-row">

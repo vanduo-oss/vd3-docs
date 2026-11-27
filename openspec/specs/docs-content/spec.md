@@ -125,8 +125,8 @@ intro copy MUST NOT contain "both engines", "Vanilla + Vue", "two engines",
 
 ### Requirement: the changelog documents the vd3 line packages only
 
-The changelog SHALL have three package columns: `@vanduo-oss/vd3` `1.9.2`,
-charts `1.2.0`, and flowchart `1.6.0`, each marked Latest once. It MUST NOT
+The changelog SHALL have three package columns: `@vanduo-oss/vd3` `1.9.3`,
+charts `1.2.1`, and flowchart `1.6.1`, each marked Latest once. It MUST NOT
 add a cbun column, a `data-engine` attribute, or retired package identities.
 It tracks package releases only.
 
@@ -146,16 +146,18 @@ It tracks package releases only.
 - **GIVEN** the changelog grid after this change
 - **WHEN** the `@vanduo-oss/vd3-charts` and `@vanduo-oss/vd3-flowchart`
   columns are read
-- **THEN** charts `v1.2.0` and flowchart `v1.6.0` are each marked Latest
-- **AND** charts `v1.1.1` and flowchart `v1.5.1` are present and are not marked Latest
+- **THEN** charts `v1.2.1` and flowchart `v1.6.1` are each marked Latest
+- **AND** charts `v1.2.0` / `v1.1.1` and flowchart `v1.6.0` / `v1.5.1` are present and are not marked Latest
 
-#### Scenario: vd3 Latest is 1.9.2
+#### Scenario: vd3 Latest is 1.9.3
 
 - **GIVEN** the `@vanduo-oss/vd3` column on `/changelog`
 - **WHEN** its latest release card is read
-- **THEN** `v1.9.2` is marked Latest and documents Golden Ratio landscape
-  modals, `2xl` tier, `stableHeight`, and immediate fade-out transitions
-- **AND** `v1.9.1`, `v1.9.0`, and earlier cards are not marked Latest
+- **THEN** `v1.9.3` is marked Latest and documents `VdTabs` named panel slots
+  (`#panel-<id>` / `stable`), `VanduoVue` motion persistence, overlay
+  scroll-lock/focus-trap lifecycle hardening, `VdChip` and `VdCodeSnippet`
+  accessibility fixes, and the multi-line motion token guard
+- **AND** `v1.9.2`, `v1.9.1`, `v1.9.0`, and earlier cards are not marked Latest
 
 ### Requirement: changelog release cards follow a uniform icon-and-link structure
 
@@ -168,16 +170,23 @@ Every `.version-card` on `/changelog` SHALL have a unique anchor `id`, a `.versi
 - **THEN** every card has a unique `id` (`^(vd3|charts|flowchart)-\d+-\d+-\d+(-initial)?$`), a `.ph.ph-calendar` date icon, a `.vd-text-muted` lead summary, one or more `.change-group` sections with an `<h5>` heading and `ul.change-list > li.change-item` entries, and at least one `<RouterLink>` to a documented route
 - **AND** no card uses plain `<ul><li>` bullet dots or unshipped `ph-bold` icon classes
 
+#### Scenario: charts 1.2.1 release card carries the November 2026 release date and Latest badge
+
+- **GIVEN** `#charts-1-2-1` in the `@vanduo-oss/vd3-charts` column on `/changelog`
+- **WHEN** its header and body are read
+- **THEN** the header displays `v1.2.1`, `November 2026`, and `Latest`
+- **AND** its `.change-item` rows document `LineChart` / `AreaChart` field-name `color` scales, area baseline clamping and plot `<clipPath>`, narrow polar legend fallback and tooltip ergonomics, scale pins (`yIncludeZero`, `scaleTime`), empty data tables, roving-tabindex accessibility, and `destroy()` cleanup
+
 #### Scenario: charts 1.2.0 release card carries the November 2026 release date
 
 - **GIVEN** `#charts-1-2-0` in the `@vanduo-oss/vd3-charts` column on `/changelog`
 - **WHEN** its header and body are read
-- **THEN** the header displays `v1.2.0`, `November 2026`, and `Latest`
+- **THEN** the header displays `v1.2.0` and `November 2026` (without `Latest`)
 - **AND** its `.change-item` rows document Vue wrapper prop parity, `MutationObserver` theme reactivity on `document.documentElement` and the chart's target container (coalesced per frame, disconnect on detach, re-arm on `update()`), polar and Cartesian `legend.position` `'top' | 'right'`, CSS color strings in `color`, typed wrapper click emits, `centerLabel: true` rendering the computed total, implemented `xScale: 'band'` with centered marks and categorical tick labels, multi-series area `fill` parity, and a right legend that reserves a plot gutter
 
-### Requirement: the flowchart page documents package 1.6.0
+### Requirement: the flowchart page documents package 1.6.1
 
-`/canvas/flowchart` SHALL dogfood `@vanduo-oss/vd3-flowchart` `1.6.0` with one
+`/canvas/flowchart` SHALL dogfood `@vanduo-oss/vd3-flowchart` `1.6.1` with one
 live editor at camera `0.05`/`20` and node size `6`/`4800`, and SHALL document
 the legacy defaults, `fitNode`, history methods, cardinal ports, coloring,
 layer ordering, align/distribute, locking, `exportSvg()`, and document
@@ -198,13 +207,13 @@ and MUST NOT claim an infinite canvas or WCAG conformance.
 
 - **GIVEN** the flowchart API tables
 - **WHEN** they are read
-- **THEN** they name document format `1.3.0`, package `1.5.1`, `fitNode`,
+- **THEN** they name document format `1.3.0`, package `1.6.1`, `fitNode`,
   and the four cardinal ports
 - **AND** they do not claim WCAG conformance or an infinite canvas
 
 ### Requirement: Charts component page documents SVG role overrides
 
-The Charts page SHALL document the published `@vanduo-oss/vd3-charts@1.2.0`
+The Charts page SHALL document the published `@vanduo-oss/vd3-charts@1.2.1`
 accessibility role API and Vue wrapper prop parity: core factories accept
 `role`, while Vue accepts `svgRole` so normal `role` continues to fall through
 to the wrapper root, and Vue wrappers expose all core styling, layout, and scale
@@ -712,7 +721,7 @@ document the modifier in its reference tables. Nav keywords SHALL include
 ### Requirement: ecosystem guide states legacy retirement without a migration page
 
 The ecosystem guide SHALL name the docs site, `@vanduo-oss/vd3`, charts, and
-flowchart, and SHALL say these docs dogfood flowchart `1.6.0`. It MUST NOT
+flowchart, and SHALL say these docs dogfood flowchart `1.6.1`. It MUST NOT
 name a templates app, `@vanduo-oss/vdl-cbun`, or link to `/guides/migration`.
 
 #### Scenario: retirement without migration
@@ -740,6 +749,6 @@ vanilla-versus-Vue choice.
 - **GIVEN** `guides/Vd3Ecosystem.vue` after this change
 - **WHEN** it is read
 - **THEN** it names `vd3-docs`, `@vanduo-oss/vd3`, `@vanduo-oss/vd3-charts`,
-  and `@vanduo-oss/vd3-flowchart`, says the docs dogfood flowchart `1.6.0`,
+  and `@vanduo-oss/vd3-flowchart`, says the docs dogfood flowchart `1.6.1`,
   and contains no templates package, `@vanduo-oss/vdl-cbun`, or vanilla-versus-Vue
   choice
