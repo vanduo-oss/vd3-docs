@@ -35,6 +35,9 @@ const ROUTES: readonly Route[] = [
   // hierarchy with aria-expanded / aria-selected, exercising the composite-
   // widget rules (aria-required-children, roles, focus) the flat pages don't.
   { path: "/components/tree", label: "components-tree" },
+  { path: "/components/modal", label: "components-modal" },
+  { path: "/components/datepicker", label: "components-datepicker" },
+  { path: "/404", label: "not-found" },
 ];
 
 for (const theme of ["light", "dark"] as const) {

@@ -113,8 +113,10 @@ const tocOpen = ref(false);
   </div>
 
   <button
+    type="button"
     class="doc-sidebar-toggle"
     aria-label="Toggle navigation"
+    aria-controls="doc-sidebar-nav"
     :aria-expanded="tocOpen"
     @click="tocOpen = !tocOpen"
   >
@@ -122,6 +124,7 @@ const tocOpen = ref(false);
   </button>
 
   <nav
+    id="doc-sidebar-nav"
     class="doc-nav"
     aria-label="Docs sections"
     :class="{ 'is-open': tocOpen }"

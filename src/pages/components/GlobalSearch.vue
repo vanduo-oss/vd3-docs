@@ -56,6 +56,10 @@ const propsApi: [string, string][] = [
   ["ai", "{ enabled?, defaultEnabled?, persistKey? } — AI preference."],
   ["progressMessage", "Footer status while semantic model loads."],
   ["placeholder / dialogLabel / inputLabel", "Copy and ARIA labels."],
+  [
+    "resultsLabel / hintText / searchingText / aiToggleLabel",
+    "Custom copy for the results landmark, footer hint, loading status, and AI switch label.",
+  ],
   ["openEventName", "CustomEvent name to open (default vd:open-search)."],
 ];
 

@@ -30,8 +30,23 @@ export const createApp = ViteSSG(
     scrollBehavior(to, _from, savedPosition) {
       // Preserve position on browser back/forward
       if (savedPosition) return savedPosition;
-      // Honor deep-link anchors (offset for the fixed 80px navbar)
-      if (to.hash) return { el: to.hash, top: 80, behavior: "instant" };
+      // Honor deep-link anchors (read computed scroll-margin-top when present
+      // so mobile sticky sidebar controls are cleared, falling back to 80px)
+      if (to.hash) {
+        let top = 80;
+        if (typeof document !== "undefined") {
+          try {
+            const el = document.querySelector(to.hash);
+            if (el) {
+              const margin = parseFloat(getComputedStyle(el).scrollMarginTop);
+              if (Number.isFinite(margin) && margin > 0) top = margin;
+            }
+          } catch {
+            // Invalid CSS selector in hash — keep default offset.
+          }
+        }
+        return { el: to.hash, top, behavior: "instant" };
+      }
       // Default: jump to top of the new page (instant, since html has
       // scroll-behavior: smooth which would otherwise animate the jump)
       return { top: 0, behavior: "instant" };

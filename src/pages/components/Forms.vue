@@ -142,7 +142,7 @@ const vdInputApi: [string, string][] = [
   [":size", "'sm' | 'md' | 'lg' input height (default 'md')."],
   [
     "native attrs",
-    "type, placeholder, disabled, readonly, required, min/max/step, pattern, autocomplete, inputmode, enterkeyhint…",
+    "type, placeholder, disabled, readonly, required, min/max/step, minlength, maxlength, pattern, autocomplete, autocapitalize, spellcheck, inputmode, enterkeyhint…",
   ],
   ["@blur / @focus", "Forwarded focus events."],
 ];

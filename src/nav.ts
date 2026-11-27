@@ -366,7 +366,14 @@ export const nav: NavTree = {
               title: "Tooltip",
               route: "/components/tooltip",
               icon: "chat-text",
-              keywords: ["tooltip", "hover", "hint", "delay", "dock"],
+              keywords: [
+                "tooltip",
+                "VdTooltip",
+                "hover",
+                "hint",
+                "delay",
+                "dock",
+              ],
             },
             {
               id: "chip",

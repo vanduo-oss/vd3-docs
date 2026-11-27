@@ -3877,8 +3877,11 @@ useAffix(root);
                   First flowchart ship — historically on
                   <code>@vanduo-oss/vd3-cbun/flowchart</code> (+
                   <code>/flowchart/css</code>), exposing
-                  <code>VdFlowchartCore</code> alongside the component.
-                  Serialization version <code>1.2.0</code> from day one.
+                  <code>VdFlowchartCore</code> alongside the component
+                  (pre-split legacy archive; standalone
+                  <code>@vanduo-oss/vd3-flowchart</code> now uses document
+                  format <code>1.3.0</code>). Serialization version
+                  <code>1.2.0</code> from day one.
                 </p>
 
                 <div class="change-group">
