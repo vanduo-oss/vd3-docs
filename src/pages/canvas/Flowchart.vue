@@ -733,13 +733,12 @@ const shortcuts: [string, string][] = [
     <p class="vd-mb-8">
       <strong>VdFlowchart</strong> edits a flat diagram of nodes and edges, with
       layouts, inline labels, and undo/redo. This page runs package
-      <code>{{ VD_FLOWCHART_VERSION }}</code
-      >. The live editor opts into camera scales <code>0.05</code>–<code
-        >20</code
+      <code>{{ VD_FLOWCHART_VERSION }}</code>. The live editor opts into camera
+      scales <code>0.05</code>–<code>20</code> and resizable node sides
+      <code>6</code>–<code>4800</code>. Defaults stay <code>0.35</code>–<code
+        >3</code
       >
-      and resizable node sides <code>6</code>–<code>4800</code>. Defaults stay
-      <code>0.35</code>–<code>3</code> and <code>56</code>–<code>420</code> when
-      you omit both ends of a pair.
+      and <code>56</code>–<code>420</code> when you omit both ends of a pair.
     </p>
 
     <div
@@ -919,18 +918,17 @@ const shortcuts: [string, string][] = [
     </p>
     <p class="vd-text-sm vd-text-muted">
       Saved JSON uses document format
-      <code>{{ FLOWCHART_DOCUMENT_VERSION }}</code
-      >, which is separate from package <code>{{ VD_FLOWCHART_VERSION }}</code
-      >. Format 1.3.0 writes optional <code>collapsed: true</code>,
-      <code>color</code>, <code>fill</code>, <code>stroke</code>,
-      <code>textColor</code>, and <code>locked: true</code> on nodes and
-      <code>color</code>, <code>strokeStyle</code> on edges only when
-      non-default, and does not add a parent id. <code>viewport.scale</code> is
-      stored to four decimal places; positions and sizes stay at two. Every
-      older 1.x document still loads. Malformed JSON and unsupported future
-      versions throw before the current diagram changes. Catch errors when
-      calling <code>load()</code> directly. Use <code>exportSvg()</code> to
-      export a cropped standalone SVG string.
+      <code>{{ FLOWCHART_DOCUMENT_VERSION }}</code>, which is separate from
+      package <code>{{ VD_FLOWCHART_VERSION }}</code>. Format 1.3.0 writes
+      optional <code>collapsed: true</code>, <code>color</code>,
+      <code>fill</code>, <code>stroke</code>, <code>textColor</code>, and
+      <code>locked: true</code> on nodes and <code>color</code>,
+      <code>strokeStyle</code> on edges only when non-default, and does not add
+      a parent id. <code>viewport.scale</code> is stored to four decimal places;
+      positions and sizes stay at two. Every older 1.x document still loads.
+      Malformed JSON and unsupported future versions throw before the current
+      diagram changes. Catch errors when calling <code>load()</code> directly.
+      Use <code>exportSvg()</code> to export a cropped standalone SVG string.
     </p>
 
     <div class="vd-card vd-card-glow demo-card">
