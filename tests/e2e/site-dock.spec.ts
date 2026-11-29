@@ -45,7 +45,7 @@ test.describe("Site Oola dock chrome", () => {
       dock.getByRole("button", { name: "Open global search" }),
     ).toBeVisible();
     await expect(
-      dock.getByRole("button", { name: "Choose theme color" }),
+      dock.getByRole("button", { name: "Open theme customizer" }),
     ).toBeVisible();
 
     const brand = dock.locator("button.vd-dock-brand").first();
@@ -64,7 +64,7 @@ test.describe("Site Oola dock chrome", () => {
       dock.getByRole("button", { name: "Open global search" }),
     ).not.toHaveAttribute("data-tooltip");
     await expect(
-      dock.getByRole("button", { name: "Choose theme color" }),
+      dock.getByRole("button", { name: "Open theme customizer" }),
     ).not.toHaveAttribute("data-tooltip");
     await expect(
       dock.locator("button.vd-theme-switcher-toggle").first(),
@@ -268,7 +268,7 @@ test.describe("Site Oola dock chrome", () => {
     const search = dock.getByRole("button", { name: "Open global search" });
     const theme = dock.locator("button.vd-theme-switcher-toggle").first();
     const customizer = dock.getByRole("button", {
-      name: "Choose theme color",
+      name: "Open theme customizer",
     });
 
     const assertVerticalChrome = async (side: "left" | "right") => {
@@ -347,7 +347,7 @@ test.describe("Site Oola dock chrome", () => {
     const brand = dock.locator("button.vd-dock-brand").first();
     const search = dock.getByRole("button", { name: "Open global search" });
     const customizer = dock.getByRole("button", {
-      name: "Choose theme color",
+      name: "Open theme customizer",
     });
 
     await expect(dock).toHaveClass(/vd-dock-edge-top/);
@@ -577,57 +577,96 @@ test.describe("Site Oola dock chrome", () => {
     await expect(dock).not.toHaveClass(/is-morphing/, { timeout: 5000 });
   });
 
-  test("theme customizer unfolds swatches fan and closes on pick", async ({
+  test("theme customizer unfolds dock studio and persists controls", async ({
     page,
   }) => {
     await page.goto("/", { waitUntil: "networkidle" });
-    const trigger = page.getByRole("button", { name: "Choose theme color" });
-    const fan = page.locator(".vd-theme-customizer-fan");
+    const dock = page.locator("nav.vd-site-dock.vd-dock-fixed").first();
+    const trigger = dock.getByRole("button", {
+      name: "Open theme customizer",
+    });
+    const studio = page.locator(".vd-theme-customizer-studio");
 
-    await expect(fan).not.toHaveClass(/is-open/);
+    await expect(studio).not.toHaveClass(/is-open/);
     await trigger.click();
-    await expect(fan).toHaveClass(/is-open/);
-    await expect(fan).toHaveClass(/fan-down/);
-    await expect(fan.getByRole("option")).toHaveCount(13);
-    // The package fan labels hues from PRIMARY_COLORS, so black reads "Black"
-    // where the retired docs fork branded it "Ink".
-    await expect(fan.getByRole("option", { name: "Black" })).toBeVisible();
-    await expect(fan.getByRole("option", { name: "Yellow" })).toBeVisible();
+    await expect(studio).toHaveClass(/is-open/);
+    await expect(studio).toHaveClass(/size-full/);
+    await expect(studio).toHaveClass(/fan-down/);
+    await expect(
+      studio.locator(
+        '.vd-color-rosette.is-blade[aria-label="Primary color"] .vd-color-rosette-item',
+      ),
+    ).toHaveCount(24);
+    await expect(
+      studio.locator(
+        '.vd-color-rosette.is-blade[aria-label="Neutral color"] .vd-color-rosette-item',
+      ),
+    ).toHaveCount(12);
+    await expect(studio.getByRole("radio", { name: "Crimson" })).toBeVisible();
 
-    await fan
-      .getByRole("option", { name: "Yellow" })
+    await studio
+      .getByRole("radio", { name: "Crimson" })
       .evaluate((option: HTMLElement) => option.click());
-    await expect(fan).not.toHaveClass(/is-open/);
     await expect(page.locator("html")).toHaveAttribute(
       "data-primary",
-      "yellow",
+      "crimson",
     );
+
+    await page.keyboard.press("Escape");
+    await expect(studio).not.toHaveClass(/is-open/);
   });
 
-  test("swatches fan direction follows dock edge", async ({ page }) => {
+  test("dock studio direction follows dock edge", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
     const dock = page.locator("nav.vd-site-dock.vd-dock-fixed").first();
     const brand = dock.locator("button.vd-dock-brand").first();
-    const trigger = page.getByRole("button", { name: "Choose theme color" });
-    const fan = page.locator(".vd-theme-customizer-fan");
+    const trigger = dock.getByRole("button", {
+      name: "Open theme customizer",
+    });
+    const studio = page.locator(".vd-theme-customizer-studio");
 
-    const expectFanDir = async (
+    const expectStudioDir = async (
       edge: "bottom" | "left" | "top" | "right",
       dir: "up" | "right" | "down" | "left",
     ) => {
       await expect(dock).toHaveClass(new RegExp(`vd-dock-edge-${edge}`));
       await trigger.click();
-      await expect(fan).toHaveClass(new RegExp(`fan-${dir}`));
+      await expect(studio).toHaveClass(new RegExp(`fan-${dir}`));
+      await expect(studio).toHaveClass(/phase-morphed/);
+      const surface = studio.locator(".vd-tc-studio-surface");
+      const dockBox = await dock.boundingBox();
+      const surfaceBox = await surface.boundingBox();
+      const triggerBox = await trigger.boundingBox();
+      expect(dockBox).toBeTruthy();
+      expect(surfaceBox).toBeTruthy();
+      expect(triggerBox).toBeTruthy();
+      if (edge === "top" || edge === "bottom") {
+        expect(
+          Math.abs(
+            surfaceBox!.x + surfaceBox!.width - (dockBox!.x + dockBox!.width),
+          ),
+        ).toBeLessThanOrEqual(2);
+      } else {
+        const triggerMid = triggerBox!.y + triggerBox!.height / 2;
+        const dockMid = dockBox!.y + dockBox!.height / 2;
+        const surfaceEdge =
+          triggerMid > dockMid
+            ? surfaceBox!.y + surfaceBox!.height
+            : surfaceBox!.y;
+        const dockEdge =
+          triggerMid > dockMid ? dockBox!.y + dockBox!.height : dockBox!.y;
+        expect(Math.abs(surfaceEdge - dockEdge)).toBeLessThanOrEqual(2);
+      }
       await page.keyboard.press("Escape");
-      await expect(fan).not.toHaveClass(/is-open/);
+      await expect(studio).not.toHaveClass(/is-open/);
     };
 
-    await expectFanDir("top", "down");
+    await expectStudioDir("top", "down");
     await cycleDockTo(dock, brand, "right");
-    await expectFanDir("right", "left");
+    await expectStudioDir("right", "left");
     await cycleDockTo(dock, brand, "bottom");
-    await expectFanDir("bottom", "up");
+    await expectStudioDir("bottom", "up");
     await cycleDockTo(dock, brand, "left");
-    await expectFanDir("left", "right");
+    await expectStudioDir("left", "right");
   });
 });

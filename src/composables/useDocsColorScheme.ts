@@ -13,11 +13,16 @@ import {
   type DocsColorScheme,
 } from "@/constants/docsPrimary";
 
-/** Fan hues that are not DOCK_TINTS — nearest accent so VdDock can still tint. */
+/** Primary hues that are not direct DOCK_TINTS — nearest accent so VdDock can still tint. */
 const DOCS_FAN_DOCK_ACCENT: Record<string, DockTint> = {
+  amber: "gold",
+  lime: "green",
+  emerald: "teal",
   cyan: "teal",
   sky: "blue",
+  indigo: "cobalt",
   purple: "violet",
+  fuchsia: "pink",
   rose: "pink",
 };
 
@@ -102,8 +107,11 @@ export function useDocsColorScheme(): {
   dockTint: ComputedRef<DockTint | "">;
   dockAccent: ComputedRef<DockTint | "">;
 } {
-  const scheme = ref<DocsColorScheme>(readDocsColorScheme());
-  const primary = ref<string>(readDocsPrimary());
+  // Seed initial refs to the SSR baseline ("light" + light default primary)
+  // so initial client hydration matches SSG HTML; onMounted immediately syncs
+  // with the live <html data-theme>/<data-primary> and prefers-color-scheme.
+  const scheme = ref<DocsColorScheme>("light");
+  const primary = ref<string>(docsDefaultPrimary("light"));
   const dockTint = computed(() =>
     docsDockBackgroundTint(scheme.value, primary.value),
   );

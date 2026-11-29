@@ -1,4 +1,4 @@
-import { onUnmounted, ref, type Ref } from "vue";
+import { onMounted, onUnmounted, ref, type Ref } from "vue";
 
 /**
  * Compact site-dock strip (short labels, theme controls in the scroll row).
@@ -37,9 +37,16 @@ export function useDocsDockNarrow(
     typeof window.matchMedia === "function"
   ) {
     mq = window.matchMedia(DOCS_DOCK_NARROW_QUERY);
-    isNarrow.value = mq.matches;
     mq.addEventListener("change", onChange);
   }
+
+  // Defer reading mq.matches until mount so SSR and initial client hydration
+  // render the identical desktop tree without hydration mismatches.
+  onMounted(() => {
+    if (mq) {
+      isNarrow.value = mq.matches;
+    }
+  });
 
   onUnmounted(() => {
     mq?.removeEventListener("change", onChange);

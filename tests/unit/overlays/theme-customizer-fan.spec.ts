@@ -16,49 +16,98 @@ const mountCustomizer = () => {
   return { wrapper, theme };
 };
 
-describe("VdThemeCustomizer swatches fan", () => {
+describe("VdThemeCustomizer Studio Unfold overlay", () => {
   beforeEach(() => {
+    window.localStorage.clear();
     document.documentElement.setAttribute("data-docs-dock", "bottom");
   });
 
   afterEach(() => {
     document.documentElement.removeAttribute("data-docs-dock");
+    document.head
+      .querySelectorAll('link[rel="icon"]')
+      .forEach((l) => l.remove());
     document.body.innerHTML = "";
+    window.localStorage.clear();
   });
 
-  it("renders swatches trigger and teleported fan", () => {
+  it("renders swatches trigger and teleported Full Studio with 24 primaries, 12 neutrals, Split default, and favicon sync", () => {
     const { wrapper } = mountCustomizer();
-    const trigger = wrapper.get('[data-theme-customizer-trigger]');
-    expect(trigger.attributes("aria-label")).toBe("Choose theme color");
+    const trigger = wrapper.get("[data-theme-customizer-trigger]");
+    expect(trigger.attributes("aria-label")).toBe("Open theme customizer");
     expect(trigger.find(".ph-swatches").exists()).toBe(true);
 
-    const fan = document.body.querySelector(".vd-theme-customizer-fan");
-    expect(fan).toBeTruthy();
-    expect(fan?.querySelectorAll(".tc-fan-item").length).toBe(13);
+    const studio = document.body.querySelector(".vd-theme-customizer-studio");
+    expect(studio).toBeTruthy();
+    expect(studio?.classList.contains("size-full")).toBe(true);
+    expect(studio?.querySelector(".vd-tc-studio-ghost")).toBeNull();
+    expect(
+      studio?.querySelector(".vd-tc-studio-surface .tc-studio-inner"),
+    ).toBeTruthy();
+    expect(
+      studio?.querySelectorAll(
+        '.vd-color-rosette.is-blade[aria-label="Primary color"] .vd-color-rosette-item',
+      ).length,
+    ).toBe(24);
+    expect(
+      studio?.querySelectorAll(
+        '.vd-color-rosette.is-blade[aria-label="Neutral color"] .vd-color-rosette-item',
+      ).length,
+    ).toBe(12);
+    expect(studio?.querySelector("[data-split-readout]")).toBeTruthy();
+    expect(
+      studio?.querySelectorAll(".tc-studio-cards-font .vd-tc-studio-card")
+        .length,
+    ).toBe(6);
+    expect(
+      studio?.querySelectorAll(".tc-studio-cards-radius .vd-tc-studio-card")
+        .length,
+    ).toBe(5);
+    expect(
+      studio?.querySelectorAll(".vd-tc-studio-slider .tc-studio-slider-stop")
+        .length,
+    ).toBe(4);
+    expect(
+      document.head.querySelector('link[rel="icon"]')?.getAttribute("href"),
+    ).toMatch(/^data:image\/svg\+xml/);
     wrapper.unmount();
   });
 
-  it("opens fan on trigger click and closes on Escape", async () => {
+  it("opens studio on trigger click, toggles Compact mode, and closes on Escape", async () => {
     const { wrapper } = mountCustomizer();
-    const trigger = wrapper.get('[data-theme-customizer-trigger]');
-    const fan = () => document.body.querySelector(".vd-theme-customizer-fan");
+    const trigger = wrapper.get("[data-theme-customizer-trigger]");
+    const studio = () =>
+      document.body.querySelector(".vd-theme-customizer-studio");
 
     await trigger.trigger("click");
     await flushPromises();
-    expect(fan()?.classList.contains("is-open")).toBe(true);
-    expect(fan()?.classList.contains("fan-up")).toBe(true);
-    expect(trigger.attributes("aria-expanded")).toBe("true");
+    expect(studio()?.classList.contains("is-open")).toBe(true);
+    expect(studio()?.classList.contains("fan-up")).toBe(true);
+
+    (
+      studio()?.querySelector(
+        '[data-studio-size="compact"]',
+      ) as HTMLButtonElement
+    ).click();
+    await flushPromises();
+    expect(studio()?.classList.contains("size-compact")).toBe(true);
+    expect(
+      studio()?.querySelectorAll(
+        '.vd-color-rosette.is-dot[aria-label="Primary color"] .vd-color-rosette-item',
+      ).length,
+    ).toBe(24);
 
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     await flushPromises();
-    expect(fan()?.classList.contains("is-open")).toBe(false);
+    expect(studio()?.classList.contains("is-open")).toBe(false);
     wrapper.unmount();
   });
 
-  it("maps dock edge to fan direction", async () => {
+  it("maps dock edge to unfold direction", async () => {
     const { wrapper } = mountCustomizer();
-    const trigger = wrapper.get('[data-theme-customizer-trigger]');
-    const fan = () => document.body.querySelector(".vd-theme-customizer-fan");
+    const trigger = wrapper.get("[data-theme-customizer-trigger]");
+    const studio = () =>
+      document.body.querySelector(".vd-theme-customizer-studio");
 
     const cases: Array<[string, string]> = [
       ["bottom", "fan-up"],
@@ -71,122 +120,87 @@ describe("VdThemeCustomizer swatches fan", () => {
       document.documentElement.setAttribute("data-docs-dock", edge);
       await trigger.trigger("click");
       await flushPromises();
-      expect(fan()?.classList.contains(dirClass)).toBe(true);
+      expect(studio()?.classList.contains(dirClass)).toBe(true);
       window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
       await flushPromises();
     }
     wrapper.unmount();
   });
 
-  it("applies primary and closes fan on swatch pick", async () => {
+  it("persists primary, Unified | Split mode, neutral, font, radius, and motion picks through the theme store", async () => {
     const { wrapper, theme } = mountCustomizer();
-    const trigger = wrapper.get('[data-theme-customizer-trigger]');
-    const fan = () => document.body.querySelector(".vd-theme-customizer-fan");
+    const trigger = wrapper.get("[data-theme-customizer-trigger]");
+    const studio = () =>
+      document.body.querySelector(".vd-theme-customizer-studio");
 
     await trigger.trigger("click");
     await flushPromises();
 
-    const yellow = fan()?.querySelector('[data-color="yellow"]');
-    expect(yellow).toBeTruthy();
-    (yellow as HTMLButtonElement).click();
+    (
+      studio()?.querySelector('[data-color="crimson"]') as HTMLButtonElement
+    ).click();
+    (
+      studio()?.querySelector(
+        '[data-primary-mode="unified"]',
+      ) as HTMLButtonElement
+    ).click();
+    (
+      studio()?.querySelector('[data-value="obsidian"]') as HTMLButtonElement
+    ).click();
+    (
+      studio()?.querySelector(
+        '[data-font-option="jetbrains-mono"]',
+      ) as HTMLButtonElement
+    ).click();
+    (
+      studio()?.querySelector('[data-radius="0.25"]') as HTMLButtonElement
+    ).click();
+    (
+      studio()?.querySelector('[data-motion="full"]') as HTMLButtonElement
+    ).click();
     await flushPromises();
 
-    expect(theme.primary).toBe("yellow");
-    expect(document.documentElement.getAttribute("data-primary")).toBe("yellow");
-    expect(fan()?.classList.contains("is-open")).toBe(false);
-    wrapper.unmount();
-  });
-
-  it("uses hinged spin transforms when open", async () => {
-    const { wrapper } = mountCustomizer();
-    const trigger = wrapper.get('[data-theme-customizer-trigger]');
-
-    await trigger.trigger("click");
-    await flushPromises();
-
-    const items = document.body.querySelectorAll(".tc-fan-item");
-    expect(items.length).toBe(13);
-
-    const first = items[0] as HTMLElement;
-    const openTransform = first.style.getPropertyValue("--fan-transform-open");
-    // Hinged hand-fan pose: tilted rotation + outward slide along the blade.
-    expect(openTransform).toMatch(/^rotate\(-?\d+(?:\.\d+)?deg\) translateX\(26px\)$/);
-
-    const closedTransform = first.style.getPropertyValue(
-      "--fan-transform-closed",
+    expect(theme.primary).toBe("crimson");
+    expect(theme.primaryMode).toBe("unified");
+    expect(theme.primaryLight).toBe("crimson");
+    expect(theme.primaryDark).toBe("crimson");
+    expect(theme.neutral).toBe("obsidian");
+    expect(theme.font).toBe("jetbrains-mono");
+    expect(theme.radius).toBe("0.25");
+    expect(theme.motion).toBe("full");
+    expect(window.localStorage.getItem("vanduo-primary-mode")).toBe("unified");
+    expect(window.localStorage.getItem("vanduo-neutral-color")).toBe(
+      "obsidian",
     );
-    expect(closedTransform).toContain("scale(0.5)");
-
-    // Center blade sits on top of the overlapped fan. The package drives this
-    // through --fan-z so the hover rule can out-specify it without !important.
-    const center = items[6] as HTMLElement;
-    expect(center.style.getPropertyValue("--fan-z")).toBe("13");
+    expect(window.localStorage.getItem("vanduo-font-preference")).toBe(
+      "jetbrains-mono",
+    );
+    expect(window.localStorage.getItem("vanduo-radius")).toBe("0.25");
+    expect(window.localStorage.getItem("vanduo-motion")).toBe("full");
+    expect(studio()?.classList.contains("is-open")).toBe(true);
     wrapper.unmount();
   });
 
-  it("unfolds on top and right dock edges", async () => {
-    const { wrapper } = mountCustomizer();
-    const trigger = wrapper.get('[data-theme-customizer-trigger]');
-    const fan = () => document.body.querySelector(".vd-theme-customizer-fan");
-
-    for (const edge of ["top", "right"] as const) {
-      document.documentElement.setAttribute("data-docs-dock", edge);
-      await trigger.trigger("click");
-      await flushPromises();
-
-      const items = fan()?.querySelectorAll(".tc-fan-item");
-      expect(items?.length).toBe(13);
-      const first = items?.[0] as HTMLElement;
-      const last = items?.[12] as HTMLElement;
-      const a0 = first.style.getPropertyValue("--fan-transform-open");
-      const aLast = last.style.getPropertyValue("--fan-transform-open");
-      expect(a0).not.toBe(aLast);
-
-      window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
-      await flushPromises();
-    }
-    wrapper.unmount();
-  });
-
-  it("previews on hover and reverts on dismiss without pick", async () => {
+  it("previews primary on hover and reverts on dismiss without pick", async () => {
     const { wrapper, theme } = mountCustomizer();
-    const trigger = wrapper.get('[data-theme-customizer-trigger]');
-    const fan = () => document.body.querySelector(".vd-theme-customizer-fan");
+    const trigger = wrapper.get("[data-theme-customizer-trigger]");
+    const studio = () =>
+      document.body.querySelector(".vd-theme-customizer-studio");
     const initial = theme.primary;
 
     await trigger.trigger("click");
     await flushPromises();
 
-    const yellow = fan()?.querySelector('[data-color="yellow"]') as HTMLElement;
-    await yellow.dispatchEvent(new MouseEvent("mouseenter", { bubbles: true }));
+    const cobalt = studio()?.querySelector(
+      '[data-color="cobalt"]',
+    ) as HTMLElement;
+    cobalt.dispatchEvent(new MouseEvent("mouseenter", { bubbles: true }));
     await flushPromises();
-    expect(theme.primary).toBe("yellow");
+    expect(theme.primary).toBe("cobalt");
 
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
     await flushPromises();
     expect(theme.primary).toBe(initial);
-    wrapper.unmount();
-  });
-
-  it("places label before swatch dot on each blade", () => {
-    const { wrapper } = mountCustomizer();
-    const item = document.body.querySelector(".tc-fan-item");
-    expect(item?.firstElementChild?.classList.contains("tc-fan-label")).toBe(
-      true,
-    );
-    expect(item?.lastElementChild?.classList.contains("tc-fan-swatch")).toBe(
-      true,
-    );
-    wrapper.unmount();
-  });
-
-  it("opens via vd:open-customizer window event", async () => {
-    const { wrapper } = mountCustomizer();
-    const fan = () => document.body.querySelector(".vd-theme-customizer-fan");
-
-    window.dispatchEvent(new Event("vd:open-customizer"));
-    await flushPromises();
-    expect(fan()?.classList.contains("is-open")).toBe(true);
     wrapper.unmount();
   });
 });

@@ -6,20 +6,20 @@ import {
 } from "@vanduo-oss/vd3";
 import { useThemeStore } from "@/stores/theme";
 import { DOCS_PRIMARY_SWATCH_KEYS } from "@/constants/docsPrimary";
+import { vd3FaviconOptions } from "@/lib/vd3-favicon";
 
 type DockEdge = "bottom" | "top" | "left" | "right";
 
 /**
- * Docs-site lock-in around the package swatches fan: only Primary Color is
- * user-editable here. Only committed dock choices are saved; other controls are temporary
- * previews, so the fan runs controlled — `primary` in, `update:primary` out
- * through the store, which clamps to the docs-allowed hues (Ink + twelve
- * accretion fan hues) instead of writing the package's `useThemePreference()`
- * singleton.
+ * Docs-site Oola dock wrapper around `VdThemeCustomizer` `variant="studio"`.
+ * Defaults to `studioSize="full"`, syncs `<link rel="icon">` via `vd3FaviconOptions`,
+ * exposes `Unified | Split` primary mode (`Split` default: Light = Black, Dark = Cyan),
+ * and persists explicit commits through `useThemeStore` while keeping inline page
+ * demos temporary.
  */
 const props = withDefaults(
   defineProps<{
-    /** When set, wires a site-dock tooltip on the swatches trigger. */
+    /** When set, wires a site-dock tooltip on the customizer trigger. */
     tooltipPlacement?: string;
   }>(),
   {},
@@ -27,11 +27,6 @@ const props = withDefaults(
 
 const theme = useThemeStore();
 
-/**
- * The fan follows the dock, not the viewport: `direction="auto"` would aim it
- * away from the nearest edge, which is the same answer only while the dock is
- * pinned to that edge.
- */
 const FAN_DIRECTION: Record<DockEdge, SwatchFanDirection> = {
   bottom: "up",
   top: "down",
@@ -72,7 +67,7 @@ onUnmounted(() => {
 const dockTooltipBind = computed(() =>
   props.tooltipPlacement
     ? {
-        "data-tooltip": "Theme color",
+        "data-tooltip": "Customize theme",
         "data-tooltip-placement": props.tooltipPlacement,
         "data-tooltip-variant": "dock",
       }
@@ -89,12 +84,26 @@ defineExpose({
 <template>
   <VdThemeCustomizerBase
     ref="base"
-    variant="swatches"
+    variant="studio"
+    studio-size="full"
     :swatches="DOCS_PRIMARY_SWATCH_KEYS"
     :direction="direction"
     :primary="theme.primary"
+    :primary-mode="theme.primaryMode"
+    :primary-light="theme.primaryLight"
+    :primary-dark="theme.primaryDark"
+    :theme="theme.theme"
+    :favicon="vd3FaviconOptions"
     v-bind="dockTooltipBind"
     @update:primary="theme.previewPrimary"
     @select:primary="theme.setPrimary"
+    @select:primary-mode="theme.commitPrimaryMode"
+    @select:theme="theme.setTheme"
+    @select:neutral="theme.commitNeutral"
+    @select:font="theme.commitFont"
+    @select:radius="theme.commitRadius"
+    @select:palette="theme.commitPalette"
+    @select:motion="theme.commitMotion"
+    @reset="theme.commitReset"
   />
 </template>

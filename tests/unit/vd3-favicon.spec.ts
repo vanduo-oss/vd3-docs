@@ -21,22 +21,25 @@ describe("vd3 favicon", () => {
     expect(svg).not.toContain("alert");
   });
 
-  it("leaves the static favicon href intact and does not dynamically mutate it", () => {
+  it("dynamically updates the favicon href on primary changes and stops after disconnect", () => {
     const doc = createFaviconDocument();
     doc.documentElement.setAttribute("data-primary", "green");
     const disconnect = installVd3Favicon(doc as unknown as Document);
     const link = doc.querySelector('link[rel="icon"]') as {
       getAttribute(name: string): string | null;
     };
-    expect(link.getAttribute("href")).toBe("/favicon.svg");
+    const greenHref = link.getAttribute("href") ?? "";
+    expect(greenHref).toMatch(/^data:image\/svg\+xml;charset=utf-8,/);
+    expect(decodeURIComponent(greenHref)).toContain("rgb(24, 76, 34)");
     expect(link.getAttribute("type")).toBe("image/svg+xml");
 
     doc.documentElement.setAttribute("data-primary", "red");
-    expect(link.getAttribute("href")).toBe("/favicon.svg");
+    const redHref = link.getAttribute("href") ?? "";
+    expect(decodeURIComponent(redHref)).toContain("rgb(120, 24, 24)");
 
     disconnect();
     doc.documentElement.setAttribute("data-primary", "blue");
-    expect(link.getAttribute("href")).toBe("/favicon.svg");
+    expect(link.getAttribute("href")).toBe(redHref);
   });
 });
 

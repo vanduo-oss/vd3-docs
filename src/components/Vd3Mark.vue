@@ -666,9 +666,9 @@ const markStyle = computed(() => ({
           cx="101.998"
           cy="142.289"
           r="24.444"
-          fill="#BBFFF8"
+          fill="var(--vd3-mark-lobe-light, #BBFFF8)"
           stroke-width="1.67143"
-          stroke="#E9FFFC"
+          stroke="var(--vd3-mark-stroke, #E9FFFC)"
         />
       </g>
       <g :filter="`url(#filter1_${uid})`">
@@ -676,9 +676,9 @@ const markStyle = computed(() => ({
           cx="67.1078"
           cy="81.855"
           r="24.444"
-          fill="#BBFFF8"
+          fill="var(--vd3-mark-lobe-light, #BBFFF8)"
           stroke-width="1.67143"
-          stroke="#E9FFFC"
+          stroke="var(--vd3-mark-stroke, #E9FFFC)"
         />
       </g>
       <g :filter="`url(#filter2_${uid})`">
@@ -686,9 +686,9 @@ const markStyle = computed(() => ({
           cx="136.891"
           cy="81.855"
           r="24.444"
-          fill="#BBFFF8"
+          fill="var(--vd3-mark-lobe-light, #BBFFF8)"
           stroke-width="1.67143"
-          stroke="#E9FFFC"
+          stroke="var(--vd3-mark-stroke, #E9FFFC)"
         />
       </g>
       <g :filter="`url(#filter3_${uid})`">
@@ -696,9 +696,9 @@ const markStyle = computed(() => ({
           cx="83.5283"
           cy="112.665"
           r="14.9641"
-          fill="#56D4CA"
+          fill="var(--vd3-mark-lobe-mid, #56D4CA)"
           stroke-width="1.67143"
-          stroke="#E9FFFC"
+          stroke="var(--vd3-mark-stroke, #E9FFFC)"
         />
       </g>
       <g :filter="`url(#filter4_${uid})`">
@@ -706,9 +706,9 @@ const markStyle = computed(() => ({
           cx="101.999"
           cy="80.6703"
           r="14.9641"
-          fill="#56D4CA"
+          fill="var(--vd3-mark-lobe-mid, #56D4CA)"
           stroke-width="1.67143"
-          stroke="#E9FFFC"
+          stroke="var(--vd3-mark-stroke, #E9FFFC)"
         />
       </g>
       <g :filter="`url(#filter5_${uid})`">
@@ -716,9 +716,9 @@ const markStyle = computed(() => ({
           cx="120.472"
           cy="112.665"
           r="14.9641"
-          fill="#56D4CA"
+          fill="var(--vd3-mark-lobe-mid, #56D4CA)"
           stroke-width="1.67143"
-          stroke="#E9FFFC"
+          stroke="var(--vd3-mark-stroke, #E9FFFC)"
         />
       </g>
       <g :filter="`url(#filter6_${uid})`">
@@ -726,9 +726,9 @@ const markStyle = computed(() => ({
           cx="101.999"
           cy="123.33"
           r="8.64418"
-          fill="#176E69"
+          fill="var(--vd3-mark-lobe-dark, #176E69)"
           stroke-width="1.67143"
-          stroke="#E9FFFC"
+          stroke="var(--vd3-mark-stroke, #E9FFFC)"
         />
       </g>
       <g :filter="`url(#filter7_${uid})`">
@@ -736,9 +736,9 @@ const markStyle = computed(() => ({
           cx="83.5268"
           cy="91.335"
           r="8.64418"
-          fill="#176E69"
+          fill="var(--vd3-mark-lobe-dark, #176E69)"
           stroke-width="1.67143"
-          stroke="#E9FFFC"
+          stroke="var(--vd3-mark-stroke, #E9FFFC)"
         />
       </g>
       <g :filter="`url(#filter8_${uid})`">
@@ -746,9 +746,9 @@ const markStyle = computed(() => ({
           cx="120.472"
           cy="91.335"
           r="8.64418"
-          fill="#176E69"
+          fill="var(--vd3-mark-lobe-dark, #176E69)"
           stroke-width="1.67143"
-          stroke="#E9FFFC"
+          stroke="var(--vd3-mark-stroke, #E9FFFC)"
         />
       </g>
       <circle
@@ -756,7 +756,7 @@ const markStyle = computed(() => ({
         cy="102"
         r="77.3314"
         stroke-width="1.33714"
-        stroke="#8BCFCB"
+        stroke="var(--vd3-mark-ring, #8BCFCB)"
       />
       <slot name="overlay" />
     </g>

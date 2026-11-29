@@ -80,6 +80,7 @@ const SurfacesPage = () => import("@/pages/effects/Surfaces.vue");
 const ThemeSwitcherPage = () => import("@/pages/components/ThemeSwitcher.vue");
 const ThemeCustomizerPage = () =>
   import("@/pages/components/ThemeCustomizer.vue");
+const ColorRosettePage = () => import("@/pages/components/ColorRosette.vue");
 const GettingStartedPage = () => import("@/pages/guides/GettingStarted.vue");
 const FirstLayoutPage = () => import("@/pages/guides/FirstLayout.vue");
 const FrameworkIntegrationPage = () =>
@@ -186,6 +187,7 @@ const componentPages: Record<string, ReturnType<typeof definePage>> = {
   "liquid-gradient": LiquidGradientPage,
   "theme-switcher": ThemeSwitcherPage,
   "theme-customizer": ThemeCustomizerPage,
+  "color-rosette": ColorRosettePage,
   "getting-started": GettingStartedPage,
   "first-layout": FirstLayoutPage,
   "framework-integration": FrameworkIntegrationPage,

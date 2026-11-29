@@ -36,6 +36,10 @@ const vdTabsComponentApi: [string, string][] = [
     "boolean (default true) — smooth fade crossfade transition between tab panels.",
   ],
   [
+    ":duration",
+    "number (optional) — custom transition duration in ms override.",
+  ],
+  [
     "default (slot)",
     'Active tab panel content rendered inside role="tabpanel".',
   ],

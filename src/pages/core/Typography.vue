@@ -366,8 +366,9 @@ const apiRows: [string, string, string][] = [
             </p>
             <div class="vd-stack" data-gap="fib-5">
               <div v-for="row in tracking" :key="row.label">
-                <span class="vd-text-sm vd-text-muted">{{ row.label }}</span
-                ><br />
+                <span class="vd-text-sm vd-text-muted">{{
+                  row.label
+                }}</span><br />
                 <span class="vd-text-lg" :style="`letter-spacing: ${row.ls};`"
                   >VD3 UI</span
                 >

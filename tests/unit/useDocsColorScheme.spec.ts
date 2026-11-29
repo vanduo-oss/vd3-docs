@@ -49,9 +49,11 @@ describe("docs dock theme defaults", () => {
     expect(docsDockAccent("dark", "rose")).toBe("pink");
   });
 
-  it("falls back to scheme default accent for unknown primaries", () => {
-    expect(docsDockAccent("dark", "amber")).toBe("teal");
-    expect(docsDockAccent("light", "amber")).toBe("");
+  it("falls back to scheme default accent for unknown primaries and aliases amber to gold", () => {
+    expect(docsDockAccent("dark", "amber")).toBe("gold");
+    expect(docsDockAccent("light", "amber")).toBe("gold");
+    expect(docsDockAccent("dark", "unknown-hue")).toBe("teal");
+    expect(docsDockAccent("light", "unknown-hue")).toBe("");
     expect(docsDockAccent("dark", "")).toBe("teal");
     expect(docsDockAccent("light", "")).toBe("");
   });

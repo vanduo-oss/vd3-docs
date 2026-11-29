@@ -146,6 +146,7 @@ const events: [string, string][] = [
                 <input
                   type="text"
                   id="dp-basic"
+                  role="combobox"
                   class="vd-input"
                   placeholder="YYYY-MM-DD"
                   data-vd-datepicker
@@ -180,6 +181,7 @@ const events: [string, string][] = [
                 <input
                   type="text"
                   id="dp-preselect"
+                  role="combobox"
                   class="vd-input"
                   value="01/15/2026"
                   data-vd-datepicker
@@ -213,6 +215,7 @@ const events: [string, string][] = [
                 <input
                   type="text"
                   id="dp-minmax"
+                  role="combobox"
                   class="vd-input"
                   placeholder="Pick a date…"
                   data-vd-datepicker
@@ -246,6 +249,7 @@ const events: [string, string][] = [
                 <input
                   type="text"
                   id="dp-nav"
+                  role="combobox"
                   class="vd-input"
                   value="18.04.2026"
                   placeholder="DD.MM.YYYY"

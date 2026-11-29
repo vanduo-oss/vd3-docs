@@ -7,6 +7,7 @@ It is not published to npm and keeps no package release history of its own.
 
 ### Changed
 
+- Adopt `@vanduo-oss/vd3@1.9.3`, `@vanduo-oss/vd3-charts@1.2.1`, and `@vanduo-oss/vd3-flowchart@1.6.1`: Theme Studio unfold, `VdColorRosette`, unified/split primaries, dock tint, docs landing badge, and a 67-component catalog.
 - Adopt `@vanduo-oss/vd3@1.9.2`: Golden Ratio (`1.618:1`) landscape modal proportions and Fibonacci width ladder (`377px` / `610px` / `987px` / `1280px` + `size="2xl"` 95% viewport golden tier), viewport-bounded height with internal body scroll and `overscroll-behavior: contain`, stable tab sizing without height jumping (`stableHeight` default `true` + CSS Grid tab stacking), immediate `144ms` Fibonacci fade-out on close, and dark-mode glass token inheritance.
 - Redesign the `/components/modal` demos with a `2xl` Workspace Studio, generous Fibonacci spacing across modal headers/badges/tabs, a streamlined Live Glass Studio that updates `--vd-glass-*` tokens in real time, and `v1.9.2` changelog and version updates.
 

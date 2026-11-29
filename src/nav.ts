@@ -185,6 +185,20 @@ export const nav: NavTree = {
               keywords: ["theme", "dark", "light", "contrast"],
             },
             {
+              id: "color-rosette",
+              title: "Color rosette",
+              route: "/components/color-rosette",
+              icon: "palette",
+              keywords: [
+                "color",
+                "rosette",
+                "swatch",
+                "fibonacci",
+                "picker",
+                "wheel",
+              ],
+            },
+            {
               id: "theme-customizer",
               title: "Theme customizer",
               route: "/components/theme-customizer",
@@ -366,7 +380,14 @@ export const nav: NavTree = {
               title: "Tooltip",
               route: "/components/tooltip",
               icon: "chat-text",
-              keywords: ["tooltip", "hover", "hint", "delay", "dock"],
+              keywords: [
+                "tooltip",
+                "VdTooltip",
+                "hover",
+                "hint",
+                "delay",
+                "dock",
+              ],
             },
             {
               id: "chip",

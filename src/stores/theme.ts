@@ -3,10 +3,15 @@ import { computed, onScopeDispose, reactive, ref, watch } from "vue";
 import {
   applyPreference,
   defaultPreference,
+  getStoragePrefix,
   loadPreference,
+  motionMode,
   persistPreference,
+  setMotion,
   useThemePreference,
+  type MotionMode,
   type Palette,
+  type PrimaryColorMode,
   type RadiusOption,
   type ThemeMode,
   type ThemePreference,
@@ -20,19 +25,66 @@ import {
   type DocsSchemePrimaries,
 } from "@/constants/docsPrimary";
 
-/** Saved site-dock choices and temporary component previews have separate owners.
- * main.ts disables the package singleton's automatic persistence. Its shared
- * state is the active preview; only dock setters below write saved preferences.
+const VALID_MOTION_MODES: readonly MotionMode[] = [
+  "auto",
+  "full",
+  "reduce",
+  "off",
+];
+
+/**
+ * Saved site-dock choices and temporary component previews have separate owners.
+ * `main.ts` disables the package singleton's automatic persistence so inline
+ * demos on documentation pages act as temporary session previews; only explicit
+ * Oola site-dock commits write saved preferences to localStorage.
  */
 export const useThemeStore = defineStore("theme", () => {
   const engine = useThemePreference();
   const prefs = engine.state;
   const ready = ref(false);
+
   const savedMode = ref<ThemeMode>("system");
+  /** Docs defaults to `split` (`Light = Black`, `Dark = Cyan`) so both schemes stay legible on first visit. */
+  const savedPrimaryMode = ref<PrimaryColorMode>("split");
+  const savedPalette = ref<Palette>("open-color");
+  const savedFont = ref<string>("nunito");
+  const savedRadius = ref<RadiusOption>("0.5");
+  const savedNeutral = ref<string | null>(null);
+  const savedMotion = ref<MotionMode>("auto");
   const schemePrimaries = reactive<DocsSchemePrimaries>(
     defaultDocsSchemePrimaries(),
   );
+
   const DOCS_NEUTRAL = { light: "stone", dark: "charcoal" } as const;
+
+  const neutralExplicitKey = (): string =>
+    `${getStoragePrefix()}neutral-explicit`;
+  const primaryModeStorageKey = (): string =>
+    `${getStoragePrefix()}primary-mode`;
+  const motionStorageKey = (): string => `${getStoragePrefix()}motion`;
+
+  const readLocal = (key: string): string | null => {
+    if (typeof window === "undefined") return null;
+    try {
+      return window.localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  };
+
+  const writeLocal = (key: string, value: string | null): void => {
+    if (typeof window === "undefined") return;
+    try {
+      if (value === null) {
+        window.localStorage.removeItem(key);
+      } else {
+        window.localStorage.setItem(key, value);
+      }
+    } catch {
+      /* storage unavailable */
+    }
+  };
+
   const resolveScheme = (mode: ThemeMode): DocsColorScheme =>
     mode === "system"
       ? typeof window !== "undefined" &&
@@ -40,15 +92,20 @@ export const useThemeStore = defineStore("theme", () => {
         ? "dark"
         : "light"
       : mode;
+
   const docsDefaultNeutral = (mode: ThemeMode): string =>
     DOCS_NEUTRAL[resolveScheme(mode)];
+
+  const effectiveSavedNeutral = (mode: ThemeMode): string =>
+    savedNeutral.value ?? docsDefaultNeutral(mode);
+
   const brandPreference = (mode: ThemeMode): ThemePreference => ({
     ...defaultPreference(),
     theme: mode,
-    palette: "open-color",
-    font: "nunito",
-    radius: "0.5",
-    neutral: docsDefaultNeutral(mode),
+    palette: savedPalette.value,
+    font: savedFont.value,
+    radius: savedRadius.value,
+    neutral: effectiveSavedNeutral(mode),
     primary: schemePrimaries[resolveScheme(mode)],
   });
 
@@ -60,9 +117,8 @@ export const useThemeStore = defineStore("theme", () => {
       root.setAttribute("data-theme", scheme);
     root.style.colorScheme = scheme;
   };
+
   const applyPreview = (): void => {
-    // applyPreference auto-remaps generic default primaries. Preserve the active
-    // choice here: dock choices are curated; full customizer previews are not.
     const primary = prefs.primary;
     applyPreference(prefs);
     prefs.primary = primary;
@@ -70,19 +126,31 @@ export const useThemeStore = defineStore("theme", () => {
       document.documentElement.setAttribute("data-primary", primary);
     stampResolvedScheme();
   };
+
   const saveDock = (): void => {
     persistPreference(brandPreference(savedMode.value));
     persistDocsSchemePrimaries(schemePrimaries);
+    writeLocal(primaryModeStorageKey(), savedPrimaryMode.value);
+    writeLocal(
+      neutralExplicitKey(),
+      savedNeutral.value !== null ? "true" : "false",
+    );
+    writeLocal(
+      motionStorageKey(),
+      savedMotion.value === "auto" ? null : savedMotion.value,
+    );
   };
 
-  // No broad preference watcher: package controls already apply their fields.
-  // Scheme stamping follows their mode without restoring the saved dock mode.
   watch(
     () => prefs.theme,
     (mode) => {
       if (!ready.value) return;
-      if (prefs.neutral === "stone" || prefs.neutral === "charcoal")
+      if (
+        savedNeutral.value === null &&
+        (prefs.neutral === "stone" || prefs.neutral === "charcoal")
+      ) {
         prefs.neutral = docsDefaultNeutral(mode);
+      }
       applyPreview();
     },
   );
@@ -90,22 +158,56 @@ export const useThemeStore = defineStore("theme", () => {
   let mq: MediaQueryList | null = null;
   const onSchemeChange = (): void => {
     if (prefs.theme !== "system") return;
-    if (prefs.neutral === "stone" || prefs.neutral === "charcoal")
+    if (
+      savedNeutral.value === null &&
+      (prefs.neutral === "stone" || prefs.neutral === "charcoal")
+    ) {
       prefs.neutral = docsDefaultNeutral("system");
+    }
     prefs.primary = schemePrimaries[resolveScheme("system")];
     applyPreview();
   };
+
   const init = (): void => {
     if (ready.value) return;
     const stored = loadPreference();
     savedMode.value = stored.theme;
+    const rawPrimaryMode = readLocal(primaryModeStorageKey());
+    savedPrimaryMode.value = rawPrimaryMode === "unified" ? "unified" : "split";
+    savedPalette.value =
+      readLocal(`${getStoragePrefix()}palette`) !== null
+        ? stored.palette
+        : "open-color";
+    savedFont.value =
+      readLocal(`${getStoragePrefix()}font-preference`) !== null
+        ? stored.font
+        : "nunito";
+    savedRadius.value =
+      readLocal(`${getStoragePrefix()}radius`) !== null ? stored.radius : "0.5";
+    savedNeutral.value =
+      readLocal(neutralExplicitKey()) === "true" ? stored.neutral : null;
+
+    const rawMotion = readLocal(motionStorageKey());
+    savedMotion.value =
+      rawMotion && (VALID_MOTION_MODES as readonly string[]).includes(rawMotion)
+        ? (rawMotion as MotionMode)
+        : "auto";
+
     Object.assign(
       schemePrimaries,
       hydrateDocsSchemePrimaries(resolveScheme(savedMode.value)),
     );
+    if (savedPrimaryMode.value === "unified") {
+      const activeHue = schemePrimaries[resolveScheme(savedMode.value)];
+      schemePrimaries.light = activeHue;
+      schemePrimaries.dark = activeHue;
+    }
+
     Object.assign(prefs, brandPreference(savedMode.value));
     applyPreview();
+    setMotion(savedMotion.value, { persist: false });
     ready.value = true;
+
     if (
       typeof window !== "undefined" &&
       typeof window.matchMedia === "function"
@@ -120,24 +222,88 @@ export const useThemeStore = defineStore("theme", () => {
     savedMode.value = mode;
     prefs.theme = mode;
     prefs.primary = schemePrimaries[resolveScheme(mode)];
-    if (prefs.neutral === "stone" || prefs.neutral === "charcoal")
+    if (savedNeutral.value !== null) {
+      prefs.neutral = savedNeutral.value;
+    } else if (prefs.neutral === "stone" || prefs.neutral === "charcoal") {
       prefs.neutral = docsDefaultNeutral(mode);
+    }
     applyPreview();
     saveDock();
   };
+
   const previewPrimary = (primary: string): void => {
     prefs.primary = coerceDocsPrimary(primary, resolveScheme(prefs.theme));
     applyPreview();
   };
+
   const setPrimary = (primary: string): void => {
     previewPrimary(primary);
-    // A hue selected in a temporary demo mode does not persist that mode.
-    schemePrimaries[resolveScheme(prefs.theme)] = prefs.primary;
+    if (savedPrimaryMode.value === "unified") {
+      schemePrimaries.light = prefs.primary;
+      schemePrimaries.dark = prefs.primary;
+    } else {
+      schemePrimaries[resolveScheme(prefs.theme)] = prefs.primary;
+    }
     saveDock();
   };
+
+  const commitPrimaryMode = (mode: PrimaryColorMode): void => {
+    savedPrimaryMode.value = mode;
+    if (mode === "unified") {
+      schemePrimaries.light = prefs.primary;
+      schemePrimaries.dark = prefs.primary;
+    }
+    saveDock();
+  };
+
+  const commitNeutral = (neutral: string): void => {
+    savedNeutral.value = neutral;
+    engine.setNeutral(neutral);
+    saveDock();
+  };
+
+  const commitFont = (font: string): void => {
+    savedFont.value = font;
+    engine.setFont(font);
+    saveDock();
+  };
+
+  const commitRadius = (radius: RadiusOption): void => {
+    savedRadius.value = radius;
+    engine.setRadius(radius);
+    saveDock();
+  };
+
+  const commitPalette = (palette: Palette): void => {
+    savedPalette.value = palette;
+    engine.setPalette(palette);
+    saveDock();
+  };
+
+  const commitMotion = (mode: MotionMode): void => {
+    savedMotion.value = mode;
+    setMotion(mode, { persist: false });
+    saveDock();
+  };
+
   const reset = (): void => {
     Object.assign(prefs, brandPreference(savedMode.value));
     applyPreview();
+    setMotion(savedMotion.value, { persist: false });
+  };
+
+  const commitReset = (): void => {
+    savedPrimaryMode.value = "split";
+    savedPalette.value = "open-color";
+    savedFont.value = "nunito";
+    savedRadius.value = "0.5";
+    savedNeutral.value = null;
+    savedMotion.value = "auto";
+    Object.assign(schemePrimaries, defaultDocsSchemePrimaries());
+    Object.assign(prefs, brandPreference(savedMode.value));
+    applyPreview();
+    setMotion("auto", { persist: false });
+    saveDock();
   };
 
   return {
@@ -146,13 +312,24 @@ export const useThemeStore = defineStore("theme", () => {
     palette: computed(() => prefs.palette),
     theme: computed(() => prefs.theme),
     primary: computed(() => prefs.primary),
+    primaryMode: computed(() => savedPrimaryMode.value),
+    primaryLight: computed(() => schemePrimaries.light),
+    primaryDark: computed(() => schemePrimaries.dark),
     neutral: computed(() => prefs.neutral),
     radius: computed(() => prefs.radius),
     font: computed(() => prefs.font),
+    motion: computed(() => motionMode.value),
     init,
     setTheme,
     setPrimary,
     previewPrimary,
+    commitPrimaryMode,
+    commitNeutral,
+    commitFont,
+    commitRadius,
+    commitPalette,
+    commitMotion,
+    commitReset,
     reset,
     setPalette: (value: Palette): void => engine.setPalette(value),
     setNeutral: (value: string): void => engine.setNeutral(value),

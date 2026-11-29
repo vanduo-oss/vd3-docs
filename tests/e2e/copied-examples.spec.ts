@@ -5,15 +5,14 @@ test("the copied Button example performs its documented action", async ({
 }) => {
   await page.goto("/components/button", { waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Save", exact: true }).click();
-  await expect(page.locator("#buttons").getByRole("status")).toHaveText(
-    "Saved 1 times",
-  );
+  const saved = page
+    .locator("#buttons")
+    .getByText(/^Saved \d+ times$/);
+  await expect(saved).toHaveText("Saved 1 times");
   await page
     .getByRole("button", { name: "Save with ring", exact: true })
     .click();
-  await expect(page.locator("#buttons").getByRole("status")).toHaveText(
-    "Saved 2 times",
-  );
+  await expect(saved).toHaveText("Saved 2 times");
 });
 
 test("the copied Accordion example supports keyboard and exclusive selection", async ({

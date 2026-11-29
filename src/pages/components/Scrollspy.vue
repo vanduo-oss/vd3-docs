@@ -164,8 +164,7 @@ const events: [string, string, string][] = [
       Highlights the navigation entry for the section currently in view as the
       user scrolls, driven by the <code>useWaypoint</code> composable.
       <code>useScrollspy</code> is the id-list helper:
-      <code>{{ headingId || "none" }}</code
-      >.
+      <code>{{ headingId || "none" }}</code>.
     </p>
 
     <div class="vd-row">

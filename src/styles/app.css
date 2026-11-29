@@ -1,15 +1,7 @@
-/* vd2 docs shell layout — the only stylesheet allowed to define
-   selectors outside the @vanduo-oss/framework bundle. Component
-   styling lives in the framework; this file owns layout only.
+/* vd3-docs shell layout — layout helpers for the documentation site shell.
+   Component styling lives in @vanduo-oss/vd3; this file owns shell layout only. */
 
-   Two zones below:
-     1. vd2-specific layout helpers (long-term home: this file).
-     2. Transitional overrides for primitives the framework does not
-        yet ship. Each block in zone 2 is an explicit debt tracked in
-        openspec/changes/promote-layout-to-framework/ and will be
-        deleted when the framework PR lands and vd2 bumps its dep. */
-
-/* ── Zone 1: vd2-specific layout helpers ─────────────────────── */
+/* ── Docs shell layout helpers ───────────────────────────────── */
 
 :root {
   color-scheme: light dark;

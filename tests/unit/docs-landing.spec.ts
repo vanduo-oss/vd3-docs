@@ -44,8 +44,8 @@ describe("docs-landing resources", () => {
     expect(githubDialog.classes()).not.toContain("vd-modal-glass");
     expect(githubDialog.findAll(".docs-landing-modal-pkg").length).toBe(3);
     expect(
-      githubDialog.find(".docs-landing-modal-pkg .vd-badge").text(),
-    ).toBe("v1.9.2");
+      githubDialog.findAll(".docs-landing-modal-pkg .vd-badge").map((b) => b.text()),
+    ).toEqual(["v1.9.3", "v1.2.1", "v1.6.1"]);
     expect(
       githubDialog.find(".vd-modal-footer button.vd-btn-outline").exists(),
     ).toBe(true);
@@ -115,20 +115,35 @@ describe("docs-landing resources", () => {
         .filter((c) => c.id !== "guides")
         .reduce((n, c) => n + c.sections.length, 0) ?? 0;
 
-    expect(wrapper.find("#docs-component-count").text()).toContain(
+    const componentCountBadge = wrapper.find("#docs-component-count");
+    const componentsCardLink = wrapper.find("a.docs-landing-link-components");
+    expect(componentCountBadge.element.tagName).toBe("A");
+    expect(componentCountBadge.classes()).toEqual(
+      expect.arrayContaining([
+        "vd-badge",
+        "vd-badge-outlined",
+        "docs-landing-meta-badge",
+        "docs-landing-meta-link",
+      ]),
+    );
+    expect(componentCountBadge.attributes("href")).toBe("/components/button");
+    expect(componentCountBadge.attributes("href")).toBe(
+      componentsCardLink.attributes("href"),
+    );
+    expect(componentCountBadge.text()).toContain(
       `${VD3_COMPONENT_EXPORTS} components`,
     );
-    expect(wrapper.find("#docs-component-count").text()).toContain(
+    expect(componentCountBadge.text()).toContain(
       `${VD3_COMPOSABLE_MODULES} composables`,
     );
-    expect(wrapper.find("#docs-component-count").text()).not.toContain("47+");
+    expect(componentCountBadge.text()).not.toContain("47+");
     expect(wrapper.text()).toContain("@vanduo-oss/vd3-charts");
     expect(wrapper.text()).toContain("@vanduo-oss/vd3-flowchart");
     expect(wrapper.text()).toContain(`${referenceCount} reference pages`);
     expect(wrapper.text()).toContain(`${guideCount} guided walkthroughs`);
     expect(wrapper.text()).toContain(`Documentation v${__APP_VERSION__}`);
     expect(wrapper.text()).toContain(
-      "Latest: VD3 UI 1.9.2 · charts 1.2.0 · flowchart 1.6.0",
+      "Latest: VD3 UI 1.9.3 · charts 1.2.1 · flowchart 1.6.1",
     );
   });
 });

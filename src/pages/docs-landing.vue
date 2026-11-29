@@ -128,7 +128,7 @@ const cards: DocsCard[] = [
     highlights: [
       {
         icon: "ph-sparkle",
-        text: "VD3 UI 1.9.2, charts 1.2.0, flowchart 1.6.0 — latest packages",
+        text: "VD3 UI 1.9.3, charts 1.2.1, flowchart 1.6.1 — latest packages",
       },
       {
         icon: "ph-git-branch",
@@ -143,7 +143,7 @@ const cards: DocsCard[] = [
     tags: ["Releases", "Tokens", "Lifecycle"],
     meta: {
       icon: "ph-calendar-blank",
-      text: "Latest: VD3 UI 1.9.2 · charts 1.2.0 · flowchart 1.6.0",
+      text: "Latest: VD3 UI 1.9.3 · charts 1.2.1 · flowchart 1.6.1",
     },
   },
 ];
@@ -169,7 +169,7 @@ interface EcosystemPackage {
 const ecosystemPackages: EcosystemPackage[] = [
   {
     name: "@vanduo-oss/vd3",
-    version: "1.9.2",
+    version: "1.9.3",
     icon: "ph-cube",
     accent: "#eab308",
     summary: `${VD3_COMPONENT_EXPORTS} Vue 3 components, ${VD3_COMPOSABLE_MODULES} composables, and Fibonacci token CSS.`,
@@ -184,7 +184,7 @@ const ecosystemPackages: EcosystemPackage[] = [
   },
   {
     name: "@vanduo-oss/vd3-charts",
-    version: "1.2.0",
+    version: "1.2.1",
     icon: "ph-chart-bar",
     accent: "#10b981",
     summary:
@@ -200,7 +200,7 @@ const ecosystemPackages: EcosystemPackage[] = [
   },
   {
     name: "@vanduo-oss/vd3-flowchart",
-    version: "1.6.0",
+    version: "1.6.1",
     icon: "ph-flow-arrow",
     accent: "#06b6d4",
     summary:
@@ -358,16 +358,17 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
     </div>
 
     <div class="vd-container-responsive docs-landing-meta">
-      <span
+      <RouterLink
         id="docs-component-count"
-        class="vd-badge vd-badge-outlined docs-landing-meta-badge"
+        to="/components/button"
+        class="vd-badge vd-badge-outlined docs-landing-meta-badge docs-landing-meta-link"
       >
         <i class="ph ph-cube"></i>
         <span
           >@vanduo-oss/vd3 · {{ VD3_COMPONENT_EXPORTS }} components ·
           {{ VD3_COMPOSABLE_MODULES }} composables</span
         >
-      </span>
+      </RouterLink>
       <RouterLink
         to="/canvas/charts"
         class="vd-badge vd-badge-outlined docs-landing-meta-badge docs-landing-meta-link"

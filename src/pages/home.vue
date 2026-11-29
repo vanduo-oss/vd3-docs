@@ -91,8 +91,8 @@ const glassSteps = [
 
 const rootAttributes = [
   'data-theme="light|dark"',
-  'data-primary="13 hues"',
-  'data-neutral="5 scales"',
+  'data-primary="24 hues"',
+  'data-neutral="12 scales"',
   'data-palette="oc|fibonacci"',
 ] as const;
 
@@ -108,7 +108,7 @@ interface EcosystemPkg {
 const ecosystemPackages: EcosystemPkg[] = [
   {
     name: "@vanduo-oss/vd3",
-    version: "v1.9.2",
+    version: "v1.9.3",
     icon: "ph-cube",
     meta: `${VD3_COMPONENT_EXPORTS} components · ${VD3_COMPOSABLE_MODULES} composables`,
     summary:
@@ -117,7 +117,7 @@ const ecosystemPackages: EcosystemPkg[] = [
   },
   {
     name: "@vanduo-oss/vd3-charts",
-    version: "v1.2.0",
+    version: "v1.2.1",
     icon: "ph-chart-bar",
     meta: "6 SVG chart types · 0 deps",
     summary:
@@ -126,7 +126,7 @@ const ecosystemPackages: EcosystemPkg[] = [
   },
   {
     name: "@vanduo-oss/vd3-flowchart",
-    version: "v1.6.0",
+    version: "v1.6.1",
     icon: "ph-flow-arrow",
     meta: "Interactive diagram editor",
     summary:
@@ -502,7 +502,8 @@ const iconWeights = [
                 <li>
                   <strong>Dual Palette Engine</strong> — Switch at runtime
                   between Open Color and the <code>137.5°</code> golden-angle
-                  Fibonacci palette across 13 primary hues and 5 neutral scales.
+                  Fibonacci palette across 24 primary hues and 12 neutral
+                  scales.
                 </li>
                 <li>
                   <strong>Six Decorative Surfaces</strong> — Mesh, Stripe,

@@ -128,6 +128,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: Audiowide;
+  src: url("/fonts/audiowide/audiowide-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ── Custom Font Tokens ─────────────────────────── */
 [data-font="lato"] {
   --vd-font-family-sans: "Lato", -apple-system, blinkmacsystemfont, sans-serif;
@@ -443,9 +451,9 @@ html[data-theme="dark"][data-primary="black"] {
   --docs-scrollbar-track: transparent;
   --vd-brand-accent: var(--vd-primary-8);
 
-  /* Brand cyan text (public/brand/vd3-ui lockups), independent of primary. */
-  --docs-brand-cyan-text: #176e69;
-  --docs-brand-ui-text: #184f51;
+  /* Brand wordmark text ("VD3 UI" hero title) follows the active primary. */
+  --docs-brand-cyan-text: var(--vd-primary-7);
+  --docs-brand-ui-text: var(--vd-primary-9);
 
   /* Ink (untinted) mark greys — shared by the site dock fallback and the
      light-mode hero so both marks read the same. */
@@ -461,15 +469,46 @@ html[data-theme="dark"][data-primary="black"] {
   );
 }
 
+/* Signature palettes keep their lockup colors on light. */
+:root[data-primary="cyan"] {
+  --docs-brand-cyan-text: #176e69;
+  --docs-brand-ui-text: #184f51;
+}
+
+:root[data-primary="black"] {
+  --docs-brand-cyan-text: #111827;
+  --docs-brand-ui-text: #374151;
+}
+
 :root[data-theme="dark"] {
+  --docs-brand-cyan-text: var(--vd-primary-4);
+  --docs-brand-ui-text: var(--vd-primary-1);
+}
+
+:root[data-theme="dark"][data-primary="cyan"] {
   --docs-brand-cyan-text: #56d4ca;
   --docs-brand-ui-text: #d5fff8;
 }
 
+:root[data-theme="dark"][data-primary="black"] {
+  --docs-brand-cyan-text: #e5e7eb;
+  --docs-brand-ui-text: #fff;
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
+    --docs-brand-cyan-text: var(--vd-primary-4);
+    --docs-brand-ui-text: var(--vd-primary-1);
+  }
+
+  :root:not([data-theme])[data-primary="cyan"] {
     --docs-brand-cyan-text: #56d4ca;
     --docs-brand-ui-text: #d5fff8;
+  }
+
+  :root:not([data-theme])[data-primary="black"] {
+    --docs-brand-cyan-text: #e5e7eb;
+    --docs-brand-ui-text: #fff;
   }
 }
 
@@ -1508,7 +1547,11 @@ input.doc-sidebar-filter-input::-webkit-search-cancel-button {
 }
 
 @media (max-width: 991px) {
-  #docs-view #dynamic-content > section {
+  #docs-view {
+    --doc-mobile-controls-height: 3.5rem;
+  }
+
+  #docs-view .doc-content > section {
     scroll-margin-top: calc(
       var(--docs-sticky-offset) + var(--doc-mobile-controls-height, 0px) +
         0.875rem
@@ -3761,13 +3804,13 @@ a:hover .vd-card-interactive.vd-card-glow {
   }
 }
 
-#dynamic-content {
+#docs-view .doc-content {
   overflow-anchor: auto;
 }
 
-#dynamic-content > section {
+#docs-view .doc-content > section:nth-of-type(n + 2) {
   content-visibility: auto;
-  contain-intrinsic-size: 1px 600px;
+  contain-intrinsic-size: auto 600px;
 }
 
 @media (max-width: 767.98px) {
@@ -3870,20 +3913,52 @@ a:hover .vd-card-interactive.vd-card-glow {
 
 /* ── Global Search ──────────────────────────────── */
 
-/* Default brand cyan (Ink + cyan primaries) for dock text/icons in both themes;
-   dock frost is dark in light and dark mode, so the light brand cyan reads on it.
-   Other user-picked primaries keep following their own accent. */
-html:is([data-primary="black"], [data-primary="cyan"])
-  .vd-site-dock.vd-site-dock {
+/* Theme-reactive brand mark lobes & ring (drives VdSiteDock + Hero Vd3Mark).
+   Cyan keeps the signature pearl-mint palette; every other primary follows --vd-brand-*. */
+:root,
+[data-primary],
+[data-theme],
+[data-palette] {
+  --vd3-mark-lobe-light: var(--vd-brand-lobe-light, #bbfff8);
+  --vd3-mark-lobe-mid: var(--vd-brand-lobe-mid, #56d4ca);
+  --vd3-mark-lobe-dark: var(--vd-brand-lobe-dark, #176e69);
+  --vd3-mark-ring: var(--vd-brand-ring, #8bcfcb);
+  --vd3-mark-stroke: var(--vd-brand-stroke, #e9fffc);
+}
+
+html[data-primary="cyan"] {
+  --vd3-mark-lobe-light: #bbfff8;
+  --vd3-mark-lobe-mid: #56d4ca;
+  --vd3-mark-lobe-dark: #176e69;
+  --vd3-mark-ring: #8bcfcb;
+  --vd3-mark-stroke: #e9fffc;
+}
+
+/* Signature cyan dock tint only. Other primaries keep the hue published by
+   .vd-dock-tint-*. Ink is monochrome: light uses the mark's dark lobe, dark
+   uses the pearl lockup (#e5e7eb, same as --docs-brand-cyan-text). */
+html[data-primary="cyan"] .vd-site-dock.vd-site-dock {
   --vd-dock-tint: #56d4ca;
 }
 
-/* Light glass is gray, so #56d4ca plus the idle fade sinks the nav and
-   action icons. Use the lockup's light-lobe cyan, flat, on those controls.
-   The wordmark and mark stay on the lockup colors. */
-html[data-theme="light"]:is([data-primary="black"], [data-primary="cyan"])
-  .vd-site-dock.vd-site-dock {
+html[data-primary="black"] .vd-site-dock.vd-site-dock {
+  --vd-dock-tint: #171717;
+}
+
+html[data-theme="dark"][data-primary="black"] .vd-site-dock.vd-site-dock {
+  --vd-dock-tint: #e5e7eb;
+}
+
+/* Light glass composites to about #8f8f8f. #56d4ca sinks on it, so cyan uses
+   the light lobe. Ink's mid and light lobes (#525252, #e5e5e5) are under
+   4.5:1 on that plate; #171717 is the mark's dark lobe and clears AA.
+   Flat color — the idle fade would mix the ink back into the plate. */
+html[data-theme="light"][data-primary="cyan"] .vd-site-dock.vd-site-dock {
   --vd-dock-tint: #bbfff8;
+}
+
+html[data-theme="light"][data-primary="black"] .vd-site-dock.vd-site-dock {
+  --vd-dock-tint: #171717;
 }
 
 html[data-theme="light"]:is([data-primary="black"], [data-primary="cyan"])
@@ -3905,10 +3980,19 @@ html[data-theme="light"]:is([data-primary="black"], [data-primary="cyan"])
   opacity: 1;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme])[data-primary="black"] .vd-site-dock.vd-site-dock {
+    --vd-dock-tint: #e5e7eb;
+  }
+}
+
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme]):is([data-primary="black"], [data-primary="cyan"])
-    .vd-site-dock.vd-site-dock {
+  :root:not([data-theme])[data-primary="cyan"] .vd-site-dock.vd-site-dock {
     --vd-dock-tint: #bbfff8;
+  }
+
+  :root:not([data-theme])[data-primary="black"] .vd-site-dock.vd-site-dock {
+    --vd-dock-tint: #171717;
   }
 
   :root:not([data-theme]):is([data-primary="black"], [data-primary="cyan"])
@@ -4281,8 +4365,8 @@ html[data-motion="off"] .vd-site-dock .vd-dock-links .vd-dock-item {
     font-size: 1.15rem;
     line-height: 1;
 
-    /* Ink primary: no --vd-dock-tint — match brand mark greys, not page accent. */
-    color: #56d4ca;
+    /* Follows the active primary, matching the Vd3Mark lobes beside it. */
+    color: var(--vd3-mark-lobe-mid, #56d4ca);
     text-transform: none;
     letter-spacing: 0.01em;
     flex-shrink: 0;
@@ -4291,7 +4375,7 @@ html[data-motion="off"] .vd-site-dock .vd-dock-links .vd-dock-item {
 }
 
 .vd-site-dock .vd-site-dock-brand-title .brand-ui {
-  color: #d5fff8;
+  color: var(--vd3-mark-lobe-light, #d5fff8);
 }
 
 .vd-site-dock:is(.is-morphing, .is-square) .vd-site-dock-brand-title {
