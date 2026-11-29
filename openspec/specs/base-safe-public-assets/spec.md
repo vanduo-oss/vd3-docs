@@ -6,7 +6,7 @@ Resolve non-`<img>` public asset URLs under Vite `base` via
 ## Requirements
 ### Requirement: public assets referenced outside `<img src>` resolve under the deploy base
 
-Docs pages referencing a `public/` asset outside `<img src>` (JS string data, inline `style` `url()`, and `data-*` attributes) SHALL construct the URL as `` `${import.meta.env.BASE_URL}<path>` `` with no leading slash on `<path>` rather than root-absolute paths (`/music/…`, `/images/…`), resolving under both `/` and `VITE_BASE=/vd3-docs/`. Reference `<img src>` attributes MAY remain root-absolute because the Vue SFC compiler rewrites them automatically.
+Docs pages referencing a `public/` asset outside `<img src>` (JS string data, inline `style` `url()`, and `data-*` attributes) SHALL construct the URL as `` `${import.meta.env.BASE_URL}<path>` `` with no leading slash on `<path>` rather than root-absolute paths (`/images/…`), resolving under both `/` and `VITE_BASE=/vd3-docs/`. Reference `<img src>` attributes MAY remain root-absolute because the Vue SFC compiler rewrites them automatically.
 
 #### Scenario: expanding-cards backgrounds load under the project-page base
 - **WHEN** the site is built with `VITE_BASE=/vd3-docs/` and the Expanding Cards page is prerendered

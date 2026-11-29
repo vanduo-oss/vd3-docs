@@ -547,7 +547,7 @@ export const nav: NavTree = {
         {
           id: "media",
           title: "Media",
-          icon: "music-note",
+          icon: "images",
           sections: [
             {
               id: "image-box",
