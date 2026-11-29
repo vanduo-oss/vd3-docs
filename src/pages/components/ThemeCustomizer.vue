@@ -296,20 +296,25 @@ const propsRows: [string, string, string][] = [
   [
     "preview",
     "boolean",
-    "Default true. Applies a primary hue on hover in swatches and studio variants and restores the previous one if uncommitted.",
+    "Default true. Applies a primary hue, and a studio neutral scale, on hover and restores the previous value if uncommitted.",
   ],
   [
     "primary",
     "string",
     "Bind to take control: the component renders from this value and reports changes through update:primary instead of writing the useThemePreference() singleton.",
   ],
+  [
+    "neutral",
+    "string",
+    "Optional controlled neutral scale. Hover previews emit update:neutral; a click still emits select:neutral. Unbound reads and writes useThemePreference().",
+  ],
 ];
 
 const emitsRows: [string, string, string][] = [
   [
-    "update:primary / update:primaryMode / update:studioSize / update:theme",
+    "update:primary / update:neutral / update:primaryMode / update:studioSize / update:theme",
     "(value: string)",
-    "Emitted when primary, primaryMode, studioSize ('full' | 'compact'), or theme ('light' | 'dark' | 'system') changes.",
+    "Emitted for hover previews and controlled changes of primary or neutral, and when primaryMode, studioSize ('full' | 'compact'), or theme ('light' | 'dark' | 'system') changes. Leaving a swatch emits the committed value again.",
   ],
   [
     "select:primary / select:primaryMode / select:theme",

@@ -9,11 +9,14 @@ import { JSDOM } from "jsdom";
 const ROOT = resolve("dist");
 // v1.9.3 Theme Studio dock variant + 24 primary / 12 neutral scales in @vanduo-oss/vd3
 // (mounted in App.vue's VdSiteDock on every route): homepage measured 403.0 KiB gzip.
+// v1.9.4 Fibonacci surface CSS is on every route; homepage measured 406.5 KiB gzip.
 // Docs-page budget raised from 424 to 540 after flowchart measured 425.4 KiB
 // gzip. 424 * 1.25 = 530; 540 leaves room for a 1 KiB bump.
+// Fibonacci surfaces and Seemore Glass phi copy measured 351688 search bytes
+// against the previous 350000 ceiling. 356000 leaves about 4 KiB.
 const MAX_INITIAL_GZIP_KIB = 540;
-const MAX_HOME_GZIP_KIB = 406;
-const MAX_SEARCH_BYTES = 350_000;
+const MAX_HOME_GZIP_KIB = 408;
+const MAX_SEARCH_BYTES = 356_000;
 const ROUTES = [
   "index.html",
   "components/button.html",

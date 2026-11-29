@@ -14,6 +14,14 @@ const surfaceOptions = [
   { id: "aurora", label: "Aurora" },
   { id: "dots", label: "Dots" },
   { id: "grid", label: "Grid" },
+  { id: "phi-radial", label: "Horizon" },
+  { id: "golden-wave", label: "Wave" },
+  { id: "fib-lattice", label: "Lattice" },
+  { id: "golden-prism", label: "Prism" },
+  { id: "phyllotaxis", label: "Phyllotaxis" },
+  { id: "spiral", label: "Spiral" },
+  { id: "vortex", label: "Vortex" },
+  { id: "caustic", label: "Caustic" },
 ] as const;
 
 type SurfaceId = (typeof surfaceOptions)[number]["id"];
@@ -103,9 +111,6 @@ const stageClass = computed(
     `vd-surface vd-surface-${surfaceVariant.value} vd-surface-5 seemore-stage`,
 );
 
-const explorerStageClass =
-  "vd-surface vd-surface-mesh vd-surface-5 seemore-stage";
-
 const selectStep = (step: number): void => {
   activeStep.value = step;
 };
@@ -143,7 +148,9 @@ const modifiersHtml = `<!-- Behavior modifiers -->
 <div class="vd-glass vd-glass-8 vd-glass-tinted">…</div>
 <div class="vd-glass vd-glass-5 vd-glass-floating">…</div>
 <div class="vd-glass vd-glass-5 vd-glass-contrast">…</div>
-<div class="vd-glass vd-glass-8 vd-glass-adaptive">…</div>`;
+<div class="vd-glass vd-glass-8 vd-glass-adaptive">…</div>
+<div class="vd-glass vd-glass-8 vd-glass-caustic">…</div>
+<div class="vd-glass vd-glass-13 vd-glass-obsidian">…</div>`;
 
 const componentsHtml = `<nav class="vd-navbar vd-navbar-glass vd-navbar-float vd-navbar-fixed">…</nav>
 <div class="vd-card vd-card-glass">…</div>
@@ -263,65 +270,15 @@ const glassComponents = [
     <p class="vd-mb-6">
       Seemore Glass is VD3 UI’s frosted material system: every strength step
       follows the Fibonacci sequence so blur, tint, edge, and elevation move
-      together — the same harmonic language as the rest of the kit. Opt in with
-      <code>.vd-glass</code> and a step class; stage demos on package
+      together — the same harmonic language as the rest of the kit. The rim
+      sheen follows <code>--vd-golden-angle</code> (<code>137.508deg</code>) and
+      fades at 38.2% and 61.8%. Opt in with <code>.vd-glass</code> and a step
+      class; stage demos on package
       <RouterLink to="/effects/surfaces"><code>.vd-surface-*</code></RouterLink>
       backdrops. Steps run through
       <strong>89</strong> (extreme marketing ceiling); prefer
       <strong>1–21</strong> for everyday UI.
     </p>
-
-    <!-- Hero -->
-    <div class="vd-row vd-mb-6">
-      <div class="vd-col-12">
-        <div id="demo-glass-hero" class="vd-card vd-card-glow demo-card">
-          <div class="vd-card-header">
-            <h6>Hero — live Surface + Glass</h6>
-          </div>
-          <div class="vd-card-body">
-            <div class="seemore-controls vd-mb-4">
-              <span class="vd-text-muted" style="font-size: 0.85rem"
-                >Backdrop</span
-              >
-              <label
-                v-for="opt in surfaceOptions"
-                :key="opt.id"
-                class="seemore-chip"
-              >
-                <input
-                  :checked="surfaceVariant === opt.id"
-                  type="radio"
-                  name="seemore-surface"
-                  :value="opt.id"
-                  @change="selectSurface(opt.id)"
-                />
-                {{ opt.label }}
-              </label>
-            </div>
-            <div :class="stageClass">
-              <div
-                class="vd-glass vd-glass-8 vd-glass-tinted seemore-hero-panel"
-              >
-                <h4 class="seemore-hero-title">GlassSurface</h4>
-                <p>
-                  Use <code>.vd-glass</code> with a Fibonacci step, then layer
-                  tinted / floating / adaptive modifiers. Surfaces stay reusable
-                  — not one-off demo CSS.
-                </p>
-                <div class="seemore-hero-actions">
-                  <button type="button" class="vd-btn vd-btn-primary">
-                    Primary Action
-                  </button>
-                  <button type="button" class="vd-btn vd-btn-outline">
-                    Secondary
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
 
     <!-- Four primitives -->
     <div class="vd-row vd-mb-6">
@@ -353,8 +310,28 @@ const glassComponents = [
               Click any step to preview how thickness changes across the scale.
               Default <code>.vd-glass</code> is step <strong>5</strong>. Past
               21, blur rises only a little — tint, edge, and elevation do the
-              heavy lifting through <strong>89</strong>.
+              heavy lifting through <strong>89</strong>. The backdrop row
+              changes the Surface behind that same preview.
             </p>
+            <div class="seemore-controls vd-mb-4">
+              <span class="vd-text-muted" style="font-size: 0.85rem"
+                >Backdrop</span
+              >
+              <label
+                v-for="opt in surfaceOptions"
+                :key="opt.id"
+                class="seemore-chip"
+              >
+                <input
+                  :checked="surfaceVariant === opt.id"
+                  type="radio"
+                  name="seemore-surface"
+                  :value="opt.id"
+                  @change="selectSurface(opt.id)"
+                />
+                {{ opt.label }}
+              </label>
+            </div>
             <div class="seemore-step-rail vd-mb-4">
               <button
                 v-for="s in fibSteps"
@@ -369,7 +346,7 @@ const glassComponents = [
             </div>
             <div class="vd-row" style="align-items: stretch">
               <div class="vd-col-12 vd-col-lg-7">
-                <div :class="explorerStageClass">
+                <div :class="stageClass">
                   <div
                     class="vd-glass seemore-hero-panel"
                     :class="`vd-glass-${activeStep}`"
@@ -503,6 +480,16 @@ const glassComponents = [
                 >
                   adaptive
                 </div>
+                <div
+                  class="vd-glass vd-glass-8 vd-glass-caustic seemore-mini-panel"
+                >
+                  caustic
+                </div>
+                <div
+                  class="vd-glass vd-glass-13 vd-glass-obsidian seemore-mini-panel"
+                >
+                  obsidian
+                </div>
               </div>
             </div>
             <DocCodeSnippet class="vd-mt-4" :html="modifiersHtml" />
@@ -516,7 +503,8 @@ const glassComponents = [
             <ul class="seemore-a11y-list">
               <li>
                 <code>prefers-reduced-transparency</code> — near-opaque solid,
-                no blur
+                no blur, including <code>.vd-glass-caustic</code> and
+                <code>.vd-glass-obsidian</code>
               </li>
               <li>
                 <code>prefers-contrast: more</code> — thicker border, higher
@@ -809,12 +797,6 @@ const glassComponents = [
   color: var(--vd-color-primary);
   margin: 0 0 0.5rem;
 }
-.seemore-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-top: 1rem;
-}
 .seemore-primitive-card {
   height: 100%;
   margin-bottom: 1rem;
@@ -853,6 +835,10 @@ const glassComponents = [
   padding: 0.25rem 0 0.25rem 0.5rem;
   max-height: 22rem;
   overflow: auto;
+}
+.seemore-table thead th {
+  /* UA stylesheet centers th; body cells stay start-aligned. */
+  text-align: start;
 }
 .seemore-table tbody tr {
   cursor: pointer;

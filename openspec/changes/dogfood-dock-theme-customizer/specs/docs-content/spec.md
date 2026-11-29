@@ -4,13 +4,19 @@
 
 ### Requirement: Oola chrome dogfoods package swatches, tint, and tooltip delay
 
-Site chrome SHALL consume package APIs rather than local forks: `VdSiteDock` MUST wire tooltips with `useTooltips` (`showDelay`) and `:tint` + `tint-mode="accent"`, and the docs customizer overlay MUST wrap `VdThemeCustomizer` with `variant="studio"` (`Full` default) and `:favicon`, persisting dock choices (including `Unified | Split` primary mode) via `useThemeStore`.
+Site chrome SHALL consume package APIs rather than local forks: `VdSiteDock` MUST wire tooltips with `useTooltips` (`showDelay`) and `:tint` + `tint-mode="accent"`, and the docs customizer overlay MUST wrap `VdThemeCustomizer` with `variant="studio"` (`Full` default), `:favicon`, and `copyable` false so the dock header omits Copy. It persists dock choices (including `Unified | Split` primary mode) via `useThemeStore`. Neutral hover MUST preview through `update:neutral` and MUST commit only on `select:neutral`.
 
 #### Scenario: package APIs drive chrome
 
 - **GIVEN** `VdSiteDock` and the docs theme customizer overlay
 - **WHEN** their wiring and dock interactions are inspected
-- **THEN** tooltips use `useTooltips` with a show delay, dock tint uses `:tint` + `tint-mode="accent"`, the customizer runs `variant="studio"` with favicon sync, and dock-selected primary, primary mode (`unified | split`), neutral, font, radius, and motion persist across reload while non-dock page demos stay temporary
+- **THEN** tooltips use `useTooltips` with a show delay, dock tint uses `:tint` + `tint-mode="accent"`, the customizer runs `variant="studio"` with favicon sync and no Copy button, and dock-selected primary, primary mode (`unified | split`), neutral, font, radius, and motion persist across reload while non-dock page demos stay temporary
+
+#### Scenario: dock neutral hover previews without committing
+
+- **GIVEN** the docs theme customizer overlay with a committed neutral
+- **WHEN** a different neutral swatch is hovered and the pointer leaves without a click
+- **THEN** the page neutral follows the hovered swatch and returns to the committed neutral, and storage changes only after a click commits that swatch
 
 ### Requirement: integration snippets show a bootstrap primary override
 

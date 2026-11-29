@@ -236,6 +236,11 @@ export const useThemeStore = defineStore("theme", () => {
     applyPreview();
   };
 
+  const previewNeutral = (neutral: string): void => {
+    prefs.neutral = neutral;
+    applyPreview();
+  };
+
   const setPrimary = (primary: string): void => {
     previewPrimary(primary);
     if (savedPrimaryMode.value === "unified") {
@@ -323,6 +328,7 @@ export const useThemeStore = defineStore("theme", () => {
     setTheme,
     setPrimary,
     previewPrimary,
+    previewNeutral,
     commitPrimaryMode,
     commitNeutral,
     commitFont,

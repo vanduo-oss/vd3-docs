@@ -3,10 +3,13 @@
 `@vanduo-oss/vd3-docs` is the **private** documentation site for the vd3 line.
 It is not published to npm and keeps no package release history of its own.
 
-## Unreleased
+## 1.9.4 — 2026-11-29
 
 ### Changed
 
+- Document Fibonacci and golden-ratio surfaces (eight variants, intensity steps `.vd-surface-2|3|5|8|13`, `useSurface`) and Seemore Glass phi upgrades (137.508° sheen, `.vd-glass-caustic`, `.vd-glass-obsidian`) on `/effects/surfaces` and `/effects/glass`.
+- On `/effects/glass`, remove the separate “Hero — live Surface + Glass” section and put the backdrop switcher on the Fibonacci strength explorer, so one preview changes both the glass step and the Surface behind it.
+- Pin `@vanduo-oss/vd3@1.9.4` for Fibonacci surfaces, Seemore Glass phi upgrades, and Theme Studio narrow-layout and neutral-hover fixes. Charts stay at `@vanduo-oss/vd3-charts@1.2.1` and flowchart at `@vanduo-oss/vd3-flowchart@1.6.1`.
 - Adopt `@vanduo-oss/vd3@1.9.3`, `@vanduo-oss/vd3-charts@1.2.1`, and `@vanduo-oss/vd3-flowchart@1.6.1`: Theme Studio unfold, `VdColorRosette`, unified/split primaries, dock tint, docs landing badge, and a 67-component catalog.
 - Adopt `@vanduo-oss/vd3@1.9.2`: Golden Ratio (`1.618:1`) landscape modal proportions and Fibonacci width ladder (`377px` / `610px` / `987px` / `1280px` + `size="2xl"` 95% viewport golden tier), viewport-bounded height with internal body scroll and `overscroll-behavior: contain`, stable tab sizing without height jumping (`stableHeight` default `true` + CSS Grid tab stacking), immediate `144ms` Fibonacci fade-out on close, and dark-mode glass token inheritance.
 - Redesign the `/components/modal` demos with a `2xl` Workspace Studio, generous Fibonacci spacing across modal headers/badges/tabs, a streamlined Live Glass Studio that updates `--vd-glass-*` tokens in real time, and `v1.9.2` changelog and version updates.
