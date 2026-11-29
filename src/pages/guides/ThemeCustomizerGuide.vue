@@ -28,16 +28,20 @@ const relatedComponents = [
 ];
 
 const storeJs = `// VD3 UI theming is a reactive singleton, not global JS calls
-import { useThemePreference } from '@vanduo-oss/vd3';
+import { useThemePreference, useThemeFavicon } from '@vanduo-oss/vd3';
 
 const theme = useThemePreference();
-theme.setTheme('dark');       // 'system' | 'light' | 'dark'
-theme.setPalette('fibonacci'); // 'open-color' | 'fibonacci'
-theme.setPrimary('violet');   // brand hue
-theme.setNeutral('slate');    // neutral ramp
-theme.setRadius('0.5');       // corner radius scale
-theme.setFont('lato');        // base font family
-theme.reset();                // back to defaults`;
+theme.setTheme('dark');           // 'system' | 'light' | 'dark'
+theme.setPalette('fibonacci');     // 'open-color' | 'fibonacci'
+theme.setPrimaryMode('split');     // 'unified' (shared) | 'split' (per Light/Dark)
+theme.setPrimary('crimson');       // brand hue (saved per scheme when 'split')
+theme.setNeutral('obsidian');      // 12 temperature-graded neutral scales
+theme.setRadius('0.5');            // corner radius scale
+theme.setFont('lato');             // base font family
+theme.reset();                     // back to defaults
+
+// Optional: keep <link rel="icon"> synced with --vd-brand-* / primary colors
+useThemeFavicon();`;
 
 const attrsHtml = `<!-- Explicit dark example. For theme === 'system', data-theme is removed
      (not set to "system") so prefers-color-scheme can apply. -->
@@ -68,14 +72,27 @@ const attrs: [string, string, string][] = [
     "open-color · fibonacci",
     "Active color palette (Open Color is the default).",
   ],
-  ["data-primary", "18 hues (e.g. violet, teal)", "Brand color ramp"],
-  ["data-neutral", "6 ramps (e.g. slate, gray)", "Neutral / surface colors"],
+  [
+    "data-primary",
+    "24 hues (e.g. crimson, cobalt, violet, teal)",
+    "Brand color ramp",
+  ],
+  [
+    "data-neutral",
+    "12 ramps (e.g. obsidian, charcoal, slate, sand)",
+    "Neutral / surface colors",
+  ],
   [
     "data-radius",
     "0 · 0.125 · 0.25 · 0.375 · 0.5",
     "Corner-radius scale (rem)",
   ],
-  ["data-font", "ubuntu, lato, …", "Base font family"],
+  ["data-font", "ubuntu, nunito, lato, …", "Base font family"],
+  [
+    "data-motion",
+    "auto · full · reduce · off",
+    "Fibonacci motion tempo (auto removes attribute)",
+  ],
 ];
 </script>
 

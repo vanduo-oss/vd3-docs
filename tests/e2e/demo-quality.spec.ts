@@ -4,12 +4,13 @@ const saved = (page: Page) => page.evaluate(() => ({ ...localStorage }));
 const dock = (page: Page) =>
   page.getByRole("navigation", { name: "Site", exact: true });
 async function pickDockColor(page: Page, hue: string) {
-  await dock(page).getByRole("button", { name: "Choose theme color" }).click();
-  await page
-    .locator(
-      `.vd-theme-customizer-fan.is-open [data-color="${hue}"] .tc-fan-swatch`,
-    )
+  await dock(page)
+    .getByRole("button", { name: "Open theme customizer" })
     .click();
+  await page
+    .locator(`.vd-theme-customizer-studio.is-open [data-color="${hue}"]`)
+    .evaluate((el: HTMLElement) => el.click());
+  await page.keyboard.press("Escape");
 }
 
 test("demo fonts, mode, radius and Reset are temporary; dock choices alone survive reload", async ({
@@ -98,16 +99,55 @@ test("hovering a dock swatch changes only the preview", async ({
   await page.goto("/components/theme-customizer");
   await pickDockColor(page, "blue");
   const before = await saved(page);
-  await dock(page).getByRole("button", { name: "Choose theme color" }).click();
+  await dock(page)
+    .getByRole("button", { name: "Open theme customizer" })
+    .click();
   await page
-    .locator(
-      '.vd-theme-customizer-fan.is-open [data-color="red"] .tc-fan-swatch',
-    )
+    .locator('.vd-theme-customizer-studio.is-open [data-color="crimson"]')
     .hover();
-  await expect(page.locator("html")).toHaveAttribute("data-primary", "red");
+  await expect(page.locator("html")).toHaveAttribute("data-primary", "crimson");
   expect(await saved(page)).toEqual(before);
   await page.keyboard.press("Escape");
   await expect(page.locator("html")).toHaveAttribute("data-primary", "blue");
+});
+
+test("dock studio commits for neutral, font, radius, and motion persist across reload", async ({
+  page,
+}) => {
+  await page.goto("/components/theme-customizer");
+  await dock(page)
+    .getByRole("button", { name: "Open theme customizer" })
+    .click();
+  const studio = page.locator(".vd-theme-customizer-studio.is-open");
+  await studio
+    .locator('[data-color="crimson"]')
+    .evaluate((el: HTMLElement) => el.click());
+  await studio
+    .locator('[data-value="obsidian"]')
+    .evaluate((el: HTMLElement) => el.click());
+  await studio
+    .locator('[data-font-option="jetbrains-mono"]')
+    .evaluate((el: HTMLElement) => el.click());
+  await studio
+    .locator('[data-radius="0.25"]')
+    .evaluate((el: HTMLElement) => el.click());
+  await studio
+    .locator('[data-motion="reduce"]')
+    .evaluate((el: HTMLElement) => el.click());
+  await page.keyboard.press("Escape");
+
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-primary", "crimson");
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-neutral",
+    "obsidian",
+  );
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-font",
+    "jetbrains-mono",
+  );
+  await expect(page.locator("html")).toHaveAttribute("data-radius", "0.25");
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "reduce");
 });
 
 test("dock accent follows hue, labels stay neutral, miniature brands cannot morph", async ({
@@ -131,7 +171,7 @@ test("dock accent follows hue, labels stay neutral, miniature brands cannot morp
   await expect.poll(color).not.toBe(violet);
   await expect.poll(() => stageLabel.evaluate((el) => getComputedStyle(el).color)).toBe(label);
   const mini = page.locator(".dock-stage-sm .vd-dock");
-  await expect(mini).toHaveCount(10);
+  await expect(mini).toHaveCount(16);
   for (const item of await mini.all()) {
     const brand = item.locator(".vd-dock-brand");
     await expect(brand).toHaveAttribute("aria-disabled", "true");

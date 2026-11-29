@@ -115,13 +115,28 @@ describe("docs-landing resources", () => {
         .filter((c) => c.id !== "guides")
         .reduce((n, c) => n + c.sections.length, 0) ?? 0;
 
-    expect(wrapper.find("#docs-component-count").text()).toContain(
+    const componentCountBadge = wrapper.find("#docs-component-count");
+    const componentsCardLink = wrapper.find("a.docs-landing-link-components");
+    expect(componentCountBadge.element.tagName).toBe("A");
+    expect(componentCountBadge.classes()).toEqual(
+      expect.arrayContaining([
+        "vd-badge",
+        "vd-badge-outlined",
+        "docs-landing-meta-badge",
+        "docs-landing-meta-link",
+      ]),
+    );
+    expect(componentCountBadge.attributes("href")).toBe("/components/button");
+    expect(componentCountBadge.attributes("href")).toBe(
+      componentsCardLink.attributes("href"),
+    );
+    expect(componentCountBadge.text()).toContain(
       `${VD3_COMPONENT_EXPORTS} components`,
     );
-    expect(wrapper.find("#docs-component-count").text()).toContain(
+    expect(componentCountBadge.text()).toContain(
       `${VD3_COMPOSABLE_MODULES} composables`,
     );
-    expect(wrapper.find("#docs-component-count").text()).not.toContain("47+");
+    expect(componentCountBadge.text()).not.toContain("47+");
     expect(wrapper.text()).toContain("@vanduo-oss/vd3-charts");
     expect(wrapper.text()).toContain("@vanduo-oss/vd3-flowchart");
     expect(wrapper.text()).toContain(`${referenceCount} reference pages`);

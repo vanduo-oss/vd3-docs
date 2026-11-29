@@ -30,7 +30,20 @@ const MOBILE_FAN_END = 0.46;
 const DESKTOP_FAN_LEAD = 0.62;
 const MOBILE_FAN_LEAD = 0.38;
 
-const docks: { tint: DockTint; label: string }[] = DOCK_TINTS.map((tint) => ({
+const HERO_FAN_TINTS: readonly DockTint[] = [
+  "red",
+  "orange",
+  "yellow",
+  "green",
+  "teal",
+  "blue",
+  "violet",
+  "pink",
+];
+
+const docks: { tint: DockTint; label: string }[] = HERO_FAN_TINTS.filter((t) =>
+  (DOCK_TINTS as readonly string[]).includes(t),
+).map((tint) => ({
   tint,
   label: tint,
 }));

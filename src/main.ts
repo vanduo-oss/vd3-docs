@@ -65,6 +65,7 @@ export const createApp = ViteSSG(
     app.use(VanduoVue, {
       themePersistence: false,
       themeDefaults: {
+        PRIMARY_MODE: "split",
         PRIMARY_LIGHT: DOCS_DEFAULT_PRIMARY_LIGHT,
         PRIMARY_DARK: DOCS_DEFAULT_PRIMARY_DARK,
         FONT: "nunito",

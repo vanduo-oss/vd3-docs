@@ -99,6 +99,8 @@ test.describe("Package-owned button contrast", () => {
     page,
   }) => {
     await page.goto("/components/button", { waitUntil: "networkidle" });
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("html")).toHaveAttribute("data-primary", "yellow");
 
     const ink = page.locator('[data-demo="ink-sizes"] .vd-btn-ink').nth(1);
     const outline = page

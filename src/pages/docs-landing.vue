@@ -358,16 +358,17 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
     </div>
 
     <div class="vd-container-responsive docs-landing-meta">
-      <span
+      <RouterLink
         id="docs-component-count"
-        class="vd-badge vd-badge-outlined docs-landing-meta-badge"
+        to="/components/button"
+        class="vd-badge vd-badge-outlined docs-landing-meta-badge docs-landing-meta-link"
       >
         <i class="ph ph-cube"></i>
         <span
           >@vanduo-oss/vd3 · {{ VD3_COMPONENT_EXPORTS }} components ·
           {{ VD3_COMPOSABLE_MODULES }} composables</span
         >
-      </span>
+      </RouterLink>
       <RouterLink
         to="/canvas/charts"
         class="vd-badge vd-badge-outlined docs-landing-meta-badge docs-landing-meta-link"

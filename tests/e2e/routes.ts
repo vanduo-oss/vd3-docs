@@ -42,6 +42,7 @@ export const ROUTES: readonly Route[] = [
   { path: '/core/shadows-glow', label: 'core-shadows-glow' },
   { path: '/core/motion', label: 'core-motion' },
   { path: '/components/theme-switcher', label: 'components-theme-switcher' },
+  { path: '/components/color-rosette', label: 'components-color-rosette' },
   { path: '/components/theme-customizer', label: 'components-theme-customizer' },
   { path: '/components/button', label: 'components-button' },
   { path: '/components/badge', label: 'components-badge' },

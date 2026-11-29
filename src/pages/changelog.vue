@@ -77,20 +77,140 @@ useAffix(root);
               <div class="vd-col-12">
                 <p class="vd-text-muted" style="margin: 0 0 1.25rem">
                   <strong
-                    >Stable named tab panels, motion persistence &amp; overlay
-                    lifecycle hardening</strong
+                    >Studio Unfold theme customizer, Unified/Split primary
+                    scope, 24 vivid primaries &amp; 12 neutrals, live favicon
+                    sync, and overlay hardening</strong
                   >
-                  — backward-compatible <code>#panel-&lt;id&gt;</code> slots and
-                  <code>stable</code> prop on <code>VdTabs</code>, stored motion
-                  preference preservation in <code>VanduoVue</code>,
-                  reference-counted scroll locking and focus trapping for
-                  <code>VdSidenav</code> and <code>VdOffcanvas</code>, chip and
-                  code-snippet accessibility fixes, and multi-line motion token
-                  checks.
+                  — <code>VdColorRosette</code> color wheel;
+                  <code>VdThemeCustomizer</code>
+                  <code>variant="studio"</code> with <code>Full</code> XL
+                  360-degree swatch rosettes, <code>Compact</code> twin-ring
+                  mode, and smooth single-surface dock-pill unfold morphing;
+                  <code>Unified | Split</code> per-theme primary scope;
+                  <code>useThemeFavicon()</code> + <code>--vd-brand-*</code>
+                  tokens; 24 primary and 12 neutral scales; plus named
+                  <code>VdTabs</code> panel slots and overlay focus/scroll-lock
+                  fixes.
                 </p>
                 <div class="change-group">
                   <h5>Added</h5>
                   <ul class="change-list">
+                    <li class="change-item">
+                      <i
+                        class="ph ph-swatches"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong
+                          ><code>VdThemeCustomizer</code> Studio Unfold
+                          (<code>variant="studio"</code>) with
+                          <code>Full</code> &amp;
+                          <code>Compact</code> modes</strong
+                        >
+                        <p>
+                          Glides a single Seemore-glass surface directly from
+                          the host
+                          <RouterLink to="/components/dock"
+                            ><code>VdDock</code></RouterLink
+                          >
+                          or
+                          <RouterLink to="/components/navbar"
+                            ><code>VdNavbar</code></RouterLink
+                          >
+                          edge (<code>610ms</code> open /
+                          <code>377ms</code> fold, aligned via
+                          <code>studioAlign</code>) into
+                          <RouterLink to="/components/theme-customizer"
+                            >Theme Studio</RouterLink
+                          >
+                          — featuring XL 360-degree golden-ratio flared-bulb SVG
+                          swatch rosettes with homogenous primary &amp; neutral
+                          color circles, Typography, Border Radius, and live
+                          animated Motion mini-demos, plus header
+                          <code>Light | Dark | System</code>
+                          (<code>showScheme</code>), one-click
+                          <code>setThemeDefaults(...)</code> copy
+                          (<code>copyable</code>), and <code>Compact</code> card
+                          switching.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-palette"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong
+                          ><RouterLink to="/components/color-rosette"
+                            ><code>VdColorRosette</code></RouterLink
+                          >
+                          color wheel</strong
+                        >
+                        <p>
+                          Controlled radiogroup with the golden-ratio flared
+                          paddle (<code>shape="blade"</code>) or a compact dot
+                          ring (<code>shape="dot"</code>). Studio's primary and
+                          neutral wheels are this component. It does not write
+                          the theme.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-yin-yang"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong
+                          ><code>Unified | Split</code> primary color scope
+                          (<code>PrimaryColorMode</code> &amp;
+                          <code>ThemeDefaultsInput</code>)</strong
+                        >
+                        <p>
+                          <code>useThemePreference()</code>,
+                          <code>setThemeDefaults()</code>, and
+                          <RouterLink to="/components/theme-customizer"
+                            ><code>VdThemeCustomizer</code></RouterLink
+                          >
+                          (<code>studio</code> and <code>panel</code>) support
+                          <code>PRIMARY_MODE</code>, <code>PRIMARY_LIGHT</code>,
+                          and <code>PRIMARY_DARK</code> so apps and users can
+                          choose a single shared brand color across Light/Dark
+                          (<code>unified</code>) or independent Light/Dark
+                          primaries (<code>split</code>) with a live Sun/Moon
+                          dual-swatch readout.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-palette"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong
+                          >24 vivid primaries, 12 temperature neutrals,
+                          <code>useThemeFavicon()</code> &amp;
+                          <code>--vd-brand-*</code> tokens</strong
+                        >
+                        <p>
+                          Added 6 high-chroma primary ramps
+                          (<code>crimson</code>, <code>vermilion</code>,
+                          <code>gold</code>, <code>forest</code>,
+                          <code>cobalt</code>, <code>deep-purple</code>) and 6
+                          neutral scales (<code>obsidian</code>,
+                          <code>graphite</code>, <code>mist</code>,
+                          <code>ash</code>, <code>taupe</code>,
+                          <code>sand</code>) across
+                          <RouterLink to="/core/color-palette"
+                            >Open Color &amp; Fibonacci</RouterLink
+                          >, plus sanitized SVG favicon sync
+                          (<code>:favicon</code>) and semantic
+                          <code>--vd-brand-*</code> mark tokens.
+                        </p>
+                      </div>
+                    </li>
                     <li class="change-item">
                       <i
                         class="ph ph-layout"

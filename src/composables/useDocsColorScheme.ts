@@ -13,11 +13,16 @@ import {
   type DocsColorScheme,
 } from "@/constants/docsPrimary";
 
-/** Fan hues that are not DOCK_TINTS — nearest accent so VdDock can still tint. */
+/** Primary hues that are not direct DOCK_TINTS — nearest accent so VdDock can still tint. */
 const DOCS_FAN_DOCK_ACCENT: Record<string, DockTint> = {
+  amber: "gold",
+  lime: "green",
+  emerald: "teal",
   cyan: "teal",
   sky: "blue",
+  indigo: "cobalt",
   purple: "violet",
+  fuchsia: "pink",
   rose: "pink",
 };
 

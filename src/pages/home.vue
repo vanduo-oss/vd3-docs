@@ -91,8 +91,8 @@ const glassSteps = [
 
 const rootAttributes = [
   'data-theme="light|dark"',
-  'data-primary="13 hues"',
-  'data-neutral="5 scales"',
+  'data-primary="24 hues"',
+  'data-neutral="12 scales"',
   'data-palette="oc|fibonacci"',
 ] as const;
 
@@ -502,7 +502,8 @@ const iconWeights = [
                 <li>
                   <strong>Dual Palette Engine</strong> — Switch at runtime
                   between Open Color and the <code>137.5°</code> golden-angle
-                  Fibonacci palette across 13 primary hues and 5 neutral scales.
+                  Fibonacci palette across 24 primary hues and 12 neutral
+                  scales.
                 </li>
                 <li>
                   <strong>Six Decorative Surfaces</strong> — Mesh, Stripe,

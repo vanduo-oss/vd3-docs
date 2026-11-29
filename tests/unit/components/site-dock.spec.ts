@@ -49,7 +49,7 @@ const mountDock = async (options?: {
           template: '<button type="button" aria-label="Theme switcher" />',
         },
         VdThemeCustomizer: {
-          template: '<button type="button" aria-label="Choose theme color" />',
+          template: '<button type="button" aria-label="Open theme customizer" />',
         },
         VdIcon: true,
       },
@@ -94,7 +94,7 @@ describe("VdSiteDock", () => {
       true,
     );
     expect(
-      wrapper.find('button[aria-label="Choose theme color"]').exists(),
+      wrapper.find('button[aria-label="Open theme customizer"]').exists(),
     ).toBe(true);
     expect(wrapper.find(".vd-dock").classes()).toContain("vd-dock-fixed");
 
@@ -274,7 +274,7 @@ describe("VdSiteDock", () => {
       ).toBeUndefined();
       expect(
         wrapper
-          .get('button[aria-label="Choose theme color"]')
+          .get('button[aria-label="Open theme customizer"]')
           .attributes("data-tooltip"),
       ).toBeUndefined();
     }

@@ -25,6 +25,10 @@ const ROUTES: readonly Route[] = [
   { path: "/components/popover", label: "components-popover" },
   { path: "/about", label: "about" },
   {
+    path: "/components/color-rosette",
+    label: "components-color-rosette",
+  },
+  {
     path: "/components/theme-customizer",
     label: "components-theme-customizer",
   },

@@ -7,13 +7,12 @@ import { JSDOM } from "jsdom";
 // Covers local initial JS/CSS, including static imports and modulepreloads.
 // Lazy imports, font binaries, images and third-party requests are reported separately.
 const ROOT = resolve("dist");
-// v1.9.1 Fibonacci palette: @vanduo-oss/vd3@1.9.1 adds ~1.5 KiB gzip for the
-// 17-hue Fibonacci scales and customizer bindings.
-// Homepage measured 380.7 KiB gzip (separate MAX_HOME_GZIP_KIB).
+// v1.9.3 Theme Studio dock variant + 24 primary / 12 neutral scales in @vanduo-oss/vd3
+// (mounted in App.vue's VdSiteDock on every route): homepage measured 403.0 KiB gzip.
 // Docs-page budget raised from 424 to 540 after flowchart measured 425.4 KiB
 // gzip. 424 * 1.25 = 530; 540 leaves room for a 1 KiB bump.
 const MAX_INITIAL_GZIP_KIB = 540;
-const MAX_HOME_GZIP_KIB = 384;
+const MAX_HOME_GZIP_KIB = 406;
 const MAX_SEARCH_BYTES = 350_000;
 const ROUTES = [
   "index.html",

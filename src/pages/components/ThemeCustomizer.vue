@@ -1,17 +1,19 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
 import { RouterLink } from "vue-router";
 import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
 import {
-  VdThemeCustomizer,
-  PRIMARY_COLORS,
   NEUTRAL_COLORS,
+  PRIMARY_COLORS,
+  VdColorRosette,
+  VdThemeCustomizer,
 } from "@vanduo-oss/vd3";
 
 // Live demo drives the real VdThemeCustomizer. It renders its own paint-roller
 // trigger + a teleported panel, and every control writes through the shared
 // useThemePreference() singleton — so changes apply to <html> immediately and
 // stay in sync with VdThemeSwitcher.
+const studioRef = ref<InstanceType<typeof VdThemeCustomizer> | null>(null);
 const customizerRef = ref<InstanceType<typeof VdThemeCustomizer> | null>(null);
 
 // Controlled-mode demo: this ref is the source of truth, so the fan never
@@ -24,12 +26,101 @@ const DEMO_SWATCHES = [
   "blue",
   "violet",
 ] as const;
-const demoPrimary = ref("violet");
-const demoSwatchColor = computed(
-  () =>
-    PRIMARY_COLORS.find((c) => c.key === demoPrimary.value)?.color ?? "#000000",
+const openColorPrimary = ref("violet");
+const fibonacciPrimary = ref("violet");
+const swatchHex = (key: string): string =>
+  PRIMARY_COLORS.find((c) => c.key === key)?.color ?? "#000000";
+const openColorSwatch = computed(() => swatchHex(openColorPrimary.value));
+// Black is the same ink in both palettes; chromatic hues use the raw Fibonacci
+// scale so the chip matches the blades, not the Open Color hex in PRIMARY_COLORS.
+const fibonacciSwatch = computed(() =>
+  fibonacciPrimary.value === "black"
+    ? swatchHex("black")
+    : `var(--vd-fib-${fibonacciPrimary.value}-6)`,
 );
 
+// variant="swatches" teleports .vd-theme-customizer-fan to <body>, so a
+// data-palette wrapper around the trigger is not an ancestor of the blades.
+// Pin the attribute on the fan root (the blades' ancestor). That uses the
+// package's [data-palette] rules without writing <html> or the theme singleton.
+const openColorDemo = ref<HTMLElement | null>(null);
+const fibonacciDemo = ref<HTMLElement | null>(null);
+const DEMO_PALETTE_ATTR = "data-docs-swatch-palette";
+
+const triggerOf = (root: HTMLElement | null): HTMLElement | null =>
+  root?.querySelector<HTMLElement>("[data-theme-customizer-trigger]") ?? null;
+
+const fanAtTrigger = (trigger: HTMLElement): HTMLElement | null => {
+  const rect = trigger.getBoundingClientRect();
+  if (rect.width === 0 && rect.height === 0) return null;
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  let match: HTMLElement | null = null;
+  for (const fan of document.querySelectorAll<HTMLElement>(
+    ".vd-theme-customizer-fan",
+  )) {
+    const left = Number.parseFloat(fan.style.left);
+    const top = Number.parseFloat(fan.style.top);
+    if (!Number.isFinite(left) || !Number.isFinite(top)) continue;
+    // Hinge is the trigger center. A few px of layout lag still pairs the
+    // right fan; the two triggers sit much farther apart than this.
+    if (Math.abs(left - cx) > 12 || Math.abs(top - cy) > 12) continue;
+    match = fan;
+  }
+  return match;
+};
+
+const stampDemoFan = (
+  root: HTMLElement | null,
+  palette: "open-color" | "fibonacci",
+): boolean => {
+  const trigger = triggerOf(root);
+  if (!trigger) return false;
+  const fan = fanAtTrigger(trigger);
+  if (!fan) return false;
+  fan.setAttribute("data-palette", palette);
+  fan.setAttribute(DEMO_PALETTE_ATTR, palette);
+  return true;
+};
+
+const stampPaletteDemos = (): void => {
+  stampDemoFan(openColorDemo.value, "open-color");
+  stampDemoFan(fibonacciDemo.value, "fibonacci");
+};
+
+let fanObserver: MutationObserver | null = null;
+let demoResizeObserver: ResizeObserver | null = null;
+
+onMounted(() => {
+  void nextTick(stampPaletteDemos);
+  fanObserver = new MutationObserver(stampPaletteDemos);
+  fanObserver.observe(document.body, { childList: true });
+  demoResizeObserver = new ResizeObserver(stampPaletteDemos);
+  if (openColorDemo.value) demoResizeObserver.observe(openColorDemo.value);
+  if (fibonacciDemo.value) demoResizeObserver.observe(fibonacciDemo.value);
+});
+
+onUnmounted(() => {
+  fanObserver?.disconnect();
+  fanObserver = null;
+  demoResizeObserver?.disconnect();
+  demoResizeObserver = null;
+});
+
+const shapeOpen = ref("cyan");
+const shapeFib = ref("violet");
+const openStudio = (): void => studioRef.value?.open();
+const shapeOptions = (fibonacci: boolean) =>
+  PRIMARY_COLORS.map((color) => ({
+    value: color.key,
+    label: color.name,
+    color:
+      fibonacci && color.key !== "black"
+        ? `var(--vd-fib-${color.key}-6)`
+        : color.color,
+  }));
+const openShapeOptions = computed(() => shapeOptions(false));
+const fibShapeOptions = computed(() => shapeOptions(true));
 const openPanel = (): void => customizerRef.value?.open();
 const closePanel = (): void => customizerRef.value?.close();
 
@@ -95,8 +186,21 @@ theme.setTheme("dark");
 // Reset every field to the defaults:
 theme.reset();`;
 
+const studioVue = `<template>
+  <!-- Works in Oola docks, navbars, or standalone toolbars (Full XL default + Compact toggle) -->
+  <VdThemeCustomizer
+    variant="studio"
+    studio-size="full"
+    favicon
+  />
+<\/template>`;
+
 const swatchesVue = `<template>
-  <!-- Primary-only fan, hinged at the trigger -->
+  <!-- Primary-only fan, hinged at the trigger.
+       Blade colors follow data-palette on an ancestor of the fan.
+       The fan teleports to <body>, so set the attribute on <html>
+       (a wrapper around the trigger does not reach the blades):
+       <html data-palette="open-color"> or data-palette="fibonacci" -->
   <VdThemeCustomizer
     variant="swatches"
     :swatches="['black', 'red', 'orange', 'green', 'blue', 'violet']"
@@ -125,48 +229,104 @@ const onPrimary = (next: string) => {
 
 const propsRows: [string, string, string][] = [
   [
-    "showPalette",
-    "boolean",
-    "Render the palette-selection section (Open Color / Fibonacci). Default true. panel variant only.",
+    "variant",
+    '"panel" | "swatches" | "studio"',
+    'Default "panel" — classic 320px sidebar editor. "swatches" renders a hinged primary-only radial fan. "studio" ("Studio Unfold") glides a single glass surface from the host dock/navbar edge (610ms open / 377ms fold) into Theme Studio.',
   ],
   [
-    "variant",
-    '"panel" | "swatches"',
-    'Default "panel" — the full palette / primary / neutral / radius / font editor. "swatches" replaces it with a primary-only fan hinged at the trigger, for dock and toolbar chrome with no room for a 320px panel.',
+    "studioSize",
+    '"full" | "compact"',
+    'Default "full" — extra-large modal with twin 360° golden-ratio flared-bulb SVG swatch rosettes, ~2× larger homogenous color circles, and visual mini-demos; "compact" renders a 28rem twin-ring card.',
+  ],
+  [
+    "studioAlign",
+    '"dock-end" | "center" | "trigger"',
+    'Default "dock-end" — aligns the Studio edge flush with the host dock/navbar ending line on the trigger\'s half; "center" centers on the host bar; "trigger" aligns flush with the trigger button.',
+  ],
+  [
+    "showScheme / theme",
+    'boolean / "light" | "dark" | "system"',
+    "showScheme defaults to true and renders the Light | Dark | System header switcher in studio mode. Optionally bind :theme for controlled scheme state.",
+  ],
+  [
+    "copyable",
+    "boolean",
+    "Default true. Renders a header Copy button in studio mode that writes a live setThemeDefaults({ ... }) snippet to the clipboard and emits copy.",
+  ],
+  [
+    "showPrimaryMode",
+    "boolean",
+    "Default true. Renders the Unified | Split primary color scope toggle (shared hue across Light/Dark vs independent Light & Dark primaries) in studio and panel variants.",
+  ],
+  [
+    "primaryMode",
+    '"unified" | "split"',
+    "Optional controlled binding for the Unified | Split primary scope. Unbound reads and writes useThemePreference().primaryScope.",
+  ],
+  [
+    "favicon",
+    "boolean | ThemeFaviconOptions",
+    'Default false. When true (or given options), dynamically updates <link rel="icon"> with a sanitized SVG data URI matching live --vd-brand-* / primary tokens.',
+  ],
+  [
+    "showPalette",
+    "boolean",
+    "Render the palette-selection switch (Open Color / Fibonacci). Default true. studio and panel variants.",
+  ],
+  [
+    "showFont",
+    "boolean",
+    "Render the font-family selector. Default true. studio and panel variants.",
+  ],
+  [
+    "showMotion",
+    "boolean",
+    "Render the motion mode control (auto / full / reduce / off). Default true. studio and panel variants.",
   ],
   [
     "swatches",
     "readonly string[]",
-    "Restrict the fan to these PRIMARY_COLORS keys. Unknown keys are ignored; unset or empty offers all 18, which makes for a crowded fan. Blades always render in PRIMARY_COLORS order, not the order you pass.",
+    "Restrict primary options in swatches and studio variants to these PRIMARY_COLORS keys. Unknown keys are ignored; unset or empty offers all 24 hues in PRIMARY_COLORS order.",
   ],
   [
     "direction",
     '"auto" | "up" | "down" | "left" | "right"',
-    'Fan axis, default "auto". Auto points away from the nearest viewport edge — which matches the dock edge only while the trigger is pinned there, so chrome that moves between edges should set this explicitly.',
+    'Unfold axis for swatches and studio variants, default "auto". Auto points away from the nearest viewport edge.',
   ],
   [
     "preview",
     "boolean",
-    "Default true. Applies a hue on hover and restores the previous one if the fan closes without a pick. Set false when previewing is too expensive or too jumpy.",
+    "Default true. Applies a primary hue on hover in swatches and studio variants and restores the previous one if uncommitted.",
   ],
   [
     "primary",
     "string",
-    "Bind to take control: the component renders from this value and reports changes through update:primary instead of writing the useThemePreference() singleton. Leave unbound for the singleton-backed default.",
+    "Bind to take control: the component renders from this value and reports changes through update:primary instead of writing the useThemePreference() singleton.",
   ],
 ];
 
 const emitsRows: [string, string, string][] = [
   [
-    "update:primary",
+    "update:primary / update:primaryMode / update:studioSize / update:theme",
     "(value: string)",
-    "Emitted instead of writing the theme singleton whenever primary is bound — on hover preview, on preview restore, and on commit. Unbound, this update event is not emitted; select:primary still reports fan selections.",
+    "Emitted when primary, primaryMode, studioSize ('full' | 'compact'), or theme ('light' | 'dark' | 'system') changes.",
   ],
   [
-    "select:primary",
+    "select:primary / select:primaryMode / select:theme",
     "(value: string)",
-    "Emitted when a fan swatch is selected, distinct from hover and cancellation previews.",
+    "Emitted when a primary swatch, Unified | Split scope switch, or Light | Dark | System scheme button is explicitly selected.",
   ],
+  [
+    "select:neutral / select:font / select:radius / select:motion / select:palette",
+    "(value: string)",
+    "Emitted when the user explicitly commits a neutral scale, font family, border radius, motion mode, or palette option.",
+  ],
+  [
+    "copy",
+    "(snippet: string)",
+    "Emitted with the generated setThemeDefaults({ ... }) snippet when the Studio Copy button is clicked.",
+  ],
+  ["reset", "()", "Emitted when the user triggers Reset to Defaults."],
 ];
 
 const exposedRows: [string, string][] = [
@@ -207,6 +367,26 @@ const cssApi: [string, string, string][] = [
     "Class",
   ],
   [
+    ".vd-theme-customizer-studio",
+    'Teleported Studio Unfold wrapper <div role="dialog">; .is-open while open, plus size-full / size-compact and phase-unfolding / phase-morphed / phase-closing.',
+    "Class",
+  ],
+  [
+    ".vd-tc-studio-surface",
+    "Single glass surface that morphs on one continuous rAF timeline from the host dock pill (swinging 90° around the trigger while tapering) into the rounded Seemore-glass studio anchored to the dock edge.",
+    "Class",
+  ],
+  [
+    ".vd-tc-studio-wheel / .vd-tc-studio-card / .vd-tc-studio-slider",
+    "Twin 360° swatch-blade rosettes (Full) or dot rings (Compact), Typography & Border Radius specimen cards, and stepped Fibonacci motion slider.",
+    "Class",
+  ],
+  [
+    "--vd-brand-lobe-light / -mid / -dark / --vd-brand-ring",
+    "Semantic primary-derived SVG brand mark tokens consumed by theme-reactive logos and useThemeFavicon().",
+    "CSS Variable",
+  ],
+  [
     "--vd-customizer-fan-blade-width / -dot-size / -label-size",
     "Blade geometry: 6.25rem, 1.2rem, 0.68rem by default.",
     "CSS Variable",
@@ -228,7 +408,7 @@ const cssApi: [string, string, string][] = [
   ],
   [
     "data-palette",
-    "Applied to <html>. Selects the Open Color or Fibonacci palette.",
+    "Applied to <html> (open-color or fibonacci). Swatch blades read it from any ancestor. The fan teleports to <body>, so a wrapper around the trigger does not reach them.",
     "State Attribute",
   ],
 ];
@@ -252,6 +432,16 @@ const storageRows: [string, string, string][] = [
     "system",
     "Color mode (shared with VdThemeSwitcher)",
   ],
+  [
+    "vanduo-primary-mode / -primary-color-light / -primary-color-dark",
+    "unified (docs: split)",
+    "Unified vs Split Light/Dark primary scope and per-scheme primary slots",
+  ],
+  [
+    "vanduo-motion",
+    "auto (absent)",
+    "Motion tempo preference (full / reduce / off; removed when auto)",
+  ],
 ];
 </script>
 
@@ -261,23 +451,115 @@ const storageRows: [string, string, string][] = [
       <i class="ph ph-paint-roller"></i>Theme Customizer
     </h5>
     <p class="vd-mb-8">
-      <strong>VdThemeCustomizer</strong> changes the palette, primary color,
-      neutral scale, radius, and font. Preferences are shared across the app and
-      normally saved locally; this docs demo keeps changes temporary. Choose
-      <code>panel</code> for all controls or <code>swatches</code> for primary
-      colors.
+      <strong>VdThemeCustomizer</strong> changes the palette, primary color
+      (<code>Unified | Split</code> across Light &amp; Dark), neutral scale,
+      border radius, font, and Fibonacci motion tempo — and can dynamically tint
+      your SVG favicon and brand marks. Choose <code>studio</code> (<strong
+        >Studio Unfold</strong
+      >, used in this site's Oola dock and great for navbars too),
+      <code>panel</code> for a classic 320px sidebar, or
+      <code>swatches</code> for a compact primary-only radial fan.
     </p>
 
-    <!-- Live Demo: real component -->
+    <!-- Studio Unfold (Primary Showcase at Top) -->
     <div class="vd-card vd-card-glow demo-card vd-mb-8">
       <div class="vd-card-header">
-        <h6><i class="ph ph-play-circle"></i>Live Demo</h6>
+        <h6><i class="ph ph-swatches"></i>Studio Unfold</h6>
       </div>
       <div class="vd-card-body">
         <p class="vd-mb-5">
-          This is a real <code>&lt;VdThemeCustomizer&gt;</code>. It renders its
-          own paint-roller trigger (click it) and teleports the panel under it —
-          every change applies to this page immediately:
+          <code>variant="studio"</code> works in <code>VdDock</code>,
+          <code>VdNavbar</code>, or standalone toolbars: clicking the trigger
+          duplicates the host glass bar, smoothly shrinks and spins it 90°
+          around the trigger center until vertical, and morphs into
+          <strong>Theme Studio</strong>. It defaults to <code>Full</code> mode —
+          unfolding 24 vivid primary and 12 temperature neutral frosted
+          swatch-blade circles alongside rich Typography, Border Radius, and
+          animated Motion demos, plus a header switch to
+          <code>Compact</code> mode and a <code>Unified | Split</code> primary
+          scope toggle:
+        </p>
+        <div
+          class="vd-d-flex vd-flex-wrap vd-gap-3 vd-align-items-center theme-customizer-demo-row"
+        >
+          <VdThemeCustomizer
+            ref="studioRef"
+            variant="studio"
+            studio-size="full"
+            direction="down"
+          />
+          <div
+            class="theme-customizer-demo-actions vd-d-flex vd-flex-wrap vd-gap-3 vd-align-items-center"
+          >
+            <button
+              type="button"
+              class="vd-btn vd-btn-sm vd-btn-primary"
+              @click="openStudio"
+            >
+              Open Studio Unfold
+            </button>
+          </div>
+          <span class="vd-text-sm vd-text-muted">
+            Or click the swatches icon in the Oola site dock above to persist
+            your choices across reloads.
+          </span>
+        </div>
+        <DocCodeSnippet class="vd-mt-5" :vue="studioVue" :default-open="true" />
+      </div>
+    </div>
+
+    <div class="vd-card vd-card-glow demo-card vd-mb-8">
+      <div class="vd-card-header">
+        <h6><i class="ph ph-palette"></i>Fibonacci-shape swatches</h6>
+      </div>
+      <div class="vd-card-body">
+        <p class="vd-mb-5">
+          The flared paddles inside Full Studio are
+          <RouterLink to="/components/color-rosette"
+            ><code>VdColorRosette</code></RouterLink
+          >
+          with <code>shape="blade"</code>. Same component, two palettes: Open
+          Color hex on the left, Fibonacci step 6 on the right. Neither wheel
+          writes the page theme.
+        </p>
+        <div
+          class="vd-d-flex vd-flex-wrap vd-gap-8 vd-align-items-start vd-justify-content-center"
+        >
+          <div class="shape-swatch-demo">
+            <p class="swatch-palette-label">Open Color</p>
+            <VdColorRosette
+              v-model="shapeOpen"
+              ariaLabel="Open Color shape"
+              legend="Open Color"
+              :options="openShapeOptions"
+            />
+          </div>
+          <div class="shape-swatch-demo">
+            <p class="swatch-palette-label">Fibonacci</p>
+            <VdColorRosette
+              v-model="shapeFib"
+              ariaLabel="Fibonacci shape"
+              legend="Fibonacci"
+              :options="fibShapeOptions"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel variant (Classic 320px Live Demo) -->
+    <div class="vd-card vd-card-glow demo-card vd-mb-8">
+      <div class="vd-card-header">
+        <h6>
+          <i class="ph ph-play-circle"></i>Panel variant (Classic Sidebar)
+        </h6>
+      </div>
+      <div class="vd-card-body">
+        <p class="vd-mb-5">
+          The default <code>&lt;VdThemeCustomizer&gt;</code>
+          (<code>variant="panel"</code>) renders a paint-roller trigger and
+          teleports a 320px sidebar panel under it — every change applies to
+          this page immediately:
         </p>
         <div
           class="vd-d-flex vd-flex-wrap vd-gap-3 vd-align-items-center theme-customizer-demo-row"
@@ -321,8 +603,8 @@ const storageRows: [string, string, string][] = [
       <div class="vd-card-body">
         <p class="vd-mb-5">
           <code>variant="swatches"</code> drops the 320px panel for a
-          primary-only fan hinged at the trigger — the presentation this site's
-          own dock uses. <code>swatches</code> curates which hues appear,
+          primary-only fan hinged at the trigger — ideal for compact toolbars.
+          <code>swatches</code> curates which hues appear,
           <code>direction</code> sets the axis, and <code>preview</code> (on by
           default) applies a hue on hover and puts the old one back if you leave
           without picking.
@@ -337,33 +619,69 @@ const storageRows: [string, string, string][] = [
           dock, say) should pass an explicit direction.
         </p>
         <div
-          class="vd-d-flex vd-flex-wrap vd-gap-5 vd-align-items-center theme-customizer-demo-row"
+          class="vd-d-flex vd-flex-wrap vd-gap-8 vd-align-items-start theme-customizer-demo-row"
         >
-          <VdThemeCustomizer
-            variant="swatches"
-            :swatches="DEMO_SWATCHES"
-            direction="right"
-            :primary="demoPrimary"
-            @update:primary="demoPrimary = $event"
-          />
-          <div class="vd-d-flex vd-gap-3 vd-align-items-center">
-            <span
-              aria-hidden="true"
-              style="
-                width: 1.5rem;
-                height: 1.5rem;
-                border-radius: 999px;
-                border: 1px solid var(--vd-border-color);
-              "
-              :style="{ background: demoSwatchColor }"
-            ></span>
-            <code>primary = "{{ demoPrimary }}"</code>
+          <div
+            ref="openColorDemo"
+            class="swatch-palette-demo"
+            role="group"
+            aria-labelledby="swatch-palette-oc"
+            @pointerdown="stampPaletteDemos"
+          >
+            <p id="swatch-palette-oc" class="swatch-palette-label">
+              Open Color
+            </p>
+            <div class="vd-d-flex vd-gap-3 vd-align-items-center">
+              <VdThemeCustomizer
+                variant="swatches"
+                :swatches="DEMO_SWATCHES"
+                direction="up"
+                :primary="openColorPrimary"
+                @update:primary="openColorPrimary = $event"
+              />
+              <span
+                aria-hidden="true"
+                class="swatch-palette-chip"
+                :style="{ background: openColorSwatch }"
+              ></span>
+              <code>primary = "{{ openColorPrimary }}"</code>
+            </div>
+          </div>
+          <div
+            ref="fibonacciDemo"
+            class="swatch-palette-demo"
+            role="group"
+            aria-labelledby="swatch-palette-fib"
+            @pointerdown="stampPaletteDemos"
+          >
+            <p id="swatch-palette-fib" class="swatch-palette-label">
+              Fibonacci
+            </p>
+            <div class="vd-d-flex vd-gap-3 vd-align-items-center">
+              <VdThemeCustomizer
+                variant="swatches"
+                :swatches="DEMO_SWATCHES"
+                direction="up"
+                :primary="fibonacciPrimary"
+                @update:primary="fibonacciPrimary = $event"
+              />
+              <span
+                aria-hidden="true"
+                class="swatch-palette-chip"
+                :style="{ background: fibonacciSwatch }"
+              ></span>
+              <code>primary = "{{ fibonacciPrimary }}"</code>
+            </div>
           </div>
         </div>
-        <p class="vd-text-sm vd-text-muted vd-mt-4" style="margin: 0">
-          This fan runs <strong>controlled</strong>, so it writes the local ref
-          beside it and leaves the site theme alone — the page colors do not
-          change when you pick.
+        <p class="vd-text-sm vd-text-muted vd-mt-4">
+          Open Color vs Fibonacci, same component, <code>data-palette</code>.
+        </p>
+        <p class="vd-text-sm vd-text-muted vd-mt-2">
+          These fans run <strong>controlled</strong>, so each writes the local
+          ref beside it and leaves the site theme alone. The fan teleports to
+          <code>body</code>, so this demo pins <code>data-palette</code> on each
+          fan. A wrapper around the trigger is not an ancestor of the blades.
         </p>
         <DocCodeSnippet class="vd-mt-5" :vue="swatchesVue" />
       </div>
@@ -421,10 +739,14 @@ const storageRows: [string, string, string][] = [
                 <strong>Palette:</strong> Open Color (default) or Fibonacci
                 (golden-angle) — shown when <code>show-palette</code> is true
               </li>
-              <li><strong>Primary Color:</strong> 18 color options</li>
               <li>
-                <strong>Neutral Color:</strong> 6 scales (Charcoal, Slate, Gray,
-                Zinc, Neutral, Stone)
+                <strong>Primary Color:</strong> 24 color options (including
+                vivid Crimson, Vermilion, Gold, Forest, Cobalt, Deep Purple)
+              </li>
+              <li>
+                <strong>Neutral Color:</strong> 12 temperature-graded scales
+                (Obsidian, Charcoal, Graphite, Slate, Mist, Gray, Zinc, Neutral,
+                Ash, Stone, Taupe, Sand)
               </li>
               <li>
                 <strong>Border Radius:</strong> 5 presets (0, 0.125, 0.25,
@@ -433,6 +755,10 @@ const storageRows: [string, string, string][] = [
               <li>
                 <strong>Font Family:</strong> 6 options (Nunito, JetBrains Mono,
                 System Default, Ubuntu, Lato, Open Sans)
+              </li>
+              <li>
+                <strong>Motion:</strong> 4 Fibonacci tempo stops (Off, Reduce,
+                Auto, Full)
               </li>
               <li><strong>Reset:</strong> restore every field to defaults</li>
             </ul>
@@ -707,5 +1033,34 @@ const storageRows: [string, string, string][] = [
   margin-left: 0.25rem;
   padding-left: 0.85rem;
   border-left: 1px solid var(--vd-border-color);
+}
+
+.swatch-palette-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: min(100%, 17rem);
+}
+
+.swatch-palette-label {
+  margin: 0;
+  font-size: var(--vd-font-size-sm);
+  font-weight: var(--vd-font-weight-semibold);
+}
+
+.swatch-palette-chip {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--vd-border-color);
+  flex-shrink: 0;
+}
+</style>
+
+<style>
+/* Unlayered: beats the @layer vd3 Fibonacci blade rule when <html> is
+   Fibonacci but this demo fan is pinned to Open Color. */
+.vd-theme-customizer-fan[data-docs-swatch-palette="open-color"] .tc-fan-swatch {
+  background-color: var(--vd-swatch-color);
 }
 </style>

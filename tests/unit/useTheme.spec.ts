@@ -141,7 +141,7 @@ describe("useThemeStore", () => {
     );
   });
 
-  it("reset returns to docs locked defaults", () => {
+  it("reset restores saved dock state after temporary demo mutations", () => {
     const theme = useThemeStore();
     theme.init();
     theme.setPrimary("violet");
@@ -155,32 +155,28 @@ describe("useThemeStore", () => {
     expect(theme.palette).toBe("open-color");
     expect(theme.font).toBe("nunito");
     expect(["stone", "charcoal"]).toContain(theme.neutral);
-    // Reset restores the brand styling without erasing the saved dock color.
     expect(theme.primary).toBe("violet");
     expect(window.localStorage.getItem(primaryKeys().light)).toBe("violet");
     expect(window.localStorage.getItem(primaryKeys().dark)).toBe("cyan");
   });
 
-  it("init applies brand styles without writing storage and keeps an explicit dock primary", () => {
+  it("init hydrates saved dock font, radius, explicit neutral, and primary without writing storage", () => {
     window.localStorage.setItem("vanduo-theme-preference", "dark");
     window.localStorage.setItem("vanduo-primary-color", "violet");
-    window.localStorage.setItem("vanduo-neutral-color", "slate");
+    window.localStorage.setItem("vanduo-neutral-color", "obsidian");
+    window.localStorage.setItem("vanduo-neutral-explicit", "true");
     window.localStorage.setItem("vanduo-radius", "0.25");
     window.localStorage.setItem("vanduo-font-preference", "lato");
-    window.localStorage.setItem("vanduo-palette", "open-color");
+    window.localStorage.setItem("vanduo-palette", "fibonacci");
 
     const theme = useThemeStore();
     theme.init();
 
     expect(theme.primary).toBe("violet");
-    expect(theme.font).toBe("nunito");
-    expect(theme.radius).toBe("0.5");
-    expect(theme.neutral).toBe("charcoal");
-    expect(theme.palette).toBe("open-color");
-    expect(window.localStorage.getItem("vanduo-font-preference")).toBe("lato");
-    expect(window.localStorage.getItem("vanduo-radius")).toBe("0.25");
-    expect(window.localStorage.getItem("vanduo-neutral-color")).toBe("slate");
-    expect(window.localStorage.getItem("vanduo-primary-color")).toBe("violet");
+    expect(theme.font).toBe("lato");
+    expect(theme.radius).toBe("0.25");
+    expect(theme.neutral).toBe("obsidian");
+    expect(theme.palette).toBe("fibonacci");
     expect(window.localStorage.getItem(primaryKeys().dark)).toBeNull();
     expect(window.localStorage.getItem(primaryKeys().light)).toBeNull();
   });
@@ -218,25 +214,27 @@ describe("useThemeStore", () => {
     expect(window.localStorage.getItem(primaryKeys().dark)).toBeNull();
   });
 
-  it("keeps Ink (black) in light and dark; coerces amber/lime; allows rose", () => {
+  it("allows all 24 catalog primaries including Ink, crimson, cobalt, amber, and rose; coerces unknown keys", () => {
     window.localStorage.setItem("vanduo-theme-preference", "light");
     window.localStorage.setItem("vanduo-primary-color", "black");
     const theme = useThemeStore();
     theme.init();
     expect(theme.primary).toBe("black");
 
+    theme.setPrimary("crimson");
+    expect(theme.primary).toBe("crimson");
     theme.setPrimary("amber");
-    expect(theme.primary).toBe("black");
-    theme.setPrimary("lime");
+    expect(theme.primary).toBe("amber");
+    theme.setPrimary("not-a-color");
     expect(theme.primary).toBe("black");
     theme.setPrimary("rose");
     expect(theme.primary).toBe("rose");
 
     theme.setTheme("dark");
     expect(theme.primary).toBe("cyan");
-    theme.setPrimary("amber");
-    expect(theme.primary).toBe("cyan");
-    theme.setPrimary("lime");
+    theme.setPrimary("deep-purple");
+    expect(theme.primary).toBe("deep-purple");
+    theme.setPrimary("not-a-color");
     expect(theme.primary).toBe("cyan");
     theme.setPrimary("rose");
     expect(theme.primary).toBe("rose");
@@ -272,22 +270,14 @@ describe("useThemeStore", () => {
     expect(window.localStorage.getItem(primaryKeys().dark)).toBeNull();
   });
 
-  it("docs primary swatches include Ink + twelve accretion hues in both schemes", () => {
-    expect(DOCS_PRIMARY_COLORS).toHaveLength(12);
-    expect(DOCS_PRIMARY_COLORS.map((c) => c.key)).toEqual([
-      "red",
-      "orange",
-      "yellow",
-      "green",
-      "teal",
-      "cyan",
-      "sky",
-      "blue",
-      "violet",
-      "purple",
-      "pink",
-      "rose",
-    ]);
+  it("docs primary swatches include Ink + 23 chromatic hues in both schemes", () => {
+    expect(DOCS_PRIMARY_COLORS).toHaveLength(23);
+    expect(DOCS_PRIMARY_COLORS.map((c) => c.key)).toContain("crimson");
+    expect(DOCS_PRIMARY_COLORS.map((c) => c.key)).toContain("vermilion");
+    expect(DOCS_PRIMARY_COLORS.map((c) => c.key)).toContain("gold");
+    expect(DOCS_PRIMARY_COLORS.map((c) => c.key)).toContain("forest");
+    expect(DOCS_PRIMARY_COLORS.map((c) => c.key)).toContain("cobalt");
+    expect(DOCS_PRIMARY_COLORS.map((c) => c.key)).toContain("deep-purple");
 
     const ink = {
       key: "black",
@@ -296,11 +286,11 @@ describe("useThemeStore", () => {
     };
 
     const light = docsPrimarySwatches("light");
-    expect(light).toHaveLength(13);
+    expect(light).toHaveLength(24);
     expect(light[0]).toEqual(ink);
 
     const dark = docsPrimarySwatches("dark");
-    expect(dark).toHaveLength(13);
+    expect(dark).toHaveLength(24);
     expect(dark[0]).toEqual(ink);
     expect(dark.map((c) => c.key)).toContain("black");
   });

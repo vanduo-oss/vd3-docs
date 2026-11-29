@@ -185,6 +185,20 @@ export const nav: NavTree = {
               keywords: ["theme", "dark", "light", "contrast"],
             },
             {
+              id: "color-rosette",
+              title: "Color rosette",
+              route: "/components/color-rosette",
+              icon: "palette",
+              keywords: [
+                "color",
+                "rosette",
+                "swatch",
+                "fibonacci",
+                "picker",
+                "wheel",
+              ],
+            },
+            {
               id: "theme-customizer",
               title: "Theme customizer",
               route: "/components/theme-customizer",
