@@ -13,7 +13,7 @@ describe("vd3 catalog constants", () => {
     const components = Object.keys(vd3).filter((k) => k.startsWith("Vd"));
     expect(components).toHaveLength(VD3_COMPONENT_EXPORTS);
     expect(VD3_COMPONENT_EXPORTS).toBe(67);
-    expect(VD3_COMPOSABLE_MODULES).toBe(42);
+    expect(VD3_COMPOSABLE_MODULES).toBe(43);
   });
 
   it("home and about use the same catalog numbers", () => {

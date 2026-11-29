@@ -6,7 +6,7 @@
 
 <a href="https://snyk.io/?utm_source=open-source&utm_medium=pg-ptr&utm_campaign=ref-2501-osp&utm_content=pg-cta"><img src="https://raw.githubusercontent.com/vanduo-oss/vd3-docs/main/assets/scanned-by-snyk.png" alt="Scanned by Snyk" width="206" height="141"></a>
 
-Documentation and live demos for the vd3 line, published at [vd3.vanduo.dev](https://vd3.vanduo.dev/). The site dogfoods the published packages [`@vanduo-oss/vd3`](https://www.npmjs.com/package/@vanduo-oss/vd3), [`@vanduo-oss/vd3-charts`](https://www.npmjs.com/package/@vanduo-oss/vd3-charts), and [`@vanduo-oss/vd3-flowchart`](https://www.npmjs.com/package/@vanduo-oss/vd3-flowchart). It is `private` and is not published to npm.
+Documentation and live demos for the vd3 line, published at [vd3.vanduo.dev](https://vd3.vanduo.dev/). Merges to `main` build the static site and upload `dist/` to Cloudflare Pages (`vd3-docs`). The site dogfoods the published packages [`@vanduo-oss/vd3`](https://www.npmjs.com/package/@vanduo-oss/vd3), [`@vanduo-oss/vd3-charts`](https://www.npmjs.com/package/@vanduo-oss/vd3-charts), and [`@vanduo-oss/vd3-flowchart`](https://www.npmjs.com/package/@vanduo-oss/vd3-flowchart). It is `private` and is not published to npm.
 
 Agents integrating a package should read that package's `SKILL.md`, not this README. Component guides are the site.
 

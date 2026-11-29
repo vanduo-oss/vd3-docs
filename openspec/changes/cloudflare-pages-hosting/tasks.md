@@ -1,0 +1,4 @@
+- [x] 1. Replace the GitHub Pages jobs in `.github/workflows/deploy.yml` with `wrangler pages deploy` after the existing gates.
+- [x] 2. Add `wrangler.jsonc` and a pinned `wrangler` dev dependency.
+- [x] 3. Emit `dist/404.html` from a `/404` route and remove `public/CNAME`.
+- [x] 4. Update README, CONTRIBUTING, and the `docs-build` and `repo-scaffold` specs.

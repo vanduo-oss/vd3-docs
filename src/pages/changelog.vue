@@ -58,6 +58,184 @@ useAffix(root);
             The standalone Vue 3 design system &amp; component library.
           </p>
         </div>
+        <article class="version-card" id="vd3-1-9-4">
+          <header class="version-header">
+            <span
+              class="vd-badge vd-badge-primary"
+              style="font-size: 1rem; padding: 0.5rem 1rem"
+              >v1.9.4</span
+            >
+            <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
+              <i class="ph ph-calendar mr-1"></i>November 2026
+            </span>
+            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
+              >Latest</span
+            >
+          </header>
+          <div class="version-body">
+            <div class="vd-row">
+              <div class="vd-col-12">
+                <p class="vd-text-muted" style="margin: 0 0 1.25rem">
+                  <strong
+                    >Fibonacci surfaces, Seemore Glass phi upgrades, and Theme
+                    Studio narrow-layout and neutral-hover fixes</strong
+                  >
+                  — eight golden-ratio backdrop variants and focal tokens,
+                  <code>useSurface</code> drift and parallax,
+                  <code>137.508deg</code> glass sheen with
+                  <code>.vd-glass-caustic</code> and
+                  <code>.vd-glass-obsidian</code>, φ intensity steps, a
+                  viewport-clamped Theme Studio surface, and neutral rosette
+                  hover preview that restores the committed scale.
+                </p>
+                <div class="change-group">
+                  <h5>Added</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <i
+                        class="ph ph-waves"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong>Fibonacci and golden-ratio surfaces</strong>
+                        <p>
+                          Eight backdrop variants on
+                          <RouterLink to="/effects/surfaces"
+                            >Surfaces</RouterLink
+                          >: <code>.vd-surface-phi-radial</code>,
+                          <code>.vd-surface-golden-wave</code>,
+                          <code>.vd-surface-fib-lattice</code>,
+                          <code>.vd-surface-golden-prism</code>,
+                          <code>.vd-surface-phyllotaxis</code>,
+                          <code>.vd-surface-spiral</code>,
+                          <code>.vd-surface-vortex</code>, and
+                          <code>.vd-surface-caustic</code>, plus focal tokens
+                          <code>--vd-golden-angle</code>,
+                          <code>--vd-golden-angle-conj</code>, and
+                          <code>--vd-surface-focal-*</code>. Primary washes mix
+                          with <code>color-mix(in oklab, …)</code>.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-drop"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong>Seemore Glass phi upgrades</strong>
+                        <p>
+                          The rim sheen on
+                          <RouterLink to="/effects/glass"
+                            >Seemore Glass</RouterLink
+                          >
+                          follows <code>137.508deg</code> with 38.2% / 61.8%
+                          falloff. <code>.vd-glass-caustic</code> adds prismatic
+                          rim refraction and
+                          <code>.vd-glass-obsidian</code> adds opt-in dark
+                          frost. Both join the reduced-transparency solid
+                          fallback.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-path"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong><code>useSurface</code> composable</strong>
+                        <p>
+                          Optional focal drift for
+                          <code>[data-surface-drift]</code> and pointer parallax
+                          for <code>[data-surface-parallax]</code>, paused
+                          off-screen and disabled under
+                          <code>prefers-reduced-motion</code>. See
+                          <RouterLink to="/effects/surfaces"
+                            >Surfaces</RouterLink
+                          >.
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="change-group">
+                  <h5>Changed</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <i
+                        class="ph ph-circles-three"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong>Surface intensity steps</strong>
+                        <p>
+                          <code>.vd-surface-3</code> and
+                          <code>.vd-surface-8</code> now use powers of φ (<code
+                            >0.618</code
+                          >
+                          / <code>0.786</code> and <code>1.272</code> /
+                          <code>1.272</code>). Added
+                          <code>.vd-surface-2</code> (<code>0.382</code> /
+                          <code>0.618</code>) and
+                          <code>.vd-surface-13</code> (<code>1.618</code> /
+                          <code>1.382</code>).
+                          <code>prefers-contrast: more</code> raises surface
+                          contrast to <code>1.382</code>.
+                          <code>.vd-glass-adaptive</code> uses the golden-angle
+                          axis and <code>oklab</code> mixes while staying on
+                          theme wash tokens.
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="change-group">
+                  <h5>Fixed</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <i
+                        class="ph ph-frame-corners"
+                        style="color: var(--vd-color-info)"
+                      ></i>
+                      <div>
+                        <strong>Theme Studio narrow layout</strong>
+                        <p>
+                          Full mode on
+                          <RouterLink to="/components/theme-customizer"
+                            >Theme Studio</RouterLink
+                          >
+                          no longer scrolls sideways when the surface is clamped
+                          to a narrow viewport. The surface sizes from the
+                          layout viewport instead of <code>100vw</code>, clips
+                          horizontal overflow, and wraps the header actions from
+                          its own width for both Full and Compact.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-hand-pointing"
+                        style="color: var(--vd-color-info)"
+                      ></i>
+                      <div>
+                        <strong>Theme Studio neutral hover preview</strong>
+                        <p>
+                          Hovering a neutral rosette swatch previews that scale
+                          immediately and restores the committed neutral when
+                          the pointer leaves, matching primary. A click still
+                          commits. Controlled studios emit
+                          <code>update:neutral</code> for the preview and
+                          <code>select:neutral</code> on commit.
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
         <article class="version-card" id="vd3-1-9-3">
           <header class="version-header">
             <span
@@ -68,9 +246,6 @@ useAffix(root);
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
               <i class="ph ph-calendar mr-1"></i>November 2026
             </span>
-            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
-              >Latest</span
-            >
           </header>
           <div class="version-body">
             <div class="vd-row">

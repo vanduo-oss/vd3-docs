@@ -58,8 +58,13 @@ describe("temporary docs theme previews", () => {
     expect(localStorage.getItem("vanduo-neutral-color")).toBe("charcoal");
     const saved = { ...localStorage };
     docs.previewPrimary("red");
+    docs.previewNeutral("obsidian");
     await nextTick();
     expect(docs.primary).toBe("red");
+    expect(docs.neutral).toBe("obsidian");
+    expect(document.documentElement.getAttribute("data-neutral")).toBe(
+      "obsidian",
+    );
     expect({ ...localStorage }).toEqual(saved);
     docs.$dispose();
     setActivePinia(createPinia());

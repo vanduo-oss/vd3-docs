@@ -75,9 +75,9 @@ function stubSnippetAppVueDuringDepScan(): Plugin {
 
 export default defineConfig({
   // Base path. Defaults to "/" so local dev, `pnpm run preview`, Playwright,
-  // and the GitHub Pages deploy at https://vd3.vanduo.dev/ all serve from the
-  // root. Override with `VITE_BASE` only when deliberately testing a non-root
-  // project-page layout. vite-ssg feeds this to the router history base via
+  // and the Cloudflare Pages deploy at https://vd3.vanduo.dev/ all serve from
+  // the root. Override with `VITE_BASE` only when deliberately testing a
+  // non-root layout. vite-ssg feeds this to the router history base via
   // `import.meta.env.BASE_URL`.
   base: process.env.VITE_BASE ?? "/",
   plugins: [stubSnippetAppVueDuringDepScan(), vue()],

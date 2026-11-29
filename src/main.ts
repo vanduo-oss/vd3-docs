@@ -23,8 +23,8 @@ export const createApp = ViteSSG(
     // (createWebHistory(routerOptions.base)); WITHOUT it the router defaults to
     // "/" even when the site is built under a sub-path, which breaks RouterLinks
     // and hydrates the root as NotFound. import.meta.env.BASE_URL is "/" locally
-    // and on the vd3.vanduo.dev Pages deploy (override with VITE_BASE only when
-    // testing a non-root layout).
+    // and on the vd3.vanduo.dev Cloudflare Pages deploy (override with
+    // VITE_BASE only when testing a non-root layout).
     base: import.meta.env.BASE_URL,
     routes,
     scrollBehavior(to, _from, savedPosition) {

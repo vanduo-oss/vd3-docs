@@ -1,0 +1,9 @@
+{
+  // Cloudflare Pages direct upload. GitHub Actions builds dist/ with Node 26
+  // and runs `wrangler pages deploy`. There is no Cloudflare Git build.
+  // The account is selected by `wrangler login` locally and by the
+  // CLOUDFLARE_ACCOUNT_ID environment variable in GitHub Actions.
+  "name": "vd3-docs",
+  "compatibility_date": "2026-11-29",
+  "pages_build_output_dir": "dist"
+}

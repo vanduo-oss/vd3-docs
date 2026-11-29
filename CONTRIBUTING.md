@@ -95,6 +95,7 @@ Archived changes in the tree:
 Start a `dev-vXXX` branch from freshly fetched `origin/main`. Keep work and commits
 local until the user and agent are satisfied with local QA. Push, PR, merge,
 publish, and deploy each require explicit authorization. Do not edit `main`.
+CI runs on the pull request. After merge, Cloudflare Pages deploys from `main`.
 Record meaningful changes in `openspec/changes/` and retain local QA evidence.
 
 ## Updating Visual Baselines
@@ -144,8 +145,10 @@ production guidance lives in the Production guide, not here.
 ## Release Process
 
 `vd3-docs` is `private: true` and is **not** published as an npm package — it
-deploys as a static site to GitHub Pages. There is no `npm publish` step. Treat
-`main` as the source of truth and the OpenSpec change folder as the spec record.
+deploys as a static site to Cloudflare Pages. GitHub Actions builds `dist/`
+with Node 26 and uploads it with Wrangler. There is no `npm publish` step and
+no Cloudflare Git build. Treat `main` as the source of truth and the OpenSpec
+change folder as the spec record.
 
 ## Communication
 

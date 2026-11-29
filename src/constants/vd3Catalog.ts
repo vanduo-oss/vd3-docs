@@ -6,4 +6,4 @@
  * (not every `use*` function — `useToast` also exports `useToastStore`).
  */
 export const VD3_COMPONENT_EXPORTS = 67;
-export const VD3_COMPOSABLE_MODULES = 42;
+export const VD3_COMPOSABLE_MODULES = 43;

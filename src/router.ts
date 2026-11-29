@@ -270,6 +270,16 @@ export const buildRoutes = (): RouteRecordRaw[] => {
     meta: { title: "Icon", keywords: [] },
   });
 
+  // Emits dist/404.html. Cloudflare Pages serves that file for unknown
+  // paths; without it, Pages falls back to index.html with status 200.
+  // vite-ssg drops the catch-all below because the path contains ":" and "*".
+  routes.push({
+    path: "/404",
+    name: "not-found-page",
+    component: NotFoundPage,
+    meta: { title: "Page not found", keywords: [] },
+  });
+
   routes.push({
     path: "/:pathMatch(.*)*",
     name: "not-found",
