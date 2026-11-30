@@ -7,6 +7,9 @@ import {
   PRIMARY_COLORS,
   VdColorRosette,
   VdThemeCustomizer,
+  type StudioGlass,
+  type StudioMotion,
+  type StudioMotionSpeed,
 } from "@vanduo-oss/vd3";
 
 // Live demo drives the real VdThemeCustomizer. It renders its own paint-roller
@@ -109,6 +112,35 @@ onUnmounted(() => {
 
 const shapeOpen = ref("cyan");
 const shapeFib = ref("violet");
+
+const STUDIO_MOTION_CHOICES: readonly {
+  key: StudioMotion;
+  label: string;
+}[] = [
+  { key: "spring", label: "Spring" },
+  { key: "scale", label: "Scale" },
+  { key: "hinge", label: "Dock hinge" },
+  { key: "wipe", label: "Curtain wipe" },
+  { key: "rise", label: "Soft drift" },
+];
+
+const STUDIO_SPEED_CHOICES: readonly StudioMotionSpeed[] = [1, 2, 3, 5];
+
+const STUDIO_GLASS_CHOICES: readonly {
+  key: StudioGlass;
+  label: string;
+}[] = [
+  { key: "oola-frost", label: "Oola frost" },
+  { key: "oola-sheer", label: "Oola sheer" },
+  { key: "oola-smoke", label: "Oola smoke" },
+  { key: "tinted-frost", label: "Tinted frost" },
+  { key: "solid", label: "Solid" },
+];
+
+const demoStudioMotion = ref<StudioMotion>("spring");
+const demoStudioSpeed = ref<StudioMotionSpeed>(1);
+const demoStudioGlass = ref<StudioGlass>("oola-frost");
+
 const openStudio = (): void => studioRef.value?.open();
 const shapeOptions = (fibonacci: boolean) =>
   PRIMARY_COLORS.map((color) => ({
@@ -186,14 +218,27 @@ theme.setTheme("dark");
 // Reset every field to the defaults:
 theme.reset();`;
 
-const studioVue = `<template>
-  <!-- Works in Oola docks, navbars, or standalone toolbars (Full XL default + Compact toggle) -->
-  <VdThemeCustomizer
-    variant="studio"
-    studio-size="full"
-    favicon
-  />
-<\/template>`;
+const studioVue = computed(() => {
+  const lines = [
+    "<template>",
+    "  <!-- Works in Oola docks, navbars, or standalone toolbars (Full XL default + Compact toggle) -->",
+    "  <VdThemeCustomizer",
+    '    variant="studio"',
+    '    studio-size="full"',
+    "    persist-studio-size",
+  ];
+  if (demoStudioMotion.value !== "spring") {
+    lines.push(`    studio-motion="${demoStudioMotion.value}"`);
+  }
+  if (demoStudioSpeed.value !== 1) {
+    lines.push(`    :studio-motion-speed="${demoStudioSpeed.value}"`);
+  }
+  if (demoStudioGlass.value !== "oola-frost") {
+    lines.push(`    studio-glass="${demoStudioGlass.value}"`);
+  }
+  lines.push("    favicon", "  />", "<\/template>");
+  return lines.join("\n");
+});
 
 const swatchesVue = `<template>
   <!-- Primary-only fan, hinged at the trigger.
@@ -231,12 +276,32 @@ const propsRows: [string, string, string][] = [
   [
     "variant",
     '"panel" | "swatches" | "studio"',
-    'Default "panel" — classic 320px sidebar editor. "swatches" renders a hinged primary-only radial fan. "studio" ("Studio Unfold") glides a single glass surface from the host dock/navbar edge (610ms open / 377ms fold) into Theme Studio.',
+    'Legacy "panel" (prop default for backwards compatibility) — 320px sidebar editor. "swatches" renders a hinged primary-only radial fan. "studio" opens the frosted glass Theme Customizer modal (Full XL layout or Compact twin-ring card).',
+  ],
+  [
+    "title",
+    "string",
+    'Default "Theme Customizer". Sets the header heading and accessible dialog aria-label when variant="studio".',
   ],
   [
     "studioSize",
     '"full" | "compact"',
     'Default "full" — extra-large modal with twin 360° golden-ratio flared-bulb SVG swatch rosettes, ~2× larger homogenous color circles, and visual mini-demos; "compact" renders a 28rem twin-ring card.',
+  ],
+  [
+    "persistStudioSize / studioSizeStorageKey",
+    "boolean / string",
+    'persistStudioSize defaults to false. When true, saves Full / Compact switches in localStorage under studioSizeStorageKey (defaults to "${prefix}studio-size", i.e. "vanduo-studio-size") and restores on mount.',
+  ],
+  [
+    "studioMotion / studioMotionSpeed",
+    '"spring" | "scale" | "hinge" | "wipe" | "rise" / 1 | 2 | 3 | 5',
+    'Compositor WAAPI open/close motion sequence (default "spring") and Fibonacci duration multiplier (default 1; 2, 3, and 5 stretch duration for slower motion).',
+  ],
+  [
+    "studioGlass",
+    '"oola-frost" | "oola-sheer" | "oola-smoke" | "tinted-frost" | "solid"',
+    'Frosted glass surface treatment for variant="studio" (default "oola-frost", matching Oola neutral frost in Light and Dark themes).',
   ],
   [
     "studioAlign",
@@ -373,12 +438,12 @@ const cssApi: [string, string, string][] = [
   ],
   [
     ".vd-theme-customizer-studio",
-    'Teleported Studio Unfold wrapper <div role="dialog">; .is-open while open, plus size-full / size-compact and phase-unfolding / phase-morphed / phase-closing.',
+    'Teleported Studio wrapper <div role="dialog">; .is-open while open, plus size-full / size-compact, motion-*, glass-*, and phase-unfolding / phase-morphed / phase-closing.',
     "Class",
   ],
   [
     ".vd-tc-studio-surface",
-    "Single glass surface that morphs on one continuous rAF timeline from the host dock pill (swinging 90° around the trigger while tapering) into the rounded Seemore-glass studio anchored to the dock edge.",
+    "Frosted glass Theme Customizer surface driven on compositor WAAPI tracks (transform / opacity / clip-path) synchronized with the backdrop dim.",
     "Class",
   ],
   [
@@ -447,6 +512,11 @@ const storageRows: [string, string, string][] = [
     "auto (absent)",
     "Motion tempo preference (full / reduce / off; removed when auto)",
   ],
+  [
+    "vanduo-studio-size",
+    "full",
+    'Persisted Studio layout density ("full" | "compact") when persistStudioSize is enabled',
+  ],
 ];
 </script>
 
@@ -462,28 +532,102 @@ const storageRows: [string, string, string][] = [
       your SVG favicon and brand marks. Choose <code>studio</code> (<strong
         >Studio Unfold</strong
       >, used in this site's Oola dock and great for navbars too),
-      <code>panel</code> for a classic 320px sidebar, or
+      <code>panel</code> for the legacy 320px sidebar, or
       <code>swatches</code> for a compact primary-only radial fan.
     </p>
 
-    <!-- Studio Unfold (Primary Showcase at Top) -->
+    <!-- Studio Mode (Primary Showcase at Top) -->
     <div class="vd-card vd-card-glow demo-card vd-mb-8">
       <div class="vd-card-header">
-        <h6><i class="ph ph-swatches"></i>Studio Unfold</h6>
+        <h6><i class="ph ph-swatches"></i>Studio Mode</h6>
       </div>
       <div class="vd-card-body">
         <p class="vd-mb-5">
           <code>variant="studio"</code> works in <code>VdDock</code>,
-          <code>VdNavbar</code>, or standalone toolbars: clicking the trigger
-          duplicates the host glass bar, smoothly shrinks and spins it 90°
-          around the trigger center until vertical, and morphs into
-          <strong>Theme Studio</strong>. It defaults to <code>Full</code> mode —
-          unfolding 24 vivid primary and 12 temperature neutral frosted
-          swatch-blade circles alongside rich Typography, Border Radius, and
+          <code>VdNavbar</code>, or standalone toolbars: clicking the swatches
+          trigger morphs the outline glyph into its filled state and opens the
+          frosted glass <strong>Theme Customizer</strong> on a compositor WAAPI
+          timeline (default <code>spring</code>, with Fibonacci
+          <code>1× | 2× | 3× | 5×</code> tempo scaling). It defaults to
+          <code>Full</code> mode — 24 vivid primary and 12 temperature neutral
+          swatch-blade rosettes alongside Typography, Border Radius, and
           animated Motion demos, plus a header switch to
-          <code>Compact</code> mode and a <code>Unified | Split</code> primary
-          scope toggle:
+          <code>Compact</code> mode (persisted with
+          <code>persist-studio-size</code>) and a
+          <code>Unified | Split</code> primary scope toggle:
         </p>
+
+        <div class="studio-demo-controls vd-mb-4">
+          <div class="studio-demo-control-row">
+            <span class="studio-demo-control-label">Sequence</span>
+            <div
+              class="studio-demo-pills"
+              role="radiogroup"
+              aria-label="Studio motion sequence"
+            >
+              <button
+                v-for="m in STUDIO_MOTION_CHOICES"
+                :key="m.key"
+                type="button"
+                role="radio"
+                class="studio-demo-pill"
+                :class="{ 'is-active': demoStudioMotion === m.key }"
+                :aria-checked="demoStudioMotion === m.key"
+                :data-demo-studio-motion="m.key"
+                @click="demoStudioMotion = m.key"
+              >
+                {{ m.label }}
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-demo-control-row">
+            <span class="studio-demo-control-label">Fibonacci speed</span>
+            <div
+              class="studio-demo-pills"
+              role="radiogroup"
+              aria-label="Studio motion speed"
+            >
+              <button
+                v-for="s in STUDIO_SPEED_CHOICES"
+                :key="s"
+                type="button"
+                role="radio"
+                class="studio-demo-pill"
+                :class="{ 'is-active': demoStudioSpeed === s }"
+                :aria-checked="demoStudioSpeed === s"
+                :data-demo-studio-speed="s"
+                @click="demoStudioSpeed = s"
+              >
+                {{ s }}×
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-demo-control-row">
+            <span class="studio-demo-control-label">Glass</span>
+            <div
+              class="studio-demo-pills"
+              role="radiogroup"
+              aria-label="Studio glass preset"
+            >
+              <button
+                v-for="g in STUDIO_GLASS_CHOICES"
+                :key="g.key"
+                type="button"
+                role="radio"
+                class="studio-demo-pill"
+                :class="{ 'is-active': demoStudioGlass === g.key }"
+                :aria-checked="demoStudioGlass === g.key"
+                :data-demo-studio-glass="g.key"
+                @click="demoStudioGlass = g.key"
+              >
+                {{ g.label }}
+              </button>
+            </div>
+          </div>
+        </div>
+
         <div
           class="vd-d-flex vd-flex-wrap vd-gap-3 vd-align-items-center theme-customizer-demo-row"
         >
@@ -492,6 +636,9 @@ const storageRows: [string, string, string][] = [
             variant="studio"
             studio-size="full"
             direction="down"
+            :studio-motion="demoStudioMotion"
+            :studio-motion-speed="demoStudioSpeed"
+            :studio-glass="demoStudioGlass"
           />
           <div
             class="theme-customizer-demo-actions vd-d-flex vd-flex-wrap vd-gap-3 vd-align-items-center"
@@ -501,7 +648,7 @@ const storageRows: [string, string, string][] = [
               class="vd-btn vd-btn-sm vd-btn-primary"
               @click="openStudio"
             >
-              Open Studio Unfold
+              Open Theme Customizer (Studio)
             </button>
           </div>
           <span class="vd-text-sm vd-text-muted">
@@ -552,16 +699,14 @@ const storageRows: [string, string, string][] = [
       </div>
     </div>
 
-    <!-- Panel variant (Classic 320px Live Demo) -->
+    <!-- Panel variant (Legacy 320px Live Demo) -->
     <div class="vd-card vd-card-glow demo-card vd-mb-8">
       <div class="vd-card-header">
-        <h6>
-          <i class="ph ph-play-circle"></i>Panel variant (Classic Sidebar)
-        </h6>
+        <h6><i class="ph ph-play-circle"></i>Panel variant (Legacy Sidebar)</h6>
       </div>
       <div class="vd-card-body">
         <p class="vd-mb-5">
-          The default <code>&lt;VdThemeCustomizer&gt;</code>
+          The legacy <code>&lt;VdThemeCustomizer&gt;</code>
           (<code>variant="panel"</code>) renders a paint-roller trigger and
           teleports a 320px sidebar panel under it — every change applies to
           this page immediately:
@@ -855,7 +1000,7 @@ const storageRows: [string, string, string][] = [
       <div class="vd-card-header">
         <h6>
           <i
-            class="ph ph-list-dashes mr-2"
+            class="ph ph-list-dashes"
             style="color: var(--vd-color-primary)"
           ></i
           >API Reference
@@ -1038,6 +1183,73 @@ const storageRows: [string, string, string][] = [
   margin-left: 0.25rem;
   padding-left: 0.85rem;
   border-left: 1px solid var(--vd-border-color);
+}
+
+.studio-demo-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: calc(var(--vd-radius-scale, 0.5) * 1.25rem + 0.25rem);
+  border: 1px solid var(--vd-border-color);
+  background: color-mix(in srgb, var(--vd-bg-secondary) 55%, transparent);
+}
+
+.studio-demo-control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.studio-demo-control-label {
+  min-width: 7.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--vd-text-secondary);
+}
+
+.studio-demo-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.studio-demo-pill {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--vd-border-color);
+  background: var(--vd-bg-primary);
+  color: var(--vd-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 0.14s ease,
+    border-color 0.14s ease,
+    background-color 0.14s ease;
+}
+
+.studio-demo-pill:hover {
+  color: var(--vd-text-primary);
+  border-color: var(--vd-color-primary);
+}
+
+.studio-demo-pill.is-active {
+  color: var(--vd-color-primary);
+  border-color: var(--vd-color-primary);
+  background: color-mix(
+    in srgb,
+    var(--vd-color-primary) 12%,
+    var(--vd-bg-primary)
+  );
+}
+
+.studio-demo-pill:focus-visible {
+  outline: 2px solid var(--vd-color-primary);
+  outline-offset: 2px;
 }
 
 .swatch-palette-demo {

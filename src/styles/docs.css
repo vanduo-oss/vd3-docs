@@ -963,7 +963,13 @@ section:last-of-type {
 }
 
 .demo-card .vd-card-header h3,
-.demo-card .vd-card-header h6,
+.demo-card .vd-card-header h6 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--vd-color-primary);
+}
+
 .demo-card .vd-card-body h3,
 .demo-card .vd-card-body h4:not(.vd-footer-heading) {
   color: var(--vd-color-primary);
