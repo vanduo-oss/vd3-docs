@@ -155,8 +155,10 @@ It tracks package releases only.
 - **WHEN** its latest release card is read
 - **THEN** `v1.9.5` is marked Latest and documents Theme Studio WAAPI motion
   (`studioMotion`, `studioMotionSpeed`), `studioGlass` presets including
-  `oola-smoke`, `persistStudioSize`, four-edge dock positioning, and the
-  backdrop close-flash fix
+  `oola-smoke`, `persistStudioSize`, four-edge dock positioning via
+  `--tc-surface-max-w` / `--tc-surface-max-h`, the neutral `oola-frost` fill,
+  and the Full-mode backdrop dim (`rgba(5, 7, 12, 0.18)`, no
+  `backdrop-filter`)
 - **AND** `v1.9.4`, `v1.9.3`, `v1.9.2`, `v1.9.1`, `v1.9.0`, and earlier cards are not marked Latest
 
 ### Requirement: changelog release cards follow a uniform icon-and-link structure

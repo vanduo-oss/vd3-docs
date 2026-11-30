@@ -3,6 +3,13 @@
 `@vanduo-oss/vd3-docs` is the **private** documentation site for the vd3 line.
 It is not published to npm and keeps no package release history of its own.
 
+## 1.9.5 — 2026-11-30
+
+### Changed
+
+- Pin `@vanduo-oss/vd3@1.9.5` for Theme Studio WAAPI motion, glass presets, size persistence, and four-edge dock placement. Charts stay at `@vanduo-oss/vd3-charts@1.2.1` and flowchart at `@vanduo-oss/vd3-flowchart@1.6.1`.
+- Mark v1.9.5 Latest on `/changelog` and update the home, docs landing, and production-guide dogfood badges from 1.9.3.
+
 ## 1.9.4 — 2026-11-29
 
 ### Changed

@@ -14,8 +14,9 @@ const ROOT = resolve("dist");
 // gzip. 424 * 1.25 = 530; 540 leaves room for a 1 KiB bump.
 // Fibonacci surfaces and Seemore Glass phi copy measured 351688 search bytes
 // against the previous 350000 ceiling. 356000 leaves about 4 KiB.
+// v1.9.5 published Theme Studio CSS measured homepage 408.5 KiB gzip (418255 bytes).
 const MAX_INITIAL_GZIP_KIB = 540;
-const MAX_HOME_GZIP_KIB = 408;
+const MAX_HOME_GZIP_KIB = 408.5;
 const MAX_SEARCH_BYTES = 356_000;
 const ROUTES = [
   "index.html",

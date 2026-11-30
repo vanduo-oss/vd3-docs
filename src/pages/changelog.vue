@@ -153,10 +153,54 @@ useAffix(root);
                           <code>persistStudioSize</code> (default
                           <code>false</code>) stores Full / Compact under
                           <code>studioSizeStorageKey</code>, which defaults to
-                          <code>{prefix}studio-size</code>. Studio and swatches
-                          triggers morph the regular
-                          <code>ph-swatches</code> glyph into
+                          <code>{prefix}studio-size</code> and restores it on
+                          mount. Studio and swatches triggers crossfade the
+                          regular <code>ph-swatches</code> glyph into
                           <code>ph-fill</code> while open.
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="change-group">
+                  <h5>Changed</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <i
+                        class="ph ph-drop"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong>Default studio glass</strong>
+                        <p>
+                          Resting <code>oola-frost</code> is a neutral frost
+                          with no primary wash. Light fill is
+                          <code>70%</code> of <code>--vd-bg-primary</code> (was
+                          <code>90%</code>); dark fill is <code>60%</code> of
+                          <code>#050608</code> (was <code>92%</code> of
+                          <code>#0a0c11</code>). Blur, saturate, and shadow come
+                          from <code>--tc-studio-blur</code>,
+                          <code>--tc-studio-saturate</code>, and
+                          <code>--tc-studio-shadow</code> (default blur
+                          <code>22px</code>, saturate <code>1.28</code>). The
+                          primary radial image belongs only to
+                          <code>tinted-frost</code>.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-lightning"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong>Studio backdrop</strong>
+                        <p>
+                          The dim stays mounted and is active only while Full
+                          mode is open. It is a flat
+                          <code>rgba(5, 7, 12, 0.18)</code> with no
+                          <code>backdrop-filter</code>, so closing does not
+                          flash a blur.
                         </p>
                       </div>
                     </li>
@@ -173,8 +217,8 @@ useAffix(root);
                       <div>
                         <strong>Four-edge dock positioning</strong>
                         <p>
-                          Theme Studio sits flush to a top, bottom, left, or
-                          right
+                          The surface stays on the open side of a top, bottom,
+                          left, or right
                           <RouterLink to="/components/dock"
                             >Oola dock</RouterLink
                           >
@@ -182,24 +226,11 @@ useAffix(root);
                           <RouterLink to="/components/navbar"
                             >navbar</RouterLink
                           >
-                          and sizes from the open-side viewport budget, so
-                          Compact to Full no longer jumps away from a bottom
-                          dock.
-                        </p>
-                      </div>
-                    </li>
-                    <li class="change-item">
-                      <i
-                        class="ph ph-lightning"
-                        style="color: var(--vd-color-info)"
-                      ></i>
-                      <div>
-                        <strong>Backdrop close flash</strong>
-                        <p>
-                          The studio backdrop is a full-screen dim without
-                          <code>backdrop-filter</code> blur. On Full, that dim
-                          fades on the same clock as the surface, so the page
-                          does not flash when the studio closes.
+                          through <code>--tc-surface-max-w</code> and
+                          <code>--tc-surface-max-h</code>, instead of
+                          overlapping the bar or leaving the viewport. Left and
+                          right docks also clamp the top edge to the measured
+                          panel height.
                         </p>
                       </div>
                     </li>
