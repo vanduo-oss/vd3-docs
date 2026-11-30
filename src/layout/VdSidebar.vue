@@ -83,7 +83,7 @@ const tocOpen = ref(false);
       type="button"
       class="vd-morph doc-water-toggle"
       :aria-pressed="mode === 'guides'"
-      :aria-label="`Switch to ${next.label}`"
+      :aria-label="`${current.label}. Switch to ${next.label}`"
       @click="toggleMode"
     >
       <span class="vd-morph-content vd-morph-current" aria-hidden="true">

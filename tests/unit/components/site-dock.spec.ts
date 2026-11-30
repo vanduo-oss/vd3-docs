@@ -49,7 +49,8 @@ const mountDock = async (options?: {
           template: '<button type="button" aria-label="Theme switcher" />',
         },
         VdThemeCustomizer: {
-          template: '<button type="button" aria-label="Open theme customizer" />',
+          template:
+            '<button type="button" aria-label="Open theme customizer" />',
         },
         VdIcon: true,
       },
@@ -85,6 +86,7 @@ describe("VdSiteDock", () => {
     const brand = wrapper.find(".vd-dock-brand");
     expect(brand.exists()).toBe(true);
     expect(brand.attributes("data-tooltip")).toBeUndefined();
+    expect(brand.attributes("aria-label")).toContain("VD3 UI");
 
     expect(wrapper.find(".vd-dock-links .vd-dock-label").exists()).toBe(true);
     expect(

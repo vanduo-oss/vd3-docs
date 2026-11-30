@@ -194,17 +194,76 @@ const syncDockAttr = (edge: DockPlacement): void => {
   document.documentElement.setAttribute("data-docs-dock", edge);
 };
 
-/** Re-enable brand on narrow; package sets aria-disabled when canToggle is false. */
+/** Visible wordmark beside the mark on wide horizontal docks. */
+const BRAND_VISIBLE_NAME = "VD3 UI";
+
+let brandNameObserver: MutationObserver | null = null;
+let observedBrand: HTMLButtonElement | null = null;
+let applyingBrandName = false;
+
+const writeBrandLabel = (brand: HTMLButtonElement, next: string): void => {
+  if (brand.getAttribute("aria-label") === next) return;
+  applyingBrandName = true;
+  brand.setAttribute("aria-label", next);
+  applyingBrandName = false;
+};
+
+/**
+ * Keep the brand button's accessible name aligned with what is on screen.
+ * Narrow strips have no wordmark, so the label is only the edge action.
+ * Wide horizontal docks show "VD3 UI" inside the same button whose package
+ * label is "Use vertical dock"; axe requires that visible text in the name.
+ */
 const patchBrandA11y = (): void => {
   const el = dockEl.value;
-  if (!el || !isNarrow.value) return;
+  if (!el) return;
   const brand = el.querySelector(".vd-dock-brand");
   if (!(brand instanceof HTMLButtonElement)) return;
-  brand.removeAttribute("aria-disabled");
-  brand.setAttribute(
-    "aria-label",
-    placement.value === "top" ? "Move dock to bottom" : "Move dock to top",
+
+  if (isNarrow.value) {
+    if (brand.hasAttribute("aria-disabled")) {
+      brand.removeAttribute("aria-disabled");
+    }
+    writeBrandLabel(
+      brand,
+      placement.value === "top" ? "Move dock to bottom" : "Move dock to top",
+    );
+    return;
+  }
+
+  if (!isHorizontalEdge.value) return;
+  const action = brand.getAttribute("aria-label")?.trim() ?? "";
+  if (action.toLowerCase().includes(BRAND_VISIBLE_NAME.toLowerCase())) return;
+  writeBrandLabel(
+    brand,
+    action ? `${BRAND_VISIBLE_NAME}, ${action}` : BRAND_VISIBLE_NAME,
   );
+};
+
+/**
+ * VdDock writes its own brand label again after mount. Re-apply the visible
+ * wordmark when that attribute changes, without observing unrelated dock DOM.
+ */
+const watchBrandA11y = (): void => {
+  patchBrandA11y();
+  const brand = dockEl.value?.querySelector(".vd-dock-brand");
+  if (
+    !(brand instanceof HTMLButtonElement) ||
+    typeof MutationObserver === "undefined"
+  ) {
+    return;
+  }
+  if (observedBrand === brand && brandNameObserver) return;
+  brandNameObserver?.disconnect();
+  observedBrand = brand;
+  brandNameObserver = new MutationObserver(() => {
+    if (applyingBrandName) return;
+    patchBrandA11y();
+  });
+  brandNameObserver.observe(brand, {
+    attributes: true,
+    attributeFilter: ["aria-label"],
+  });
 };
 
 const syncDockTooltips = (): void => {
@@ -230,6 +289,7 @@ const setDockRef = (inst: unknown): void => {
   const node = el instanceof HTMLElement ? el : null;
   dockEl.value = node;
   tooltipRoot.value = node;
+  watchBrandA11y();
 };
 
 useTooltips(tooltipRoot, { showDelay: DOCS_DOCK_TOOLTIP_DELAY_MS });
@@ -267,6 +327,8 @@ watch(isNarrow, (narrow) => {
 });
 
 onMounted(() => {
+  patchBrandA11y();
+  void nextTick(() => patchBrandA11y());
   if (!isNarrow.value) {
     lastWidePlacement.value = placement.value;
   } else {
@@ -298,6 +360,9 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  brandNameObserver?.disconnect();
+  brandNameObserver = null;
+  observedBrand = null;
   const el = dockEl.value;
   if (el instanceof HTMLElement) {
     el.removeEventListener("click", onDockClick);

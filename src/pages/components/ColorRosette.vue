@@ -105,9 +105,9 @@ const classRows: [string, string][] = [
     <p class="vd-mb-8">
       <strong>VdColorRosette</strong> is the Fibonacci-shape color picker used
       inside
-      <RouterLink to="/components/theme-customizer">Theme Studio</RouterLink>.
-      <code>shape="blade"</code> is a 360-degree ring of flared paddles (stem,
-      concave waist, circular bulb at about <code>φ²</code>).
+      <RouterLink to="/components/theme-customizer">Theme Customizer</RouterLink
+      >. <code>shape="blade"</code> is a 360-degree ring of flared paddles
+      (stem, concave waist, circular bulb at about <code>φ²</code>).
       <code>shape="dot"</code> is the compact ring of solid circles. The
       component is a controlled radiogroup: pass <code>options</code> and
       <code>v-model</code>. It does not read or write the theme.

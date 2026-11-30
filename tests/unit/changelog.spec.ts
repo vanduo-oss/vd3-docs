@@ -25,82 +25,95 @@ describe("package changelog", () => {
     expect(columns).toHaveLength(3);
 
     const vd3Cards = columns[0].findAll(".version-card");
-    expect(vd3Cards[0].attributes("id")).toBe("vd3-1-9-4");
-    expect(headerText(vd3Cards[0])).toContain("v1.9.4");
+    expect(vd3Cards[0].attributes("id")).toBe("vd3-1-9-5");
+    expect(headerText(vd3Cards[0])).toContain("v1.9.5");
     expect(headerText(vd3Cards[0])).toContain("November 2026");
     expect(vd3Cards[0].text()).not.toContain("not published");
     expect(vd3Cards[0].text()).not.toContain("release candidate");
     expect(headerText(vd3Cards[0])).toContain("Latest");
-    expect(vd3Cards[0].text()).toContain("Fibonacci");
-    expect(vd3Cards[0].text()).toContain(".vd-surface-phi-radial");
-    expect(vd3Cards[0].text()).toContain(".vd-glass-caustic");
-    expect(vd3Cards[0].text()).toContain(".vd-glass-obsidian");
-    expect(vd3Cards[0].text()).toContain("useSurface");
-    expect(vd3Cards[0].text()).toContain("Theme Studio narrow layout");
-    expect(vd3Cards[0].text()).toContain("neutral hover preview");
-    expect(vd3Cards[0].text()).toContain("update:neutral");
-    expect(vd3Cards[0].text()).toContain("select:neutral");
-    expect(vd3Cards[1].attributes("id")).toBe("vd3-1-9-3");
-    expect(headerText(vd3Cards[1])).toContain("v1.9.3");
+    expect(vd3Cards[0].text()).toContain("studioMotion");
+    expect(vd3Cards[0].text()).toContain("studioMotionSpeed");
+    expect(vd3Cards[0].text()).toContain("spring");
+    expect(vd3Cards[0].text()).toContain("oola-smoke");
+    expect(vd3Cards[0].text()).toContain("persistStudioSize");
+    expect(vd3Cards[0].text()).toContain("StudioGlass");
+    expect(vd3Cards[0].text()).toContain("Four-edge dock positioning");
+    expect(vd3Cards[0].text()).toContain("--tc-surface-max-w");
+    expect(vd3Cards[0].text()).toContain("rgba(5, 7, 12, 0.18)");
+    expect(vd3Cards[1].attributes("id")).toBe("vd3-1-9-4");
+    expect(headerText(vd3Cards[1])).toContain("v1.9.4");
     expect(headerText(vd3Cards[1])).toContain("November 2026");
     expect(headerText(vd3Cards[1])).not.toContain("Latest");
-    expect(vd3Cards[1].text()).toContain("VdTabs");
-    expect(vd3Cards[1].text()).toContain("#panel-");
-    expect(vd3Cards[1].text()).toContain("VanduoVue");
-    expect(vd3Cards[1].text()).toContain("VdSidenav");
-    expect(vd3Cards[1].text()).toContain("VdChip");
-    expect(vd3Cards[1].text()).toContain("VdCodeSnippet");
-    expect(vd3Cards[2].attributes("id")).toBe("vd3-1-9-2");
-    expect(headerText(vd3Cards[2])).toContain("v1.9.2");
+    expect(vd3Cards[1].text()).toContain("Fibonacci");
+    expect(vd3Cards[1].text()).toContain(".vd-surface-phi-radial");
+    expect(vd3Cards[1].text()).toContain(".vd-glass-caustic");
+    expect(vd3Cards[1].text()).toContain(".vd-glass-obsidian");
+    expect(vd3Cards[1].text()).toContain("useSurface");
+    expect(vd3Cards[1].text()).toContain("Theme Studio narrow layout");
+    expect(vd3Cards[1].text()).toContain("neutral hover preview");
+    expect(vd3Cards[1].text()).toContain("update:neutral");
+    expect(vd3Cards[1].text()).toContain("select:neutral");
+    expect(vd3Cards[2].attributes("id")).toBe("vd3-1-9-3");
+    expect(headerText(vd3Cards[2])).toContain("v1.9.3");
     expect(headerText(vd3Cards[2])).toContain("November 2026");
     expect(headerText(vd3Cards[2])).not.toContain("Latest");
-    expect(vd3Cards[2].text()).toContain("Golden Ratio");
-    expect(vd3Cards[2].text()).toContain("VdModal");
-    expect(vd3Cards[2].text()).toContain("stableHeight");
-    expect(vd3Cards[3].attributes("id")).toBe("vd3-1-9-1");
-    expect(headerText(vd3Cards[3])).toContain("v1.9.1");
+    expect(vd3Cards[2].text()).toContain("VdTabs");
+    expect(vd3Cards[2].text()).toContain("#panel-");
+    expect(vd3Cards[2].text()).toContain("VanduoVue");
+    expect(vd3Cards[2].text()).toContain("VdSidenav");
+    expect(vd3Cards[2].text()).toContain("VdChip");
+    expect(vd3Cards[2].text()).toContain("VdCodeSnippet");
+    expect(vd3Cards[3].attributes("id")).toBe("vd3-1-9-2");
+    expect(headerText(vd3Cards[3])).toContain("v1.9.2");
     expect(headerText(vd3Cards[3])).toContain("November 2026");
     expect(headerText(vd3Cards[3])).not.toContain("Latest");
-    expect(vd3Cards[3].text()).toContain("Fibonacci");
-    expect(vd3Cards[3].text()).toContain("VdThemeCustomizer");
-    expect(vd3Cards[3].text()).toContain("VdDock");
-    expect(vd3Cards[4].attributes("id")).toBe("vd3-1-9-0");
-    expect(headerText(vd3Cards[4])).toContain("v1.9.0");
+    expect(vd3Cards[3].text()).toContain("Golden Ratio");
+    expect(vd3Cards[3].text()).toContain("VdModal");
+    expect(vd3Cards[3].text()).toContain("stableHeight");
+    expect(vd3Cards[4].attributes("id")).toBe("vd3-1-9-1");
+    expect(headerText(vd3Cards[4])).toContain("v1.9.1");
     expect(headerText(vd3Cards[4])).toContain("November 2026");
     expect(headerText(vd3Cards[4])).not.toContain("Latest");
     expect(vd3Cards[4].text()).toContain("Fibonacci");
-    expect(vd3Cards[4].text()).toContain("VdTransition");
-    expect(vd3Cards[4].text()).toContain("VdExpandTransition");
-    expect(vd3Cards[4].text()).toContain("useMotion");
-    expect(vd3Cards[4].text()).toContain("377ms");
-    expect(vd3Cards[4].text()).toContain("610ms");
-    expect(vd3Cards[5].attributes("id")).toBe("vd3-1-8-2");
-    expect(headerText(vd3Cards[5])).toContain("v1.8.2");
+    expect(vd3Cards[4].text()).toContain("VdThemeCustomizer");
+    expect(vd3Cards[4].text()).toContain("VdDock");
+    expect(vd3Cards[5].attributes("id")).toBe("vd3-1-9-0");
+    expect(headerText(vd3Cards[5])).toContain("v1.9.0");
     expect(headerText(vd3Cards[5])).toContain("November 2026");
     expect(headerText(vd3Cards[5])).not.toContain("Latest");
-    expect(vd3Cards[5].text()).toContain("fontOptions");
-    expect(vd3Cards[5].text()).toContain("useDatepicker");
-    expect(vd3Cards[5].text()).toContain(".vd-sidenav-body");
-    expect(vd3Cards[5].text()).toContain("useWaypoint");
-    expect(vd3Cards[6].attributes("id")).toBe("vd3-1-8-1");
-    expect(headerText(vd3Cards[6])).toContain("v1.8.1");
+    expect(vd3Cards[5].text()).toContain("Fibonacci");
+    expect(vd3Cards[5].text()).toContain("VdTransition");
+    expect(vd3Cards[5].text()).toContain("VdExpandTransition");
+    expect(vd3Cards[5].text()).toContain("useMotion");
+    expect(vd3Cards[5].text()).toContain("377ms");
+    expect(vd3Cards[5].text()).toContain("610ms");
+    expect(vd3Cards[6].attributes("id")).toBe("vd3-1-8-2");
+    expect(headerText(vd3Cards[6])).toContain("v1.8.2");
     expect(headerText(vd3Cards[6])).toContain("November 2026");
     expect(headerText(vd3Cards[6])).not.toContain("Latest");
-    expect(vd3Cards[6].text()).toContain("VdImageBox");
-    expect(vd3Cards[6].text()).toContain("useDockBrandSpin");
-    expect(vd3Cards[6].text()).toContain("@layer vd3");
-    expect(vd3Cards[7].attributes("id")).toBe("vd3-1-8-0");
-    expect(headerText(vd3Cards[7])).toContain("v1.8.0");
-    expect(headerText(vd3Cards[7])).toContain("October 2026");
+    expect(vd3Cards[6].text()).toContain("fontOptions");
+    expect(vd3Cards[6].text()).toContain("useDatepicker");
+    expect(vd3Cards[6].text()).toContain(".vd-sidenav-body");
+    expect(vd3Cards[6].text()).toContain("useWaypoint");
+    expect(vd3Cards[7].attributes("id")).toBe("vd3-1-8-1");
+    expect(headerText(vd3Cards[7])).toContain("v1.8.1");
+    expect(headerText(vd3Cards[7])).toContain("November 2026");
     expect(headerText(vd3Cards[7])).not.toContain("Latest");
-    expect(vd3Cards[8].attributes("id")).toBe("vd3-1-7-6");
-    expect(headerText(vd3Cards[8])).toContain("v1.7.6");
+    expect(vd3Cards[7].text()).toContain("VdImageBox");
+    expect(vd3Cards[7].text()).toContain("useDockBrandSpin");
+    expect(vd3Cards[7].text()).toContain("@layer vd3");
+    expect(vd3Cards[8].attributes("id")).toBe("vd3-1-8-0");
+    expect(headerText(vd3Cards[8])).toContain("v1.8.0");
+    expect(headerText(vd3Cards[8])).toContain("October 2026");
     expect(headerText(vd3Cards[8])).not.toContain("Latest");
-    expect(vd3Cards[9].attributes("id")).toBe("vd3-1-7-5");
-    expect(headerText(vd3Cards[9])).toContain("v1.7.5");
+    expect(vd3Cards[9].attributes("id")).toBe("vd3-1-7-6");
+    expect(headerText(vd3Cards[9])).toContain("v1.7.6");
     expect(headerText(vd3Cards[9])).not.toContain("Latest");
-    expect(headerText(vd3Cards[10])).toContain("v1.7.4");
+    expect(vd3Cards[10].attributes("id")).toBe("vd3-1-7-5");
+    expect(headerText(vd3Cards[10])).toContain("v1.7.5");
     expect(headerText(vd3Cards[10])).not.toContain("Latest");
+    expect(headerText(vd3Cards[11])).toContain("v1.7.4");
+    expect(headerText(vd3Cards[11])).not.toContain("Latest");
     expect(headerText(vd3Cards.at(-1)!)).toContain("v1.0.0");
     expect(headerText(vd3Cards.at(-1)!)).toContain("Initial");
     expect(
@@ -198,62 +211,58 @@ describe("package changelog", () => {
     ]);
   });
 
-  it(
-    "enforces uniform card structure, shipped Phosphor icons, unique IDs, and RouterLinks across all entries",
-    () => {
-      expect(wrapper.findAll(".ph-bold")).toHaveLength(0);
+  it("enforces uniform card structure, shipped Phosphor icons, unique IDs, and RouterLinks across all entries", () => {
+    expect(wrapper.findAll(".ph-bold")).toHaveLength(0);
 
-      const allCards = wrapper.findAll(".version-card");
-      expect(allCards.length).toBeGreaterThanOrEqual(31);
+    const allCards = wrapper.findAll(".version-card");
+    expect(allCards.length).toBeGreaterThanOrEqual(31);
 
-      const seenIds = new Set<string>();
-      for (const card of allCards) {
-        const el = card.element;
-        const id = el.getAttribute("id") ?? "";
-        expect(id).toMatch(/^(vd3|charts|flowchart)-\d+-\d+-\d+(-initial)?$/);
-        expect(seenIds.has(id)).toBe(false);
-        seenIds.add(id);
+    const seenIds = new Set<string>();
+    for (const card of allCards) {
+      const el = card.element;
+      const id = el.getAttribute("id") ?? "";
+      expect(id).toMatch(/^(vd3|charts|flowchart)-\d+-\d+-\d+(-initial)?$/);
+      expect(seenIds.has(id)).toBe(false);
+      seenIds.add(id);
 
-        const header = el.querySelector(".version-header");
-        expect(header).not.toBeNull();
-        expect(header!.querySelector("i.ph.ph-calendar")).not.toBeNull();
-        expect(header!.textContent ?? "").toMatch(
-          /(January|February|March|April|May|June|July|August|September|October|November|December) 202\d\b/,
-        );
+      const header = el.querySelector(".version-header");
+      expect(header).not.toBeNull();
+      expect(header!.querySelector("i.ph.ph-calendar")).not.toBeNull();
+      expect(header!.textContent ?? "").toMatch(
+        /(January|February|March|April|May|June|July|August|September|October|November|December) 202\d\b/,
+      );
 
-        const body = el.querySelector(".version-body");
-        expect(body).not.toBeNull();
-        expect(body!.querySelector("p.vd-text-muted")).not.toBeNull();
+      const body = el.querySelector(".version-body");
+      expect(body).not.toBeNull();
+      expect(body!.querySelector("p.vd-text-muted")).not.toBeNull();
 
-        const groups = body!.querySelectorAll(".change-group");
-        expect(groups.length).toBeGreaterThanOrEqual(1);
-        for (const group of groups) {
-          expect(group.querySelector("h5")).not.toBeNull();
-          expect(group.querySelector("ul.change-list")).not.toBeNull();
-        }
-
-        const allUls = body!.querySelectorAll("ul");
-        expect(allUls.length).toBe(groups.length);
-        for (const ul of allUls) {
-          expect(ul.classList.contains("change-list")).toBe(true);
-        }
-
-        const allLis = body!.querySelectorAll("li");
-        expect(allLis.length).toBeGreaterThanOrEqual(1);
-        for (const li of allLis) {
-          expect(li.classList.contains("change-item")).toBe(true);
-          expect(li.querySelector("i.ph")).not.toBeNull();
-          expect(li.querySelector("strong")).not.toBeNull();
-          expect(li.querySelector("p")).not.toBeNull();
-        }
-
-        const links = card.findAllComponents(RouterLinkStub);
-        expect(links.length).toBeGreaterThanOrEqual(1);
-        for (const link of links) {
-          expect(String(link.props("to"))).toMatch(/^\//);
-        }
+      const groups = body!.querySelectorAll(".change-group");
+      expect(groups.length).toBeGreaterThanOrEqual(1);
+      for (const group of groups) {
+        expect(group.querySelector("h5")).not.toBeNull();
+        expect(group.querySelector("ul.change-list")).not.toBeNull();
       }
-    },
-    15_000,
-  );
+
+      const allUls = body!.querySelectorAll("ul");
+      expect(allUls.length).toBe(groups.length);
+      for (const ul of allUls) {
+        expect(ul.classList.contains("change-list")).toBe(true);
+      }
+
+      const allLis = body!.querySelectorAll("li");
+      expect(allLis.length).toBeGreaterThanOrEqual(1);
+      for (const li of allLis) {
+        expect(li.classList.contains("change-item")).toBe(true);
+        expect(li.querySelector("i.ph")).not.toBeNull();
+        expect(li.querySelector("strong")).not.toBeNull();
+        expect(li.querySelector("p")).not.toBeNull();
+      }
+
+      const links = card.findAllComponents(RouterLinkStub);
+      expect(links.length).toBeGreaterThanOrEqual(1);
+      for (const link of links) {
+        expect(String(link.props("to"))).toMatch(/^\//);
+      }
+    }
+  }, 15_000);
 });

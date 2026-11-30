@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import {
   VdThemeCustomizer as VdThemeCustomizerBase,
+  getStoragePrefix,
   type StudioCustomizerSize,
   type SwatchFanDirection,
 } from "@vanduo-oss/vd3";
@@ -13,14 +14,15 @@ type DockEdge = "bottom" | "top" | "left" | "right";
 
 /**
  * Docs-site Oola dock wrapper around `VdThemeCustomizer` `variant="studio"`.
- * Opens `compact` below 768px and `full` otherwise. A Full / Compact click
- * sticks until the viewport crosses that breakpoint. Syncs `<link rel="icon">`
- * via `vd3FaviconOptions`, exposes `Unified | Split` primary mode (`Split`
- * default: Light = Black, Dark = Cyan),
- * and persists explicit commits through `useThemeStore` while keeping inline page
- * demos temporary. Copy is omitted here (`copyable` false); the component page
- * demo keeps the library default. Neutral hover previews through
- * `update:neutral` and commits only on `select:neutral`.
+ * Uses `studio-glass="oola-smoke"` to match the dark smoky Oola site dock
+ * across both Light and Dark themes. Opens `compact` below 768px and `full`
+ * otherwise, while persisting desktop `Full` / `Compact` choices in
+ * `localStorage` (`vanduo-studio-size`). Syncs `<link rel="icon">` via
+ * `vd3FaviconOptions`, exposes `Unified | Split` primary mode (`Split`
+ * default: Light = Black, Dark = Cyan), and persists explicit commits
+ * through `useThemeStore` while keeping inline page demos temporary. Copy is
+ * omitted here (`copyable` false); the component page demo keeps the library
+ * default.
  */
 const props = withDefaults(
   defineProps<{
@@ -35,9 +37,29 @@ const theme = useThemeStore();
 /** Same edge as the library panel `MOBILE_BREAKPOINT` (768). */
 const NARROW_STUDIO_QUERY = "(max-width: 767px)";
 
+const readStoredDesktopSize = (): StudioCustomizerSize | null => {
+  if (typeof localStorage === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(`${getStoragePrefix()}studio-size`);
+    return raw === "full" || raw === "compact" ? raw : null;
+  } catch {
+    return null;
+  }
+};
+
+const writeStoredDesktopSize = (size: StudioCustomizerSize): void => {
+  if (typeof localStorage === "undefined") return;
+  try {
+    localStorage.setItem(`${getStoragePrefix()}studio-size`, size);
+  } catch {
+    /* ignore quota / private mode */
+  }
+};
+
 const narrowStudio = ref(false);
-/** Set by the in-studio control. Cleared when the breakpoint is crossed. */
-const studioSizeChoice = ref<StudioCustomizerSize | null>(null);
+const desktopChoice = ref<StudioCustomizerSize | null>(readStoredDesktopSize());
+/** Temporary in-session override while below 768px; cleared when crossing breakpoints. */
+const narrowChoice = ref<StudioCustomizerSize | null>(null);
 
 const readNarrowStudio = (): boolean => {
   if (
@@ -52,18 +74,25 @@ const readNarrowStudio = (): boolean => {
 narrowStudio.value = readNarrowStudio();
 
 const studioSize = computed<StudioCustomizerSize>(() => {
-  if (studioSizeChoice.value) return studioSizeChoice.value;
-  return narrowStudio.value ? "compact" : "full";
+  if (narrowStudio.value) {
+    return narrowChoice.value ?? "compact";
+  }
+  return desktopChoice.value ?? "full";
 });
 
 const onStudioSize = (size: StudioCustomizerSize): void => {
-  studioSizeChoice.value = size;
+  if (narrowStudio.value) {
+    narrowChoice.value = size;
+    return;
+  }
+  desktopChoice.value = size;
+  writeStoredDesktopSize(size);
 };
 
 let narrowMedia: MediaQueryList | null = null;
 
 const onNarrowChange = (event: MediaQueryListEvent): void => {
-  studioSizeChoice.value = null;
+  narrowChoice.value = null;
   narrowStudio.value = event.matches;
 };
 
@@ -92,6 +121,7 @@ let dockObserver: MutationObserver | null = null;
 
 onMounted(() => {
   syncDockEdge();
+  desktopChoice.value = readStoredDesktopSize();
   dockObserver = new MutationObserver(syncDockEdge);
   dockObserver.observe(document.documentElement, {
     attributes: true,
@@ -131,7 +161,9 @@ defineExpose({
   <VdThemeCustomizerBase
     ref="base"
     variant="studio"
+    studio-glass="oola-smoke"
     :studio-size="studioSize"
+    :persist-studio-size="!narrowStudio"
     @update:studio-size="onStudioSize"
     :swatches="DOCS_PRIMARY_SWATCH_KEYS"
     :direction="direction"

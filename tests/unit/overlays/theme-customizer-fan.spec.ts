@@ -44,6 +44,7 @@ describe("VdThemeCustomizer Studio Unfold overlay", () => {
     const studio = document.body.querySelector(".vd-theme-customizer-studio");
     expect(studio).toBeTruthy();
     expect(studio?.classList.contains("size-full")).toBe(true);
+    expect(studio?.classList.contains("glass-oola-smoke")).toBe(true);
     expect(studio?.querySelector(".vd-tc-studio-ghost")).toBeNull();
     expect(
       studio?.querySelector(".vd-tc-studio-surface .tc-studio-inner"),
@@ -76,7 +77,32 @@ describe("VdThemeCustomizer Studio Unfold overlay", () => {
     ).toMatch(/^data:image\/svg\+xml/);
     expect(studio?.querySelector("[data-studio-copy]")).toBeNull();
     expect(studio?.textContent).not.toContain("Copy");
+    expect(studio?.querySelector(".tc-studio-title")?.textContent).toBe(
+      "Theme Customizer",
+    );
     wrapper.unmount();
+  });
+
+  it("persists Full / Compact studio size across desktop reloads in vanduo-studio-size", async () => {
+    const first = mountCustomizer();
+    const studio = () =>
+      document.body.querySelector(".vd-theme-customizer-studio");
+    expect(studio()?.classList.contains("size-full")).toBe(true);
+
+    (
+      studio()?.querySelector(
+        '[data-studio-size="compact"]',
+      ) as HTMLButtonElement
+    ).click();
+    await flushPromises();
+    expect(window.localStorage.getItem("vanduo-studio-size")).toBe("compact");
+    first.wrapper.unmount();
+    document.body.innerHTML = "";
+
+    const second = mountCustomizer();
+    await flushPromises();
+    expect(studio()?.classList.contains("size-compact")).toBe(true);
+    second.wrapper.unmount();
   });
 
   it("opens studio on trigger click, toggles Compact mode, and closes on Escape", async () => {

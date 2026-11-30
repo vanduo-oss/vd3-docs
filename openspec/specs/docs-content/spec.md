@@ -125,7 +125,7 @@ intro copy MUST NOT contain "both engines", "Vanilla + Vue", "two engines",
 
 ### Requirement: the changelog documents the vd3 line packages only
 
-The changelog SHALL have three package columns: `@vanduo-oss/vd3` `1.9.4`,
+The changelog SHALL have three package columns: `@vanduo-oss/vd3` `1.9.5`,
 charts `1.2.1`, and flowchart `1.6.1`, each marked Latest once. It MUST NOT
 add a cbun column, a `data-engine` attribute, or retired package identities.
 It tracks package releases only.
@@ -149,15 +149,17 @@ It tracks package releases only.
 - **THEN** charts `v1.2.1` and flowchart `v1.6.1` are each marked Latest
 - **AND** charts `v1.2.0` / `v1.1.1` and flowchart `v1.6.0` / `v1.5.1` are present and are not marked Latest
 
-#### Scenario: vd3 Latest is 1.9.4
+#### Scenario: vd3 Latest is 1.9.5
 
 - **GIVEN** the `@vanduo-oss/vd3` column on `/changelog`
 - **WHEN** its latest release card is read
-- **THEN** `v1.9.4` is marked Latest and documents Fibonacci and golden-ratio
-  surfaces, Seemore Glass phi upgrades (`137.508deg`, `.vd-glass-caustic`,
-  `.vd-glass-obsidian`), `useSurface` drift and parallax, Theme Studio narrow
-  layout, and neutral hover preview that restores the committed scale
-- **AND** `v1.9.3`, `v1.9.2`, `v1.9.1`, `v1.9.0`, and earlier cards are not marked Latest
+- **THEN** `v1.9.5` is marked Latest and documents Theme Studio WAAPI motion
+  (`studioMotion`, `studioMotionSpeed`), `studioGlass` presets including
+  `oola-smoke`, `persistStudioSize`, four-edge dock positioning via
+  `--tc-surface-max-w` / `--tc-surface-max-h`, the neutral `oola-frost` fill,
+  and the Full-mode backdrop dim (`rgba(5, 7, 12, 0.18)`, no
+  `backdrop-filter`)
+- **AND** `v1.9.4`, `v1.9.3`, `v1.9.2`, `v1.9.1`, `v1.9.0`, and earlier cards are not marked Latest
 
 ### Requirement: changelog release cards follow a uniform icon-and-link structure
 

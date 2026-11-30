@@ -3,7 +3,7 @@ import { RouterLink } from "vue-router";
 import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
 
 const pinShell = `# Pin exact versions so visual output is reproducible
-pnpm add @vanduo-oss/vd3@1.9.3
+pnpm add @vanduo-oss/vd3@1.9.5
 pnpm add @vanduo-oss/vd3-charts@1.2.1
 pnpm add @vanduo-oss/vd3-flowchart@1.6.1`;
 

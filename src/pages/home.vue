@@ -108,7 +108,7 @@ interface EcosystemPkg {
 const ecosystemPackages: EcosystemPkg[] = [
   {
     name: "@vanduo-oss/vd3",
-    version: "v1.9.3",
+    version: "v1.9.5",
     icon: "ph-cube",
     meta: `${VD3_COMPONENT_EXPORTS} components · ${VD3_COMPOSABLE_MODULES} composables`,
     summary:
