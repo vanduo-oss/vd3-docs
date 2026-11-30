@@ -58,6 +58,157 @@ useAffix(root);
             The standalone Vue 3 design system &amp; component library.
           </p>
         </div>
+        <article class="version-card" id="vd3-1-9-5">
+          <header class="version-header">
+            <span
+              class="vd-badge vd-badge-primary"
+              style="font-size: 1rem; padding: 0.5rem 1rem"
+              >v1.9.5</span
+            >
+            <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
+              <i class="ph ph-calendar mr-1"></i>November 2026
+            </span>
+            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
+              >Latest</span
+            >
+          </header>
+          <div class="version-body">
+            <div class="vd-row">
+              <div class="vd-col-12">
+                <p class="vd-text-muted" style="margin: 0 0 1.25rem">
+                  <strong
+                    >Theme Studio WAAPI motion, glass presets, and four-edge
+                    dock positioning</strong
+                  >
+                  — compositor open and close sequences, Fibonacci tempo
+                  multipliers, five <code>studioGlass</code> presets, optional
+                  Full / Compact persistence, a studio title, a dual-weight
+                  swatches trigger, a dim-only backdrop, and an open-side
+                  viewport budget on every dock edge.
+                </p>
+                <div class="change-group">
+                  <h5>Added</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <i
+                        class="ph ph-arrows-clockwise"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong>Studio WAAPI motion</strong>
+                        <p>
+                          <RouterLink to="/components/theme-customizer"
+                            >Theme Studio</RouterLink
+                          >
+                          replaces the requestAnimationFrame studio morph with
+                          compositor sequences on <code>transform</code>,
+                          <code>opacity</code>, and <code>clip-path</code>.
+                          <code>studioMotion</code> is
+                          <code>"spring"</code> (default), <code>"scale"</code>,
+                          <code>"hinge"</code>, <code>"wipe"</code>, or
+                          <code>"rise"</code>. <code>studioMotionSpeed</code> is
+                          a Fibonacci duration multiplier
+                          <code>1 | 2 | 3 | 5</code> (default <code>1</code>).
+                          Open, close, and Full to Compact share the active
+                          sequence. The surface and backdrop use one clock, and
+                          an interrupted open reverses in place. Reduced motion
+                          and motion off snap instead of animating.
+                          <code>StudioMotion</code> and
+                          <code>StudioMotionSpeed</code> are exported.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-drop"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong>Studio glass presets</strong>
+                        <p>
+                          <code>studioGlass</code> selects the Theme Studio
+                          surface: <code>"oola-frost"</code> (default, neutral
+                          frost in Light and Dark), <code>"oola-sheer"</code>,
+                          <code>"oola-smoke"</code> (always-dark smoky glass in
+                          both schemes, with raised contrast when the primary is
+                          black), <code>"tinted-frost"</code>, or
+                          <code>"solid"</code>. Exported as
+                          <code>StudioGlass</code>.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-floppy-disk"
+                        style="color: var(--vd-color-primary)"
+                      ></i>
+                      <div>
+                        <strong
+                          >Studio title, size persistence, and trigger
+                          morph</strong
+                        >
+                        <p>
+                          <code>title</code> sets the studio header and dialog
+                          label (default <code>"Theme Customizer"</code>).
+                          <code>persistStudioSize</code> (default
+                          <code>false</code>) stores Full / Compact under
+                          <code>studioSizeStorageKey</code>, which defaults to
+                          <code>{prefix}studio-size</code>. Studio and swatches
+                          triggers morph the regular
+                          <code>ph-swatches</code> glyph into
+                          <code>ph-fill</code> while open.
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="change-group">
+                  <h5>Fixed</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <i
+                        class="ph ph-frame-corners"
+                        style="color: var(--vd-color-info)"
+                      ></i>
+                      <div>
+                        <strong>Four-edge dock positioning</strong>
+                        <p>
+                          Theme Studio sits flush to a top, bottom, left, or
+                          right
+                          <RouterLink to="/components/dock"
+                            >Oola dock</RouterLink
+                          >
+                          or
+                          <RouterLink to="/components/navbar"
+                            >navbar</RouterLink
+                          >
+                          and sizes from the open-side viewport budget, so
+                          Compact to Full no longer jumps away from a bottom
+                          dock.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <i
+                        class="ph ph-lightning"
+                        style="color: var(--vd-color-info)"
+                      ></i>
+                      <div>
+                        <strong>Backdrop close flash</strong>
+                        <p>
+                          The studio backdrop is a full-screen dim without
+                          <code>backdrop-filter</code> blur. On Full, that dim
+                          fades on the same clock as the surface, so the page
+                          does not flash when the studio closes.
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
         <article class="version-card" id="vd3-1-9-4">
           <header class="version-header">
             <span
@@ -68,9 +219,6 @@ useAffix(root);
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
               <i class="ph ph-calendar mr-1"></i>November 2026
             </span>
-            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
-              >Latest</span
-            >
           </header>
           <div class="version-body">
             <div class="vd-row">
