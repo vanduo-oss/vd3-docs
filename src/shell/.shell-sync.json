@@ -1,6 +1,6 @@
 {
   "sourceRepo": "vanduo-oss/vd3-docs-template",
-  "sourceCommit": "8928eb69face5bc21c7c76b6a0a2f9183a0a5b88",
+  "sourceCommit": "0634a06db96c2bcb9b8a0f94d31e51ccfb0fd1df",
   "files": {
     "scripts/shell/generate-search.mjs": "a2d99cc0eeb95197354bdc541d29e81ab73ee5cac587d000596c785a58fd8619",
     "scripts/shell/generate-sitemap.mjs": "8569512975f49518d7359484490daee4dd4a4c899757426d0c12d06589a909b7",
