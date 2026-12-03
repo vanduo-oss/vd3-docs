@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import { VdAvatar, VdBadge, VdDataTable, VdTable } from "@vanduo-oss/vd3";
 import type { DataTableColumn } from "@vanduo-oss/vd3";
 import { VdChart } from "@vanduo-oss/vd3-charts";

@@ -6,7 +6,7 @@ import OolaUMark from "@/components/OolaUMark.vue";
 import {
   DOCS_DOCK_RADIUS,
   useDocsColorScheme,
-} from "@/composables/useDocsColorScheme";
+} from "@/shell/composables/useDocsColorScheme";
 
 /**
  * Home Oola presentation — scroll-driven tint fan only (final beat of the

@@ -2,8 +2,8 @@ import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { mount } from "@vue/test-utils";
 import { createPinia } from "pinia";
 import { createRouter, createMemoryHistory } from "vue-router";
-import GlobalSearchModal from "@/overlays/GlobalSearchModal.vue";
-import { __setSearchDocumentsForTests } from "@/stores/search";
+import GlobalSearchModal from "@/shell/overlays/GlobalSearchModal.vue";
+import { __setSearchDocumentsForTests } from "@/shell/stores/search";
 
 const makeRouter = () =>
   createRouter({

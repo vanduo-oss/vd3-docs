@@ -758,3 +758,185 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
     </template>
   </VdModal>
 </template>
+
+<style>
+/* Docs landing: fixed icon colors only (h4 follows primary); hover keeps icon color */
+#docs-landing .docs-card-components .docs-landing-card-icon {
+  color: #eab308;
+}
+
+#docs-landing .docs-card-components:hover .docs-landing-card-icon {
+  color: #eab308 !important;
+}
+
+#docs-landing .docs-card-canvas .docs-landing-card-icon {
+  color: #10b981;
+}
+
+#docs-landing .docs-card-canvas:hover .docs-landing-card-icon {
+  color: #10b981 !important;
+}
+
+#docs-landing .docs-card-guides .docs-landing-card-icon {
+  color: #22c55e;
+}
+
+#docs-landing .docs-card-guides:hover .docs-landing-card-icon {
+  color: #22c55e !important;
+}
+
+#docs-landing .docs-card-changelog .docs-landing-card-icon {
+  color: #06b6d4;
+}
+
+#docs-landing .docs-card-changelog:hover .docs-landing-card-icon {
+  color: #06b6d4 !important;
+}
+
+#docs-landing .docs-card-about .docs-landing-card-icon {
+  color: #3b82f6;
+}
+
+#docs-landing .docs-card-about:hover .docs-landing-card-icon {
+  color: #3b82f6 !important;
+}
+
+#docs-landing .docs-card-github .docs-landing-card-icon {
+  color: #a855f7;
+}
+
+#docs-landing .docs-card-github:hover .docs-landing-card-icon {
+  color: #a855f7 !important;
+}
+
+#docs-landing .docs-card-npm .docs-landing-card-icon {
+  color: #f97316;
+}
+
+#docs-landing .docs-card-npm:hover .docs-landing-card-icon {
+  color: #f97316 !important;
+}
+
+#docs-landing .docs-card-license .docs-landing-card-icon {
+  color: #ec4899;
+}
+
+#docs-landing .docs-card-license:hover .docs-landing-card-icon {
+  color: #ec4899 !important;
+}
+
+.docs-resource-modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.docs-resource-pkg-card,
+.docs-landing-modal-pkg {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 1rem 1.125rem;
+  border-radius: var(--vd-radius-md, 0.625rem);
+  border: 1px solid color-mix(in srgb, var(--vd-border-color) 75%, transparent);
+  background: color-mix(in srgb, var(--vd-bg-secondary) 55%, transparent);
+}
+
+[data-theme="dark"] .docs-resource-pkg-card,
+[data-theme="dark"] .docs-landing-modal-pkg {
+  background: var(--vd-bg-primary);
+  background-image: none;
+  border: 1px solid var(--vd-border-color);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .docs-resource-pkg-card,
+  :root:not([data-theme]) .docs-landing-modal-pkg {
+    background: var(--vd-bg-primary);
+    background-image: none;
+    border: 1px solid var(--vd-border-color);
+  }
+}
+
+.docs-resource-pkg-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.docs-resource-pkg-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, currentcolor 14%, transparent);
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.docs-resource-pkg-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.docs-resource-pkg-title code {
+  background: transparent;
+  padding: 0;
+  color: var(--vd-text-primary);
+  font-size: 0.95rem;
+}
+
+.docs-resource-pkg-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--vd-text-secondary);
+}
+
+.docs-resource-pkg-install {
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--vd-bg-primary) 80%, transparent);
+  border: 1px solid color-mix(in srgb, var(--vd-border-color) 65%, transparent);
+  font-size: 0.8rem;
+}
+
+.docs-resource-pkg-install code {
+  background: transparent;
+  padding: 0;
+  color: var(--vd-text-primary);
+}
+
+[data-theme="dark"] .docs-resource-pkg-install {
+  background: var(--vd-bg-secondary);
+  border: 1px solid var(--vd-border-color);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .docs-resource-pkg-install {
+    background: var(--vd-bg-secondary);
+    border: 1px solid var(--vd-border-color);
+  }
+}
+
+.docs-resource-pkg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  #docs-landing
+    .vd-container-responsive
+    > .vd-row:first-of-type
+    > .vd-col-md-4 {
+    margin-bottom: 0;
+  }
+}
+</style>

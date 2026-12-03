@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { flushPromises, mount } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
-import VdThemeCustomizer from "@/overlays/VdThemeCustomizer.vue";
-import { useThemeStore } from "@/stores/theme";
+import VdThemeCustomizer from "@/shell/overlays/VdThemeCustomizer.vue";
+import { useThemeStore } from "@/shell/stores/theme";
 
 const originalMatchMedia = window.matchMedia;
 

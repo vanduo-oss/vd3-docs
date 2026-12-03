@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from "vue";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import { useScrollspy, useWaypoint } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);

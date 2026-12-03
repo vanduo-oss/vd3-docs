@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
-import GuideLinkCards from "@/components/GuideLinkCards.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
+import GuideLinkCards from "@/shell/components/GuideLinkCards.vue";
 import { VdButton, VdCard } from "@vanduo-oss/vd3";
 import { RouterLink } from "vue-router";
 

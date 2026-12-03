@@ -9,8 +9,8 @@ import {
   useReducedMotion,
   type TransitionPreset,
 } from "@vanduo-oss/vd3";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
-import GuideLinkCards from "@/components/GuideLinkCards.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
+import GuideLinkCards from "@/shell/components/GuideLinkCards.vue";
 
 const { reduced: isReduced } = useReducedMotion();
 

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { defineComponent, h } from "vue";
 import { enableAutoUnmount, mount } from "@vue/test-utils";
 import { DOCK_NARROW_QUERY } from "@vanduo-oss/vd3";
-import { useUnlockDockNarrowLock } from "@/composables/useUnlockDockNarrowLock";
+import { useUnlockDockNarrowLock } from "@/shell/composables/useUnlockDockNarrowLock";
 
 enableAutoUnmount(afterEach);
 

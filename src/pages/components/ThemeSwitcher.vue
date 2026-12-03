@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { RouterLink } from "vue-router";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import { VdThemeSwitcher, useThemePreference } from "@vanduo-oss/vd3";
 import type { ThemeMode } from "@vanduo-oss/vd3";
 
@@ -451,3 +451,76 @@ const compareRows: [string, boolean | string, boolean | string][] = [
     </div>
   </section>
 </template>
+
+<style>
+#theme-switcher .demo-card:has(.vd-theme-switcher.is-open) {
+  position: relative;
+  z-index: 20;
+}
+
+#theme-switcher .demo-card:has(.vd-theme-switcher.is-open) .vd-card-body {
+  overflow: visible;
+}
+
+.theme-switcher-demo-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  min-height: 4.5rem;
+  overflow: visible;
+  background: var(--vd-bg-secondary);
+  border: 1px solid var(--vd-border-color);
+  border-radius: var(--vd-card-border-radius);
+}
+
+.theme-switcher-demo-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.theme-switcher-demo-strip .vd-theme-switcher-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  flex-shrink: 0;
+  border: 1px solid var(--vd-border-color);
+  border-radius: var(--vd-card-border-radius);
+  background: var(--vd-bg-primary);
+  color: var(--vd-text-secondary);
+  font-size: 1.15rem;
+  line-height: 1;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.theme-switcher-demo-strip .vd-theme-switcher-toggle:hover {
+  color: var(--vd-color-primary);
+  border-color: var(--vd-color-primary);
+  background: var(--vd-color-primary-alpha-10);
+}
+
+.theme-switcher-demo-strip .vd-theme-switcher {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  line-height: 0;
+}
+
+#theme-switcher .theme-switcher-demo-strip .vd-theme-switcher-menu {
+  z-index: 1100;
+  isolation: isolate;
+  background: var(--vd-bg-primary);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+</style>

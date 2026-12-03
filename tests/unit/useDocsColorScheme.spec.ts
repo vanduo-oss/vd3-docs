@@ -6,7 +6,7 @@ import {
   docsDockBackgroundTint,
   docsDockTint,
   readDocsColorScheme,
-} from "@/composables/useDocsColorScheme";
+} from "@/shell/composables/useDocsColorScheme";
 
 describe("docs dock theme defaults", () => {
   afterEach(() => {

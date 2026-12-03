@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { docsDocumentTitle } from "@/lib/document-title";
+import { docsDocumentTitle } from "@/shell/lib/document-title";
 
 describe("docs document title", () => {
   it("matches the home hero", () => {

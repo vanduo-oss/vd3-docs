@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
-import GuideLinkCards from "@/components/GuideLinkCards.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
+import GuideLinkCards from "@/shell/components/GuideLinkCards.vue";
 import {
   VdGlobalSearch,
   type GlobalSearchAdapter,

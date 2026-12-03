@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from "vue-router";
 import { VdGlobalSearch } from "@vanduo-oss/vd3";
-import { useSearchStore } from "@/stores/search";
+import { useSearchStore } from "../stores/search";
 
 const search = useSearchStore();
 const router = useRouter();

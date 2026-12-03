@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { effectScope, nextTick, ref } from "vue";
-import * as siteDockBrandSpin from "@/composables/siteDockBrandSpin";
+import * as siteDockBrandSpin from "@/shell/composables/siteDockBrandSpin";
 import {
   ensureSiteDockBrandSpin,
   nextUprightAngleDeg,
@@ -14,8 +14,8 @@ import {
   SITE_DOCK_SPIN_HOVER_MS,
   SITE_DOCK_SPIN_SETTLE_MAX_MS,
   SITE_DOCK_SPIN_SETTLE_MIN_MS,
-} from "@/composables/siteDockBrandSpin";
-import { useSiteDockBrandSpin } from "@/composables/useSiteDockBrandSpin";
+} from "@/shell/composables/siteDockBrandSpin";
+import { useSiteDockBrandSpin } from "@/shell/composables/useSiteDockBrandSpin";
 
 describe("siteDockBrandSpin", () => {
   it("parseTimeMs handles seconds and milliseconds", () => {

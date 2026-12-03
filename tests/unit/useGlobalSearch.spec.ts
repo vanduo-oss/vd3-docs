@@ -3,7 +3,7 @@ import { setActivePinia, createPinia } from "pinia";
 import {
   useSearchStore,
   __setSearchDocumentsForTests,
-} from "@/stores/search";
+} from "@/shell/stores/search";
 
 describe("Fuse-only docs search", () => {
   beforeEach(() => {

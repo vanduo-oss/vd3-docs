@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 const pinShell = `# Pin exact versions so visual output is reproducible
 pnpm add @vanduo-oss/vd3@1.9.5

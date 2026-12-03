@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Component } from "vue";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import CbunShowcaseRow from "@/components/cbun/CbunShowcaseRow.vue";
 import CbunPreviewCharts from "@/components/cbun/CbunPreviewCharts.vue";
 import CbunPreviewFlowchart from "@/components/cbun/CbunPreviewFlowchart.vue";

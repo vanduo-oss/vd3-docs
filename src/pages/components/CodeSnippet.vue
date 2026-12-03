@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { VdCodeSnippet } from "@vanduo-oss/vd3";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
-import { highlightCode } from "@/utils/highlight";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
+import { highlightCode } from "@/shell/utils/highlight";
 
 const simpleDemo = `const greet = (name: string) => \`hello, \${name}\`;`;
 

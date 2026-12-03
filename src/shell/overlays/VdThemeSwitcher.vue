@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { useThemeStore } from "@/stores/theme";
+import { useThemeStore } from "../stores/theme";
 import type { ThemeMode } from "@vanduo-oss/vd3";
 
 const props = withDefaults(

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { mount } from "@vue/test-utils";
 import { defineComponent, h, nextTick } from "vue";
-import { useActiveBreakpoint } from "@/composables/useActiveBreakpoint";
+import { useActiveBreakpoint } from "@/shell/composables/useActiveBreakpoint";
 
 let viewport = 0;
 const listeners = new Set<() => void>();

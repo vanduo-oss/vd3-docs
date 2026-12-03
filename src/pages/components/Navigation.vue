@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { RouterLink } from "vue-router";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import { useNavbarGlassScroll, VdPagination } from "@vanduo-oss/vd3";
 import { useSidenav } from "@vanduo-oss/vd3";
 

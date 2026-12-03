@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { RouterLink } from "vue-router";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import { useGrid } from "@vanduo-oss/vd3";
-import { useActiveBreakpoint } from "@/composables/useActiveBreakpoint";
+import { useActiveBreakpoint } from "@/shell/composables/useActiveBreakpoint";
 
 // Container-scoped grid switcher. `useGrid(containerRef)` flips the
 // `.vd-grid-standard` / `.vd-grid-fibonacci` class on this one element, keeps

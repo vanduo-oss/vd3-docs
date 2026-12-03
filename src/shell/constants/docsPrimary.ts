@@ -1,4 +1,5 @@
 import { PRIMARY_COLORS, getStoragePrefix } from "@vanduo-oss/vd3";
+import { docsConfig } from "@/docs.config";
 
 export type DocsColorScheme = "light" | "dark";
 
@@ -13,17 +14,17 @@ export type DocsSchemePrimaries = {
   dark: string;
 };
 
-/** Light-mode docs first-visit default — Ink (`black`). */
-export const DOCS_DEFAULT_PRIMARY_LIGHT = "black";
+/** Light-mode docs first-visit default. */
+export const DOCS_DEFAULT_PRIMARY_LIGHT = docsConfig.theme.defaultPrimaryLight;
 
-/** Dark-mode docs first-visit default — cyan. */
-export const DOCS_DEFAULT_PRIMARY_DARK = "cyan";
+/** Dark-mode docs first-visit default. */
+export const DOCS_DEFAULT_PRIMARY_DARK = docsConfig.theme.defaultPrimaryDark;
 
 /**
- * Former shared docs default written to the single `vanduo-primary-color` key.
- * Legacy `blue` is treated as unset so first-visit remapping can run.
+ * Optional former shared docs default written to the single `vanduo-primary-color` key.
  */
-export const DOCS_LEGACY_SHARED_PRIMARY = "blue";
+export const DOCS_LEGACY_SHARED_PRIMARY =
+  docsConfig.theme.legacySharedPrimary ?? "";
 
 /**
  * Shared docs default primary. Prefer `docsDefaultPrimary(scheme)` when scheme
@@ -136,7 +137,11 @@ export function hydrateDocsSchemePrimaries(
   }
 
   const legacy = readStorage(keys.current);
-  if (legacy == null || legacy === DOCS_LEGACY_SHARED_PRIMARY) {
+  if (
+    legacy == null ||
+    (DOCS_LEGACY_SHARED_PRIMARY.length > 0 &&
+      legacy === DOCS_LEGACY_SHARED_PRIMARY)
+  ) {
     return defaultDocsSchemePrimaries();
   }
 

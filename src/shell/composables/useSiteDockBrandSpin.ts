@@ -7,7 +7,7 @@ import {
   ensureSiteDockBrandSpin,
   setSiteDockBrandSpinDurationPreservingPhase,
   settleSiteDockBrandSpin,
-} from "@/composables/siteDockBrandSpin";
+} from "./siteDockBrandSpin";
 
 function getBrandSpin(dock: HTMLElement): Element | null {
   return dock.querySelector(".vd-dock-brand .vd3-mark-spin");

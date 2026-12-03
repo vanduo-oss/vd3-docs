@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import ButtonExample from "@/examples/ButtonExample.vue";
 import vue3Usage from "@/examples/ButtonExample.vue?raw";
 

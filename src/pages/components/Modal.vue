@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import { VdModal, VdSlider, VdSwitch } from "@vanduo-oss/vd3";
 
 type ModalId = "sm" | "md" | "lg" | "xl" | "2xl" | "glass" | "static" | null;

@@ -1,0 +1,5 @@
+# Design: Isolated `src/shell/` Boundary & Deterministic Sync
+
+- **Config Split (`src/docs.config.ts` vs `src/brand.ts`):** `scripts/shell/generate-sitemap.mjs` and `scripts/shell/generate-search.mjs` run directly in Node 26, which strips TypeScript types natively but cannot resolve `.vue` imports or Vite `@/` aliases. Pure metadata lives in `src/docs.config.ts` (relative `.ts` type imports only), while Vue brand hooks (`BrandMark`, `faviconOptions`) live in `src/brand.ts`.
+- **Canonical Upstream Sync (`scripts/sync-shell.mjs`):** `vd3-docs-template` is the canonical upstream for `src/shell/**` and `scripts/shell/**`. `pnpm run sync:shell` copies those directories and records SHA-256 hashes + upstream git SHA in `src/shell/.shell-sync.json`. `pnpm run sync:shell:check` verifies zero local drift and zero VD3-only symbol leaks standalone in CI without requiring a sibling checkout.
+- **Size Budget Preservation:** Moving `/changelog`'s 3-column grid CSS into `src/pages/changelog.vue` offsets the small config wrapper so `index.html` remains within `MAX_HOME_GZIP_KIB` (`408.5 KiB`).

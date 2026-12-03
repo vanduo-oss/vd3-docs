@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { flushPromises, mount } from "@vue/test-utils";
 import { createPinia, setActivePinia } from "pinia";
 import { createMemoryHistory, createRouter, type Router } from "vue-router";
-import { DOCS_DOCK_NARROW_QUERY } from "@/composables/useDocsDockNarrow";
-import VdSiteDock from "@/layout/VdSiteDock.vue";
+import { DOCS_DOCK_NARROW_QUERY } from "@/shell/composables/useDocsDockNarrow";
+import VdSiteDock from "@/shell/layout/VdSiteDock.vue";
 
 function stubMatchMedia(narrow: boolean): typeof window.matchMedia {
   return (query: string) =>

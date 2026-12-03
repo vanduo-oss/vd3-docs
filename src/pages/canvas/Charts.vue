@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import {
   VdChart,
   VdDonutChart,

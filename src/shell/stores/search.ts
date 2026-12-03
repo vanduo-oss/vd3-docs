@@ -5,7 +5,7 @@ import {
   DOCS_FUSE_THRESHOLD,
   DOCS_FUZZY_MIN_SCORE,
   DOCS_TITLE_EXACT_BOOST,
-} from "@/search/docsSearchTuning";
+} from "../search/docsSearchTuning";
 
 export interface SearchDocument {
   id: string;

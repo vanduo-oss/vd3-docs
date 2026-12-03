@@ -4792,3 +4792,62 @@ useAffix(root);
     </div>
   </section>
 </template>
+
+<style>
+/* ── Changelog: 3 columns (vd3 | charts | flowchart) ── */
+.changelog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+.changelog-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  min-width: 0;
+}
+
+.changelog-col .version-card {
+  margin-bottom: 0;
+}
+
+/* Sticky behaviour (position/top/z-index) comes from vd3's .vd-affix, wired by
+   useAffix(root). Opaque page background so cards scroll behind the pin; fat
+   primary outline at the card radius while it floats. `top` clears the floating
+   navbar pill; `--vd-affix-z-index` stays below `.vd-navbar-fixed` (1000). */
+.changelog-col-head.vd-affix {
+  padding: 0.7rem 1rem;
+  background: var(--vd-bg-primary);
+  border: 2px solid var(--vd-color-primary);
+  border-radius: var(--vd-card-border-radius);
+  top: var(--docs-affix-offset);
+
+  --vd-affix-z-index: 10;
+}
+
+.changelog-col-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+}
+
+.changelog-col-sub {
+  margin: 0;
+  color: var(--vd-text-secondary);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .changelog-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+</style>

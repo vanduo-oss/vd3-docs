@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { RouterLink } from "vue-router";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import { useTooltips } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
@@ -359,3 +359,37 @@ const vue3Api: [string, string][] = [
     </div>
   </section>
 </template>
+
+<style>
+/* Icon Weights card: grid so 6 weights use horizontal space */
+.doc-icons-weights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem 2rem;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .doc-icons-weights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .doc-icons-weights {
+    grid-template-columns: 1fr;
+  }
+}
+
+.doc-icons-weight-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.doc-icons-weight-item i {
+  font-size: 2.5rem;
+}
+</style>

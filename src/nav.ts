@@ -1,37 +1,12 @@
-export interface NavSection {
-  id: string;
-  title: string;
-  route: string;
-  icon?: string;
-  keywords: string[];
-}
+import type { NavSection, NavTree } from "./shell/types.ts";
 
-export interface NavCategory {
-  id: string;
-  title: string;
-  icon?: string;
-  sections: NavSection[];
-}
-
-export interface NavTab {
-  id: string;
-  title: string;
-  icon?: string;
-  categories: NavCategory[];
-}
-
-export interface NavPage {
-  id: string;
-  title: string;
-  route: string;
-  icon?: string;
-  keywords: string[];
-}
-
-export interface NavTree {
-  pages: NavPage[];
-  tabs: NavTab[];
-}
+export type {
+  NavCategory,
+  NavPage,
+  NavSection,
+  NavTab,
+  NavTree,
+} from "./shell/types.ts";
 
 export const nav: NavTree = {
   pages: [

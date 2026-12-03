@@ -1,14 +1,18 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
-import { nav, type NavSection } from "@/nav";
 import { VdSpinner } from "@vanduo-oss/vd3";
-import { useNavigation } from "@/navigation";
+import { docsConfig } from "@/docs.config";
+import { nav } from "@/nav";
+import type { NavSection } from "../types";
+import { useNavigation } from "../navigation";
+import { filterCategoriesForMode, resolveSidebarMode } from "../sidebarModes";
 
 const route = useRoute();
 const { pending, prefetch } = useNavigation();
 
 interface Group {
+  id: string;
   title: string;
   sections: NavSection[];
 }
@@ -17,46 +21,56 @@ const allGroups = computed<Group[]>(() => {
   const groups: Group[] = [];
   for (const tab of nav.tabs) {
     for (const category of tab.categories) {
-      groups.push({ title: category.title, sections: category.sections });
+      groups.push({
+        id: category.id,
+        title: category.title,
+        sections: category.sections,
+      });
     }
   }
   return groups;
 });
 
-const componentGroups = computed(() =>
-  allGroups.value.filter((g) => g.title !== "Guides"),
-);
-const guideGroups = computed(() =>
-  allGroups.value.filter((g) => g.title === "Guides"),
+const modes = computed(() => docsConfig.sidebar?.modes ?? []);
+const hasModeToggle = computed(() => modes.value.length === 2);
+
+const activeModeId = ref<string>(
+  resolveSidebarMode(route.path, modes.value)?.id ?? "",
 );
 
-const isGuideRoute = (path: string): boolean => path.startsWith("/guides/");
-const mode = ref<"components" | "guides">(
-  isGuideRoute(route.path) ? "guides" : "components",
-);
 watch(
   () => route.path,
   (path) => {
-    mode.value = isGuideRoute(path) ? "guides" : "components";
+    const resolved = resolveSidebarMode(path, modes.value);
+    if (resolved) activeModeId.value = resolved.id;
   },
 );
+
+const activeMode = computed(
+  () =>
+    modes.value.find((m) => m.id === activeModeId.value) ??
+    modes.value[0] ??
+    undefined,
+);
+
 const toggleMode = (): void => {
-  mode.value = mode.value === "components" ? "guides" : "components";
+  if (modes.value.length < 2) return;
+  const idx = modes.value.findIndex((m) => m.id === activeModeId.value);
+  const nextMode = modes.value[(idx + 1) % modes.value.length];
+  if (nextMode) activeModeId.value = nextMode.id;
 };
 
-const current = computed(() =>
-  mode.value === "components"
-    ? { icon: "ph-cube", label: "Components" }
-    : { icon: "ph-compass", label: "Guides" },
+const current = computed(
+  () => activeMode.value ?? { id: "", label: "Docs", icon: "ph-book" },
 );
-const next = computed(() =>
-  mode.value === "components"
-    ? { icon: "ph-compass", label: "Guides" }
-    : { icon: "ph-cube", label: "Components" },
-);
+const next = computed(() => {
+  if (modes.value.length < 2) return current.value;
+  const idx = modes.value.findIndex((m) => m.id === activeModeId.value);
+  return modes.value[(idx + 1) % modes.value.length] ?? current.value;
+});
 
 const groups = computed(() =>
-  mode.value === "guides" ? guideGroups.value : componentGroups.value,
+  filterCategoriesForMode(allGroups.value, activeMode.value),
 );
 
 const filter = ref("");
@@ -70,7 +84,11 @@ const matches = (s: NavSection): boolean => {
 };
 const visibleGroups = computed(() =>
   groups.value
-    .map((g) => ({ title: g.title, sections: g.sections.filter(matches) }))
+    .map((g) => ({
+      id: g.id,
+      title: g.title,
+      sections: g.sections.filter(matches),
+    }))
     .filter((g) => g.sections.length > 0),
 );
 
@@ -78,11 +96,15 @@ const tocOpen = ref(false);
 </script>
 
 <template>
-  <div class="doc-water-toggle-wrapper" aria-label="Docs mode switch">
+  <div
+    v-if="hasModeToggle"
+    class="doc-water-toggle-wrapper"
+    aria-label="Docs mode switch"
+  >
     <button
       type="button"
       class="vd-morph doc-water-toggle"
-      :aria-pressed="mode === 'guides'"
+      :aria-pressed="activeModeId === modes[1]?.id"
       :aria-label="`${current.label}. Switch to ${next.label}`"
       @click="toggleMode"
     >
@@ -130,7 +152,7 @@ const tocOpen = ref(false);
     :class="{ 'is-open': tocOpen }"
   >
     <ul class="doc-nav-list">
-      <template v-for="group in visibleGroups" :key="group.title">
+      <template v-for="group in visibleGroups" :key="group.id">
         <li class="doc-nav-section">{{ group.title }}</li>
         <li v-for="section in group.sections" :key="section.id">
           <RouterLink
