@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { useSurface } from "@vanduo-oss/vd3";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 const driftRoot = ref<HTMLElement | null>(null);
 useSurface(driftRoot, { amplitude: 16, speed: 1 });

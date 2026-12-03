@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
-import GuideLinkCards from "@/components/GuideLinkCards.vue";
-import { useActiveBreakpoint } from "@/composables/useActiveBreakpoint";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
+import GuideLinkCards from "@/shell/components/GuideLinkCards.vue";
+import { useActiveBreakpoint } from "@/shell/composables/useActiveBreakpoint";
 import { VdFooter, VdNavbar } from "@vanduo-oss/vd3";
 import { RouterLink } from "vue-router";
 

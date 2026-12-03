@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { mount } from "@vue/test-utils";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import DockPage from "@/pages/components/Dock.vue";
-import { highlightCode } from "@/utils/highlight";
+import { highlightCode } from "@/shell/utils/highlight";
 
 const vueSfc = `<script setup lang="ts">
 import { VdDock } from "@vanduo-oss/vd3";

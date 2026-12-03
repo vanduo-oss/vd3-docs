@@ -20,13 +20,13 @@ import {
   type DockTint,
   type DockTintMode,
 } from "@vanduo-oss/vd3";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import OolaUMark from "@/components/OolaUMark.vue";
 import {
   DOCS_DOCK_RADIUS,
   useDocsColorScheme,
-} from "@/composables/useDocsColorScheme";
-import { useUnlockDockNarrowLock } from "@/composables/useUnlockDockNarrowLock";
+} from "@/shell/composables/useDocsColorScheme";
+import { useUnlockDockNarrowLock } from "@/shell/composables/useUnlockDockNarrowLock";
 
 useUnlockDockNarrowLock();
 

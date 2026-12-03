@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import { useSpotlight } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
@@ -317,3 +317,52 @@ const jsRows: [string, string][] = [
     </div>
   </section>
 </template>
+
+<style>
+.spotlight-demo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.spotlight-demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.25rem;
+}
+
+.spotlight-demo-targets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.spotlight-demo-target {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--vd-bg-secondary);
+  border-radius: var(--vd-btn-border-radius);
+  min-height: 4.25rem;
+}
+
+.spotlight-demo-target-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.spotlight-demo-target-icon-primary {
+  color: var(--vd-color-primary);
+}
+
+.spotlight-demo-target-icon-warning {
+  color: var(--vd-color-warning);
+}
+
+.spotlight-demo-target-icon-success {
+  color: var(--vd-color-success);
+}
+</style>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
 import { RouterLink } from "vue-router";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import {
   NEUTRAL_COLORS,
   PRIMARY_COLORS,
@@ -1279,5 +1279,59 @@ const storageRows: [string, string, string][] = [
    Fibonacci but this demo fan is pinned to Open Color. */
 .vd-theme-customizer-fan[data-docs-swatch-palette="open-color"] .tc-fan-swatch {
   background-color: var(--vd-swatch-color);
+}
+</style>
+
+<style>
+.theme-customizer-demo-trigger-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.theme-customizer-inline-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.theme-customizer-inline {
+  padding: 1rem;
+  background: var(--vd-bg-secondary);
+  border-radius: var(--vd-btn-border-radius-lg);
+}
+
+.theme-customizer-inline .color-swatch {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--vd-radius-fib-3);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease;
+  padding: 0;
+  font-size: inherit;
+  font-family: inherit;
+  display: inline-block;
+}
+
+.theme-customizer-inline .color-swatch:hover {
+  transform: scale(1.1);
+}
+
+.theme-customizer-inline .color-swatch.active {
+  border-color: var(--vd-color-primary);
+  box-shadow:
+    0 0 0 2px var(--vd-bg-primary),
+    0 0 0 4px var(--vd-color-primary);
+}
+
+.theme-mode-btn.active,
+.neutral-btn.active,
+.radius-btn.active {
+  background: var(--vd-color-primary);
+  color: var(--vd-text-on-primary);
+  border-color: var(--vd-color-primary);
 }
 </style>

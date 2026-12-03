@@ -16,6 +16,7 @@ import {
   type ThemeMode,
   type ThemePreference,
 } from "@vanduo-oss/vd3";
+import { docsConfig } from "@/docs.config";
 import {
   coerceDocsPrimary,
   defaultDocsSchemePrimaries,
@@ -23,7 +24,7 @@ import {
   persistDocsSchemePrimaries,
   type DocsColorScheme,
   type DocsSchemePrimaries,
-} from "@/constants/docsPrimary";
+} from "../constants/docsPrimary";
 
 const VALID_MOTION_MODES: readonly MotionMode[] = [
   "auto",
@@ -47,7 +48,7 @@ export const useThemeStore = defineStore("theme", () => {
   /** Docs defaults to `split` (`Light = Black`, `Dark = Cyan`) so both schemes stay legible on first visit. */
   const savedPrimaryMode = ref<PrimaryColorMode>("split");
   const savedPalette = ref<Palette>("open-color");
-  const savedFont = ref<string>("nunito");
+  const savedFont = ref<string>(docsConfig.theme.defaultFont);
   const savedRadius = ref<RadiusOption>("0.5");
   const savedNeutral = ref<string | null>(null);
   const savedMotion = ref<MotionMode>("auto");
@@ -55,7 +56,10 @@ export const useThemeStore = defineStore("theme", () => {
     defaultDocsSchemePrimaries(),
   );
 
-  const DOCS_NEUTRAL = { light: "stone", dark: "charcoal" } as const;
+  const DOCS_NEUTRAL = {
+    light: docsConfig.theme.neutralLight ?? "stone",
+    dark: docsConfig.theme.neutralDark ?? "charcoal",
+  } as const;
 
   const neutralExplicitKey = (): string =>
     `${getStoragePrefix()}neutral-explicit`;

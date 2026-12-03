@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import { VdTransfer } from "@vanduo-oss/vd3";
 
 const items = [

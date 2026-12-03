@@ -4,7 +4,7 @@ import {
   createRouter,
   type RouteRecordRaw,
 } from "vue-router";
-import { createNavigation } from "@/navigation";
+import { createNavigation } from "@/shell/navigation";
 
 const page = { render: () => null };
 const flush = async () => {

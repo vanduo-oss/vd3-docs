@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import { VdBox } from "@vanduo-oss/vd3";
 import { VdStack } from "@vanduo-oss/vd3";
 import { VdInline } from "@vanduo-oss/vd3";

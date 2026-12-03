@@ -12,8 +12,8 @@ import {
   DOCS_PRIMARY_COLORS,
   docsPrimaryStorageKeys,
   docsPrimarySwatches,
-} from "@/constants/docsPrimary";
-import { useThemeStore } from "@/stores/theme";
+} from "@/shell/constants/docsPrimary";
+import { useThemeStore } from "@/shell/stores/theme";
 
 const DOCS_THEME_DEFAULTS = {
   PRIMARY_LIGHT: DOCS_DEFAULT_PRIMARY_LIGHT,

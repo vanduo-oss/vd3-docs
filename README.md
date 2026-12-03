@@ -30,10 +30,12 @@ pnpm install
 ## Scripts
 
 ```bash
-pnpm run dev       # http://localhost:5173
-pnpm run build     # vite-ssg to dist/
-pnpm test          # unit tests
-pnpm run test:e2e  # Playwright, Chromium Desktop
+pnpm run dev             # http://localhost:5173
+pnpm run build           # vite-ssg to dist/
+pnpm test                # unit tests
+pnpm run test:e2e        # Playwright, Chromium Desktop
+pnpm run sync:shell      # sync src/shell & scripts/shell from ../vd3-docs-template
+pnpm run sync:shell:check # verify zero local shell drift or site-specific leaks
 ```
 
 After `nav.ts` or searchable page copy changes, `pnpm run build` then `pnpm search:refresh`. `pnpm test:content` checks the committed search corpus. The rest of the gates are in [CONTRIBUTING.md](./CONTRIBUTING.md).

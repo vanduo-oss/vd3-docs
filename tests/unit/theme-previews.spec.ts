@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createPinia, disposePinia, setActivePinia } from "pinia";
 import { nextTick } from "vue";
 import { setThemeDefaults, useThemePreference } from "@vanduo-oss/vd3";
-import { useThemeStore } from "@/stores/theme";
+import { useThemeStore } from "@/shell/stores/theme";
 
 let pinia: ReturnType<typeof createPinia>;
 beforeEach(() => {

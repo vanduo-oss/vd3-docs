@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { defineComponent, h, nextTick } from "vue";
 import { mount } from "@vue/test-utils";
-import { useDocsDockNarrow } from "@/composables/useDocsDockNarrow";
-import { useDocsColorScheme } from "@/composables/useDocsColorScheme";
+import { useDocsDockNarrow } from "@/shell/composables/useDocsDockNarrow";
+import { useDocsColorScheme } from "@/shell/composables/useDocsColorScheme";
 
 describe("SSR hydration parity", () => {
   it("useDocsDockNarrow starts false during setup before mount even when viewport is narrow", async () => {

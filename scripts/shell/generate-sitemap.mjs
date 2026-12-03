@@ -3,9 +3,10 @@
 import { readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { docsConfig } from "../../src/docs.config.ts";
 
-const BASE_URL = "https://vd3.vanduo.dev";
-const distDir = fileURLToPath(new URL("../dist", import.meta.url));
+const BASE_URL = docsConfig.site.baseUrl.replace(/\/+$/, "");
+const distDir = fileURLToPath(new URL("../../dist", import.meta.url));
 
 /** Recursively collect every .html file under dist/. */
 function walk(dir) {

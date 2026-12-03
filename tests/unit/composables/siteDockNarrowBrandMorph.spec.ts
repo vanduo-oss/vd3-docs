@@ -3,7 +3,7 @@ import type { DockCorner, DockPlacement } from "@vanduo-oss/vd3";
 import {
   playSiteDockNarrowBrandMorph,
   type SiteDockMorphApi,
-} from "@/composables/siteDockNarrowBrandMorph";
+} from "@/shell/composables/siteDockNarrowBrandMorph";
 
 const BEAT_MS = 610;
 

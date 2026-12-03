@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import { VdSeparator } from "@vanduo-oss/vd3";
 
 const basicHtml = `<hr class="vd-separator" />`;

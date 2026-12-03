@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { reactive } from "vue";
 import { VdChip } from "@vanduo-oss/vd3";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 const removed = reactive<Record<string, boolean>>({});
 const remove = (id: string): void => {

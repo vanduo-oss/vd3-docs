@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 const pageHtml = `<!-- Page skeleton: navbar + main + footer -->
 <header class="vd-navbar">

@@ -10,21 +10,22 @@ import {
   type DockPlacement,
   type DockVisualPhase,
 } from "@vanduo-oss/vd3";
-import Vd3BrandMark from "@/components/Vd3BrandMark.vue";
-import VdThemeCustomizer from "@/overlays/VdThemeCustomizer.vue";
-import VdThemeSwitcher from "@/overlays/VdThemeSwitcher.vue";
+import { docsConfig } from "@/docs.config";
+import { BrandMark } from "@/brand";
+import VdThemeCustomizer from "../overlays/VdThemeCustomizer.vue";
+import VdThemeSwitcher from "../overlays/VdThemeSwitcher.vue";
 import {
   DOCS_DOCK_TOOLTIP_DELAY_MS,
   useDocsColorScheme,
-} from "@/composables/useDocsColorScheme";
-import { playSiteDockNarrowBrandMorph } from "@/composables/siteDockNarrowBrandMorph";
-import { useDocsDockNarrow } from "@/composables/useDocsDockNarrow";
-import { useSiteDockBrandSpin } from "@/composables/useSiteDockBrandSpin";
+} from "../composables/useDocsColorScheme";
+import { playSiteDockNarrowBrandMorph } from "../composables/siteDockNarrowBrandMorph";
+import { useDocsDockNarrow } from "../composables/useDocsDockNarrow";
+import { useSiteDockBrandSpin } from "../composables/useSiteDockBrandSpin";
 
 /** Site nav keeps 1.5rem radius, matching home and playground docks (DOCS_DOCK_RADIUS). */
 const SITE_DOCK_RADIUS = "1.5" as const;
 
-const SITE_DOCK_STORAGE_KEY = "vd3-docs-site-dock";
+const SITE_DOCK_STORAGE_KEY = docsConfig.dock.storageKey;
 
 const persistSiteDockPlacement = (edge: DockPlacement): void => {
   if (typeof localStorage === "undefined") return;
@@ -103,21 +104,14 @@ const hideVisibleDockTooltips = (): void => {
     .forEach((tip) => tip.remove());
 };
 
-const links = computed(() => [
-  { id: "home", label: "Home", icon: "house", to: "/" },
-  {
-    id: "docs",
-    label: isNarrow.value ? "Docs" : "Documentation",
-    icon: "book-open-text",
-    to: "/docs-landing",
-  },
-  {
-    id: "cbun",
-    label: isNarrow.value ? "Canvas" : "Canvas Components",
-    icon: "tree-structure",
-    to: "/cbun",
-  },
-]);
+const links = computed(() =>
+  docsConfig.dock.links.map((link) => ({
+    id: link.id,
+    label: isNarrow.value ? (link.narrowLabel ?? link.label) : link.label,
+    icon: link.icon,
+    to: link.to,
+  })),
+);
 
 const isActive = (to: string): boolean => {
   if (to === "/") return route.path === "/";
@@ -195,7 +189,7 @@ const syncDockAttr = (edge: DockPlacement): void => {
 };
 
 /** Visible wordmark beside the mark on wide horizontal docks. */
-const BRAND_VISIBLE_NAME = "VD3 UI";
+const BRAND_VISIBLE_NAME = docsConfig.brand.wordmark.accessibleName;
 
 let brandNameObserver: MutationObserver | null = null;
 let observedBrand: HTMLButtonElement | null = null;
@@ -389,7 +383,7 @@ onUnmounted(() => {
     label="Site"
   >
     <template #brand>
-      <Vd3BrandMark
+      <BrandMark
         size="var(--vd-dock-brand-size)"
         class="vd-site-dock-brand-mark"
       />
@@ -399,7 +393,13 @@ onUnmounted(() => {
         aria-hidden="true"
         @click.capture="onBrandTitleClick"
       >
-        VD3 <span class="brand-ui">UI</span>
+        {{ docsConfig.brand.wordmark.lead
+        }}<template v-if="docsConfig.brand.wordmark.accent">
+          {{ " "
+          }}<span class="brand-ui">{{
+            docsConfig.brand.wordmark.accent
+          }}</span></template
+        >
       </span>
     </template>
 

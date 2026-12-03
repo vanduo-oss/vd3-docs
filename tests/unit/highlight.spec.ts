@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { highlightCode } from "@/utils/highlight";
+import { highlightCode } from "@/shell/utils/highlight";
 
 describe("highlightCode", () => {
   it("maps html to vd3 highlight tokens", () => {

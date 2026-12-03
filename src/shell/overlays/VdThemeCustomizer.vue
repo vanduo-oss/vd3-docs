@@ -6,9 +6,9 @@ import {
   type StudioCustomizerSize,
   type SwatchFanDirection,
 } from "@vanduo-oss/vd3";
-import { useThemeStore } from "@/stores/theme";
-import { DOCS_PRIMARY_SWATCH_KEYS } from "@/constants/docsPrimary";
-import { vd3FaviconOptions } from "@/lib/vd3-favicon";
+import { useThemeStore } from "../stores/theme";
+import { DOCS_PRIMARY_SWATCH_KEYS } from "../constants/docsPrimary";
+import { faviconOptions } from "@/brand";
 
 type DockEdge = "bottom" | "top" | "left" | "right";
 
@@ -174,7 +174,7 @@ defineExpose({
     :primary-light="theme.primaryLight"
     :primary-dark="theme.primaryDark"
     :theme="theme.theme"
-    :favicon="vd3FaviconOptions"
+    :favicon="faviconOptions"
     v-bind="dockTooltipBind"
     @update:primary="theme.previewPrimary"
     @select:primary="theme.setPrimary"

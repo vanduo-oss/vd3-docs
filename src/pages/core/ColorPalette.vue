@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import vd3Tokens from "@vanduo-oss/vd3/tokens.json";
 
 // The vd3 line ships resolved design tokens as JSON; the flat CSS-variable map

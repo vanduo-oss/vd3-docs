@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import AccordionExample from "@/examples/AccordionExample.vue";
 import example from "@/examples/AccordionExample.vue?raw";
 

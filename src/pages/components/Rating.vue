@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import { VdRating } from "@vanduo-oss/vd3";
 
 const basic = ref(0);

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { RouterLink } from "vue-router";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 // Interactive Fibonacci spacing slider (a docs demo — no framework JS backs it).
 const fib = [1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144];

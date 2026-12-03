@@ -5,8 +5,8 @@ const eslint = new ESLint();
 describe("effective lint coverage", () => {
   it.each([
     "src/main.ts",
-    "src/stores/theme.ts",
-    "src/components/DocCodeSnippet.vue",
+    "src/shell/stores/theme.ts",
+    "src/shell/components/DocCodeSnippet.vue",
   ])("includes %s", async (file) => {
     expect(await eslint.isPathIgnored(file)).toBe(false);
     expect(await eslint.calculateConfigForFile(file)).toBeDefined();

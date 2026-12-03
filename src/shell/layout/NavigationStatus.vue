@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useNavigation } from "@/navigation";
+import { useNavigation } from "../navigation";
 
 const { pending, slow, failure } = useNavigation();
 </script>

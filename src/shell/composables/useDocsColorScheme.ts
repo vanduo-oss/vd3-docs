@@ -11,7 +11,7 @@ import {
   DOCS_DEFAULT_PRIMARY_DARK,
   docsDefaultPrimary,
   type DocsColorScheme,
-} from "@/constants/docsPrimary";
+} from "../constants/docsPrimary";
 
 /** Primary hues that are not direct DOCK_TINTS — nearest accent so VdDock can still tint. */
 const DOCS_FAN_DOCK_ACCENT: Record<string, DockTint> = {

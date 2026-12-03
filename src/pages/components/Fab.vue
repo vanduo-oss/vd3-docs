@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import { VdFab } from "@vanduo-oss/vd3";
 
 const sizesHtml = `<button class="vd-fab vd-fab-sm" aria-label="Small">...</button>   <!-- 40px -->

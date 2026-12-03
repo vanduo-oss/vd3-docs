@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { RouterLink } from "vue-router";
-import DocCodeSnippet from "@/components/DocCodeSnippet.vue";
+import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 interface ScaleRow {
   cls: string;
@@ -509,5 +509,69 @@ const apiRows: [string, string, string][] = [
   background: var(--vd-bg-secondary);
   overflow-wrap: anywhere;
   line-height: var(--vd-line-height-tight);
+}
+</style>
+
+<style>
+/* ── Typography docs section spacing ───────────── */
+#typography > .vd-row {
+  margin-bottom: var(--vd-spacing-10, 2.125rem);
+}
+
+#typography .vd-card-body > p {
+  margin-bottom: var(--vd-spacing-6, 0.8125rem);
+}
+
+#typography .vd-card-body > p.vd-text-muted {
+  margin-top: var(--vd-spacing-5, 0.5rem);
+  margin-bottom: var(--vd-spacing-8, 1.3125rem);
+}
+
+#typography .vd-card-body > h4 {
+  margin-top: var(--vd-spacing-10, 2.125rem);
+  margin-bottom: var(--vd-spacing-5, 0.5rem);
+}
+
+#typography .vd-card-body > h5 {
+  margin-top: var(--vd-spacing-8, 1.3125rem);
+  margin-bottom: var(--vd-spacing-4, 0.3125rem);
+}
+
+#typography .vd-card-body .vd-row h4 {
+  margin-top: 0;
+}
+
+#typography .vd-card-body ul {
+  margin-bottom: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--vd-spacing-5, 0.5rem);
+}
+
+#typography .vd-card-body .vd-code-snippet {
+  margin-top: var(--vd-spacing-5, 0.5rem);
+  margin-bottom: var(--vd-spacing-8, 1.3125rem);
+}
+
+#typography .doc-typography-headings > :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: 0;
+  margin-bottom: var(--vd-spacing-6, 0.8125rem);
+}
+
+#typography .doc-typography-headings > :is(h2, h3, h4, h5, h6) {
+  margin-top: var(--vd-spacing-6, 0.8125rem);
+}
+
+#typography .doc-typography-headings > :is(h1, h2, h3, h4, h5, h6):last-child {
+  margin-bottom: 0;
+}
+
+#typography .doc-typography-utilities > p {
+  margin-bottom: var(--vd-spacing-5, 0.5rem);
+}
+
+#typography .doc-typography-utilities > p:last-child {
+  margin-bottom: 0;
 }
 </style>
