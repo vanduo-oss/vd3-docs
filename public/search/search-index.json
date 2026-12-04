@@ -333,7 +333,7 @@
         "Charts",
         "Flowchart"
       ],
-      "bodyText": "Canvas Components Bundle Add data visualization and diagram editing to your Vue app. Both packages use Vanduo theme tokens and install separately. ChartsSix SVG chart types with keyboard navigation, tooltips, and a data table.SVG-first rendering — no canvas, no d3 dependencyLabelled marks and keyboard navigationA data table for every chart typeReads the same --vd-* tokens as the rest of VD3 UI Component Documentation FlowchartEdit diagrams with connected nodes, automatic layouts, and undo/redo.Auto-fit viewport so diagrams stay readableOrthogonal and curved edge routingTheme-aware chrome on --vd-* backgroundsBuilt for workflows, architecture sketches, and interactive docs Component Documentation"
+      "bodyText": "Canvas Components Bundle Add data visualization and diagram editing to your Vue app. Both packages use Vanduo theme tokens and install separately. Revenue mix ChartsSix SVG chart types with keyboard navigation, tooltips, and a data table.SVG-first rendering — no canvas, no d3 dependencyLabelled marks and keyboard navigationA data table for every chart typeReads the same --vd-* tokens as the rest of VD3 UI Component Documentation FlowchartEdit diagrams with connected nodes, automatic layouts, and undo/redo.Auto-fit viewport so diagrams stay readableOrthogonal and curved edge routingTheme-aware chrome on --vd-* backgroundsBuilt for workflows, architecture sketches, and interactive docs Component Documentation"
     },
     {
       "id": "changelog",
