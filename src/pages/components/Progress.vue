@@ -137,7 +137,7 @@ const apiRows: [string, string][] = [
     <!-- Variants + Sizes -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-progress-variants" class="vd-card vd-card-glow demo-card">
+        <div id="demo-progress-variants" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Semantic Variants</h6></div>
           <div class="vd-card-body">
             <template v-for="v in variants" :key="v.label">
@@ -150,7 +150,7 @@ const apiRows: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-progress-sizes" class="vd-card vd-card-glow demo-card">
+        <div id="demo-progress-sizes" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Sizes &amp; Striped</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-2">Extra Small (3px)</p>
@@ -180,10 +180,7 @@ const apiRows: [string, string][] = [
     <!-- Indeterminate + Multiple -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div
-          id="demo-progress-indeterminate"
-          class="vd-card vd-card-glow demo-card"
-        >
+        <div id="demo-progress-indeterminate" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Indeterminate</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -196,7 +193,7 @@ const apiRows: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-progress-multiple" class="vd-card vd-card-glow demo-card">
+        <div id="demo-progress-multiple" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Multiple Bars &amp; Labeled</h6>
           </div>
@@ -232,7 +229,7 @@ const apiRows: [string, string][] = [
     <!-- CSS Variables -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>CSS Variables</h6></div>
           <div class="vd-card-body">
             <div class="vd-table-responsive">
@@ -265,7 +262,7 @@ const apiRows: [string, string][] = [
     <!-- API Reference -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i
@@ -326,7 +323,7 @@ const apiRows: [string, string][] = [
     <!-- Accessibility -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i

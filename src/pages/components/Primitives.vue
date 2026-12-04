@@ -67,7 +67,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
     <!-- Box -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-square"></i> Box — padding &amp; surface</h6>
           </div>
@@ -92,7 +92,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
     <!-- Stack -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-rows"></i> Stack — vertical rhythm</h6>
           </div>
@@ -115,7 +115,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
     <!-- Inline -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i class="ph ph-dots-three-outline"></i> Inline — wrapping row
@@ -141,7 +141,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
     <!-- Center -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-text-align-center"></i> Center — measure</h6>
           </div>
@@ -166,7 +166,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
     <!-- Cover -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i class="ph ph-frame-corners"></i> Cover — fill &amp; center
@@ -196,7 +196,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
     <!-- Frame -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-crop"></i> Frame — aspect ratio</h6>
           </div>
@@ -246,7 +246,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
     <!-- Switcher -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i class="ph ph-arrows-left-right"></i> Switcher — auto row/stack
@@ -273,7 +273,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mb-6">
+    <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header"><h6>Props &amp; Data Attributes</h6></div>
       <div class="vd-card-body">
         <p class="vd-mb-4">

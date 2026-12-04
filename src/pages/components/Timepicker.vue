@@ -94,7 +94,7 @@ const events: [string, string][] = [
       <div class="vd-col-12 vd-col-md-4" style="display: flex">
         <div
           id="demo-timepicker-12h"
-          class="vd-card vd-card-glow demo-card"
+          class="vd-card demo-card"
           style="display: flex; flex-direction: column; height: 100%"
         >
           <div class="vd-card-header"><h6>12-Hour Format (Default)</h6></div>
@@ -127,7 +127,7 @@ const events: [string, string][] = [
       <div class="vd-col-12 vd-col-md-4" style="display: flex">
         <div
           id="demo-timepicker-24h"
-          class="vd-card vd-card-glow demo-card"
+          class="vd-card demo-card"
           style="display: flex; flex-direction: column; height: 100%"
         >
           <div class="vd-card-header"><h6>24-Hour Format</h6></div>
@@ -161,7 +161,7 @@ const events: [string, string][] = [
       <div class="vd-col-12 vd-col-md-4" style="display: flex">
         <div
           id="demo-timepicker-step"
-          class="vd-card vd-card-glow demo-card"
+          class="vd-card demo-card"
           style="display: flex; flex-direction: column; height: 100%"
         >
           <div class="vd-card-header"><h6>15-Minute Step</h6></div>
@@ -194,7 +194,7 @@ const events: [string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -291,7 +291,7 @@ const events: [string, string][] = [
     </div>
 
     <!-- Accessibility -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

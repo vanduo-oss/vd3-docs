@@ -244,7 +244,7 @@ onMounted(() => {
     <!-- Philosophical overview & AnimeJS comparison -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-lg-7 vd-mb-4 mb-lg-0">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Harmonic Fibonacci Timing</h6>
           </div>
@@ -295,7 +295,7 @@ onMounted(() => {
     </div>
 
     <!-- Duration Ladder Demo -->
-    <div class="vd-card vd-card-glow demo-card vd-mb-8">
+    <div class="vd-card demo-card vd-mb-8">
       <div
         class="vd-card-header vd-d-flex justify-between items-center vd-flex-wrap vd-gap-4"
       >
@@ -336,7 +336,7 @@ onMounted(() => {
     </div>
 
     <!-- Golden Easing Demo -->
-    <div class="vd-card vd-card-glow demo-card vd-mb-8">
+    <div class="vd-card demo-card vd-mb-8">
       <div
         class="vd-card-header vd-d-flex justify-between items-center vd-flex-wrap vd-gap-4"
       >
@@ -548,7 +548,7 @@ onMounted(() => {
     </div>
 
     <!-- Motion Accessibility & Modes -->
-    <div class="vd-card vd-card-glow demo-card vd-mb-8">
+    <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
         <h6>Accessibility &amp; Motion Modes</h6>
       </div>

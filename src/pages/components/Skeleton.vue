@@ -162,7 +162,7 @@ const classRows: [string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Text &amp; Heading</h6></div>
           <div class="vd-card-body">
             <div class="vd-skeleton vd-skeleton-heading vd-mb-5"></div>
@@ -178,7 +178,7 @@ const classRows: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Circles, Rectangles &amp; Form Elements</h6>
           </div>
@@ -223,7 +223,7 @@ const classRows: [string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Composite: Card &amp; List</h6>
           </div>
@@ -257,7 +257,7 @@ const classRows: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Grid &amp; Width Utilities</h6>
           </div>
@@ -291,7 +291,7 @@ const classRows: [string, string][] = [
     <!-- CSS Variables -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>CSS Variables</h6></div>
           <div class="vd-card-body">
             <div class="vd-table-responsive">
@@ -324,7 +324,7 @@ const classRows: [string, string][] = [
     <!-- API Reference -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i
@@ -385,7 +385,7 @@ const classRows: [string, string][] = [
     <!-- Accessibility -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i

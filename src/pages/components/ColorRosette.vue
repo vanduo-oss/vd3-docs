@@ -113,7 +113,7 @@ const classRows: [string, string][] = [
       <code>v-model</code>. It does not read or write the theme.
     </p>
 
-    <div class="vd-card vd-card-glow demo-card vd-mb-8">
+    <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
         <h6><i class="ph ph-swatches"></i>Open Color blades</h6>
       </div>
@@ -130,7 +130,7 @@ const classRows: [string, string][] = [
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mb-8">
+    <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
         <h6><i class="ph ph-spiral"></i>Fibonacci blades</h6>
       </div>
@@ -152,7 +152,7 @@ const classRows: [string, string][] = [
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mb-8">
+    <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
         <h6><i class="ph ph-circle"></i>Compact dot ring</h6>
       </div>
@@ -167,7 +167,7 @@ const classRows: [string, string][] = [
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mb-8">
+    <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
         <h6><i class="ph ph-code"></i>Usage</h6>
       </div>
@@ -176,7 +176,7 @@ const classRows: [string, string][] = [
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mb-8">
+    <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
         <h6><i class="ph ph-list-dashes"></i>API</h6>
       </div>

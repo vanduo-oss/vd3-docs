@@ -1,12 +1,12 @@
 {
   "sourceRepo": "vanduo-oss/vd3-docs-template",
-  "sourceCommit": "0634a06db96c2bcb9b8a0f94d31e51ccfb0fd1df",
+  "sourceCommit": "2b92d8311db843e5b43dee8d9a571d6bc052ed14",
   "files": {
     "scripts/shell/generate-search.mjs": "a2d99cc0eeb95197354bdc541d29e81ab73ee5cac587d000596c785a58fd8619",
     "scripts/shell/generate-sitemap.mjs": "8569512975f49518d7359484490daee4dd4a4c899757426d0c12d06589a909b7",
     "src/shell/bootstrap.ts": "2c8ade08a194fe02ce7e2a1039a8d87f4c7e46f2dddfc2e49cbee44384ab9480",
     "src/shell/components/DocCodeSnippet.vue": "16c1200e5ca933fe71a10f45e2052801b8bf8f53732c20d4fc3dfd1581ae3c26",
-    "src/shell/components/GuideLinkCards.vue": "7e5ebbd2ffccce98ee57db7d40ab2e4fdb3fbdb6b56966c5b292a2cf075bd499",
+    "src/shell/components/GuideLinkCards.vue": "0a1a6a2d5fa5539d40781c67a1e76fb7f01fd4de2a5ca0968c843f32c4daec52",
     "src/shell/composables/siteDockBrandSpin.ts": "a0c53a33fd75a39eee442e6ba8839edd79c27f2d544aa85f26f43aa43318ccbc",
     "src/shell/composables/siteDockNarrowBrandMorph.ts": "6e8860586da0071b731368c9a973efaeef3d0fffb38f1d0a65811bdec40dc516",
     "src/shell/composables/useActiveBreakpoint.ts": "4c08065f0f3b2b8a26d092357613f2e31193d7f1f6198eb1f09ba00fa1a15834",
@@ -31,8 +31,8 @@
     "src/shell/sidebarModes.ts": "89cfaf68e12899f896237c1caff13caf6d41dd236b4d63e4028bf0c230d15ba2",
     "src/shell/stores/search.ts": "d685cbfaddcc01f192680ad07a13e413d302883a46d494cca92d1444cca5cec0",
     "src/shell/stores/theme.ts": "ebf6149fe8affaabf64ac95131d77d6be5d4e96368dd997b1da4a42f965a3da4",
-    "src/shell/styles/layout.css": "73f22eccdffbea9d7409f2768331d374949fe214c8a43e9fb1bb2045459f355d",
-    "src/shell/styles/shell.css": "aa5673bb6c47c4c3379b0d37ce8179204dc62a147fad10d1540452b1d0c3ba0c",
+    "src/shell/styles/layout.css": "dcb1611ad3054eb4c0b093a544d97782a58d0e07418b5bdf8c195df7f0a0b9e5",
+    "src/shell/styles/shell.css": "a01a9b3181c18644d788c6b03bce498257103cba52820267a9083752332f2771",
     "src/shell/types.ts": "88734d1b37c436d1f929ab9c04d974cb2973bc38ecaa83dd5795bcc14d98eb78",
     "src/shell/utils/highlight.ts": "c061133ae858bf8bf67bf8d33b97c9a138fd58927eb48369d3cded56650d7fce"
   }

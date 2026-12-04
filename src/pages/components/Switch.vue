@@ -87,7 +87,7 @@ const vue3Api: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-switch-basic" class="vd-card vd-card-glow demo-card">
+        <div id="demo-switch-basic" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Basic Toggle</h6></div>
           <div class="vd-card-body">
             <VdSwitch v-model="wifi" label="Wi-Fi" />
@@ -104,7 +104,7 @@ const vue3Api: [string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-switch-sizes" class="vd-card vd-card-glow demo-card">
+        <div id="demo-switch-sizes" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Size Variants</h6></div>
           <div class="vd-card-body">
             <VdSwitch v-model="sizeSm" label="Small" size="sm" />
@@ -123,7 +123,7 @@ const vue3Api: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-switch-disabled" class="vd-card vd-card-glow demo-card">
+        <div id="demo-switch-disabled" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Disabled</h6></div>
           <div class="vd-card-body">
             <VdSwitch v-model="locked" label="Locked on" disabled />
@@ -134,7 +134,7 @@ const vue3Api: [string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -212,7 +212,7 @@ const vue3Api: [string, string][] = [
     </div>
 
     <!-- Accessibility -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

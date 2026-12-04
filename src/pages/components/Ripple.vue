@@ -70,7 +70,7 @@ const basicHtml = `<!-- Button with ripple -->
 
     <div class="vd-row vd-mb-6" ref="root">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Buttons &amp; Cards</h6></div>
           <div class="vd-card-body" :style="demoStyle">
             <div class="vd-mb-5" style="max-width: 28rem">
@@ -128,7 +128,7 @@ const basicHtml = `<!-- Button with ripple -->
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-code"></i> Engine wiring</h6>
           </div>
@@ -141,7 +141,7 @@ const basicHtml = `<!-- Button with ripple -->
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-list-dashes"></i> API Reference</h6>
           </div>
@@ -171,7 +171,7 @@ const basicHtml = `<!-- Button with ripple -->
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-wheelchair"></i> Accessibility</h6>
           </div>

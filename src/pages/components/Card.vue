@@ -273,7 +273,7 @@ const classRef: [string, string, string][] = [
     </p>
     <div class="vd-row vd-mb-10">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Interactive surface</h6></div>
           <div class="vd-card-body">
             <div
@@ -466,7 +466,7 @@ const classRef: [string, string, string][] = [
     <!-- Class Reference -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i
@@ -539,7 +539,7 @@ const classRef: [string, string, string][] = [
 
     <div class="vd-row vd-mt-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i

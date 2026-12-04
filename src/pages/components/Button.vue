@@ -259,7 +259,7 @@ const classRef: ClassRef[] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Button Variants</h6></div>
           <div class="vd-card-body btn-demo-card-body">
             <div class="btn-demo-grid" data-demo="variants">
@@ -283,7 +283,7 @@ const classRef: ClassRef[] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Button Sizes</h6></div>
           <div class="vd-card-body">
             <button class="vd-btn vd-btn-primary vd-btn-sm">Small</button>
@@ -300,7 +300,7 @@ const classRef: ClassRef[] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Button States</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-muted vd-mb-6">
@@ -316,7 +316,7 @@ const classRef: ClassRef[] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Ghost Buttons</h6></div>
           <div class="vd-card-body btn-demo-card-body">
             <div class="btn-demo-grid" data-demo="ghost">
@@ -337,7 +337,7 @@ const classRef: ClassRef[] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Ink Buttons</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-6">
@@ -365,7 +365,7 @@ const classRef: ClassRef[] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Ring Buttons</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-6">
@@ -400,7 +400,7 @@ const classRef: ClassRef[] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Icon Buttons</h6></div>
           <div class="vd-card-body">
             <button
@@ -441,7 +441,7 @@ const classRef: ClassRef[] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Loading State</h6></div>
           <div class="vd-card-body">
             <div class="btn-demo-sizes" data-demo="loading-sizes">
@@ -478,7 +478,7 @@ const classRef: ClassRef[] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i
@@ -541,7 +541,7 @@ const classRef: ClassRef[] = [
 
     <div class="vd-row vd-mt-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i

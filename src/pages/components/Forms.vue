@@ -348,7 +348,7 @@ const classRef: [string, string, string][] = [
     <!-- VdInput component (new ergonomics in @vanduo-oss/vd3 0.3.0) -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div id="demo-form-vd-input" class="vd-card vd-card-glow demo-card">
+        <div id="demo-form-vd-input" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i
@@ -436,7 +436,7 @@ const classRef: [string, string, string][] = [
     <!-- Grouped inputs: VdCheckboxGroup / VdRadioGroup / VdSelect -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div id="demo-form-groups" class="vd-card vd-card-glow demo-card">
+        <div id="demo-form-groups" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i
@@ -521,7 +521,7 @@ const classRef: [string, string, string][] = [
     <div class="vd-row">
       <!-- Input Fields -->
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Input Fields</h6></div>
           <div class="vd-card-body">
             <div class="vd-form-group">
@@ -587,7 +587,7 @@ const classRef: [string, string, string][] = [
 
       <!-- Form Controls -->
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Form Controls</h6></div>
           <div class="vd-card-body">
             <div class="vd-form-group">
@@ -649,7 +649,7 @@ const classRef: [string, string, string][] = [
     <!-- Validation States -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Form Validation States</h6></div>
           <div class="vd-card-body">
             <div class="vd-form-group">
@@ -685,7 +685,7 @@ const classRef: [string, string, string][] = [
     <!-- Input Groups + Sizes -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-form-input-groups" class="vd-card vd-card-glow demo-card">
+        <div id="demo-form-input-groups" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Input Groups</h6></div>
           <div class="vd-card-body">
             <div class="vd-form-group">
@@ -733,7 +733,7 @@ const classRef: [string, string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-form-input-sizes" class="vd-card vd-card-glow demo-card">
+        <div id="demo-form-input-sizes" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Input Sizes</h6></div>
           <div class="vd-card-body">
             <div class="vd-form-group">
@@ -772,7 +772,7 @@ const classRef: [string, string, string][] = [
     <!-- Password Toggle -->
     <div class="vd-row vd-mt-8">
       <div class="vd-col-12">
-        <div id="demo-form-password" class="vd-card vd-card-glow demo-card">
+        <div id="demo-form-password" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Password Toggle</h6></div>
           <div class="vd-card-body">
             <VdInput
@@ -792,7 +792,7 @@ const classRef: [string, string, string][] = [
     <!-- Class Reference -->
     <div class="vd-row vd-mt-8">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i

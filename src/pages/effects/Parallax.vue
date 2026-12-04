@@ -87,7 +87,7 @@ const apiRows: [string, string, string][] = [
     <!-- Rendered demo -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Depth from layered speeds</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-5">
@@ -131,7 +131,7 @@ const apiRows: [string, string, string][] = [
     <!-- Markup -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Markup</h6></div>
           <div class="vd-card-body">
             <p>
@@ -147,7 +147,7 @@ const apiRows: [string, string, string][] = [
     <!-- API reference -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Classes &amp; attributes</h6></div>
           <div class="vd-card-body">
             <h4 class="vd-mt-0">Wiring</h4>

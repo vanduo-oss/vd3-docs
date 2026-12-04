@@ -165,7 +165,7 @@ const dataAttrs: [string, string, string][] = [
       next controls and optional looping.
     </p>
 
-    <div class="vd-card vd-card-glow demo-card vd-mb-6">
+    <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header"><h6>VdFlow Component</h6></div>
       <div class="vd-card-body">
         <VdFlow v-model="slide" :total="3">
@@ -243,7 +243,7 @@ const dataAttrs: [string, string, string][] = [
     <!-- Basic -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div id="demo-flow-basic" class="vd-card vd-card-glow demo-card">
+        <div id="demo-flow-basic" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Basic Carousel</h6></div>
           <div class="vd-card-body">
             <div class="vd-flow" data-vd-loop="true">
@@ -322,7 +322,7 @@ const dataAttrs: [string, string, string][] = [
     <!-- Fade + Autoplay -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-flow-fade" class="vd-card vd-card-glow demo-card">
+        <div id="demo-flow-fade" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Fade Variant</h6></div>
           <div class="vd-card-body">
             <div class="vd-flow vd-flow-fade" data-vd-loop="true">
@@ -377,7 +377,7 @@ const dataAttrs: [string, string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-flow-autoplay" class="vd-card vd-card-glow demo-card">
+        <div id="demo-flow-autoplay" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Autoplay with Indicators</h6></div>
           <div class="vd-card-body">
             <div
@@ -445,7 +445,7 @@ const dataAttrs: [string, string, string][] = [
     <!-- Compact + Large -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-flow-compact" class="vd-card vd-card-glow demo-card">
+        <div id="demo-flow-compact" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Compact Size</h6></div>
           <div class="vd-card-body">
             <div class="vd-flow vd-flow-compact" data-vd-loop="true">
@@ -485,7 +485,7 @@ const dataAttrs: [string, string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-flow-lg" class="vd-card vd-card-glow demo-card">
+        <div id="demo-flow-lg" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Large Size</h6></div>
           <div class="vd-card-body">
             <div class="vd-flow vd-flow-lg" data-vd-loop="true">
@@ -534,7 +534,7 @@ const dataAttrs: [string, string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div id="demo-flow-api" class="vd-card vd-card-glow demo-card">
+    <div id="demo-flow-api" class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -660,7 +660,7 @@ const dataAttrs: [string, string, string][] = [
     </div>
 
     <!-- Accessibility -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

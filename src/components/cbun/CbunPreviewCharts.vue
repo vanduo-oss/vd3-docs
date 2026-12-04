@@ -25,6 +25,9 @@ const donutData = [
 <style scoped>
 .cbun-charts-wrap {
   border: 1px solid var(--vd-border-color);
-  border-radius: 8px;
+  border-radius: var(--vd-card-border-radius);
+  background-color: var(--vd-card-bg);
+  box-shadow: var(--vd-shadow-sm);
+  overflow: hidden;
 }
 </style>

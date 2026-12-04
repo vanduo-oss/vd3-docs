@@ -123,7 +123,7 @@ const apiRows: [string, string, string][] = [
     <!-- VdButtonGroup component (Vue 3) -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i
@@ -202,7 +202,7 @@ const apiRows: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Horizontal Group</h6></div>
           <div class="vd-card-body">
             <div class="vd-btn-group vd-mb-5">
@@ -229,7 +229,7 @@ const apiRows: [string, string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Vertical Group &amp; Sizes</h6>
           </div>

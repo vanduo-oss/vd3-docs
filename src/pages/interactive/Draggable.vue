@@ -130,7 +130,7 @@ const eventRows: [string, string][] = [
     <!-- Basic + With Handle -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Basic Draggable</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -155,7 +155,7 @@ const eventRows: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>With Handle</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -182,7 +182,7 @@ const eventRows: [string, string][] = [
     <!-- Sortable container -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Sortable Container</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -212,7 +212,7 @@ const eventRows: [string, string][] = [
 
       <!-- Drop zone -->
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Drop Zone</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -239,7 +239,7 @@ const eventRows: [string, string][] = [
     <!-- Disabled -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Disabled State</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -265,7 +265,7 @@ const eventRows: [string, string][] = [
     <!-- Engine wiring -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-code"></i> Engine wiring</h6>
           </div>
@@ -279,7 +279,7 @@ const eventRows: [string, string][] = [
     <!-- API Reference -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-list-dashes"></i> API Reference</h6>
           </div>
@@ -349,7 +349,7 @@ const eventRows: [string, string][] = [
     <!-- Accessibility -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-wheelchair"></i> Accessibility</h6>
           </div>

@@ -204,7 +204,7 @@ const themingCss = `:root {
     <!-- Palette switch -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header">
             <h6><i class="ph ph-swap"></i> Switching palettes</h6>
             <p class="vd-text-sm vd-text-muted vd-mb-0">
@@ -230,7 +230,7 @@ const themingCss = `:root {
     <!-- Semantic surfaces: light & dark -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header">
             <h6>Semantic surfaces — light &amp; dark</h6>
           </div>
@@ -376,7 +376,7 @@ const themingCss = `:root {
         :key="fam.title"
         class="vd-col-12 vd-col-md-6 vd-col-lg-4"
       >
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>{{ fam.title }}</h6>
             <p class="vd-text-sm vd-text-muted vd-mb-0">{{ fam.subtitle }}</p>
@@ -407,7 +407,7 @@ const themingCss = `:root {
     <!-- Named hues -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i class="ph ph-paint-brush-broad"></i> Named hues &amp; utility
@@ -436,7 +436,7 @@ const themingCss = `:root {
     <!-- Fibonacci (optional) -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i class="ph ph-spiral"></i> Fibonacci palette
@@ -519,7 +519,7 @@ const themingCss = `:root {
     <!-- Usage Guide -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>CSS Variable Usage</h6>
           </div>
@@ -530,7 +530,7 @@ const themingCss = `:root {
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Addressing a specific palette</h6>
           </div>
@@ -552,7 +552,7 @@ const themingCss = `:root {
     <!-- Attribution -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow">
+        <div class="vd-card demo-card">
           <div class="vd-card-body vd-text-center">
             <p class="vd-text-muted">
               <i

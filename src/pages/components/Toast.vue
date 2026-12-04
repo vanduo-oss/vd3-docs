@@ -64,7 +64,7 @@ const apiRows: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Toast Types</h6></div>
           <div class="vd-card-body">
             <button
@@ -97,7 +97,7 @@ const apiRows: [string, string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Toast Options</h6></div>
           <div class="vd-card-body">
             <button

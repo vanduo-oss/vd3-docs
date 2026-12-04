@@ -142,7 +142,7 @@ const vue3Api: [string, string][] = [
     <!-- Sizes -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Sizes</h6></div>
           <div
             class="vd-card-body"
@@ -171,7 +171,7 @@ const vue3Api: [string, string][] = [
     <!-- Extended + Colors -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Extended (with label)</h6></div>
           <div
             class="vd-card-body"
@@ -193,7 +193,7 @@ const vue3Api: [string, string][] = [
         <DocCodeSnippet :html="extendedHtml" />
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Color Variants</h6></div>
           <div
             class="vd-card-body"
@@ -228,7 +228,7 @@ const vue3Api: [string, string][] = [
     <!-- Position variants (contained preview) -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Position Variants</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-muted vd-mb-4">
@@ -276,7 +276,7 @@ const vue3Api: [string, string][] = [
     <!-- Speed dial -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Speed Dial Menu</h6></div>
           <div
             class="vd-card-body"
@@ -315,7 +315,7 @@ const vue3Api: [string, string][] = [
     <!-- API Reference -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-list-dashes"></i> API Reference</h6>
           </div>
@@ -393,7 +393,7 @@ const vue3Api: [string, string][] = [
     <!-- Accessibility -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-wheelchair"></i> Accessibility</h6>
           </div>

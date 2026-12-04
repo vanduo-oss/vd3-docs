@@ -130,10 +130,7 @@ const vue3Api: [string, string][] = [
     <!-- Horizontal Stepper -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div
-          id="demo-stepper-horizontal"
-          class="vd-card vd-card-glow demo-card"
-        >
+        <div id="demo-stepper-horizontal" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-arrow-right"></i> Horizontal Stepper</h6>
           </div>
@@ -215,7 +212,7 @@ const vue3Api: [string, string][] = [
     <!-- Vertical + Clickable -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-stepper-vertical" class="vd-card vd-card-glow demo-card">
+        <div id="demo-stepper-vertical" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i class="ph ph-arrow-down"></i> Vertical Stepper (Clickable)
@@ -281,7 +278,7 @@ const vue3Api: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-stepper-clickable" class="vd-card vd-card-glow demo-card">
+        <div id="demo-stepper-clickable" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-cursor-click"></i> Clickable Stepper</h6>
           </div>
@@ -345,7 +342,7 @@ const vue3Api: [string, string][] = [
     <!-- API Reference -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>API Reference</h6></div>
           <div class="vd-card-body">
             <h4>Wiring</h4>
@@ -418,7 +415,7 @@ const vue3Api: [string, string][] = [
     <!-- Accessibility -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-wheelchair"></i> Accessibility</h6>
           </div>

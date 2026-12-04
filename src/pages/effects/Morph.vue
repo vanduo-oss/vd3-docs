@@ -123,7 +123,7 @@ const cssVars: [string, string, string][] = [
     <!-- Demo 1 + 2 -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-morph-toggle" class="vd-card vd-card-glow demo-card">
+        <div id="demo-morph-toggle" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Mode Toggle</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -152,7 +152,7 @@ const cssVars: [string, string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-morph-theme" class="vd-card vd-card-glow demo-card">
+        <div id="demo-morph-theme" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Theme Preview Card</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -191,7 +191,7 @@ const cssVars: [string, string, string][] = [
     <!-- Demo 3 + 4 -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-morph-badge" class="vd-card vd-card-glow demo-card">
+        <div id="demo-morph-badge" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Status Badge Morph</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -257,7 +257,7 @@ const cssVars: [string, string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-morph-caption" class="vd-card vd-card-glow demo-card">
+        <div id="demo-morph-caption" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Caption Reveal</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -288,7 +288,7 @@ const cssVars: [string, string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div id="demo-morph-api" class="vd-card vd-card-glow demo-card">
+    <div id="demo-morph-api" class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -369,7 +369,7 @@ const cssVars: [string, string, string][] = [
     </div>
 
     <!-- Accessibility -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

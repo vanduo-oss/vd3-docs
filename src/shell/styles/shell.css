@@ -449,6 +449,18 @@ html[data-theme="dark"][data-primary="black"] {
     var(--vd-bg-primary)
   );
   --docs-scrollbar-track: transparent;
+
+  /* Floating "above-all" chrome & overlay shadow tokens (Fibonacci 3/8 contact + 21/34 ambient). */
+  --docs-float-contact-color: rgb(0 0 0 / 20%);
+  --docs-float-ambient-color: rgb(0 0 0 / 30%);
+  --docs-shadow-float:
+    0 3px 8px -2px var(--docs-float-contact-color),
+    0 21px 34px -8px var(--docs-float-ambient-color);
+
+  /* Shared Light-mode obsidian glass tokens (Oola Site Dock + Theme Studio). */
+  --docs-obsidian-surface: rgb(10 10 12 / 88%);
+  --docs-obsidian-card: rgb(20 24 34 / 90%);
+  --docs-obsidian-border: rgb(255 255 255 / 16%);
   --vd-brand-accent: var(--vd-primary-8);
 
   /* Brand wordmark text ("VD3 UI" hero title) follows the active primary. */
@@ -481,6 +493,8 @@ html[data-theme="dark"][data-primary="black"] {
 }
 
 :root[data-theme="dark"] {
+  --docs-float-contact-color: rgb(0 0 0 / 42%);
+  --docs-float-ambient-color: rgb(0 0 0 / 60%);
   --docs-brand-cyan-text: var(--vd-primary-4);
   --docs-brand-ui-text: var(--vd-primary-1);
 }
@@ -497,6 +511,8 @@ html[data-theme="dark"][data-primary="black"] {
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
+    --docs-float-contact-color: rgb(0 0 0 / 42%);
+    --docs-float-ambient-color: rgb(0 0 0 / 60%);
     --docs-brand-cyan-text: var(--vd-primary-4);
     --docs-brand-ui-text: var(--vd-primary-1);
   }
@@ -868,6 +884,72 @@ section:last-of-type {
 
 .demo-card {
   margin-bottom: 2rem;
+}
+
+:where(#docs-view)
+  .demo-card:not(
+    .vd-card-elevated,
+    .vd-card-outlined,
+    .vd-card-filled,
+    .vd-card-glass,
+    .vd-glass,
+    .vd-card-glow,
+    .vd-card-interactive,
+    a
+  ) {
+  --vd-card-shadow-elevated: var(--vd-shadow-sm);
+}
+
+:where([data-theme="dark"])
+  :where(#docs-view)
+  .demo-card:not(
+    .vd-card-elevated,
+    .vd-card-outlined,
+    .vd-card-filled,
+    .vd-card-glass,
+    .vd-glass,
+    .vd-card-glow,
+    .vd-card-interactive,
+    a
+  ) {
+  --vd-card-shadow-elevated: var(--vd-shadow-md);
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme]))
+    :where(#docs-view)
+    .demo-card:not(
+      .vd-card-elevated,
+      .vd-card-outlined,
+      .vd-card-filled,
+      .vd-card-glass,
+      .vd-glass,
+      .vd-card-glow,
+      .vd-card-interactive,
+      a
+    ) {
+    --vd-card-shadow-elevated: var(--vd-shadow-md);
+  }
+}
+
+:where(#docs-view)
+  .demo-card:not(
+    .vd-card-elevated,
+    .vd-card-outlined,
+    .vd-card-filled,
+    .vd-card-glass,
+    .vd-glass,
+    .vd-card-glow,
+    .vd-card-interactive,
+    a
+  ):hover {
+  box-shadow: var(--vd-card-shadow-elevated);
+}
+
+.vd-card.vd-card-glow:not(a):hover {
+  box-shadow:
+    0 0 15px 0 var(--vd-card-glow-color),
+    var(--vd-card-shadow-elevated);
 }
 
 /*
@@ -1322,7 +1404,7 @@ input.doc-sidebar-filter-input::-webkit-search-cancel-button {
     border: 1px solid
       color-mix(in srgb, var(--vd-border-color) 58%, transparent);
     border-radius: 0.875rem;
-    box-shadow: 0 10px 24px color-mix(in srgb, #000 12%, transparent);
+    box-shadow: var(--docs-shadow-float);
     z-index: 10;
   }
 
@@ -1398,7 +1480,7 @@ input.doc-sidebar-filter-input::-webkit-search-cancel-button {
     border: 1px solid
       color-mix(in srgb, var(--vd-border-color) 64%, transparent);
     border-radius: 0.75rem;
-    box-shadow: 0 8px 20px color-mix(in srgb, #000 12%, transparent);
+    box-shadow: var(--docs-shadow-float);
     backdrop-filter: blur(9px) saturate(1.2);
     -webkit-backdrop-filter: blur(9px) saturate(1.2);
   }
@@ -1417,7 +1499,27 @@ input.doc-sidebar-filter-input::-webkit-search-cancel-button {
       color-mix(in srgb, var(--vd-bg-primary) 92%, transparent) 100%
     ),
     linear-gradient(0deg, var(--vd-glass-bg-light), var(--vd-glass-bg-light));
-  box-shadow: 0 -8px 32px rgb(0 0 0 / 6%);
+  box-shadow: var(--vd-shadow-xl);
+}
+
+[data-theme="dark"] .vd-footer.vd-glass {
+  border-top-color: var(--vd-border-color);
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--vd-bg-secondary) 88%, transparent) 0%,
+    color-mix(in srgb, var(--vd-bg-primary) 94%, transparent) 100%
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .vd-footer.vd-glass {
+    border-top-color: var(--vd-border-color);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--vd-bg-secondary) 88%, transparent) 0%,
+      color-mix(in srgb, var(--vd-bg-primary) 94%, transparent) 100%
+    );
+  }
 }
 
 .vd-footer-made-with {
@@ -1568,48 +1670,10 @@ footer.vd-glass::before {
   display: none;
 }
 
-/* Dark home + docs landing + guide links + modals: glass cards + footer share the black canvas */
-[data-theme="dark"] section#home .vd-card.vd-glass,
-[data-theme="dark"] section#docs-landing .vd-card.vd-glass,
-[data-theme="dark"] #docs-view .guide-links .vd-card.vd-glass,
-[data-theme="dark"] .guide-link,
-[data-theme="dark"] .guide-link-card,
-[data-theme="dark"] #template .vd-glass,
-[data-theme="dark"] .hero-search.vd-glass,
-[data-theme="dark"] footer.vd-footer.vd-glass {
-  --vd-glass-bg-light: var(--vd-bg-primary);
-  --vd-glass-bg-dark: var(--vd-bg-primary);
-  --vd-glass-bg-opacity: 1;
-  --vd-glass-highlight-alpha: 0;
-  --vd-card-bg: var(--vd-bg-primary);
-
-  background: var(--vd-bg-primary);
-  background-image: none;
-  border-color: var(--vd-border-color);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  box-shadow: none;
-}
-
-[data-theme="dark"] section#home .vd-card.vd-glass::after,
-[data-theme="dark"] section#docs-landing .vd-card.vd-glass::after,
-[data-theme="dark"] #docs-view .guide-links .vd-card.vd-glass::after,
-[data-theme="dark"] .guide-link::after,
-[data-theme="dark"] .guide-link-card::after,
-[data-theme="dark"] #template .vd-glass::after,
-[data-theme="dark"] .hero-search.vd-glass::after,
-[data-theme="dark"] footer.vd-footer.vd-glass::after {
-  display: none;
-}
-
-[data-theme="dark"] section#home .vd-card.vd-glass::before,
-[data-theme="dark"] section#docs-landing .vd-card.vd-glass::before,
-[data-theme="dark"] #docs-view .guide-links .vd-card.vd-glass::before,
-[data-theme="dark"] .guide-link::before,
-[data-theme="dark"] .guide-link-card::before,
-[data-theme="dark"] #template .vd-glass::before,
-[data-theme="dark"] .hero-search.vd-glass::before {
-  display: none;
+/* Non-glass modals: shared floating elevation grammar across light & dark. */
+.vd-modal:not(.vd-modal-glass) .vd-modal-panel,
+.vd-modal:not(.vd-modal-glass) .vd-modal-content {
+  box-shadow: var(--docs-shadow-float);
 }
 
 [data-theme="dark"] .vd-modal:not(.vd-modal-glass) .vd-modal-panel,
@@ -1622,7 +1686,7 @@ footer.vd-glass::before {
   border-color: var(--vd-border-color);
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  box-shadow: var(--vd-shadow-2xl);
+  box-shadow: var(--docs-shadow-float);
 }
 
 [data-theme="dark"] .vd-modal:not(.vd-modal-glass) .vd-modal-panel::before,
@@ -1631,73 +1695,7 @@ footer.vd-glass::before {
   opacity: 0;
 }
 
-[data-theme="dark"] #docs-view .guide-link:hover,
-[data-theme="dark"] #docs-view .guide-link:focus-visible,
-[data-theme="dark"] #docs-view .guide-link-card:hover,
-[data-theme="dark"] #docs-view .guide-link-card:focus-visible {
-  border-color: rgb(var(--vd-color-primary-rgb) / 45%);
-  box-shadow: none;
-}
-
-[data-theme="dark"] section.about-intro {
-  background: var(--vd-bg-primary);
-  background-image: none;
-}
-
-[data-theme="dark"] section#home .vd-card.vd-glass.vd-glass-floating:hover,
-[data-theme="dark"]
-  section#home
-  .vd-card.vd-glass.vd-glass-floating:focus-within {
-  box-shadow: var(--vd-glass-float-shadow);
-}
-
-/* Same charcoal-flush / outline-only treatment under SYSTEM dark (no explicit
-   data-theme). Without this the home + docs-landing glass cards keep a lighter
-   glass fill in OS-dark and miss the outline look the components/guides use. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) section#home .vd-card.vd-glass,
-  :root:not([data-theme]) section#docs-landing .vd-card.vd-glass,
-  :root:not([data-theme]) #docs-view .guide-links .vd-card.vd-glass,
-  :root:not([data-theme]) .guide-link,
-  :root:not([data-theme]) .guide-link-card,
-  :root:not([data-theme]) #template .vd-glass,
-  :root:not([data-theme]) .hero-search.vd-glass,
-  :root:not([data-theme]) footer.vd-footer.vd-glass {
-    --vd-glass-bg-light: var(--vd-bg-primary);
-    --vd-glass-bg-dark: var(--vd-bg-primary);
-    --vd-glass-bg-opacity: 1;
-    --vd-glass-highlight-alpha: 0;
-    --vd-card-bg: var(--vd-bg-primary);
-
-    background: var(--vd-bg-primary);
-    background-image: none;
-    border-color: var(--vd-border-color);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: none;
-  }
-
-  :root:not([data-theme]) section#home .vd-card.vd-glass::after,
-  :root:not([data-theme]) section#docs-landing .vd-card.vd-glass::after,
-  :root:not([data-theme]) #docs-view .guide-links .vd-card.vd-glass::after,
-  :root:not([data-theme]) .guide-link::after,
-  :root:not([data-theme]) .guide-link-card::after,
-  :root:not([data-theme]) #template .vd-glass::after,
-  :root:not([data-theme]) .hero-search.vd-glass::after,
-  :root:not([data-theme]) footer.vd-footer.vd-glass::after {
-    display: none;
-  }
-
-  :root:not([data-theme]) section#home .vd-card.vd-glass::before,
-  :root:not([data-theme]) section#docs-landing .vd-card.vd-glass::before,
-  :root:not([data-theme]) #docs-view .guide-links .vd-card.vd-glass::before,
-  :root:not([data-theme]) .guide-link::before,
-  :root:not([data-theme]) .guide-link-card::before,
-  :root:not([data-theme]) #template .vd-glass::before,
-  :root:not([data-theme]) .hero-search.vd-glass::before {
-    display: none;
-  }
-
   :root:not([data-theme]) .vd-modal:not(.vd-modal-glass) .vd-modal-panel,
   :root:not([data-theme]) .vd-modal:not(.vd-modal-glass) .vd-modal-content {
     --vd-modal-bg: var(--vd-bg-primary);
@@ -1708,7 +1706,7 @@ footer.vd-glass::before {
     border-color: var(--vd-border-color);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    box-shadow: var(--vd-shadow-2xl);
+    box-shadow: var(--docs-shadow-float);
   }
 
   :root:not([data-theme])
@@ -1719,28 +1717,6 @@ footer.vd-glass::before {
     .vd-modal-panel::after {
     display: none;
     opacity: 0;
-  }
-
-  :root:not([data-theme]) #docs-view .guide-link:hover,
-  :root:not([data-theme]) #docs-view .guide-link:focus-visible,
-  :root:not([data-theme]) #docs-view .guide-link-card:hover,
-  :root:not([data-theme]) #docs-view .guide-link-card:focus-visible {
-    border-color: rgb(var(--vd-color-primary-rgb) / 45%);
-    box-shadow: none;
-  }
-
-  :root:not([data-theme]) section.about-intro {
-    background: var(--vd-bg-primary);
-    background-image: none;
-  }
-
-  :root:not([data-theme])
-    section#home
-    .vd-card.vd-glass.vd-glass-floating:hover,
-  :root:not([data-theme])
-    section#home
-    .vd-card.vd-glass.vd-glass-floating:focus-within {
-    box-shadow: var(--vd-glass-float-shadow);
   }
 }
 
@@ -1761,7 +1737,8 @@ footer.vd-glass::before {
   padding: 144px 0 55px;
   text-align: center;
   border-radius: var(--vd-card-border-radius, var(--vd-radius-lg));
-  border: none;
+  border: 1px solid var(--vd-border-color);
+  box-shadow: var(--vd-shadow-md);
   overflow: hidden;
   background:
     radial-gradient(
@@ -1853,30 +1830,6 @@ a:hover .vd-card-interactive.vd-card-glow {
     0 0 15px 0 var(--vd-card-glow-color),
     var(--vd-shadow-xl);
   border-color: var(--vd-card-glow-border-color);
-}
-
-/*
-         * Components and Guides already use cards heavily for demos, API notes,
-         * and cross-links, so the accent halo becomes visual noise quickly.
-         * Keep the surfaces and hover lift, but remove the extra glow layer.
-         */
-#docs-view[data-doc-tab="components"] .demo-card.vd-card-glow,
-#docs-view[data-doc-tab="guides"] .demo-card.vd-card-glow,
-#docs-view[data-doc-tab="components"] a.vd-card.vd-card-glow,
-#docs-view[data-doc-tab="guides"] a.vd-card.vd-card-glow,
-#docs-view[data-doc-tab="components"] a .vd-card.vd-card-glow,
-#docs-view[data-doc-tab="guides"] a .vd-card.vd-card-glow {
-  --vd-card-glow-color: transparent;
-  --vd-card-glow-border-color: var(--vd-card-border-color);
-}
-
-#docs-view[data-doc-tab="components"] .demo-card.vd-card-glow:hover,
-#docs-view[data-doc-tab="guides"] .demo-card.vd-card-glow:hover,
-#docs-view[data-doc-tab="components"] a.vd-card.vd-card-glow:hover,
-#docs-view[data-doc-tab="guides"] a.vd-card.vd-card-glow:hover,
-#docs-view[data-doc-tab="components"] a:hover .vd-card.vd-card-glow,
-#docs-view[data-doc-tab="guides"] a:hover .vd-card.vd-card-glow {
-  border-color: var(--vd-card-border-color);
 }
 
 /*
@@ -1977,7 +1930,24 @@ a:hover .vd-card-interactive.vd-card-glow {
   min-height: 0;
   height: 100%;
   border-radius: var(--vd-card-border-radius, 0.75rem);
+  border-color: var(--vd-border-color);
+  background-color: var(--vd-card-bg);
+  box-shadow: var(--vd-shadow-md);
   cursor: pointer;
+}
+
+#docs-landing .docs-landing-link:hover .docs-landing-card,
+#docs-landing .docs-landing-link:focus-visible .docs-landing-card,
+#docs-landing .docs-landing-card:hover,
+#docs-landing .docs-landing-card:focus-visible {
+  border-color: color-mix(
+    in oklab,
+    var(--vd-color-primary) 55%,
+    var(--vd-border-color)
+  );
+  box-shadow:
+    0 0 15px 0 var(--vd-card-glow-color),
+    var(--vd-shadow-lg);
 }
 
 #docs-landing .docs-landing-card-body {
@@ -2206,8 +2176,10 @@ a:hover .vd-card-interactive.vd-card-glow {
 
 .version-card {
   margin-bottom: 2rem;
+  background-color: var(--vd-card-bg);
   border: 1px solid var(--vd-border-color);
   border-radius: var(--vd-card-border-radius);
+  box-shadow: var(--vd-shadow-sm);
   overflow: hidden;
 }
 
@@ -2483,85 +2455,13 @@ html[data-primary="cyan"] {
   --vd3-mark-stroke: #e9fffc;
 }
 
-/* Signature cyan dock tint only. Other primaries keep the hue published by
-   .vd-dock-tint-*. Ink is monochrome: light uses the mark's dark lobe, dark
-   uses the pearl lockup (#e5e7eb, same as --docs-brand-cyan-text). */
+/* Signature cyan & monochrome pearl ink on the obsidian site dock. */
 html[data-primary="cyan"] .vd-site-dock.vd-site-dock {
   --vd-dock-tint: #56d4ca;
 }
 
 html[data-primary="black"] .vd-site-dock.vd-site-dock {
-  --vd-dock-tint: #171717;
-}
-
-html[data-theme="dark"][data-primary="black"] .vd-site-dock.vd-site-dock {
-  --vd-dock-tint: #e5e7eb;
-}
-
-/* Light glass composites to about #8f8f8f. #56d4ca sinks on it, so cyan uses
-   the light lobe. Ink's mid and light lobes (#525252, #e5e5e5) are under
-   4.5:1 on that plate; #171717 is the mark's dark lobe and clears AA.
-   Flat color — the idle fade would mix the ink back into the plate. */
-html[data-theme="light"][data-primary="cyan"] .vd-site-dock.vd-site-dock {
-  --vd-dock-tint: #bbfff8;
-}
-
-html[data-theme="light"][data-primary="black"] .vd-site-dock.vd-site-dock {
-  --vd-dock-tint: #171717;
-}
-
-html[data-theme="light"]:is([data-primary="black"], [data-primary="cyan"])
-  .vd-site-dock
-  :is(
-    .vd-dock-item,
-    .vd-dock-item:not(.is-active),
-    .vd-dock-actions button,
-    .vd-dock-actions .vd-theme-customizer-trigger
-  ) {
-  color: var(--vd-dock-tint);
-  opacity: 1;
-}
-
-html[data-theme="light"]:is([data-primary="black"], [data-primary="cyan"])
-  .vd-site-dock
-  .vd-dock-item
-  :is(.ph, .ph-fill, .vd-dock-label) {
-  opacity: 1;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme])[data-primary="black"] .vd-site-dock.vd-site-dock {
-    --vd-dock-tint: #e5e7eb;
-  }
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme])[data-primary="cyan"] .vd-site-dock.vd-site-dock {
-    --vd-dock-tint: #bbfff8;
-  }
-
-  :root:not([data-theme])[data-primary="black"] .vd-site-dock.vd-site-dock {
-    --vd-dock-tint: #171717;
-  }
-
-  :root:not([data-theme]):is([data-primary="black"], [data-primary="cyan"])
-    .vd-site-dock
-    :is(
-      .vd-dock-item,
-      .vd-dock-item:not(.is-active),
-      .vd-dock-actions button,
-      .vd-dock-actions .vd-theme-customizer-trigger
-    ) {
-    color: var(--vd-dock-tint);
-    opacity: 1;
-  }
-
-  :root:not([data-theme]):is([data-primary="black"], [data-primary="cyan"])
-    .vd-site-dock
-    .vd-dock-item
-    :is(.ph, .ph-fill, .vd-dock-label) {
-    opacity: 1;
-  }
+  --vd-dock-tint: #f4f4f5;
 }
 
 /* Site dock action chrome (search + theme + customizer).
@@ -2611,29 +2511,78 @@ html[data-theme="light"]:is([data-primary="black"], [data-primary="cyan"])
   --vd-site-dock-mark-shift-static: 2.44%;
   --vd-site-dock-mark-shift-spin: 8.09%;
   --vd-site-dock-mark-nudge-x: 0px;
+
+  /* Edge-aware directional float shadow (casts inward toward the page). */
+  --docs-dock-shadow-cx: 0px;
+  --docs-dock-shadow-cy: 3px;
+  --docs-dock-shadow-ax: 0px;
+  --docs-dock-shadow-ay: 13px;
 }
 
-/* Docs-only site dock: fill alpha is half the previous 0.90 ink so the bar
-   is about twice as see-through. Tint, blur, and shadow stay. Site dock is
-   always vd-dock-dark, so this covers light and dark page themes. */
+.vd-site-dock.vd-dock-edge-bottom {
+  --docs-dock-shadow-cx: 0px;
+  --docs-dock-shadow-cy: -3px;
+  --docs-dock-shadow-ax: 0px;
+  --docs-dock-shadow-ay: -13px;
+}
+
+.vd-site-dock.vd-dock-edge-left {
+  --docs-dock-shadow-cx: 3px;
+  --docs-dock-shadow-cy: 2px;
+  --docs-dock-shadow-ax: 13px;
+  --docs-dock-shadow-ay: 5px;
+}
+
+.vd-site-dock.vd-dock-edge-right {
+  --docs-dock-shadow-cx: -3px;
+  --docs-dock-shadow-cy: 2px;
+  --docs-dock-shadow-ax: -13px;
+  --docs-dock-shadow-ay: 5px;
+}
+
+/* Site dock obsidian glass: airy 52% in dark mode; rich 86% in light mode
+   so light pearl/accent ink clears WCAG AA over both white pages and dark hero stages. */
 .vd-site-dock.vd-dock-dark.vd-glass-34 {
-  --vd-glass-bg-opacity: 0.45;
-  --vd-glass-blur: 16px;
-  --vd-glass-saturate: 1.15;
-  --vd-glass-border-alpha: 0.1;
+  --vd-glass-bg-opacity: 0.52;
+  --vd-glass-blur: 18px;
+  --vd-glass-saturate: 1.35;
+  --vd-glass-border-alpha: 0.12;
   --vd-glass-highlight-alpha: 0;
 
-  background: color-mix(in srgb, #030303 45%, transparent);
+  background: rgb(6 6 8 / 52%);
   background-image: none;
-  border-color: rgb(255 255 255 / 10%);
+  border-color: rgb(255 255 255 / 12%);
   box-shadow:
-    0 10px 32px rgb(0 0 0 / 50%),
-    inset 0 1px 0 rgb(255 255 255 / 6%);
+    var(--docs-dock-shadow-cx) var(--docs-dock-shadow-cy) 8px -1px
+      var(--docs-float-contact-color),
+    var(--docs-dock-shadow-ax) var(--docs-dock-shadow-ay) 34px -5px
+      var(--docs-float-ambient-color),
+    inset 0 1px 0 rgb(255 255 255 / 10%);
 }
 
 .vd-site-dock.vd-dock-dark.vd-dock-tint-accent[class*="vd-dock-tint-"] {
-  background: color-mix(in srgb, #030303 45%, transparent);
+  background: rgb(6 6 8 / 52%);
   background-image: none;
+}
+
+html[data-theme="light"] .vd-site-dock.vd-dock-dark.vd-glass-34,
+html[data-theme="light"]
+  .vd-site-dock.vd-dock-dark.vd-dock-tint-accent[class*="vd-dock-tint-"] {
+  --vd-glass-bg-opacity: 0.88;
+
+  background: var(--docs-obsidian-surface);
+  border-color: var(--docs-obsidian-border);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .vd-site-dock.vd-dock-dark.vd-glass-34,
+  :root:not([data-theme])
+    .vd-site-dock.vd-dock-dark.vd-dock-tint-accent[class*="vd-dock-tint-"] {
+    --vd-glass-bg-opacity: 0.88;
+
+    background: var(--docs-obsidian-surface);
+    border-color: var(--docs-obsidian-border);
+  }
 }
 
 .vd-site-dock.vd-dock-dark.vd-glass-34::before {
@@ -2925,6 +2874,16 @@ html[data-motion="off"] .vd-site-dock .vd-dock-links .vd-dock-item {
 
 .vd-site-dock .vd-site-dock-brand-title .brand-ui {
   color: var(--vd3-mark-lobe-light, #d5fff8);
+}
+
+html[data-primary="black"]
+  .vd-site-dock.vd-dock.is-horizontal
+  .vd-site-dock-brand-title {
+  color: #e5e7eb;
+}
+
+html[data-primary="black"] .vd-site-dock .vd-site-dock-brand-title .brand-ui {
+  color: #fff;
 }
 
 .vd-site-dock:is(.is-morphing, .is-square) .vd-site-dock-brand-title {
@@ -3544,7 +3503,7 @@ html[data-motion="off"] .vd-site-dock .vd-dock-links .vd-dock-item {
   border: 1px solid var(--vd-border-color);
   border-radius: var(--vd-card-border-radius);
   box-shadow:
-    0 12px 40px rgb(0 0 0 / 35%),
+    var(--docs-shadow-float),
     0 0 0 1px rgb(255 255 255 / 4%) inset;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -3675,6 +3634,51 @@ html[data-motion="off"] .vd-site-dock .vd-dock-links .vd-dock-item {
    light keeps the stronger 2px ring; dark drops the outer modal border and
    keeps a thin 1px input border. */
 
+/* Unify above-all overlays (Global Search + Theme Studio) on --docs-shadow-float. */
+.vd-global-search-modal {
+  box-shadow: var(--docs-shadow-float);
+}
+
+.vd-theme-customizer-studio {
+  --tc-studio-shadow:
+    var(--docs-shadow-float), inset 0 1px 0 rgb(255 255 255 / 42%);
+}
+
+/* Match Light-mode Oola Site Dock obsidian material on Theme Studio (oola-smoke). */
+html[data-theme="light"] .vd-theme-customizer-studio.glass-oola-smoke {
+  --tc-studio-blur: 18px;
+  --tc-studio-saturate: 1.35;
+  --tc-studio-surface-bg: var(--docs-obsidian-surface);
+  --tc-studio-card-bg: var(--docs-obsidian-card);
+  --tc-studio-border: var(--docs-obsidian-border);
+  --tc-studio-shadow:
+    var(--docs-shadow-float), inset 0 1px 0 rgb(255 255 255 / 10%);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .vd-theme-customizer-studio.glass-oola-smoke {
+    --tc-studio-blur: 18px;
+    --tc-studio-saturate: 1.35;
+    --tc-studio-surface-bg: var(--docs-obsidian-surface);
+    --tc-studio-card-bg: var(--docs-obsidian-card);
+    --tc-studio-border: var(--docs-obsidian-border);
+    --tc-studio-shadow:
+      var(--docs-shadow-float), inset 0 1px 0 rgb(255 255 255 / 10%);
+  }
+}
+
+[data-theme="dark"] .vd-theme-customizer-studio {
+  --tc-studio-shadow:
+    var(--docs-shadow-float), inset 0 1px 0 rgb(255 255 255 / 8%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .vd-theme-customizer-studio {
+    --tc-studio-shadow:
+      var(--docs-shadow-float), inset 0 1px 0 rgb(255 255 255 / 8%);
+  }
+}
+
 /* Theme fan flaps: 1px ink outline on light only (thinner than changelog/search). */
 html[data-theme="light"] .tc-fan-item {
   border: 1px solid var(--vd-color-primary);
@@ -3697,9 +3701,7 @@ html[data-theme="light"] .tc-fan-item {
       100vh - var(--docs-search-modal-top) - env(safe-area-inset-bottom, 0px)
     );
     border-radius: calc(var(--vd-card-border-radius) * 1.5);
-    box-shadow:
-      var(--vd-glass-float-shadow, var(--vd-glass-shadow)),
-      0 24px 64px color-mix(in srgb, #000 45%, transparent);
+    box-shadow: var(--docs-shadow-float);
     transform: translateX(-50%) translateY(-8px) scale(0.98);
   }
 
@@ -3918,14 +3920,7 @@ html[data-theme="light"] .tc-fan-item {
   }
 }
 
-/* Dark mode: outline-only surfaces (charcoal bg flush with the page, visible borders) */
-[data-theme="dark"] #docs-view .demo-card {
-  --vd-card-bg: var(--vd-charcoal-9);
-  --vd-card-bg-filled: var(--vd-charcoal-9);
-
-  box-shadow: none;
-}
-
+/* Dark mode: code snippet surfaces stay flush charcoal */
 [data-theme="dark"] #docs-view .vd-code-snippet {
   --vd-code-bg: var(--vd-charcoal-9);
   --vd-code-header-bg: var(--vd-charcoal-9);
@@ -3933,13 +3928,6 @@ html[data-theme="light"] .tc-fan-item {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) #docs-view .demo-card {
-    --vd-card-bg: var(--vd-charcoal-9);
-    --vd-card-bg-filled: var(--vd-charcoal-9);
-
-    box-shadow: none;
-  }
-
   :root:not([data-theme]) #docs-view .vd-code-snippet {
     --vd-code-bg: var(--vd-charcoal-9);
     --vd-code-header-bg: var(--vd-charcoal-9);

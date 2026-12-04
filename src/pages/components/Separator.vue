@@ -72,7 +72,7 @@ const vue3Api: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-separator-basic" class="vd-card vd-card-glow demo-card">
+        <div id="demo-separator-basic" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Horizontal</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-0">Account settings</p>
@@ -85,7 +85,7 @@ const vue3Api: [string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-separator-labeled" class="vd-card vd-card-glow demo-card">
+        <div id="demo-separator-labeled" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Labeled</h6></div>
           <div class="vd-card-body">
             <button class="vd-btn vd-btn-primary vd-btn-block">
@@ -103,10 +103,7 @@ const vue3Api: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div
-          id="demo-separator-vertical"
-          class="vd-card vd-card-glow demo-card"
-        >
+        <div id="demo-separator-vertical" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Vertical (Inline)</h6></div>
           <div class="vd-card-body">
             <div
@@ -129,10 +126,7 @@ const vue3Api: [string, string][] = [
       </div>
     </div>
 
-    <div
-      class="vd-card vd-card-glow demo-card vd-mb-6"
-      id="demo-separator-gradient"
-    >
+    <div class="vd-card demo-card vd-mb-6" id="demo-separator-gradient">
       <div class="vd-card-header"><h6>Theme-aware gradient</h6></div>
       <div class="vd-card-body">
         <p>
@@ -165,7 +159,7 @@ const vue3Api: [string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -222,7 +216,7 @@ const vue3Api: [string, string][] = [
     </div>
 
     <!-- Accessibility -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

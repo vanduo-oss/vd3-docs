@@ -106,7 +106,7 @@ const vue3Api: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-breadcrumb-basic" class="vd-card vd-card-glow demo-card">
+        <div id="demo-breadcrumb-basic" class="vd-card demo-card">
           <div class="vd-card-header"><h6>From an items array</h6></div>
           <div class="vd-card-body">
             <div @click.prevent>
@@ -117,7 +117,7 @@ const vue3Api: [string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-breadcrumb-sizes" class="vd-card vd-card-glow demo-card">
+        <div id="demo-breadcrumb-sizes" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Size Variants</h6></div>
           <div class="vd-card-body" @click.prevent>
             <p class="vd-text-sm vd-text-muted vd-mb-2">Small</p>
@@ -131,10 +131,7 @@ const vue3Api: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div
-          id="demo-breadcrumb-separators"
-          class="vd-card vd-card-glow demo-card"
-        >
+        <div id="demo-breadcrumb-separators" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Separators</h6></div>
           <div class="vd-card-body" @click.prevent>
             <div
@@ -154,7 +151,7 @@ const vue3Api: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-breadcrumb-slot" class="vd-card vd-card-glow demo-card">
+        <div id="demo-breadcrumb-slot" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Custom slot (icons)</h6></div>
           <div class="vd-card-body">
             <VdBreadcrumb aria-label="Custom breadcrumb">
@@ -182,7 +179,7 @@ const vue3Api: [string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div id="api" class="vd-card vd-card-glow demo-card">
+    <div id="api" class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -239,7 +236,7 @@ const vue3Api: [string, string][] = [
     </div>
 
     <!-- Accessibility -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

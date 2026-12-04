@@ -110,6 +110,9 @@ function onReady(instance: FlowchartShowcaseInstance | null): void {
 .cbun-flowchart-wrap {
   height: 420px;
   min-height: 420px;
+  border-radius: var(--vd-card-border-radius);
+  background-color: var(--vd-card-bg);
+  box-shadow: var(--vd-shadow-sm);
 }
 
 .cbun-flowchart-wrap :deep(.vd-flowchart-host),
@@ -120,6 +123,8 @@ function onReady(instance: FlowchartShowcaseInstance | null): void {
 
 .cbun-flowchart-wrap :deep(.vd-flowchart-shell) {
   grid-template-rows: auto minmax(0, 1fr);
+  border-radius: var(--vd-card-border-radius);
+  border-color: var(--vd-border-color);
 }
 
 /* Keep the showcase focused on the diagram and its editing toolbar. */

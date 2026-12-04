@@ -49,7 +49,7 @@ useAffix(root);
 
     <div class="vd-container-responsive changelog-grid">
       <div class="changelog-col">
-        <div class="changelog-col-head vd-affix vd-affix-no-shadow">
+        <div class="changelog-col-head vd-affix">
           <h3 class="changelog-col-title">
             <i class="ph ph-atom" style="color: var(--vd-color-primary)"></i
             ><code>@vanduo-oss/vd3</code>
@@ -3362,7 +3362,7 @@ useAffix(root);
         </article>
       </div>
       <div class="changelog-col">
-        <div class="changelog-col-head vd-affix vd-affix-no-shadow">
+        <div class="changelog-col-head vd-affix">
           <h3 class="changelog-col-title">
             <i
               class="ph ph-chart-bar"
@@ -3987,7 +3987,7 @@ useAffix(root);
         </article>
       </div>
       <div class="changelog-col">
-        <div class="changelog-col-head vd-affix vd-affix-no-shadow">
+        <div class="changelog-col-head vd-affix">
           <h3 class="changelog-col-title">
             <i
               class="ph ph-flow-arrow"
@@ -4822,12 +4822,14 @@ useAffix(root);
    navbar pill; `--vd-affix-z-index` stays below `.vd-navbar-fixed` (1000). */
 .changelog-col-head.vd-affix {
   padding: 0.7rem 1rem;
-  background: var(--vd-bg-primary);
+  background-color: var(--vd-card-bg);
+  color: var(--vd-text-primary);
   border: 2px solid var(--vd-color-primary);
   border-radius: var(--vd-card-border-radius);
   top: var(--docs-affix-offset);
 
   --vd-affix-z-index: 10;
+  --vd-affix-shadow: var(--vd-shadow-lg);
 }
 
 .changelog-col-title {

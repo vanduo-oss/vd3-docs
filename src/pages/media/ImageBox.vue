@@ -83,7 +83,7 @@ root.value?.addEventListener('imageBox:change', (event) => {
       thumbnail.
     </p>
 
-    <div class="vd-card vd-card-glow demo-card vd-mb-6">
+    <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header"><h6>Grid</h6></div>
       <div class="vd-card-body">
         <VdImageBox
@@ -97,7 +97,7 @@ root.value?.addEventListener('imageBox:change', (event) => {
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mb-6">
+    <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header"><h6>Masonry</h6></div>
       <div class="vd-card-body">
         <VdImageBox
@@ -111,7 +111,7 @@ root.value?.addEventListener('imageBox:change', (event) => {
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mb-6">
+    <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header"><h6>Bento</h6></div>
       <div class="vd-card-body">
         <VdImageBox
@@ -123,7 +123,7 @@ root.value?.addEventListener('imageBox:change', (event) => {
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mb-6">
+    <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header"><h6>Filmstrip</h6></div>
       <div class="vd-card-body">
         <VdImageBox
@@ -136,7 +136,7 @@ root.value?.addEventListener('imageBox:change', (event) => {
     </div>
     <DocCodeSnippet :vue="componentSnippet" />
 
-    <div class="vd-card vd-card-glow demo-card vd-mt-6" ref="root">
+    <div class="vd-card demo-card vd-mt-6" ref="root">
       <div class="vd-card-header"><h6>Composable triggers</h6></div>
       <div class="vd-card-body">
         <p class="vd-mb-4">
@@ -187,7 +187,7 @@ root.value?.addEventListener('imageBox:change', (event) => {
     </div>
     <DocCodeSnippet :js="composableSnippet" />
 
-    <div class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header"><h6>VdImageBox Props</h6></div>
       <div class="vd-card-body">
         <div class="vd-table-responsive">
@@ -306,7 +306,7 @@ root.value?.addEventListener('imageBox:change', (event) => {
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header"><h6>VdImageItem Interface</h6></div>
       <div class="vd-card-body">
         <div class="vd-table-responsive">
@@ -368,7 +368,7 @@ root.value?.addEventListener('imageBox:change', (event) => {
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
         <h6>useImageBox(root, options) Composable &amp; Controller</h6>
       </div>
@@ -493,7 +493,7 @@ root.value?.addEventListener('imageBox:change', (event) => {
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header"><h6>CSS Classes &amp; Variables</h6></div>
       <div class="vd-card-body">
         <div class="vd-table-responsive">
@@ -578,7 +578,7 @@ root.value?.addEventListener('imageBox:change', (event) => {
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header"><h6>Accessibility</h6></div>
       <div class="vd-card-body">
         <ul>

@@ -287,7 +287,7 @@ const glassComponents = [
         :key="p.title"
         class="vd-col-12 vd-col-md-6 vd-col-lg-3"
       >
-        <div class="vd-card vd-card-glow demo-card seemore-primitive-card">
+        <div class="vd-card demo-card seemore-primitive-card">
           <div class="vd-card-body">
             <h6 style="color: var(--vd-color-primary)">{{ p.title }}</h6>
             <p class="vd-text-muted" style="margin: 0; font-size: 0.9rem">
@@ -301,7 +301,7 @@ const glassComponents = [
     <!-- Fib explorer -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Fibonacci strength explorer</h6>
           </div>
@@ -414,7 +414,7 @@ const glassComponents = [
     <!-- Surfaces pairing -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Surfaces make glass sing</h6>
           </div>
@@ -453,7 +453,7 @@ const glassComponents = [
     <!-- Modifiers -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-lg-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Modifiers</h6></div>
           <div class="vd-card-body">
             <div
@@ -497,7 +497,7 @@ const glassComponents = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-lg-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Accessibility</h6></div>
           <div class="vd-card-body">
             <ul class="seemore-a11y-list">
@@ -535,7 +535,7 @@ const glassComponents = [
     <!-- Component integration -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Component integration</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-muted vd-mb-4">
@@ -605,7 +605,7 @@ const glassComponents = [
     <!-- Tokens -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Theming tokens</h6></div>
           <div class="vd-card-body">
             <table class="vd-table">
@@ -636,7 +636,7 @@ const glassComponents = [
     <!-- Scroll demo -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Scroll-activated glass</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-muted vd-mb-4">

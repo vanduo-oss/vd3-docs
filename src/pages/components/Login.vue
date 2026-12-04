@@ -168,7 +168,7 @@ const authCardApi: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-lg-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>VdLogin</h6></div>
           <div class="vd-card-body">
             <VdLogin
@@ -196,7 +196,7 @@ const authCardApi: [string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-lg-6">
-        <div id="signup" class="vd-card vd-card-glow demo-card">
+        <div id="signup" class="vd-card demo-card">
           <div class="vd-card-header"><h6>VdSignUp</h6></div>
           <div class="vd-card-body">
             <VdSignUp :framed="false" @submit="onSignUp">
@@ -214,7 +214,7 @@ const authCardApi: [string, string][] = [
 
     <div class="vd-row vd-mt-6">
       <div id="forgot" class="vd-col-12 vd-col-lg-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>VdForgotPassword</h6></div>
           <div class="vd-card-body">
             <VdForgotPassword
@@ -228,7 +228,7 @@ const authCardApi: [string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-lg-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>OTP + checkbox</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -249,7 +249,7 @@ const authCardApi: [string, string][] = [
 
     <div class="vd-row vd-mt-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Usage</h6></div>
           <div class="vd-card-body">
             <DocCodeSnippet :vue="vue3Usage" :default-open="true" />
@@ -378,7 +378,7 @@ const authCardApi: [string, string][] = [
       </table>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
         <h6>
           <i

@@ -150,7 +150,7 @@ const apiRows: [string, string, string][] = [
     <!-- Rendered Demo -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>VdSidenav Component</h6></div>
           <div class="vd-card-body">
             <button
@@ -171,7 +171,7 @@ const apiRows: [string, string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Composable Sidenav Demo</h6></div>
           <div class="vd-card-body">
             <button
@@ -231,7 +231,7 @@ const apiRows: [string, string, string][] = [
     <!-- Basic Structure + Variants -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Basic Structure</h6></div>
           <div class="vd-card-body">
             <DocCodeSnippet :html="structureHtml" />
@@ -239,7 +239,7 @@ const apiRows: [string, string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Variants</h6></div>
           <div class="vd-card-body">
             <div class="vd-table-responsive">
@@ -272,7 +272,7 @@ const apiRows: [string, string, string][] = [
     <!-- CSS Variables -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>CSS Variables</h6></div>
           <div class="vd-card-body">
             <div class="vd-table-responsive">
@@ -300,7 +300,7 @@ const apiRows: [string, string, string][] = [
       </div>
     </div>
 
-    <div id="api" class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div id="api" class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
         <h6>
           <i
@@ -358,7 +358,7 @@ const apiRows: [string, string, string][] = [
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
         <h6>
           <i

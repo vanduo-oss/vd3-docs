@@ -75,7 +75,7 @@ const splitLayoutHtml = `<!-- Two-column split: sidebar + content -->
     <!-- Page skeleton -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Page skeleton (navbar + main + footer)</h6>
           </div>
@@ -107,7 +107,7 @@ const splitLayoutHtml = `<!-- Two-column split: sidebar + content -->
     <!-- Hero -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Hero</h6></div>
           <div class="vd-card-body">
             <section
@@ -135,7 +135,7 @@ const splitLayoutHtml = `<!-- Two-column split: sidebar + content -->
     <!-- Split layout -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Two-column split (sidebar + content)</h6>
           </div>
@@ -161,7 +161,7 @@ const splitLayoutHtml = `<!-- Two-column split: sidebar + content -->
     <!-- Card grid + stack -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Card grid</h6></div>
           <div class="vd-card-body">
             <div class="vd-row">
@@ -181,7 +181,7 @@ const splitLayoutHtml = `<!-- Two-column split: sidebar + content -->
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Stack &amp; inline</h6></div>
           <div class="vd-card-body">
             <div class="vd-stack" data-gap="fib-13">
@@ -201,7 +201,7 @@ const splitLayoutHtml = `<!-- Two-column split: sidebar + content -->
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-info"></i> Notes</h6>
           </div>

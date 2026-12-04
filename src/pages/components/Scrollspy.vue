@@ -169,7 +169,7 @@ const events: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div id="demo-waypoint-sidebar" class="vd-card vd-card-glow demo-card">
+        <div id="demo-waypoint-sidebar" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Sidebar Navigation Scrollspy</h6>
           </div>
@@ -231,10 +231,7 @@ const events: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div
-          id="demo-waypoint-underline"
-          class="vd-card vd-card-glow demo-card"
-        >
+        <div id="demo-waypoint-underline" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Underline Variant</h6></div>
           <div class="vd-card-body">
             <nav
@@ -290,7 +287,7 @@ const events: [string, string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-waypoint-pill" class="vd-card vd-card-glow demo-card">
+        <div id="demo-waypoint-pill" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Pill Variant</h6></div>
           <div class="vd-card-body">
             <nav
@@ -347,7 +344,7 @@ const events: [string, string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div id="demo-waypoint-api" class="vd-card vd-card-glow demo-card">
+    <div id="demo-waypoint-api" class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -454,7 +451,7 @@ const events: [string, string, string][] = [
     </div>
 
     <!-- Accessibility -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

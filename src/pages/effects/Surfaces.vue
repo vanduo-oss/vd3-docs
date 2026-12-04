@@ -180,7 +180,7 @@ const tokens: [string, string, string][] = [
         :key="v.id"
         class="vd-col-12 vd-col-md-6 vd-col-lg-4 vd-mb-4"
       >
-        <div class="vd-card vd-card-glow demo-card surface-card">
+        <div class="vd-card demo-card surface-card">
           <div
             class="vd-surface vd-surface-5 surface-preview"
             :class="`vd-surface-${v.id}`"
@@ -201,7 +201,7 @@ const tokens: [string, string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Intensity modifiers</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-muted vd-mb-4">
@@ -234,7 +234,7 @@ const tokens: [string, string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Pairing recipe</h6></div>
           <div class="vd-card-body">
             <div class="vd-surface vd-surface-aurora vd-surface-5 surface-hero">
@@ -262,7 +262,7 @@ const tokens: [string, string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Focal drift</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-muted vd-mb-4">
@@ -300,7 +300,7 @@ const tokens: [string, string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Recommended glass pairings</h6></div>
           <div class="vd-card-body">
             <table class="vd-table">
@@ -328,7 +328,7 @@ const tokens: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Tokens</h6></div>
           <div class="vd-card-body">
             <table class="vd-table">

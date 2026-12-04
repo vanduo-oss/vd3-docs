@@ -180,7 +180,7 @@ const classRows: [string, string][] = [
       bordered), size variants, and fade animations. The markup below is the
       composable form. <code>VdTabs</code> is the component form.
     </p>
-    <div class="vd-card vd-card-glow demo-card vd-mb-6">
+    <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header"><h6>VdTabs Component</h6></div>
       <div class="vd-card-body">
         <VdTabs
@@ -199,7 +199,7 @@ const classRows: [string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Default (Underline)</h6></div>
           <div class="vd-card-body">
             <div class="vd-tabs">
@@ -266,7 +266,7 @@ const classRows: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Boxed Tabs</h6></div>
           <div class="vd-card-body">
             <div class="vd-tabs vd-tabs-boxed">
@@ -335,7 +335,7 @@ const classRows: [string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Pills &amp; Bordered</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">Pills</p>
@@ -439,7 +439,7 @@ const classRows: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Vertical Tabs</h6></div>
           <div class="vd-card-body">
             <div class="vd-tabs vd-tabs-vertical">
@@ -519,7 +519,7 @@ const classRows: [string, string][] = [
     <!-- CSS Variables -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>CSS Variables</h6></div>
           <div class="vd-card-body">
             <div class="vd-table-responsive">
@@ -552,7 +552,7 @@ const classRows: [string, string][] = [
     <!-- API Reference -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i
@@ -651,7 +651,7 @@ const classRows: [string, string][] = [
     <!-- Accessibility -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i

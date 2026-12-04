@@ -41,7 +41,7 @@ withDefaults(
               ? { href: link.to, target: '_blank', rel: 'noopener' }
               : { to: link.to }
           "
-          class="vd-card vd-glass vd-card-interactive guide-link guide-link-card"
+          class="vd-card vd-card-interactive guide-link guide-link-card"
         >
           <span class="guide-link-icon">
             <i :class="`ph ${link.icon}`" aria-hidden="true"></i>
@@ -81,7 +81,10 @@ withDefaults(
   padding: 1rem 1.125rem;
   text-decoration: none;
   color: inherit;
+  background-color: var(--vd-bg-secondary);
+  border: 1px solid var(--vd-border-color);
   border-radius: var(--vd-radius-fib-5, 0.5rem);
+  box-shadow: none;
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease,
@@ -93,7 +96,12 @@ withDefaults(
 .guide-link-card:hover,
 .guide-link-card:focus-visible {
   transform: translateY(-2px);
-  border-color: rgba(var(--vd-color-primary-rgb), 0.45);
+  border-color: color-mix(
+    in oklab,
+    var(--vd-color-primary) 50%,
+    var(--vd-border-color)
+  );
+  box-shadow: var(--vd-shadow-md);
 }
 
 .guide-link-icon {
@@ -125,6 +133,7 @@ withDefaults(
 
 .guide-link-title {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
   font-weight: 600;
@@ -133,6 +142,7 @@ withDefaults(
 }
 
 .guide-link-badge {
+  flex-shrink: 0;
   font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.06em;

@@ -104,7 +104,7 @@ const people = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>VdCollection Component</h6></div>
           <div class="vd-card-body">
             <VdCollection
@@ -120,7 +120,7 @@ const people = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Collection List</h6></div>
           <div class="vd-card-body" style="padding: 0">
             <ul class="vd-collection">
@@ -147,7 +147,7 @@ const people = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Collection with Actions</h6></div>
           <div class="vd-card-body" style="padding: 0">
             <ul class="vd-collection">
@@ -177,7 +177,7 @@ const people = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Usage</h6></div>
           <div class="vd-card-body">
             <DocCodeSnippet :vue="vue3Usage" :default-open="true" />
@@ -186,7 +186,7 @@ const people = [
       </div>
     </div>
 
-    <div id="api" class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div id="api" class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
         <h6>
           <i
@@ -241,7 +241,7 @@ const people = [
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
         <h6>
           <i

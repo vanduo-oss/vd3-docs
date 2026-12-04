@@ -104,5 +104,7 @@ const vd3Entries: CbunEntry[] = [
 .cbun-install {
   max-width: 48rem;
   margin: -0.5rem 0 2rem;
+  border-radius: var(--vd-card-border-radius);
+  box-shadow: var(--vd-shadow-sm);
 }
 </style>

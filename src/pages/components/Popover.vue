@@ -231,7 +231,7 @@ const eventRows: [string, string][] = [
     <!-- Basic -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Basic Popover</h6></div>
           <div
             class="vd-card-body"
@@ -258,7 +258,7 @@ const eventRows: [string, string][] = [
     <!-- Placement -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Placement Variants</h6></div>
           <div
             class="vd-card-body"
@@ -308,7 +308,7 @@ const eventRows: [string, string][] = [
     <!-- Title + close / Body-only -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>With Title &amp; Close Button</h6>
           </div>
@@ -326,7 +326,7 @@ const eventRows: [string, string][] = [
         <DocCodeSnippet :html="titledHtml" />
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Body-only (No Title)</h6></div>
           <div
             class="vd-card-body"
@@ -357,7 +357,7 @@ const eventRows: [string, string][] = [
     <!-- Engine wiring -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-code"></i> Engine wiring</h6>
           </div>
@@ -371,7 +371,7 @@ const eventRows: [string, string][] = [
     <!-- API Reference -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-list-dashes"></i> API Reference</h6>
           </div>
@@ -460,7 +460,7 @@ const eventRows: [string, string][] = [
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mb-6">
+    <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header"><h6>Choosing a trigger</h6></div>
       <div class="vd-card-body">
         <p>
@@ -479,7 +479,7 @@ const eventRows: [string, string][] = [
     <!-- Accessibility -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-wheelchair"></i> Accessibility</h6>
           </div>

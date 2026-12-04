@@ -144,7 +144,7 @@ const events: [string, string, string][] = [
       edge. Uses the existing <code>useSidenav</code> API with positional
       modifiers.
     </p>
-    <div class="vd-card vd-card-glow demo-card vd-mb-6">
+    <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header"><h6>VdOffcanvas Component</h6></div>
       <div class="vd-card-body">
         <button
@@ -164,7 +164,7 @@ const events: [string, string, string][] = [
     <!-- Left + Right -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-offcanvas-left" class="vd-card vd-card-glow demo-card">
+        <div id="demo-offcanvas-left" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Left (Default)</h6></div>
           <div
             class="vd-card-body"
@@ -195,7 +195,7 @@ const events: [string, string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-offcanvas-right" class="vd-card vd-card-glow demo-card">
+        <div id="demo-offcanvas-right" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Right</h6></div>
           <div
             class="vd-card-body"
@@ -236,7 +236,7 @@ const events: [string, string, string][] = [
     <!-- Top + Bottom -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-offcanvas-top" class="vd-card vd-card-glow demo-card">
+        <div id="demo-offcanvas-top" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Top</h6></div>
           <div
             class="vd-card-body"
@@ -275,7 +275,7 @@ const events: [string, string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-offcanvas-bottom" class="vd-card vd-card-glow demo-card">
+        <div id="demo-offcanvas-bottom" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Bottom</h6></div>
           <div
             class="vd-card-body"
@@ -317,7 +317,7 @@ const events: [string, string, string][] = [
     <!-- data-vd-position -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div id="demo-offcanvas-data" class="vd-card vd-card-glow demo-card">
+        <div id="demo-offcanvas-data" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Using <code>data-vd-position</code></h6>
           </div>
@@ -335,7 +335,7 @@ const events: [string, string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div id="demo-offcanvas-api" class="vd-card vd-card-glow demo-card">
+    <div id="demo-offcanvas-api" class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -462,7 +462,7 @@ const events: [string, string, string][] = [
     </div>
 
     <!-- Accessibility -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
