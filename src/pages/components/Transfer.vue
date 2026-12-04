@@ -111,7 +111,7 @@ const vue3Api: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div id="demo-transfer" class="vd-card vd-card-glow demo-card">
+        <div id="demo-transfer" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Transfer</h6></div>
           <div class="vd-card-body">
             <VdTransfer :items="items" />
@@ -122,7 +122,7 @@ const vue3Api: [string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -199,7 +199,7 @@ const vue3Api: [string, string][] = [
     </div>
 
     <!-- Accessibility -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

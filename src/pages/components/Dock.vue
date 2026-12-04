@@ -364,7 +364,7 @@ const brandSpinApi: [string, string][] = [
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
         <div
-          class="vd-card vd-card-glow demo-card dock-customizer"
+          class="vd-card demo-card dock-customizer"
           :class="{ 'is-expanded docs-stage-fullscreen': expanded }"
         >
           <div class="vd-card-header dock-customizer-header">
@@ -597,7 +597,7 @@ const brandSpinApi: [string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-palette"></i>Open Color tints</h6>
           </div>
@@ -624,7 +624,7 @@ const brandSpinApi: [string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-drop-half"></i>Surface vs accent tint</h6>
           </div>
@@ -676,7 +676,7 @@ const brandSpinApi: [string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-code"></i>Fixed app chrome</h6>
           </div>
@@ -697,7 +697,7 @@ const brandSpinApi: [string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>VdDock API</h6></div>
           <div class="vd-card-body">
             <table class="vd-table">
@@ -723,7 +723,7 @@ const brandSpinApi: [string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>VdDockItem API</h6></div>
           <div class="vd-card-body">
             <table class="vd-table">
@@ -755,7 +755,7 @@ const brandSpinApi: [string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>useDockOrientation &amp; useDockBrandSpin API</h6>
           </div>
@@ -804,7 +804,7 @@ const brandSpinApi: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Accessibility</h6></div>
           <div class="vd-card-body">
             <ul>

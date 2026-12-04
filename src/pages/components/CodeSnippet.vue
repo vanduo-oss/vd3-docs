@@ -117,7 +117,7 @@ const classRows: [string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Simple mode (live VdCodeSnippet)</h6>
           </div>
@@ -142,7 +142,7 @@ const classRows: [string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Collapsible (single language)</h6>
           </div>
@@ -157,7 +157,7 @@ const classRows: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Multiple language tabs</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-3 vd-text-sm vd-text-muted">
@@ -172,7 +172,7 @@ const classRows: [string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Expanded by default</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-3 vd-text-sm vd-text-muted">
@@ -186,7 +186,7 @@ const classRows: [string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i

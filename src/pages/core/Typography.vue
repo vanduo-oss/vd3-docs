@@ -207,7 +207,7 @@ const apiRows: [string, string, string][] = [
     <!-- Type scale -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header"><h6>Golden-ratio type scale</h6></div>
           <div class="vd-card-body">
             <div class="vd-alert vd-alert-info vd-mb-6">
@@ -263,7 +263,7 @@ const apiRows: [string, string, string][] = [
     <!-- Interactive playground -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header">
             <h6>
               <i class="ph ph-sliders-horizontal"></i> Type-scale playground
@@ -317,10 +317,7 @@ const apiRows: [string, string, string][] = [
     <!-- Leading + tracking -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-lg-7">
-        <div
-          class="vd-card vd-card-glow demo-card vd-mb-8"
-          style="height: 100%"
-        >
+        <div class="vd-card demo-card vd-mb-8" style="height: 100%">
           <div class="vd-card-header">
             <h6>Line height (leading) — φ-derived</h6>
           </div>
@@ -354,10 +351,7 @@ const apiRows: [string, string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-lg-5">
-        <div
-          class="vd-card vd-card-glow demo-card vd-mb-8"
-          style="height: 100%"
-        >
+        <div class="vd-card demo-card vd-mb-8" style="height: 100%">
           <div class="vd-card-header"><h6>Letter spacing (tracking)</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-5">
@@ -385,7 +379,7 @@ const apiRows: [string, string, string][] = [
     <!-- Headings + weights -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header"><h6>Headings</h6></div>
           <div class="vd-card-body doc-typography-headings">
             <h1>Heading 1</h1>
@@ -398,7 +392,7 @@ const apiRows: [string, string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header"><h6>Weights &amp; styles</h6></div>
           <div class="vd-card-body">
             <p v-for="w in weights" :key="w.cls" :class="w.cls" class="vd-mb-2">
@@ -415,7 +409,7 @@ const apiRows: [string, string, string][] = [
     <!-- Font families -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header">
             <h6>Font families &amp; runtime switching</h6>
           </div>

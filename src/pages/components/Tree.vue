@@ -287,7 +287,7 @@ const vue3Api: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-tree-basic" class="vd-card vd-card-glow demo-card">
+        <div id="demo-tree-basic" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Basic File Tree</h6></div>
           <div class="vd-card-body">
             <VdTree :nodes="basicTree" />
@@ -297,7 +297,7 @@ const vue3Api: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-tree-checkbox" class="vd-card vd-card-glow demo-card">
+        <div id="demo-tree-checkbox" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Checkbox Tree with Cascade</h6>
           </div>
@@ -311,7 +311,7 @@ const vue3Api: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-tree-open" class="vd-card vd-card-glow demo-card">
+        <div id="demo-tree-open" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Initially Open Nodes</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -325,7 +325,7 @@ const vue3Api: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-tree-structure" class="vd-card vd-card-glow demo-card">
+        <div id="demo-tree-structure" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Generated HTML Structure</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -340,7 +340,7 @@ const vue3Api: [string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -441,7 +441,7 @@ const vue3Api: [string, string][] = [
     </div>
 
     <!-- Accessibility -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

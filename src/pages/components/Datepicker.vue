@@ -130,7 +130,7 @@ const events: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-datepicker-basic" class="vd-card vd-card-glow demo-card">
+        <div id="demo-datepicker-basic" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Basic Datepicker</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -160,10 +160,7 @@ const events: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div
-          id="demo-datepicker-preselect"
-          class="vd-card vd-card-glow demo-card"
-        >
+        <div id="demo-datepicker-preselect" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Pre-selected Value &amp; Custom Format</h6>
           </div>
@@ -198,7 +195,7 @@ const events: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-datepicker-minmax" class="vd-card vd-card-glow demo-card">
+        <div id="demo-datepicker-minmax" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Min / Max Date Constraints</h6>
           </div>
@@ -231,10 +228,7 @@ const events: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div
-          id="demo-datepicker-navigation"
-          class="vd-card vd-card-glow demo-card"
-        >
+        <div id="demo-datepicker-navigation" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Month / Year Navigation</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -266,7 +260,7 @@ const events: [string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -363,7 +357,7 @@ const events: [string, string][] = [
     </div>
 
     <!-- Accessibility -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

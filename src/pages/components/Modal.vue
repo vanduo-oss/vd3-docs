@@ -289,7 +289,7 @@ const classRows: [string, string][] = [
     <!-- Sizes -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Modal Sizes</h6></div>
           <div
             class="vd-card-body"
@@ -327,7 +327,7 @@ const classRows: [string, string][] = [
     <!-- Glass + Static backdrop -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-lg-7">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Glass Modal</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-6">
@@ -396,7 +396,7 @@ const classRows: [string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-lg-5">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Static Backdrop</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -414,7 +414,7 @@ const classRows: [string, string][] = [
     <!-- CSS Variables -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>CSS Variables</h6></div>
           <div class="vd-card-body">
             <div class="vd-table-responsive">
@@ -447,7 +447,7 @@ const classRows: [string, string][] = [
     <!-- API Reference -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i
@@ -548,7 +548,7 @@ const classRows: [string, string][] = [
     <!-- Accessibility -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i

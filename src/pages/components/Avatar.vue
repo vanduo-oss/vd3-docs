@@ -59,7 +59,7 @@ const apiRows: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Avatar Sizes</h6></div>
           <div class="vd-card-body">
             <VdAvatar initials="XS" size="xs" variant="primary" />
@@ -73,7 +73,7 @@ const apiRows: [string, string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Avatar with Status</h6></div>
           <div class="vd-card-body">
             <VdAvatar
@@ -97,7 +97,7 @@ const apiRows: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Avatar Group</h6></div>
           <div class="vd-card-body">
             <div class="vd-avatar-group">
@@ -114,7 +114,7 @@ const apiRows: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Usage</h6></div>
           <div class="vd-card-body">
             <DocCodeSnippet :vue="vue3Usage" :default-open="true" />
@@ -123,7 +123,7 @@ const apiRows: [string, string, string][] = [
       </div>
     </div>
 
-    <div id="api" class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div id="api" class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
         <h6>
           <i
@@ -178,7 +178,7 @@ const apiRows: [string, string, string][] = [
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
         <h6>
           <i

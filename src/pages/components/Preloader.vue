@@ -40,7 +40,7 @@ const vue3Api: [string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Inline loading</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -70,7 +70,7 @@ const vue3Api: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Progress handoff</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -98,7 +98,7 @@ const vue3Api: [string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Page-level quad loader</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -128,7 +128,7 @@ const vue3Api: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Skeleton + quad overlay</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -165,7 +165,7 @@ const vue3Api: [string, string][] = [
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>VdPreloader Component &amp; Copy-Paste Patterns</h6>
           </div>

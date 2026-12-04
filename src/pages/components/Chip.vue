@@ -83,7 +83,7 @@ const apiRows: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Chip Variants</h6></div>
           <div class="vd-card-body">
             <VdChip>Primary</VdChip>
@@ -97,7 +97,7 @@ const apiRows: [string, string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Chip Sizes &amp; Outline</h6></div>
           <div class="vd-card-body">
             <VdChip size="sm">Small</VdChip>
@@ -114,7 +114,7 @@ const apiRows: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Dismissible Chips</h6></div>
           <div class="vd-card-body">
             <VdChip v-if="!removed.a" dismissible @dismiss="remove('a')">
@@ -143,7 +143,7 @@ const apiRows: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Usage</h6></div>
           <div class="vd-card-body">
             <DocCodeSnippet :vue="vue3Usage" :default-open="true" />
@@ -152,7 +152,7 @@ const apiRows: [string, string, string][] = [
       </div>
     </div>
 
-    <div id="api" class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div id="api" class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
         <h6>
           <i
@@ -207,7 +207,7 @@ const apiRows: [string, string, string][] = [
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
         <h6>
           <i

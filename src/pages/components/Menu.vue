@@ -116,10 +116,7 @@ const vue3Api: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div
-          id="demo-menu-basic"
-          class="vd-card vd-card-glow demo-card dropdown-demo-card"
-        >
+        <div id="demo-menu-basic" class="vd-card demo-card dropdown-demo-card">
           <div class="vd-card-header"><h6>Actions Menu</h6></div>
           <div class="vd-card-body">
             <VdMenu
@@ -135,10 +132,7 @@ const vue3Api: [string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div
-          id="demo-menu-end"
-          class="vd-card vd-card-glow demo-card dropdown-demo-card"
-        >
+        <div id="demo-menu-end" class="vd-card demo-card dropdown-demo-card">
           <div class="vd-card-header"><h6>End-Aligned</h6></div>
           <div class="vd-card-body">
             <div class="vd-text-right">
@@ -160,10 +154,7 @@ const vue3Api: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div
-          id="demo-menu-links"
-          class="vd-card vd-card-glow demo-card dropdown-demo-card"
-        >
+        <div id="demo-menu-links" class="vd-card demo-card dropdown-demo-card">
           <div class="vd-card-header"><h6>Link Menu</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -177,7 +168,7 @@ const vue3Api: [string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -256,7 +247,7 @@ const vue3Api: [string, string][] = [
     </div>
 
     <!-- Accessibility -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

@@ -157,7 +157,7 @@ const placementHtml = `<!-- Dropup (opens above) -->
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card dropdown-demo-card">
+        <div class="vd-card demo-card dropdown-demo-card">
           <div class="vd-card-header"><h6>Basic Dropdown</h6></div>
           <div
             class="vd-card-body"
@@ -206,7 +206,7 @@ const placementHtml = `<!-- Dropup (opens above) -->
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card dropdown-demo-card">
+        <div class="vd-card demo-card dropdown-demo-card">
           <div class="vd-card-header"><h6>Split Button &amp; Glass</h6></div>
           <div
             class="vd-card-body"
@@ -267,7 +267,7 @@ const placementHtml = `<!-- Dropup (opens above) -->
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Placement Variants</h6></div>
           <div
             class="vd-card-body"
@@ -324,7 +324,7 @@ const placementHtml = `<!-- Dropup (opens above) -->
     <!-- Engine wiring -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-code"></i> Engine wiring</h6>
           </div>
@@ -338,7 +338,7 @@ const placementHtml = `<!-- Dropup (opens above) -->
     <!-- API + CSS + Vars -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-list-dashes"></i> API Reference</h6>
           </div>
@@ -412,7 +412,7 @@ const placementHtml = `<!-- Dropup (opens above) -->
     <!-- Accessibility -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-wheelchair"></i> Accessibility</h6>
           </div>

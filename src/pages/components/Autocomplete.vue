@@ -121,7 +121,7 @@ const events: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-suggest-basic" class="vd-card vd-card-glow demo-card">
+        <div id="demo-suggest-basic" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Basic — Static JSON Array</h6></div>
           <div class="vd-card-body">
             <div class="vd-form-group">
@@ -142,7 +142,7 @@ const events: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-suggest-capitals" class="vd-card vd-card-glow demo-card">
+        <div id="demo-suggest-capitals" class="vd-card demo-card">
           <div class="vd-card-header"><h6>EU Capitals</h6></div>
           <div class="vd-card-body">
             <div class="vd-form-group">
@@ -165,7 +165,7 @@ const events: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-suggest-min-chars" class="vd-card vd-card-glow demo-card">
+        <div id="demo-suggest-min-chars" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Minimum Characters (2)</h6></div>
           <div class="vd-card-body">
             <div class="vd-form-group">
@@ -187,7 +187,7 @@ const events: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-suggest-alias" class="vd-card vd-card-glow demo-card">
+        <div id="demo-suggest-alias" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Alias: <code>data-vd-autocomplete</code></h6>
           </div>
@@ -211,7 +211,7 @@ const events: [string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -308,7 +308,7 @@ const events: [string, string][] = [
     </div>
 
     <!-- Accessibility -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

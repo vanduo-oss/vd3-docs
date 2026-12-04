@@ -406,7 +406,7 @@ const relatedComponents = [
     </div>
 
     <!-- Fibonacci in Motion -->
-    <div class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
         <h6>
           <i class="ph ph-wave-sine"></i> Fibonacci in Motion &amp; Animation

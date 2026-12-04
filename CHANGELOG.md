@@ -3,6 +3,14 @@
 `@vanduo-oss/vd3-docs` is the **private** documentation site for the vd3 line.
 It is not published to npm and keeps no package release history of its own.
 
+## 1.10.0 — 2026-12-04
+
+### Changed
+
+- Unified Fibonacci elevation, shadow, and glass surface hierarchy across Light and Dark modes (`--vd-shadow-sm/md/lg/xl/2xl`), removing Dark-mode flat-outline overrides on cards, landing panels, and footer.
+- Synced reusable shell from `vd3-docs-template@1.1.0`: unified all "above-all" floating chrome & overlays (4-edge directional Oola Site Dock, Global Search, Theme Studio, Modals, mobile sidebar, error toast) on `--docs-shadow-float`, unified Light-mode obsidian glass (`88%`) across Oola Site Dock and Theme Studio, fixed Light-mode site dock ink contrast, elevated `.about-header` / `.changelog-header` / `.version-card`, removed brittle `data-doc-tab` glow suppression, and refined Level 0 `GuideLinkCards` with unclipped badges.
+- Normalized `#docs-view` `.demo-card` containers (removing redundant `.vd-card-glow` from static wrappers while restoring explicit glow demos on `/components/card` and `/core/shadows-glow`), unified Home CTA `.vd-btn-ink` hover coloring with `Getting Started` (`var(--vd-color-primary)`), unified `.home-glass-panel` shadows, framed `/cbun` previews and `/about` prose in consistent Level 1 containers, and gave `/changelog` sticky column headers explicit opaque card backgrounds and `--vd-shadow-lg` pinned elevation.
+
 ## 1.9.5 — 2026-11-30
 
 ### Changed

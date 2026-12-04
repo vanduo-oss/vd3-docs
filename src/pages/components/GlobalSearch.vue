@@ -128,7 +128,7 @@ const guideLinks = [
 
     <div class="vd-row vd-mb-8">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h4>Live demo</h4></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">

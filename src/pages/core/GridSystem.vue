@@ -146,7 +146,7 @@ const containers = [
     <!-- 12-column basics -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header"><h6>12-column basics</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-5 vd-text-sm vd-text-muted">
@@ -193,7 +193,7 @@ const containers = [
     <!-- Standard vs Fibonacci -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header">
             <h6>Standard vs Fibonacci — when to choose</h6>
           </div>
@@ -264,7 +264,7 @@ const containers = [
     <!-- 2XL Breakpoint -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header"><h6>2XL Breakpoint (1400px)</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-3 vd-text-sm vd-text-muted">
@@ -299,7 +299,7 @@ const containers = [
     <!-- Responsive Containers -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header"><h6>Responsive Containers</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-5 vd-text-sm vd-text-muted">
@@ -324,7 +324,7 @@ const containers = [
     <!-- Order Utilities -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header"><h6>Order Utilities</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-5 vd-text-sm vd-text-muted">
@@ -378,7 +378,7 @@ const containers = [
     <!-- Fibonacci flex layouts -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header">
             <h6>Fibonacci 4-Column (1:2:3:5)</h6>
           </div>
@@ -423,7 +423,7 @@ const containers = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header">
             <h6>Fibonacci 3-Column (3:5:8)</h6>
           </div>
@@ -464,7 +464,7 @@ const containers = [
     <!-- CSS Grid Fibonacci variants -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header">
             <h6>CSS Grid: 4-Column Fibonacci</h6>
           </div>
@@ -495,7 +495,7 @@ const containers = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header"><h6>CSS Grid: 3:5:8 Fibonacci</h6></div>
           <div class="vd-card-body">
             <div class="vd-grid-fib-3-alt">
@@ -523,7 +523,7 @@ const containers = [
     <!-- Fibonacci Gap Utilities -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header"><h6>Fibonacci Gap Utilities</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-5 vd-text-sm vd-text-muted">
@@ -600,7 +600,7 @@ const containers = [
     <!-- Live Grid Toggle (useGrid) -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header"><h6>Live Grid Toggle (useGrid)</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-5 vd-text-sm vd-text-muted">
@@ -724,7 +724,7 @@ const containers = [
     <!-- Document-Level Default (setGridSystem) -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header">
             <h6>Document-Level Default (setGridSystem)</h6>
           </div>
@@ -750,7 +750,7 @@ const containers = [
     <!-- Offsets -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header"><h6>Offset Utilities</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-5 vd-text-sm vd-text-muted">

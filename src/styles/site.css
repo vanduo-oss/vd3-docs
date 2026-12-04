@@ -201,6 +201,19 @@ html[data-motion="off"] #home .vd-parallax-bg {
   border-color: var(--vd-color-primary);
 }
 
+/* Unify Home .vd-btn-ink hover coloring with Getting Started (.vd-btn-outline):
+   use the active primary token in both Light and Dark modes instead of hardcoded black in Light. */
+#home
+  .hero-cta-buttons
+  .vd-btn-ink:hover:not(:disabled, .disabled, .is-disabled),
+#home
+  .home-stage-ctas
+  .vd-btn-ink:hover:not(:disabled, .disabled, .is-disabled) {
+  background-color: var(--vd-color-primary);
+  border-color: var(--vd-color-primary);
+  color: var(--vd-text-on-primary);
+}
+
 /* Hero CTA: Fibonacci 3:2:1 (Getting Started : Components : GitHub) */
 .hero-cta-buttons {
   display: grid;
@@ -294,9 +307,9 @@ html[data-motion="off"] #home .vd-parallax-bg {
   backdrop-filter: blur(var(--vd-glass-blur-8, 16px)) saturate(165%);
   -webkit-backdrop-filter: blur(var(--vd-glass-blur-8, 16px)) saturate(165%);
   border: 1px solid
-    color-mix(in srgb, var(--vd-border-color) 70%, rgb(255 255 255 / 45%));
+    color-mix(in oklab, var(--vd-border-color) 70%, rgb(255 255 255 / 45%));
   box-shadow:
-    0 18px 42px -12px rgb(0 0 0 / 28%),
+    var(--vd-shadow-xl),
     0 1px 0 0 rgb(255 255 255 / 22%) inset;
   color: var(--vd-text-primary);
 }
@@ -304,12 +317,12 @@ html[data-motion="off"] #home .vd-parallax-bg {
 [data-theme="dark"] #home .home-glass-panel {
   background: color-mix(in srgb, var(--vd-bg-primary) 90%, transparent);
   border-color: color-mix(
-    in srgb,
+    in oklab,
     var(--vd-border-color) 75%,
     rgb(255 255 255 / 20%)
   );
   box-shadow:
-    0 22px 48px -12px rgb(0 0 0 / 55%),
+    var(--vd-shadow-xl),
     0 1px 0 0 rgb(255 255 255 / 10%) inset;
 }
 
@@ -317,12 +330,12 @@ html[data-motion="off"] #home .vd-parallax-bg {
   :root:not([data-theme]) #home .home-glass-panel {
     background: color-mix(in srgb, var(--vd-bg-primary) 90%, transparent);
     border-color: color-mix(
-      in srgb,
+      in oklab,
       var(--vd-border-color) 75%,
       rgb(255 255 255 / 20%)
     );
     box-shadow:
-      0 22px 48px -12px rgb(0 0 0 / 55%),
+      var(--vd-shadow-xl),
       0 1px 0 0 rgb(255 255 255 / 10%) inset;
   }
 }
@@ -713,13 +726,23 @@ html[data-motion="off"] #home .vd-parallax-bg {
   text-decoration: none;
   transition:
     border-color var(--vd-duration-fast, 89ms) var(--vd-ease-out, ease),
+    box-shadow var(--vd-duration-fast, 89ms) var(--vd-ease-out, ease),
     transform var(--vd-duration-fast, 89ms) var(--vd-ease-out, ease);
 }
 
 .home-pkg-item:hover,
 .home-pkg-item:focus-visible {
   border-color: var(--vd-color-primary);
+  box-shadow: var(--vd-shadow-md);
+  transform: translateY(-2px);
   text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-pkg-item:hover,
+  .home-pkg-item:focus-visible {
+    transform: none;
+  }
 }
 
 /* Light cards: a 1px primary border is easy to miss. Thicken the same

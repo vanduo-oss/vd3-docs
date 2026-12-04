@@ -143,7 +143,7 @@ const noop = (e: Event): void => e.preventDefault();
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-validate-required" class="vd-card vd-card-glow demo-card">
+        <div id="demo-validate-required" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Required &amp; Email</h6></div>
           <div class="vd-card-body">
             <form data-vd-validate novalidate @submit="noop">
@@ -178,7 +178,7 @@ const noop = (e: Event): void => e.preventDefault();
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-validate-length" class="vd-card vd-card-glow demo-card">
+        <div id="demo-validate-length" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Min / Max Length &amp; Number Range</h6>
           </div>
@@ -216,7 +216,7 @@ const noop = (e: Event): void => e.preventDefault();
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-validate-password" class="vd-card vd-card-glow demo-card">
+        <div id="demo-validate-password" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Password Match</h6></div>
           <div class="vd-card-body">
             <form data-vd-validate novalidate @submit="noop">
@@ -251,7 +251,7 @@ const noop = (e: Event): void => e.preventDefault();
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-validate-modes" class="vd-card vd-card-glow demo-card">
+        <div id="demo-validate-modes" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Validation Modes &amp; Custom Messages</h6>
           </div>
@@ -296,7 +296,7 @@ const noop = (e: Event): void => e.preventDefault();
     </div>
 
     <!-- Built-in Rules -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -333,7 +333,7 @@ const noop = (e: Event): void => e.preventDefault();
     </div>
 
     <!-- API Reference -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -435,7 +435,7 @@ const noop = (e: Event): void => e.preventDefault();
     </div>
 
     <!-- Accessibility -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

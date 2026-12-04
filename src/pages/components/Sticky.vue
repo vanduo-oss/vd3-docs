@@ -91,7 +91,7 @@ const events: [string, string][] = [
     <!-- Sticky Navigation Bar Demo -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div id="demo-sticky-nav" class="vd-card vd-card-glow demo-card">
+        <div id="demo-sticky-nav" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i class="ph ph-navigation-arrow"></i> Sticky Navigation Bar
@@ -196,7 +196,7 @@ const events: [string, string][] = [
     <!-- Sticky with Custom Offset -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-sticky-offset" class="vd-card vd-card-glow demo-card">
+        <div id="demo-sticky-offset" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-arrows-vertical"></i> Custom Offset</h6>
           </div>
@@ -212,7 +212,7 @@ const events: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-sticky-variants" class="vd-card vd-card-glow demo-card">
+        <div id="demo-sticky-variants" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-paint-brush"></i> Style Variants</h6>
           </div>
@@ -253,7 +253,7 @@ const events: [string, string][] = [
     <!-- API Reference -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>API Reference</h6></div>
           <div class="vd-card-body">
             <h4>Wiring</h4>
@@ -346,7 +346,7 @@ const events: [string, string][] = [
     <!-- Accessibility -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-wheelchair"></i> Accessibility</h6>
           </div>

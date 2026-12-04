@@ -117,7 +117,7 @@ const stickyHtml = `<!-- Pin inside a framed scroller, not the page viewport -->
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card nav-index-card">
+        <div class="vd-card demo-card nav-index-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-list-bullets"></i> Components</h6>
           </div>
@@ -150,7 +150,7 @@ const stickyHtml = `<!-- Pin inside a framed scroller, not the page viewport -->
     <!-- Breadcrumb -->
     <div id="breadcrumb" class="vd-row vd-mb-6 nav-demo-target">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Breadcrumbs</h6></div>
           <div class="vd-card-body">
             <nav class="vd-breadcrumbs" aria-label="Breadcrumb">
@@ -175,7 +175,7 @@ const stickyHtml = `<!-- Pin inside a framed scroller, not the page viewport -->
     <!-- Pagination -->
     <div id="pagination" class="vd-row vd-mb-6 nav-demo-target">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Pagination (CSS only)</h6></div>
           <div class="vd-card-body">
             <nav aria-label="Page navigation" @click.prevent>
@@ -213,7 +213,7 @@ const stickyHtml = `<!-- Pin inside a framed scroller, not the page viewport -->
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Pagination (JavaScript)</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -229,7 +229,7 @@ const stickyHtml = `<!-- Pin inside a framed scroller, not the page viewport -->
     <!-- Navbar -->
     <div id="navbar" class="vd-row vd-mb-6 nav-demo-target" ref="navRoot">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Navbar (glass)</h6></div>
           <div class="vd-card-body" style="padding: 0">
             <header
@@ -253,7 +253,7 @@ const stickyHtml = `<!-- Pin inside a framed scroller, not the page viewport -->
     <!-- Sidenav -->
     <div id="sidenav" class="vd-row vd-mb-6 nav-demo-target" ref="sidenavRoot">
       <div class="vd-col-12 vd-col-md-4">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Sidenav</h6></div>
           <div class="vd-card-body" style="padding: 0">
             <aside class="vd-sidenav">
@@ -281,7 +281,7 @@ const stickyHtml = `<!-- Pin inside a framed scroller, not the page viewport -->
       </div>
 
       <div class="vd-col-12 vd-col-md-8">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>See also</h6></div>
           <div class="vd-card-body">
             <ul>
@@ -319,7 +319,7 @@ const stickyHtml = `<!-- Pin inside a framed scroller, not the page viewport -->
     <!-- Sticky: pin inside this frame, never the page viewport -->
     <div id="sticky" class="vd-row vd-mb-6 nav-demo-target">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Sticky</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">

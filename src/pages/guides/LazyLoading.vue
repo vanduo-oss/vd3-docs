@@ -208,7 +208,7 @@ const tactics: [string, string][] = [
     </p>
 
     <!-- Live composable demo -->
-    <div class="vd-card vd-card-glow demo-card vd-mb-6">
+    <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header">
         <h6><i class="ph ph-eye"></i> Reveal on scroll (useLazyLoad)</h6>
       </div>
@@ -348,7 +348,7 @@ const tactics: [string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div class="vd-card vd-card-glow demo-card vd-mb-6">
+    <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header">
         <h6>
           <i

@@ -109,7 +109,7 @@ const aspectBadge = (v: "success" | "secondary"): string =>
     <!-- Golden Split -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header">
             <h6>Golden Split (38.2% / 61.8%)</h6>
           </div>
@@ -137,7 +137,7 @@ const aspectBadge = (v: "success" | "secondary"): string =>
     <!-- Fib 3-col + CSS grid golden -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header">
             <h6>Fibonacci 3-Column (2:3:5)</h6>
           </div>
@@ -170,7 +170,7 @@ const aspectBadge = (v: "success" | "secondary"): string =>
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header"><h6>CSS Grid Golden Layout</h6></div>
           <div class="vd-card-body">
             <div class="vd-grid-golden">
@@ -194,7 +194,7 @@ const aspectBadge = (v: "success" | "secondary"): string =>
     <!-- Fib spacing scale + type scale -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Fibonacci Spacing Scale</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -220,7 +220,7 @@ const aspectBadge = (v: "success" | "secondary"): string =>
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Golden Ratio Type Scale</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-xs vd-mb-3">xs — base / phi</p>
@@ -238,7 +238,7 @@ const aspectBadge = (v: "success" | "secondary"): string =>
     <!-- Interactive spacing slider -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header">
             <h6>Feel the ratio — interactive spacing scale</h6>
           </div>
@@ -282,7 +282,7 @@ const aspectBadge = (v: "success" | "secondary"): string =>
     <!-- Where golden ratio lives -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card vd-mb-8">
+        <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header">
             <h6>Where the golden ratio lives — and where it doesn't</h6>
           </div>

@@ -342,7 +342,7 @@ const apiRows: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>VdTable (Presentational)</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -365,7 +365,7 @@ const apiRows: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>VdDataTable</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -413,7 +413,7 @@ const apiRows: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Empty state</h6></div>
           <div class="vd-card-body">
             <VdDataTable
@@ -429,7 +429,7 @@ const apiRows: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Dashboard recipe</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -461,7 +461,7 @@ const apiRows: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Bordered Table</h6></div>
           <div class="vd-card-body" style="overflow-x: auto">
             <table class="vd-table vd-table-bordered vd-text-center">
@@ -498,7 +498,7 @@ const apiRows: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Striped Table</h6></div>
           <div class="vd-card-body" style="overflow-x: auto">
             <table class="vd-table vd-table-striped vd-text-center">
@@ -535,7 +535,7 @@ const apiRows: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Hover Table</h6></div>
           <div class="vd-card-body" style="overflow-x: auto">
             <table class="vd-table vd-table-hover vd-text-center">
@@ -576,7 +576,7 @@ const apiRows: [string, string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Usage</h6></div>
           <div class="vd-card-body">
             <DocCodeSnippet :vue="vue3Usage" :default-open="true" />
@@ -585,7 +585,7 @@ const apiRows: [string, string, string][] = [
       </div>
     </div>
 
-    <div id="api" class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div id="api" class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header"><h6>CSS Classes</h6></div>
       <div class="vd-card-body">
         <div class="vd-table-responsive">
@@ -611,7 +611,7 @@ const apiRows: [string, string, string][] = [
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header"><h6>VdTable API (Vue 3)</h6></div>
       <div class="vd-card-body">
         <div class="vd-table-responsive">
@@ -635,7 +635,7 @@ const apiRows: [string, string, string][] = [
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header"><h6>VdDataTable API (Vue 3)</h6></div>
       <div class="vd-card-body">
         <div class="vd-table-responsive">
@@ -659,7 +659,7 @@ const apiRows: [string, string, string][] = [
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
         <h6>useTableState(options) Composable API</h6>
       </div>
@@ -685,7 +685,7 @@ const apiRows: [string, string, string][] = [
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header"><h6>VdEmptyState API (Vue 3)</h6></div>
       <div class="vd-card-body">
         <div class="vd-table-responsive">
@@ -709,7 +709,7 @@ const apiRows: [string, string, string][] = [
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mt-6">
+    <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
         <h6>
           <i

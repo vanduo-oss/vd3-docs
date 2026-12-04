@@ -140,7 +140,7 @@ const flexRow =
     <!-- Border + Dots/Grow -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-spinner-border" class="vd-card vd-card-glow demo-card">
+        <div id="demo-spinner-border" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Border Spinner</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">Sizes</p>
@@ -203,7 +203,7 @@ const flexRow =
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-spinner-dots-grow" class="vd-card vd-card-glow demo-card">
+        <div id="demo-spinner-dots-grow" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Dots &amp; Growing Spinner</h6>
           </div>
@@ -256,7 +256,7 @@ const flexRow =
     <!-- Quad loader -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div id="demo-spinner-quad" class="vd-card vd-card-glow demo-card">
+        <div id="demo-spinner-quad" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Quad Loader (Signature VD3 UI Loader)</h6>
           </div>
@@ -328,7 +328,7 @@ const flexRow =
     <!-- CSS Variables -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>CSS Variables</h6></div>
           <div class="vd-card-body">
             <div class="vd-table-responsive">
@@ -361,7 +361,7 @@ const flexRow =
     <!-- API Reference -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i
@@ -422,7 +422,7 @@ const flexRow =
     <!-- Accessibility -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i

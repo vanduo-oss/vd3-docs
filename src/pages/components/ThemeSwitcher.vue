@@ -133,7 +133,7 @@ const compareRows: [string, boolean | string, boolean | string][] = [
     </p>
 
     <!-- Live Demo -->
-    <div class="vd-card vd-card-glow demo-card vd-mb-8">
+    <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
         <h6><i class="ph ph-play-circle"></i>Live Demo</h6>
       </div>
@@ -186,7 +186,7 @@ const compareRows: [string, boolean | string, boolean | string][] = [
     <!-- Variant cards -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Icon Menu (Recommended)</h6></div>
           <div class="vd-card-body">
             <p>
@@ -200,7 +200,7 @@ const compareRows: [string, boolean | string, boolean | string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Cycle Button</h6></div>
           <div class="vd-card-body">
             <p>
@@ -221,7 +221,7 @@ const compareRows: [string, boolean | string, boolean | string][] = [
     <!-- Comparison + per-theme defaults -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>VdThemeSwitcher vs VdThemeCustomizer</h6>
           </div>
@@ -271,7 +271,7 @@ const compareRows: [string, boolean | string, boolean | string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Per-Theme Primary Defaults</h6></div>
           <div class="vd-card-body">
             <p>
@@ -293,7 +293,7 @@ const compareRows: [string, boolean | string, boolean | string][] = [
     </div>
 
     <!-- API Reference -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

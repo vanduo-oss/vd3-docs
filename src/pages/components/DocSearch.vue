@@ -364,7 +364,7 @@ const resultFields: [string, string][] = [
     <!-- Basic live search -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div id="demo-doc-search-basic" class="vd-card vd-card-glow demo-card">
+        <div id="demo-doc-search-basic" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Live Search (press ⌘K / Ctrl+K)</h6>
           </div>
@@ -384,7 +384,7 @@ const resultFields: [string, string][] = [
     <div class="vd-row">
       <!-- Emits read-out -->
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-doc-search-events" class="vd-card vd-card-glow demo-card">
+        <div id="demo-doc-search-events" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Selection &amp; Search Events</h6>
           </div>
@@ -419,7 +419,7 @@ const resultFields: [string, string][] = [
 
       <!-- Config knobs -->
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-doc-search-config" class="vd-card vd-card-glow demo-card">
+        <div id="demo-doc-search-config" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Tuned: top 3, min 1, bold</h6></div>
           <div class="vd-card-body" style="min-height: 22rem">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -444,10 +444,7 @@ const resultFields: [string, string][] = [
     <!-- Headless composable demo -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div
-          id="demo-doc-search-headless"
-          class="vd-card vd-card-glow demo-card"
-        >
+        <div id="demo-doc-search-headless" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>Headless — <code>useDocSearch</code> with custom markup</h6>
           </div>
@@ -515,7 +512,7 @@ const resultFields: [string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -592,7 +589,7 @@ const resultFields: [string, string][] = [
     </div>
 
     <!-- useDocSearch composable -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -689,7 +686,7 @@ const resultFields: [string, string][] = [
     </div>
 
     <!-- Accessibility -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -732,7 +729,7 @@ const resultFields: [string, string][] = [
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i class="ph ph-link mr-2" style="color: var(--vd-color-primary)"></i

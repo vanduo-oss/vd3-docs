@@ -141,7 +141,7 @@ const page = ref(1);
     <!-- Basic -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div id="demo-pagination-basic" class="vd-card vd-card-glow demo-card">
+        <div id="demo-pagination-basic" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Basic</h6></div>
           <div class="vd-card-body">
             <VdPagination v-model="basicPage" :total="5" />
@@ -157,7 +157,7 @@ const page = ref(1);
     <!-- Sizes -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div id="demo-pagination-sizes" class="vd-card vd-card-glow demo-card">
+        <div id="demo-pagination-sizes" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Sizes</h6></div>
           <div
             class="vd-card-body"
@@ -175,7 +175,7 @@ const page = ref(1);
     <!-- Alignment -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div id="demo-pagination-align" class="vd-card vd-card-glow demo-card">
+        <div id="demo-pagination-align" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Alignment</h6></div>
           <div
             class="vd-card-body"
@@ -193,10 +193,7 @@ const page = ref(1);
     <!-- Ellipsis (large set) -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div
-          id="demo-pagination-ellipsis"
-          class="vd-card vd-card-glow demo-card"
-        >
+        <div id="demo-pagination-ellipsis" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Large Sets with Ellipsis</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -215,10 +212,7 @@ const page = ref(1);
 
       <!-- Disabled -->
       <div class="vd-col-12 vd-col-md-6">
-        <div
-          id="demo-pagination-disabled"
-          class="vd-card vd-card-glow demo-card"
-        >
+        <div id="demo-pagination-disabled" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Disabled</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -232,7 +226,7 @@ const page = ref(1);
     </div>
 
     <!-- API Reference -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -300,7 +294,7 @@ const page = ref(1);
     </div>
 
     <!-- Accessibility -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

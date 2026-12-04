@@ -109,7 +109,7 @@ const vue3Api: [string, string][] = [
     <!-- Icon Weights -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Icon Weights</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-5">
@@ -143,7 +143,7 @@ const vue3Api: [string, string][] = [
     <!-- Quick Start + Import Options -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Quick Start</h6></div>
           <div class="vd-card-body">
             <p>
@@ -155,7 +155,7 @@ const vue3Api: [string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Import Options</h6></div>
           <div class="vd-card-body">
             <DocCodeSnippet :html="importHtml" />
@@ -167,7 +167,7 @@ const vue3Api: [string, string][] = [
     <!-- Example Icons + Styling -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Example Icons</h6></div>
           <div class="vd-card-body">
             <div class="doc-icons-sample-row">
@@ -190,7 +190,7 @@ const vue3Api: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Styling Icons</h6></div>
           <div class="vd-card-body">
             <p>Icons are font-based — style them with CSS:</p>
@@ -225,7 +225,7 @@ const vue3Api: [string, string][] = [
     <!-- Icons in Buttons -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Icons in Buttons</h6></div>
           <div class="vd-card-body">
             <button class="vd-btn vd-btn-primary">
@@ -258,7 +258,7 @@ const vue3Api: [string, string][] = [
     <!-- Attribution -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow">
+        <div class="vd-card demo-card">
           <div class="vd-card-body vd-text-center">
             <p class="vd-text-muted">
               <i
@@ -279,7 +279,7 @@ const vue3Api: [string, string][] = [
     <!-- Accessibility -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Accessibility</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-5">
@@ -325,7 +325,7 @@ const vue3Api: [string, string][] = [
     <!-- VdIcon (Vue 3) -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>VdIcon (Vue 3)</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-5">

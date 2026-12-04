@@ -206,7 +206,7 @@ const composableRows: [string, string][] = [
     <!-- Basic + Color -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-list-numbers"></i> Basic Timeline</h6>
           </div>
@@ -232,7 +232,7 @@ const composableRows: [string, string][] = [
       </div>
 
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-palette"></i> Color Variants</h6>
           </div>
@@ -261,7 +261,7 @@ const composableRows: [string, string][] = [
     <!-- Alternating -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i class="ph ph-arrows-left-right"></i> Alternating Timeline
@@ -293,7 +293,7 @@ const composableRows: [string, string][] = [
     <!-- Playback -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-play-circle"></i> Playback Timeline</h6>
           </div>
@@ -367,7 +367,7 @@ const composableRows: [string, string][] = [
     <!-- Engine wiring -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-code"></i> Engine wiring</h6>
           </div>
@@ -381,7 +381,7 @@ const composableRows: [string, string][] = [
     <!-- API Reference -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-list-dashes"></i> API Reference</h6>
           </div>
@@ -433,7 +433,7 @@ const composableRows: [string, string][] = [
     <!-- Accessibility -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><i class="ph ph-wheelchair"></i> Accessibility</h6>
           </div>

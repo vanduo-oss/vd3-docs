@@ -537,7 +537,7 @@ const storageRows: [string, string, string][] = [
     </p>
 
     <!-- Studio Mode (Primary Showcase at Top) -->
-    <div class="vd-card vd-card-glow demo-card vd-mb-8">
+    <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
         <h6><i class="ph ph-swatches"></i>Studio Mode</h6>
       </div>
@@ -660,7 +660,7 @@ const storageRows: [string, string, string][] = [
       </div>
     </div>
 
-    <div class="vd-card vd-card-glow demo-card vd-mb-8">
+    <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
         <h6><i class="ph ph-palette"></i>Fibonacci-shape swatches</h6>
       </div>
@@ -700,7 +700,7 @@ const storageRows: [string, string, string][] = [
     </div>
 
     <!-- Panel variant (Legacy 320px Live Demo) -->
-    <div class="vd-card vd-card-glow demo-card vd-mb-8">
+    <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
         <h6><i class="ph ph-play-circle"></i>Panel variant (Legacy Sidebar)</h6>
       </div>
@@ -746,7 +746,7 @@ const storageRows: [string, string, string][] = [
     </div>
 
     <!-- Swatches variant -->
-    <div class="vd-card vd-card-glow demo-card vd-mb-8">
+    <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
         <h6><i class="ph ph-swatches"></i>Swatches variant</h6>
       </div>
@@ -838,7 +838,7 @@ const storageRows: [string, string, string][] = [
     </div>
 
     <!-- Controlled mode -->
-    <div class="vd-card vd-card-glow demo-card vd-mb-8">
+    <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
         <h6><i class="ph ph-arrows-left-right"></i>Controlled primary</h6>
       </div>
@@ -865,7 +865,7 @@ const storageRows: [string, string, string][] = [
     <!-- Usage + Features -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Usage</h6></div>
           <div class="vd-card-body">
             <p>
@@ -881,7 +881,7 @@ const storageRows: [string, string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Panel Sections</h6></div>
           <div class="vd-card-body">
             <ul>
@@ -926,7 +926,7 @@ const storageRows: [string, string, string][] = [
     <!-- Available colors (from real token data) -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Available Primary Colors</h6></div>
           <div class="vd-card-body">
             <div class="vd-d-flex vd-flex-wrap vd-gap-3">
@@ -942,7 +942,7 @@ const storageRows: [string, string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Available Neutral Colors</h6></div>
           <div class="vd-card-body">
             <div class="vd-d-flex vd-flex-wrap vd-gap-3 vd-mb-5">
@@ -973,7 +973,7 @@ const storageRows: [string, string, string][] = [
     <!-- Programmatic control + singleton -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Programmatic Control</h6></div>
           <div class="vd-card-body">
             <p>Open/close a specific instance, or any mounted one:</p>
@@ -982,7 +982,7 @@ const storageRows: [string, string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Theme Singleton API</h6></div>
           <div class="vd-card-body">
             <p>
@@ -996,7 +996,7 @@ const storageRows: [string, string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -1149,7 +1149,7 @@ const storageRows: [string, string, string][] = [
     <h4 class="docs-heading">Coordination with VdThemeSwitcher</h4>
     <div class="vd-row vd-mb-8">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-body">
             <p>
               Both components read and write the same

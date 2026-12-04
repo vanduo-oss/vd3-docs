@@ -147,7 +147,7 @@ const apiRows: [string, string, string][] = [
     <!-- Rendered Demo -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Three-column footer</h6></div>
           <div class="vd-card-body">
             <div
@@ -195,7 +195,7 @@ const apiRows: [string, string, string][] = [
     <!-- Dark Variant Demo -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Dark Variant</h6></div>
           <div class="vd-card-body">
             <div
@@ -248,7 +248,7 @@ const apiRows: [string, string, string][] = [
     <!-- Core Markup + Variants -->
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Core Markup</h6></div>
           <div class="vd-card-body">
             <DocCodeSnippet :html="coreHtml" />
@@ -256,7 +256,7 @@ const apiRows: [string, string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Layouts &amp; Variants</h6></div>
           <div class="vd-card-body">
             <div class="vd-table-responsive">
@@ -285,7 +285,7 @@ const apiRows: [string, string, string][] = [
     <!-- CSS Variables -->
     <div class="vd-row">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>CSS Variables</h6></div>
           <div class="vd-card-body">
             <div class="vd-table-responsive">
@@ -314,7 +314,7 @@ const apiRows: [string, string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div id="api" class="vd-card vd-card-glow demo-card">
+    <div id="api" class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

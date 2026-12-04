@@ -931,7 +931,7 @@ const shortcuts: [string, string][] = [
       Use <code>exportSvg()</code> to export a cropped standalone SVG string.
     </p>
 
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

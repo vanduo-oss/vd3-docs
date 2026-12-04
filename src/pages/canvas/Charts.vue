@@ -329,7 +329,7 @@ const keyboardShortcuts: [string, string][] = [
     <!-- ===================================================================== -->
     <div class="vd-row vd-mb-8">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
               <i
@@ -691,7 +691,7 @@ const keyboardShortcuts: [string, string][] = [
     <!-- ===================================================================== -->
     <!-- Code Snippets & API Reference                                         -->
     <!-- ===================================================================== -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i

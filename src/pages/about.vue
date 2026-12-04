@@ -125,18 +125,17 @@ import "@/styles/hero-display-font.css";
 
 <style scoped>
 .about-intro {
-  padding: 4rem 0 3rem;
-  background: linear-gradient(
-    180deg,
-    var(--vd-bg-primary) 0%,
-    var(--vd-bg-secondary) 100%
-  );
+  padding: 2.5rem var(--vd-container-padding, 1rem) 3.5rem;
 }
 
 .about-intro-inner {
   max-width: 820px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: clamp(2rem, 4vw, 3.4375rem);
+  background-color: var(--vd-card-bg);
+  border: 1px solid var(--vd-border-color);
+  border-radius: var(--vd-card-border-radius);
+  box-shadow: var(--vd-shadow-sm);
 }
 
 .about-intro-brand-wrap {

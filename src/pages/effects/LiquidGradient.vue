@@ -103,7 +103,7 @@ const tokenRows: [string, string, string][] = [
     <!-- Live demo -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Live demo</h6></div>
           <div class="vd-card-body">
             <p class="vd-mb-4">
@@ -175,7 +175,7 @@ const tokenRows: [string, string, string][] = [
     <!-- Markup -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Markup</h6></div>
           <div class="vd-card-body">
             <DocCodeSnippet :html="markupHtml" />
@@ -187,7 +187,7 @@ const tokenRows: [string, string, string][] = [
     <!-- API -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>API reference</h6></div>
           <div class="vd-card-body">
             <h4 class="vd-mt-0">Wiring</h4>
@@ -257,7 +257,7 @@ const tokenRows: [string, string, string][] = [
     <!-- A11y -->
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12">
-        <div class="vd-card vd-card-glow demo-card">
+        <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Accessibility</h6></div>
           <div class="vd-card-body">
             <ul class="vd-mb-0">

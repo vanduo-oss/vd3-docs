@@ -82,7 +82,7 @@ const vue3Api: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-slider-basic" class="vd-card vd-card-glow demo-card">
+        <div id="demo-slider-basic" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Basic With Value</h6></div>
           <div class="vd-card-body">
             <VdSlider
@@ -105,7 +105,7 @@ const vue3Api: [string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-slider-range" class="vd-card vd-card-glow demo-card">
+        <div id="demo-slider-range" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Custom Range &amp; Step</h6></div>
           <div class="vd-card-body">
             <VdSlider
@@ -133,7 +133,7 @@ const vue3Api: [string, string][] = [
 
     <div class="vd-row">
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-slider-disabled" class="vd-card vd-card-glow demo-card">
+        <div id="demo-slider-disabled" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Disabled</h6></div>
           <div class="vd-card-body">
             <VdSlider v-model="fixed" label="Read-only level" disabled />
@@ -142,7 +142,7 @@ const vue3Api: [string, string][] = [
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
-        <div id="demo-slider-decimal" class="vd-card vd-card-glow demo-card">
+        <div id="demo-slider-decimal" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Decimal Steps</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -156,7 +156,7 @@ const vue3Api: [string, string][] = [
     </div>
 
     <!-- API Reference -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
@@ -235,7 +235,7 @@ const vue3Api: [string, string][] = [
     </div>
 
     <!-- Accessibility -->
-    <div class="vd-card vd-card-glow demo-card">
+    <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
           <i
