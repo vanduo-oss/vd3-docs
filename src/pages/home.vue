@@ -224,22 +224,29 @@ const ecosystemLedger = [
 
 <template>
   <div id="home">
-    <div class="hero-zone hero-zone-grid">
-      <section
-        id="hero"
-        class="hero home-hero-stage vd-surface vd-surface-grid vd-surface-5"
-      >
+    <div class="hero-zone">
+      <section id="hero" class="hero home-hero-stage">
         <div class="hero-content">
-          <h1>
-            <span class="vd3-hero-mark-frame" aria-hidden="true">
-              <Vd3Mark size="100%" />
+          <h1
+            class="hero-title"
+            style="display: flex; align-items: center; justify-content: center"
+          >
+            <span class="hero-title-logo-wrap">
+              <span class="hero-title-logo-stage">
+                <Vd3Mark size="100%" />
+              </span>
             </span>
-            <span>VD3 UI</span>
+            <span class="hero-title-copy">
+              <span class="hero-title-text">
+                <span class="hero-title-brand">VD3</span>
+                <span class="hero-title-ui">UI</span>
+              </span>
+              <span class="hero-tagline">
+                A 100% first-party Vue 3 design system shaped by Fibonacci
+                geometry, adaptive glass, and theme-reactive surface shaders
+              </span>
+            </span>
           </h1>
-          <p class="vd-lead">
-            A 100% first-party Vue 3 design system shaped by Fibonacci geometry,
-            adaptive glass, and theme-reactive surface shaders.
-          </p>
 
           <div class="hero-proof-strip">
             <p class="hero-proof-lead">
