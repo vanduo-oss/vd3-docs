@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 const pageHtml = `<!-- Page skeleton: navbar + main + footer -->
@@ -65,7 +66,7 @@ const splitLayoutHtml = `<!-- Two-column split: sidebar + content -->
 
 <template>
   <section id="template">
-    <h5 class="demo-title"><i class="ph ph-layout"></i>Template</h5>
+    <h5 class="demo-title"><VdIcon name="layout" />Template</h5>
     <p class="vd-mb-8">
       Common layout templates built from VD3 UI primitives. These are pure
       markup patterns — no JavaScript, no special build step. Copy and adapt
@@ -189,7 +190,7 @@ const splitLayoutHtml = `<!-- Two-column split: sidebar + content -->
               <p>First paragraph.</p>
               <p>Second paragraph.</p>
             </div>
-            <div class="vd-inline vd-gap-3 vd-mt-4">
+            <div class="docs-actions-row vd-mt-5">
               <span class="vd-badge">New</span>
               <span class="vd-badge">v1.6</span>
             </div>
@@ -203,7 +204,7 @@ const splitLayoutHtml = `<!-- Two-column split: sidebar + content -->
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-info"></i> Notes</h6>
+            <h6><VdIcon name="info" /> Notes</h6>
           </div>
           <div class="vd-card-body">
             <ul>

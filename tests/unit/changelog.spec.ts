@@ -24,13 +24,22 @@ describe("package changelog", () => {
     const columns = wrapper.findAll(".changelog-col");
     expect(columns).toHaveLength(3);
 
-    const vd3Cards = columns[0].findAll(".version-card");
+    const allVd3Cards = columns[0].findAll(".version-card");
+    expect(allVd3Cards[0].attributes("id")).toBe("vd3-2-0-0");
+    expect(headerText(allVd3Cards[0])).toContain("v2.0.0");
+    expect(headerText(allVd3Cards[0])).toContain("December 2026");
+    expect(allVd3Cards[0].text()).not.toContain("not published");
+    expect(allVd3Cards[0].text()).not.toContain("release candidate");
+    expect(headerText(allVd3Cards[0])).toContain("Latest");
+    expect(allVd3Cards[0].text()).toContain("Fibonacci");
+    expect(allVd3Cards[0].text()).toContain("VdFlexDeck");
+    expect(allVd3Cards[0].text()).toContain("WaterField");
+    expect(allVd3Cards[0].text()).toContain("useIconPack");
+    const vd3Cards = allVd3Cards.slice(1);
     expect(vd3Cards[0].attributes("id")).toBe("vd3-1-9-5");
     expect(headerText(vd3Cards[0])).toContain("v1.9.5");
     expect(headerText(vd3Cards[0])).toContain("November 2026");
-    expect(vd3Cards[0].text()).not.toContain("not published");
-    expect(vd3Cards[0].text()).not.toContain("release candidate");
-    expect(headerText(vd3Cards[0])).toContain("Latest");
+    expect(headerText(vd3Cards[0])).not.toContain("Latest");
     expect(vd3Cards[0].text()).toContain("studioMotion");
     expect(vd3Cards[0].text()).toContain("studioMotionSpeed");
     expect(vd3Cards[0].text()).toContain("spring");
@@ -117,41 +126,51 @@ describe("package changelog", () => {
     expect(headerText(vd3Cards.at(-1)!)).toContain("v1.0.0");
     expect(headerText(vd3Cards.at(-1)!)).toContain("Initial");
     expect(
-      vd3Cards.filter((card) => headerText(card).includes("Latest")),
+      allVd3Cards.filter((card) => headerText(card).includes("Latest")),
     ).toHaveLength(1);
 
     expect(columns[0].text()).not.toContain("@vanduo-oss/vd3-cbun");
 
     const chartsCards = columns[1].findAll(".version-card");
-    expect(chartsCards[0].attributes("id")).toBe("charts-1-2-1");
-    expect(headerText(chartsCards[0])).toContain("v1.2.1");
-    expect(headerText(chartsCards[0])).toContain("November 2026");
+    expect(chartsCards[0].attributes("id")).toBe("charts-2-0-0");
+    expect(headerText(chartsCards[0])).toContain("v2.0.0");
+    expect(headerText(chartsCards[0])).toContain("December 2026");
     expect(chartsCards[0].text()).not.toContain("not published");
     expect(chartsCards[0].text()).not.toContain("release candidate");
     expect(headerText(chartsCards[0])).toContain("Latest");
-    expect(chartsCards[0].text()).toContain("LineChart");
-    expect(chartsCards[0].text()).toContain("AreaChart");
-    expect(chartsCards[0].text()).toContain("clipPath");
-    expect(chartsCards[0].text()).toContain("yIncludeZero");
-    expect(chartsCards[0].text()).toContain("scaleTime");
-    expect(chartsCards[0].text()).toContain("destroy()");
-    expect(chartsCards[1].attributes("id")).toBe("charts-1-2-0");
-    expect(headerText(chartsCards[1])).toContain("v1.2.0");
+    expect(chartsCards[0].text()).toContain("registerChartType");
+    expect(chartsCards[0].text()).toContain("useChart");
+    expect(chartsCards[0].text()).toContain("canvas");
+    expect(chartsCards[0].text()).toContain("toPNG()");
+    expect(chartsCards[0].text()).toContain("colorblind");
+    expect(chartsCards[0].text()).toContain("combo");
+    expect(chartsCards[1].attributes("id")).toBe("charts-1-2-1");
+    expect(headerText(chartsCards[1])).toContain("v1.2.1");
     expect(headerText(chartsCards[1])).toContain("November 2026");
     expect(headerText(chartsCards[1])).not.toContain("Latest");
-    expect(chartsCards[1].text()).toContain("centerLabel");
-    expect(chartsCards[1].text()).toContain("MutationObserver");
-    expect(chartsCards[1].text()).toContain("xScale: 'band'");
-    expect(chartsCards[1].text()).toContain("Multi-series area honors");
-    expect(chartsCards[1].text()).toContain("Right-side legends reserve");
-    expect(chartsCards[1].text()).toContain("coalesces");
-    expect(chartsCards[1].text()).toContain("update()");
-    expect(headerText(chartsCards[2])).toContain("v1.1.1");
+    expect(chartsCards[1].text()).toContain("LineChart");
+    expect(chartsCards[1].text()).toContain("AreaChart");
+    expect(chartsCards[1].text()).toContain("clipPath");
+    expect(chartsCards[1].text()).toContain("yIncludeZero");
+    expect(chartsCards[1].text()).toContain("scaleTime");
+    expect(chartsCards[1].text()).toContain("destroy()");
+    expect(chartsCards[2].attributes("id")).toBe("charts-1-2-0");
+    expect(headerText(chartsCards[2])).toContain("v1.2.0");
+    expect(headerText(chartsCards[2])).toContain("November 2026");
     expect(headerText(chartsCards[2])).not.toContain("Latest");
-    expect(headerText(chartsCards[3])).toContain("v1.1.0");
+    expect(chartsCards[2].text()).toContain("centerLabel");
+    expect(chartsCards[2].text()).toContain("MutationObserver");
+    expect(chartsCards[2].text()).toContain("xScale: 'band'");
+    expect(chartsCards[2].text()).toContain("Multi-series area honors");
+    expect(chartsCards[2].text()).toContain("Right-side legends reserve");
+    expect(chartsCards[2].text()).toContain("coalesces");
+    expect(chartsCards[2].text()).toContain("update()");
+    expect(headerText(chartsCards[3])).toContain("v1.1.1");
     expect(headerText(chartsCards[3])).not.toContain("Latest");
-    expect(headerText(chartsCards[4])).toContain("v1.0.1");
+    expect(headerText(chartsCards[4])).toContain("v1.1.0");
     expect(headerText(chartsCards[4])).not.toContain("Latest");
+    expect(headerText(chartsCards[5])).toContain("v1.0.1");
+    expect(headerText(chartsCards[5])).not.toContain("Latest");
     expect(headerText(chartsCards.at(-1)!)).toContain("v1.0.0");
     expect(headerText(chartsCards.at(-1)!)).toContain("Initial");
     expect(
@@ -160,41 +179,51 @@ describe("package changelog", () => {
     expect(columns[1].text()).toContain("@vanduo-oss/vd3-charts");
 
     const flowchartCards = columns[2].findAll(".version-card");
-    expect(flowchartCards[0].attributes("id")).toBe("flowchart-1-6-1");
-    expect(headerText(flowchartCards[0])).toContain("v1.6.1");
-    expect(headerText(flowchartCards[0])).toContain("November 2026");
+    expect(flowchartCards[0].attributes("id")).toBe("flowchart-2-0-0");
+    expect(headerText(flowchartCards[0])).toContain("v2.0.0");
+    expect(headerText(flowchartCards[0])).toContain("December 2026");
     expect(flowchartCards[0].text()).not.toContain("not published");
     expect(flowchartCards[0].text()).not.toContain("release candidate");
     expect(headerText(flowchartCards[0])).toContain("Latest");
-    expect(flowchartCards[0].text()).toContain("@history");
-    expect(flowchartCards[0].text()).toContain("cutSelection()");
-    expect(flowchartCards[0].text()).toContain("distributeNodes()");
-    expect(flowchartCards[0].text()).toContain("exportSvg");
-    expect(flowchartCards[0].text()).toContain("readonly: true");
-    expect(flowchartCards[1].attributes("id")).toBe("flowchart-1-6-0");
-    expect(headerText(flowchartCards[1])).toContain("v1.6.0");
+    expect(flowchartCards[0].text()).toContain("registerNodeType");
+    expect(flowchartCards[0].text()).toContain("parentId");
+    expect(flowchartCards[0].text()).toContain("importMermaid");
+    expect(flowchartCards[0].text()).toContain("attachProvider");
+    expect(flowchartCards[0].text()).toContain("layoutInWorker");
+    expect(flowchartCards[0].text()).toContain("1.4.0");
+    expect(flowchartCards[1].attributes("id")).toBe("flowchart-1-6-1");
+    expect(headerText(flowchartCards[1])).toContain("v1.6.1");
     expect(headerText(flowchartCards[1])).toContain("November 2026");
     expect(headerText(flowchartCards[1])).not.toContain("Latest");
-    expect(flowchartCards[1].text()).toContain("FLOWCHART_COLOR_PRESETS");
-    expect(flowchartCards[1].text()).toContain("1.3.0");
-    expect(flowchartCards[2].attributes("id")).toBe("flowchart-1-5-1");
-    expect(headerText(flowchartCards[2])).toContain("v1.5.1");
+    expect(flowchartCards[1].text()).toContain("@history");
+    expect(flowchartCards[1].text()).toContain("cutSelection()");
+    expect(flowchartCards[1].text()).toContain("distributeNodes()");
+    expect(flowchartCards[1].text()).toContain("exportSvg");
+    expect(flowchartCards[1].text()).toContain("readonly: true");
+    expect(flowchartCards[2].attributes("id")).toBe("flowchart-1-6-0");
+    expect(headerText(flowchartCards[2])).toContain("v1.6.0");
     expect(headerText(flowchartCards[2])).toContain("November 2026");
     expect(headerText(flowchartCards[2])).not.toContain("Latest");
-    expect(flowchartCards[2].text()).toContain("silhouette");
+    expect(flowchartCards[2].text()).toContain("FLOWCHART_COLOR_PRESETS");
     expect(flowchartCards[2].text()).toContain("1.3.0");
-    expect(flowchartCards[3].attributes("id")).toBe("flowchart-1-5-0");
-    expect(headerText(flowchartCards[3])).toContain("v1.5.0");
-    expect(headerText(flowchartCards[3])).toContain("October 2026");
+    expect(flowchartCards[3].attributes("id")).toBe("flowchart-1-5-1");
+    expect(headerText(flowchartCards[3])).toContain("v1.5.1");
+    expect(headerText(flowchartCards[3])).toContain("November 2026");
     expect(headerText(flowchartCards[3])).not.toContain("Latest");
-    expect(flowchartCards[3].text()).toContain("fitNode");
-    expect(flowchartCards[3].text()).toContain("240,000");
-    expect(headerText(flowchartCards[4])).toContain("v1.4.0");
+    expect(flowchartCards[3].text()).toContain("silhouette");
+    expect(flowchartCards[3].text()).toContain("1.3.0");
+    expect(flowchartCards[4].attributes("id")).toBe("flowchart-1-5-0");
+    expect(headerText(flowchartCards[4])).toContain("v1.5.0");
+    expect(headerText(flowchartCards[4])).toContain("October 2026");
     expect(headerText(flowchartCards[4])).not.toContain("Latest");
-    expect(headerText(flowchartCards[5])).toContain("v1.3.0");
+    expect(flowchartCards[4].text()).toContain("fitNode");
+    expect(flowchartCards[4].text()).toContain("240,000");
+    expect(headerText(flowchartCards[5])).toContain("v1.4.0");
     expect(headerText(flowchartCards[5])).not.toContain("Latest");
-    expect(headerText(flowchartCards[6])).toContain("v1.2.0");
+    expect(headerText(flowchartCards[6])).toContain("v1.3.0");
     expect(headerText(flowchartCards[6])).not.toContain("Latest");
+    expect(headerText(flowchartCards[7])).toContain("v1.2.0");
+    expect(headerText(flowchartCards[7])).not.toContain("Latest");
     expect(headerText(flowchartCards.at(-1)!)).toContain("v1.2.0");
     expect(headerText(flowchartCards.at(-1)!)).toContain("Initial");
     expect(
@@ -215,7 +244,7 @@ describe("package changelog", () => {
     expect(wrapper.findAll(".ph-bold")).toHaveLength(0);
 
     const allCards = wrapper.findAll(".version-card");
-    expect(allCards.length).toBeGreaterThanOrEqual(31);
+    expect(allCards.length).toBeGreaterThanOrEqual(33);
 
     const seenIds = new Set<string>();
     for (const card of allCards) {
@@ -227,7 +256,7 @@ describe("package changelog", () => {
 
       const header = el.querySelector(".version-header");
       expect(header).not.toBeNull();
-      expect(header!.querySelector("i.ph.ph-calendar")).not.toBeNull();
+      expect(header!.querySelector(".vd-icon")).not.toBeNull();
       expect(header!.textContent ?? "").toMatch(
         /(January|February|March|April|May|June|July|August|September|October|November|December) 202\d\b/,
       );
@@ -253,7 +282,7 @@ describe("package changelog", () => {
       expect(allLis.length).toBeGreaterThanOrEqual(1);
       for (const li of allLis) {
         expect(li.classList.contains("change-item")).toBe(true);
-        expect(li.querySelector("i.ph")).not.toBeNull();
+        expect(li.querySelector(".vd-icon")).not.toBeNull();
         expect(li.querySelector("strong")).not.toBeNull();
         expect(li.querySelector("p")).not.toBeNull();
       }

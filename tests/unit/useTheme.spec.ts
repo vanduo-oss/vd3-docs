@@ -74,7 +74,7 @@ describe("useTheme model", () => {
     applyPreference(defaultPreference());
     // theme "system" removes data-theme; primary defaults to black on light OS.
     expect(document.documentElement.getAttribute("data-palette")).toBe(
-      "open-color",
+      "fibonacci",
     );
     expect(document.documentElement.getAttribute("data-theme")).toBeNull();
     expect(document.documentElement.getAttribute("data-neutral")).toBe(
@@ -84,12 +84,12 @@ describe("useTheme model", () => {
     expect(document.documentElement.getAttribute("data-font")).toBe("ubuntu");
   });
 
-  it("defaults the palette to Open Color", () => {
-    expect(defaultPreference().palette).toBe("open-color");
+  it("defaults the palette to Fibonacci", () => {
+    expect(defaultPreference().palette).toBe("fibonacci");
   });
 
   it("restores a stored preference", () => {
-    window.localStorage.setItem("vanduo-palette", "open-color");
+    window.localStorage.setItem("vanduo-palette", "fibonacci");
     window.localStorage.setItem("vanduo-theme-preference", "dark");
     window.localStorage.setItem("vanduo-primary-color", "blue");
     window.localStorage.setItem("vanduo-neutral-color", "slate");
@@ -98,7 +98,7 @@ describe("useTheme model", () => {
     const prefs = loadPreference();
     applyPreference(prefs);
     expect(document.documentElement.getAttribute("data-palette")).toBe(
-      "open-color",
+      "fibonacci",
     );
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
     expect(document.documentElement.getAttribute("data-primary")).toBe("blue");
@@ -109,7 +109,7 @@ describe("useTheme model", () => {
 
   it("falls back to the default palette for an unknown stored value", () => {
     window.localStorage.setItem("vanduo-palette", "bogus");
-    expect(loadPreference().palette).toBe("open-color");
+    expect(loadPreference().palette).toBe("fibonacci");
   });
 });
 
@@ -152,7 +152,7 @@ describe("useThemeStore", () => {
     theme.reset();
     expect(theme.theme).toBe("system");
     expect(theme.radius).toBe("0.5");
-    expect(theme.palette).toBe("open-color");
+    expect(theme.palette).toBe("fibonacci");
     expect(theme.font).toBe("nunito");
     expect(["stone", "charcoal"]).toContain(theme.neutral);
     expect(theme.primary).toBe("violet");

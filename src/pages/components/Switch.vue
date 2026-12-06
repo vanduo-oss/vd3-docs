@@ -1,42 +1,62 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdSwitch } from "@vanduo-oss/vd3";
+import { VdSwitch, VdIcon } from "@vanduo-oss/vd3";
 
 const wifi = ref(true);
 const notifications = ref(false);
 const sizeSm = ref(true);
 const sizeMd = ref(true);
 const sizeLg = ref(true);
-const locked = ref(true);
+const lockedOn = ref(true);
+const lockedOff = ref(false);
+const vPrimary = ref(true);
+const vSecondary = ref(true);
+const vSuccess = ref(true);
+const vWarning = ref(false);
+const vDanger = ref(false);
 
 const basicHtml = `<label class="vd-form-switch">
   <input type="checkbox" class="vd-form-switch-input" role="switch" checked />
   <span class="vd-form-switch-label">Wi-Fi</span>
 </label>`;
 
-const sizesHtml = `<!-- Small -->
+const sizesHtml = `<!-- Small — 34×20 -->
 <label class="vd-form-switch vd-form-switch-sm">
   <input type="checkbox" class="vd-form-switch-input" role="switch" checked />
   <span class="vd-form-switch-label">Small</span>
 </label>
 
-<!-- Default -->
+<!-- Default (md) — 44×26 -->
 <label class="vd-form-switch">
   <input type="checkbox" class="vd-form-switch-input" role="switch" checked />
   <span class="vd-form-switch-label">Default</span>
 </label>
 
-<!-- Large -->
+<!-- Large — 55×34 -->
 <label class="vd-form-switch vd-form-switch-lg">
   <input type="checkbox" class="vd-form-switch-input" role="switch" checked />
   <span class="vd-form-switch-label">Large</span>
 </label>`;
 
-const disabledHtml = `<label class="vd-form-switch">
+const disabledHtml = `<!-- Disabled, ON — the tinted primary pill is preserved -->
+<label class="vd-form-switch">
   <input type="checkbox" class="vd-form-switch-input" role="switch" checked disabled />
   <span class="vd-form-switch-label">Locked on</span>
+</label>
+
+<!-- Disabled, OFF -->
+<label class="vd-form-switch">
+  <input type="checkbox" class="vd-form-switch-input" role="switch" disabled />
+  <span class="vd-form-switch-label">Locked off</span>
 </label>`;
+
+const variantsHtml = `<!-- Status color variants on the wrapper label -->
+<label class="vd-form-switch">…</label>                  <!-- primary (default) -->
+<label class="vd-form-switch vd-form-switch-secondary">…</label>
+<label class="vd-form-switch vd-form-switch-success">…</label>
+<label class="vd-form-switch vd-form-switch-warning">…</label>
+<label class="vd-form-switch vd-form-switch-danger">…</label>`;
 
 const cssClasses: [string, string][] = [
   [".vd-form-switch", "The <label> wrapper that styles the track + thumb"],
@@ -45,8 +65,18 @@ const cssClasses: [string, string][] = [
     'The visually-styled checkbox input — pair with role="switch"',
   ],
   [".vd-form-switch-label", "Text label rendered beside the track"],
-  [".vd-form-switch-sm", "Small size variant — place on the wrapper"],
-  [".vd-form-switch-lg", "Large size variant"],
+  [
+    ".vd-form-switch-sm",
+    "Small size variant — 34×20 track (place on the wrapper)",
+  ],
+  [
+    ".vd-form-switch-lg",
+    "Large size variant — 55×34 track (default md is 44×26)",
+  ],
+  [
+    ".vd-form-switch-{variant}",
+    "Status colors: primary (default), secondary, success, warning, danger, info",
+  ],
   [
     ".vd-form-switch-inline",
     "Lays the label and track inline for compact rows",
@@ -54,19 +84,32 @@ const cssClasses: [string, string][] = [
 ];
 
 const vue3Usage = `<script setup lang="ts">
+import { ref } from "vue";
 import { VdSwitch } from "@vanduo-oss/vd3";
+
 const wifi = ref(true);
 <\/script>
 
 <template>
   <VdSwitch v-model="wifi" label="Wi-Fi" />
+  <VdSwitch v-model="wifi" label="Compact" size="sm" variant="success" />
 </template>`;
 
 const vue3Api: [string, string][] = [
   ["v-model (modelValue)", "Two-way bound on/off state (boolean)."],
   [":label", "Text label rendered beside the track (or use the default slot)."],
-  [":size", "'sm' | 'md' | 'lg' — track size (default 'md')."],
-  [":disabled", "Greys out and blocks interaction when true."],
+  [
+    ":size",
+    "'sm' | 'md' | 'lg' — track size (default 'md'; 34×20 / 44×26 / 55×34).",
+  ],
+  [
+    ":variant",
+    "'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' (default 'primary').",
+  ],
+  [
+    ":disabled",
+    "Greys out and blocks interaction when true; keeps the tinted pill.",
+  ],
   [":name / :id", "Forwarded to the underlying input for forms / labels."],
   [
     "@update:modelValue",
@@ -77,7 +120,7 @@ const vue3Api: [string, string][] = [
 
 <template>
   <section id="switch">
-    <h5 class="demo-title"><i class="ph ph-toggle-right"></i>Switch</h5>
+    <h5 class="demo-title"><VdIcon name="toggle-right" />Switch</h5>
     <p class="vd-mb-8">
       <strong>VdSwitch</strong> is an accessible on/off toggle built on a native
       checkbox with <code>role="switch"</code>. It needs no JavaScript — just
@@ -85,49 +128,78 @@ const vue3Api: [string, string][] = [
       <code>v-model</code>.
     </p>
 
-    <div class="vd-row">
+    <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
         <div id="demo-switch-basic" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Basic Toggle</h6></div>
           <div class="vd-card-body">
             <VdSwitch v-model="wifi" label="Wi-Fi" />
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               Wi-Fi is {{ wifi ? "on" : "off" }}.
             </p>
             <VdSwitch
               v-model="notifications"
               label="Notifications"
-              class="vd-mt-4"
+              class="vd-mt-5"
             />
-            <DocCodeSnippet :html="basicHtml" />
+            <DocCodeSnippet class="vd-mt-6" :html="basicHtml" />
           </div>
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-6">
         <div id="demo-switch-sizes" class="vd-card demo-card">
-          <div class="vd-card-header"><h6>Size Variants</h6></div>
+          <div class="vd-card-header">
+            <h6><VdIcon name="ruler" /> Size Variants</h6>
+          </div>
           <div class="vd-card-body">
-            <VdSwitch v-model="sizeSm" label="Small" size="sm" />
-            <VdSwitch v-model="sizeMd" label="Default" class="vd-mt-3" />
-            <VdSwitch
-              v-model="sizeLg"
-              label="Large"
-              size="lg"
-              class="vd-mt-3"
-            />
-            <DocCodeSnippet :html="sizesHtml" />
+            <div class="vd-d-flex vd-flex-col vd-gap-4 switch-demo-stack">
+              <VdSwitch v-model="sizeSm" label="Small · 34×20" size="sm" />
+              <VdSwitch v-model="sizeMd" label="Default · 44×26" />
+              <VdSwitch v-model="sizeLg" label="Large · 55×34" size="lg" />
+            </div>
+            <DocCodeSnippet class="vd-mt-6" :html="sizesHtml" />
           </div>
         </div>
       </div>
     </div>
 
-    <div class="vd-row">
+    <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-6">
         <div id="demo-switch-disabled" class="vd-card demo-card">
-          <div class="vd-card-header"><h6>Disabled</h6></div>
+          <div class="vd-card-header">
+            <h6><VdIcon name="prohibit" /> Disabled &amp; States</h6>
+          </div>
           <div class="vd-card-body">
-            <VdSwitch v-model="locked" label="Locked on" disabled />
-            <DocCodeSnippet :html="disabledHtml" />
+            <div class="vd-d-flex vd-flex-col vd-gap-4 switch-demo-stack">
+              <VdSwitch v-model="lockedOn" label="Locked on" disabled />
+              <VdSwitch v-model="lockedOff" label="Locked off" disabled />
+            </div>
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
+              Disabled-ON keeps its tinted primary pill; disabled-OFF stays
+              neutral — compare the two states side by side.
+            </p>
+            <DocCodeSnippet class="vd-mt-6" :html="disabledHtml" />
+          </div>
+        </div>
+      </div>
+      <div class="vd-col-12 vd-col-md-6">
+        <div id="demo-switch-variants" class="vd-card demo-card">
+          <div class="vd-card-header">
+            <h6><VdIcon name="palette" /> Status Color Variants</h6>
+          </div>
+          <div class="vd-card-body">
+            <div class="vd-d-flex vd-flex-col vd-gap-4 switch-demo-stack">
+              <VdSwitch v-model="vPrimary" label="Primary" variant="primary" />
+              <VdSwitch
+                v-model="vSecondary"
+                label="Secondary"
+                variant="secondary"
+              />
+              <VdSwitch v-model="vSuccess" label="Success" variant="success" />
+              <VdSwitch v-model="vWarning" label="Warning" variant="warning" />
+              <VdSwitch v-model="vDanger" label="Danger" variant="danger" />
+            </div>
+            <DocCodeSnippet class="vd-mt-6" :html="variantsHtml" />
           </div>
         </div>
       </div>
@@ -137,11 +209,11 @@ const vue3Api: [string, string][] = [
     <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
-          <i
-            class="ph ph-list-dashes mr-2"
+          <VdIcon
+            name="list-dashes"
+            class="mr-2"
             style="color: var(--vd-color-primary)"
-          ></i
-          >API Reference
+          />API Reference
         </h6>
       </div>
       <div class="vd-card-body">
@@ -215,11 +287,11 @@ const vue3Api: [string, string][] = [
     <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
-          <i
-            class="ph ph-wheelchair mr-2"
+          <VdIcon
+            name="wheelchair"
+            class="mr-2"
             style="color: var(--vd-color-primary)"
-          ></i
-          >Accessibility
+          />Accessibility
         </h6>
       </div>
       <div class="vd-card-body">
@@ -247,3 +319,9 @@ const vue3Api: [string, string][] = [
     </div>
   </section>
 </template>
+
+<style scoped>
+#switch .switch-demo-stack {
+  gap: var(--docs-space-sm, 0.8125rem);
+}
+</style>

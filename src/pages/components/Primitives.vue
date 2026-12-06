@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdBox } from "@vanduo-oss/vd3";
+import { VdBox, VdIcon } from "@vanduo-oss/vd3";
 import { VdStack } from "@vanduo-oss/vd3";
 import { VdInline } from "@vanduo-oss/vd3";
 import { VdCenter } from "@vanduo-oss/vd3";
@@ -51,7 +51,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
 
 <template>
   <section id="primitives">
-    <h5 class="demo-title"><i class="ph ph-shapes"></i>Primitives</h5>
+    <h5 class="demo-title"><VdIcon name="shapes" />Primitives</h5>
     <p class="vd-mb-8">
       Primitives are unstyled, single-responsibility
       <strong>layout</strong> containers. They express an <em>intent</em> —
@@ -69,7 +69,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-square"></i> Box — padding &amp; surface</h6>
+            <h6><VdIcon name="square" /> Box — padding &amp; surface</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -94,7 +94,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-rows"></i> Stack — vertical rhythm</h6>
+            <h6><VdIcon name="rows" /> Stack — vertical rhythm</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -117,9 +117,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <i class="ph ph-dots-three-outline"></i> Inline — wrapping row
-            </h6>
+            <h6><VdIcon name="dots-three-outline" /> Inline — wrapping row</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -143,7 +141,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-text-align-center"></i> Center — measure</h6>
+            <h6><VdIcon name="text-align-center" /> Center — measure</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -168,9 +166,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <i class="ph ph-frame-corners"></i> Cover — fill &amp; center
-            </h6>
+            <h6><VdIcon name="frame-corners" /> Cover — fill &amp; center</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -198,7 +194,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-crop"></i> Frame — aspect ratio</h6>
+            <h6><VdIcon name="crop" /> Frame — aspect ratio</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -249,7 +245,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <i class="ph ph-arrows-left-right"></i> Switcher — auto row/stack
+              <VdIcon name="arrows-left-right" /> Switcher — auto row/stack
             </h6>
           </div>
           <div class="vd-card-body">

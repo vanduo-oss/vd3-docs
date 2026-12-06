@@ -39,7 +39,7 @@ describe("VdThemeCustomizer Studio Unfold overlay", () => {
     const { wrapper } = mountCustomizer();
     const trigger = wrapper.get("[data-theme-customizer-trigger]");
     expect(trigger.attributes("aria-label")).toBe("Open theme customizer");
-    expect(trigger.find(".ph-swatches").exists()).toBe(true);
+    expect(trigger.find(".vd-icon").exists()).toBe(true);
 
     const studio = document.body.querySelector(".vd-theme-customizer-studio");
     expect(studio).toBeTruthy();

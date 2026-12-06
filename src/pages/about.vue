@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { VdSeparator } from "@vanduo-oss/vd3";
+import { VdSeparator, VdIcon } from "@vanduo-oss/vd3";
 import Vd3Mark from "@/components/Vd3Mark.vue";
 import {
   VD3_COMPONENT_EXPORTS,
@@ -14,7 +14,7 @@ import "@/styles/hero-display-font.css";
     <div class="about-header vd-surface vd-surface-noise">
       <div class="vd-container-responsive">
         <h2 style="color: var(--vd-color-primary)">
-          <i class="ph ph-compass"></i> About
+          <VdIcon name="compass" /> About
         </h2>
         <p class="vd-text-lg vd-text-muted">
           What VD3 UI is, and the ideas behind it

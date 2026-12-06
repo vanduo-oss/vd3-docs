@@ -149,7 +149,7 @@ html[data-motion="off"] #home .vd-parallax-bg {
    Slimmer padding, ~0.925rem bold type, 2px border + ring. Hero keeps its
    own 3:2:1 grid / ring-offset width math below; other groups stay auto-width. */
 #home .hero-cta-buttons .vd-btn,
-#home .home-stage-ctas .vd-btn,
+#home .vd-golden-section-actions .vd-btn,
 #home .seemore-home-cta .vd-btn,
 #home .oola-home-cta .vd-btn,
 #home #cta .vd-btn {
@@ -170,10 +170,15 @@ html[data-motion="off"] #home .vd-parallax-bg {
 /* 2px inner / 2px outer / 6px gap — double outline reads thicker.
    Pin ring color so hover fill cannot wash the outer ring out. */
 #home .hero-cta-buttons .vd-btn-outline.vd-btn-ring,
-#home .home-stage-ctas .vd-btn-outline.vd-btn-ring,
+#home .hero-cta-buttons .vd-btn-outline-primary.vd-btn-ring,
+#home .vd-golden-section-actions .vd-btn-outline.vd-btn-ring,
+#home .vd-golden-section-actions .vd-btn-outline-primary.vd-btn-ring,
 #home .seemore-home-cta .vd-btn-outline.vd-btn-ring,
+#home .seemore-home-cta .vd-btn-outline-primary.vd-btn-ring,
 #home .oola-home-cta .vd-btn-outline.vd-btn-ring,
-#home #cta .vd-btn-outline.vd-btn-ring {
+#home .oola-home-cta .vd-btn-outline-primary.vd-btn-ring,
+#home #cta .vd-btn-outline.vd-btn-ring,
+#home #cta .vd-btn-outline-primary.vd-btn-ring {
   border-width: 2px;
 
   --vd-btn-ring-width: 2px;
@@ -185,17 +190,52 @@ html[data-motion="off"] #home .vd-parallax-bg {
   .hero-cta-buttons
   .vd-btn-outline.vd-btn-ring:hover:not(:disabled, .disabled, .is-disabled),
 #home
-  .home-stage-ctas
+  .hero-cta-buttons
+  .vd-btn-outline-primary.vd-btn-ring:hover:not(
+    :disabled,
+    .disabled,
+    .is-disabled
+  ),
+#home
+  .vd-golden-section-actions
   .vd-btn-outline.vd-btn-ring:hover:not(:disabled, .disabled, .is-disabled),
+#home
+  .vd-golden-section-actions
+  .vd-btn-outline-primary.vd-btn-ring:hover:not(
+    :disabled,
+    .disabled,
+    .is-disabled
+  ),
 #home
   .seemore-home-cta
   .vd-btn-outline.vd-btn-ring:hover:not(:disabled, .disabled, .is-disabled),
 #home
+  .seemore-home-cta
+  .vd-btn-outline-primary.vd-btn-ring:hover:not(
+    :disabled,
+    .disabled,
+    .is-disabled
+  ),
+#home
   .oola-home-cta
   .vd-btn-outline.vd-btn-ring:hover:not(:disabled, .disabled, .is-disabled),
 #home
+  .oola-home-cta
+  .vd-btn-outline-primary.vd-btn-ring:hover:not(
+    :disabled,
+    .disabled,
+    .is-disabled
+  ),
+#home
   #cta
-  .vd-btn-outline.vd-btn-ring:hover:not(:disabled, .disabled, .is-disabled) {
+  .vd-btn-outline.vd-btn-ring:hover:not(:disabled, .disabled, .is-disabled),
+#home
+  #cta
+  .vd-btn-outline-primary.vd-btn-ring:hover:not(
+    :disabled,
+    .disabled,
+    .is-disabled
+  ) {
   --vd-btn-ring-color: var(--vd-color-primary);
 
   border-color: var(--vd-color-primary);
@@ -207,7 +247,7 @@ html[data-motion="off"] #home .vd-parallax-bg {
   .hero-cta-buttons
   .vd-btn-ink:hover:not(:disabled, .disabled, .is-disabled),
 #home
-  .home-stage-ctas
+  .vd-golden-section-actions
   .vd-btn-ink:hover:not(:disabled, .disabled, .is-disabled) {
   background-color: var(--vd-color-primary);
   border-color: var(--vd-color-primary);
@@ -250,188 +290,46 @@ html[data-motion="off"] #home .vd-parallax-bg {
   vertical-align: middle;
 }
 
-/* Seemore / Oola / Stage actions: flex gap spaces the buttons. */
-#home .home-stage-ctas .vd-btn + .vd-btn,
+/* Seemore / Oola / Golden actions: flex gap spaces the buttons. */
+#home .vd-golden-section-actions .vd-btn + .vd-btn,
 #home .seemore-home-cta .vd-btn + .vd-btn,
 #home .oola-home-cta .vd-btn + .vd-btn {
   margin-left: 0;
 }
 
-#home .home-stage-ctas .vd-btn + .vd-btn-ring,
+#home .vd-golden-section-actions .vd-btn + .vd-btn-ring,
 #home .seemore-home-cta .vd-btn + .vd-btn-ring,
 #home .oola-home-cta .vd-btn + .vd-btn-ring {
   margin-left: var(--vd-btn-ring-offset, 8px);
 }
 
-/* ── Home: 3 Surface + Seemore Glass Stages (Grid, Dots, Noise) ───────── */
-.home-stage-section {
+/* ── Home: 8-Chapter Story Sections (backed by VdGoldenSection) ───────── */
+#home .home-chapter {
   padding-top: var(--vd-space-fib-55, 3.4375rem);
 }
 
-/* section:last-of-type { padding-bottom: 0 } outranks a single class, so the
-   old 5rem never applied and the last stage sat flush with the page end.
-   Close it with the same fib-55 inset the stages use above. */
-#home .home-stage-section-last {
+#home .home-chapter-last {
   padding-bottom: var(--vd-space-fib-55, 3.4375rem);
 }
 
-.home-stage-card {
-  position: relative;
-  overflow: hidden;
-  min-height: 610px;
-  display: flex;
-  align-items: stretch;
-  border-radius: var(--vd-radius-fib-21, 1.3125rem);
-  border: 1px solid var(--vd-border-color);
-  box-shadow: var(--vd-shadow-xl);
-}
-
-.home-stage-grid {
-  width: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
-  gap: var(--vd-space-fib-34, 2.125rem);
-  align-items: stretch;
-  padding: clamp(1.75rem, 3.8vw, 3.4375rem);
-}
-
-.home-stage-grid.is-reversed {
-  grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
-}
-
-/* Paired floating Seemore Glass panels over vibrant .vd-surface-* backdrops */
-#home .home-glass-panel {
-  border-radius: var(--vd-radius-fib-13, 0.875rem);
-  padding: clamp(1.5rem, 2.8vw, 2.25rem);
-  background: color-mix(in srgb, var(--vd-bg-primary) 92%, transparent);
-  backdrop-filter: blur(var(--vd-glass-blur-8, 16px)) saturate(165%);
-  -webkit-backdrop-filter: blur(var(--vd-glass-blur-8, 16px)) saturate(165%);
-  border: 1px solid
-    color-mix(in oklab, var(--vd-border-color) 70%, rgb(255 255 255 / 45%));
-  box-shadow:
-    var(--vd-shadow-xl),
-    0 1px 0 0 rgb(255 255 255 / 22%) inset;
-  color: var(--vd-text-primary);
-}
-
-[data-theme="dark"] #home .home-glass-panel {
-  background: color-mix(in srgb, var(--vd-bg-primary) 90%, transparent);
-  border-color: color-mix(
-    in oklab,
-    var(--vd-border-color) 75%,
-    rgb(255 255 255 / 20%)
-  );
-  box-shadow:
-    var(--vd-shadow-xl),
-    0 1px 0 0 rgb(255 255 255 / 10%) inset;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) #home .home-glass-panel {
-    background: color-mix(in srgb, var(--vd-bg-primary) 90%, transparent);
-    border-color: color-mix(
-      in oklab,
-      var(--vd-border-color) 75%,
-      rgb(255 255 255 / 20%)
-    );
-    box-shadow:
-      var(--vd-shadow-xl),
-      0 1px 0 0 rgb(255 255 255 / 10%) inset;
-  }
-}
-
-/* Ecosystem only. The Phosphor row is the last flex item, so glass padding
-   is the only air under it. Use the stage grid's fib-55 inset on both
-   columns so the bottom gap matches that rhythm and the copy card does
-   not open a hole between its list and actions. */
-#home #home-ecosystem .home-glass-panel {
-  padding-bottom: clamp(1.75rem, 3.8vw, var(--vd-space-fib-55, 3.4375rem));
-}
-
-.home-stage-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  min-width: 0;
-}
-
-.home-stage-header-row {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-
-.home-stage-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--vd-border-color);
-  background-color: var(--vd-bg-secondary);
-  color: var(--vd-text-primary);
-  font-family: var(--vd-font-family-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.home-stage-eyebrow i {
-  color: var(--vd-color-primary);
-  font-size: 0.95rem;
-}
-
-.home-surface-tag {
-  font-family: var(--vd-font-family-mono);
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 0.22rem 0.55rem;
-  border-radius: var(--vd-radius-fib-3, 4px);
-  border: 1px solid var(--vd-border-color);
-  background-color: var(--vd-bg-secondary);
-  color: var(--vd-text-secondary);
-}
-
-.home-stage-title {
-  margin: 0 0 0.75rem;
-  font-size: clamp(1.6rem, 2.4vw, 2.15rem);
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
-  color: var(--vd-text-primary);
-}
-
-.home-stage-lead {
-  margin: 0 0 1.15rem;
-  font-size: 0.975rem;
-  line-height: 1.65;
-  color: var(--vd-text-secondary);
-}
-
-.home-stage-list {
+.home-chapter-list {
   list-style: none;
   padding: 0;
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
 }
 
-.home-stage-list li {
+.home-chapter-list li {
   position: relative;
   padding-left: 1.25rem;
-  font-size: 0.89rem;
+  font-size: 0.92rem;
   line-height: 1.55;
   color: var(--vd-text-secondary);
 }
 
-.home-stage-list li::before {
+.home-chapter-list li::before {
   content: "";
   position: absolute;
   left: 0;
@@ -442,32 +340,97 @@ html[data-motion="off"] #home .vd-parallax-bg {
   background-color: var(--vd-color-primary);
 }
 
-.home-stage-list strong {
+.home-chapter-list strong {
   color: var(--vd-text-primary);
 }
 
-.home-stage-ctas {
-  width: 100%;
+.home-pluggable-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  gap: 0.5rem;
+}
+
+.home-adapter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--vd-border-color);
+  background-color: var(--vd-bg-secondary);
+  font-size: 0.75rem;
+  color: var(--vd-text-primary);
+}
+
+.home-adapter-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.home-surfaces-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr));
+  gap: 0.5rem;
+}
+
+.home-surface-tile {
+  position: relative;
+  min-height: 3.1rem;
+  border-radius: var(--vd-radius-fib-5, 0.5rem);
+  border: 1px solid var(--vd-border-color);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0.35rem 0.5rem;
+  overflow: hidden;
+}
+
+.home-surface-tile code {
+  position: relative;
+  z-index: 1;
+  font-size: 0.7rem;
+  padding: 0.08rem 0.32rem;
+  border-radius: var(--vd-radius-fib-3, 4px);
+  background: color-mix(in srgb, var(--vd-bg-primary) 86%, transparent);
+  color: var(--vd-text-primary);
+}
+
+.home-playground-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.home-playground-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 0.75rem;
-  margin-top: auto;
-  padding-top: 0.35rem;
-  overflow: visible;
 }
 
-.home-stage-ctas .vd-btn {
-  padding-inline: 1rem;
-  white-space: nowrap;
+.home-lazy-host {
+  width: 100%;
+  min-height: 16rem;
 }
 
-.home-stage-ctas .vd-btn i {
-  font-size: 1.2em;
-  margin-right: 0.45em;
+.home-lazy-placeholder {
+  min-height: 16rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border-radius: var(--vd-radius-fib-8, 0.5rem);
+  border: 1px dashed var(--vd-border-color);
+  padding: 1.5rem;
+  text-align: center;
 }
 
-/* ── Home: Showcase Glass Panels (.home-spec-panel) ──────────────────── */
+/* ── Home: Showcase Panels (.home-spec-panel) ──────────────────── */
 .home-spec-panel {
   min-width: 0;
   display: flex;
@@ -844,7 +807,8 @@ html[data-motion="off"] #home .vd-parallax-bg {
   font-weight: 500;
 }
 
-.home-icon-weight-pill i {
+.home-icon-weight-pill i,
+.home-icon-weight-pill .vd-icon {
   font-size: 1.35rem;
   color: var(--vd-color-primary);
 }
@@ -969,14 +933,6 @@ html[data-motion="off"] #home .vd-parallax-bg {
     grid-template-columns: 1fr;
   }
 
-  .home-stage-card {
-    min-height: 0;
-  }
-
-  .home-stage-grid {
-    padding: 1.25rem;
-  }
-
   #cta .vd-card > .vd-btn {
     width: 100%;
     max-width: none;
@@ -984,7 +940,7 @@ html[data-motion="off"] #home .vd-parallax-bg {
 }
 
 /* Home marketing CTAs — one stacked column width ≤991.98px.
-   Hero / Stage / Oola / Seemore / #cta pills share the page container column
+   Hero / Golden Sections / Oola / Seemore / #cta pills share the page container column
    so Getting Started and Documentation match. */
 @media (max-width: 991.98px) {
   #home {
@@ -1000,22 +956,8 @@ html[data-motion="off"] #home .vd-parallax-bg {
     );
   }
 
-  .home-stage-grid,
-  .home-stage-grid.is-reversed {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .home-stage-grid.is-reversed .home-stage-copy {
-    order: 1;
-  }
-
-  .home-stage-grid.is-reversed .home-spec-panel {
-    order: 2;
-  }
-
   #home .hero-cta-buttons,
-  #home .home-stage-ctas,
+  #home .vd-golden-section-actions,
   #home .oola-home-cta,
   #home .seemore-home-cta {
     flex-flow: column nowrap;
@@ -1024,7 +966,7 @@ html[data-motion="off"] #home .vd-parallax-bg {
     padding-inline: var(--home-cta-mobile-side);
   }
 
-  #home .home-stage-ctas {
+  #home .vd-golden-section-actions {
     display: flex;
     width: 100%;
     gap: 0.875rem;
@@ -1052,7 +994,7 @@ html[data-motion="off"] #home .vd-parallax-bg {
   }
 
   #home .hero-cta-buttons .vd-btn,
-  #home .home-stage-ctas .vd-btn,
+  #home .vd-golden-section-actions .vd-btn,
   #home .oola-home-cta .vd-btn,
   #home .seemore-home-cta .vd-btn,
   #home #cta .vd-btn {
@@ -1070,8 +1012,8 @@ html[data-motion="off"] #home .vd-parallax-bg {
 
   #home .hero-cta-buttons .vd-btn-ring,
   #home .hero-cta-buttons .vd-btn + .vd-btn-ring,
-  #home .home-stage-ctas .vd-btn-ring,
-  #home .home-stage-ctas .vd-btn + .vd-btn-ring,
+  #home .vd-golden-section-actions .vd-btn-ring,
+  #home .vd-golden-section-actions .vd-btn + .vd-btn-ring,
   #home .oola-home-cta .vd-btn-ring,
   #home .seemore-home-cta .vd-btn-ring,
   #home #cta .vd-btn-ring {

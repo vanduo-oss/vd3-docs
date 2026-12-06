@@ -3,13 +3,13 @@ import { RouterLink } from "vue-router";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 const pinShell = `# Pin exact versions so visual output is reproducible
-pnpm add @vanduo-oss/vd3@1.9.5
-pnpm add @vanduo-oss/vd3-charts@1.2.1
-pnpm add @vanduo-oss/vd3-flowchart@1.6.1`;
+pnpm add @vanduo-oss/vd3@2.0.0
+pnpm add @vanduo-oss/vd3-charts@2.0.0
+pnpm add @vanduo-oss/vd3-flowchart@2.0.0`;
 
 const entryJs = `// main.ts — CSS once, plugin once, named JS imports elsewhere
 import { createApp } from 'vue';
-import { VanduoVue } from '@vanduo-oss/vd3';
+import { VanduoVue, VdIcon } from '@vanduo-oss/vd3';
 import '@vanduo-oss/vd3/css';
 import App from './App.vue';
 
@@ -59,7 +59,7 @@ const practices: [string, string][] = [
 <template>
   <section id="production-best-practices">
     <h5 class="demo-title">
-      <i class="ph ph-rocket"></i>Production
+      <VdIcon name="rocket" />Production
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -72,7 +72,7 @@ const practices: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-package"></i> Pin versions</h6>
+            <h6><VdIcon name="package" /> Pin versions</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :shell="pinShell" :default-open="true" />
@@ -82,11 +82,11 @@ const practices: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-plug"></i> Entry file</h6>
+            <h6><VdIcon name="plug" /> Entry file</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :js="entryJs" :default-open="true" />
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               Mount <code>VdToastContainer</code> once in
               <code>App.vue</code> if you call <code>useToast()</code>.
             </p>
@@ -97,7 +97,7 @@ const practices: [string, string][] = [
 
     <div class="vd-card demo-card">
       <div class="vd-card-header">
-        <h6><i class="ph ph-list-checks"></i> Production checklist</h6>
+        <h6><VdIcon name="list-checks" /> Production checklist</h6>
       </div>
       <div class="vd-card-body">
         <div class="vd-table-responsive">
@@ -118,7 +118,7 @@ const practices: [string, string][] = [
             </tbody>
           </table>
         </div>
-        <p class="vd-text-sm vd-text-muted vd-mt-3">
+        <p class="vd-text-sm vd-text-muted vd-mt-5">
           See also
           <RouterLink to="/guides/lazy-loading">Lazy loading</RouterLink>
           and

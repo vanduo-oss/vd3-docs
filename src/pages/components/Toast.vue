@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useToast } from "@vanduo-oss/vd3";
+import { useToast, VdIcon } from "@vanduo-oss/vd3";
 
 const toast = useToast();
 
@@ -54,7 +54,7 @@ const apiRows: [string, string, string][] = [
 <template>
   <section id="toasts">
     <h5 class="demo-title">
-      <i class="ph ph-bell-ringing"></i>Toast Notifications
+      <VdIcon name="bell-ringing" />Toast Notifications
     </h5>
     <p class="vd-mb-8">
       Brief, non-blocking notifications triggered imperatively with the
@@ -186,7 +186,7 @@ const apiRows: [string, string, string][] = [
     </div>
 
     <div class="vd-alert vd-alert-info vd-mb-6">
-      <i class="ph ph-shield-check"></i>
+      <VdIcon name="shield-check" />
       <div>
         v1.4.1 sanitizes toast title and message HTML with inline styles
         disabled for framework call sites. Prefer plain text strings for

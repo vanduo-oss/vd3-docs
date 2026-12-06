@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useRipple, VdSlider } from "@vanduo-oss/vd3";
+import { useRipple, VdSlider, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 useRipple(root);
@@ -59,7 +59,7 @@ const basicHtml = `<!-- Button with ripple -->
 
 <template>
   <section id="ripple">
-    <h5 class="demo-title"><i class="ph ph-drop"></i>Ripple</h5>
+    <h5 class="demo-title"><VdIcon name="drop" />Ripple</h5>
     <p class="vd-mb-8">
       Material-style click ripples with zero JavaScript cost for the consumer.
       Drop <code>vd-ripple</code> on any element and the framework spawns a
@@ -130,7 +130,7 @@ const basicHtml = `<!-- Button with ripple -->
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-code"></i> Engine wiring</h6>
+            <h6><VdIcon name="code" /> Engine wiring</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :js="vue3Wiring" />
@@ -143,7 +143,7 @@ const basicHtml = `<!-- Button with ripple -->
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-list-dashes"></i> API Reference</h6>
+            <h6><VdIcon name="list-dashes" /> API Reference</h6>
           </div>
           <div class="vd-card-body">
             <div class="vd-table-responsive">
@@ -173,7 +173,7 @@ const basicHtml = `<!-- Button with ripple -->
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-wheelchair"></i> Accessibility</h6>
+            <h6><VdIcon name="wheelchair" /> Accessibility</h6>
           </div>
           <div class="vd-card-body">
             <ul>

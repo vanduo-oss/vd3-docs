@@ -2,7 +2,7 @@
 import { computed, ref } from "vue";
 import { RouterLink } from "vue-router";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdThemeSwitcher, useThemePreference } from "@vanduo-oss/vd3";
+import { VdThemeSwitcher, useThemePreference, VdIcon } from "@vanduo-oss/vd3";
 import type { ThemeMode } from "@vanduo-oss/vd3";
 
 // The live demos render the real VdThemeSwitcher, which drives the shared
@@ -119,7 +119,7 @@ const compareRows: [string, boolean | string, boolean | string][] = [
 
 <template>
   <section id="theme-switcher">
-    <h5 class="demo-title"><i class="ph ph-moon"></i>Theme Switcher</h5>
+    <h5 class="demo-title"><VdIcon name="moon" />Theme Switcher</h5>
     <p class="vd-mb-8">
       <strong>VdThemeSwitcher</strong> is a lightweight control for toggling
       between light, dark, and system color modes. It drives the shared
@@ -135,7 +135,7 @@ const compareRows: [string, boolean | string, boolean | string][] = [
     <!-- Live Demo -->
     <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
-        <h6><i class="ph ph-play-circle"></i>Live Demo</h6>
+        <h6><VdIcon name="play-circle" />Live Demo</h6>
       </div>
       <div class="vd-card-body">
         <p class="vd-mb-5">
@@ -148,17 +148,17 @@ const compareRows: [string, boolean | string, boolean | string][] = [
         </p>
         <div class="vd-row vd-mb-5">
           <div class="vd-col-12 vd-col-md-4 vd-text-center">
-            <p class="vd-text-sm vd-font-semibold vd-mb-3">
+            <p class="vd-text-sm vd-font-semibold vd-mb-5">
               Icon Menu (default)
             </p>
             <VdThemeSwitcher @change="onChange" />
           </div>
           <div class="vd-col-12 vd-col-md-4 vd-text-center">
-            <p class="vd-text-sm vd-font-semibold vd-mb-3">Menu, align="end"</p>
+            <p class="vd-text-sm vd-font-semibold vd-mb-5">Menu, align="end"</p>
             <VdThemeSwitcher align="end" @change="onChange" />
           </div>
           <div class="vd-col-12 vd-col-md-4 vd-text-center">
-            <p class="vd-text-sm vd-font-semibold vd-mb-3">Cycle Button</p>
+            <p class="vd-text-sm vd-font-semibold vd-mb-5">Cycle Button</p>
             <VdThemeSwitcher :menu="false" @change="onChange" />
           </div>
         </div>
@@ -173,7 +173,7 @@ const compareRows: [string, boolean | string, boolean | string][] = [
     </div>
 
     <div class="vd-alert vd-alert-info vd-mb-8">
-      <i class="ph ph-info"></i>
+      <VdIcon name="info" />
       <div>
         <strong>Coordination with VdThemeCustomizer:</strong> both components
         read and write the same <code>useThemePreference()</code> singleton, so
@@ -258,7 +258,7 @@ const compareRows: [string, boolean | string, boolean | string][] = [
                         v-else-if="
                           typeof row[2] === 'string' && row[2].startsWith('(')
                         "
-                        ><i class="ph ph-check vd-text-success"></i>
+                        ><VdIcon name="check" class="vd-text-success" />
                         {{ row[2] }}</template
                       >
                       <template v-else>{{ row[2] }}</template>
@@ -408,7 +408,7 @@ const compareRows: [string, boolean | string, boolean | string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-body">
             <h4>
-              <i class="ph ph-check-circle vd-text-success"></i> Use the
+              <VdIcon name="check-circle" class="vd-text-success" /> Use the
               Switcher when…
             </h4>
             <ul class="vd-mt-4">
@@ -423,7 +423,7 @@ const compareRows: [string, boolean | string, boolean | string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-body">
             <h4>
-              <i class="ph ph-check-circle vd-text-success"></i> Use the
+              <VdIcon name="check-circle" class="vd-text-success" /> Use the
               Customizer when…
             </h4>
             <ul class="vd-mt-4">
@@ -438,7 +438,8 @@ const compareRows: [string, boolean | string, boolean | string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-body">
             <h4>
-              <i class="ph ph-check-circle vd-text-success"></i> Use both when…
+              <VdIcon name="check-circle" class="vd-text-success" /> Use both
+              when…
             </h4>
             <ul class="vd-mt-4">
               <li>Quick toggle lives in the navbar</li>

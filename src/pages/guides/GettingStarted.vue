@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import GuideLinkCards from "@/shell/components/GuideLinkCards.vue";
-import { VdButton, VdCard } from "@vanduo-oss/vd3";
+import { VdButton, VdCard, VdIcon } from "@vanduo-oss/vd3";
 import { RouterLink } from "vue-router";
 
 const nextLinks = [
@@ -69,7 +69,7 @@ import { VdCard, VdButton } from '@vanduo-oss/vd3';
 <template>
   <section id="getting-started">
     <h5 class="demo-title">
-      <i class="ph ph-rocket-launch"></i>Getting started
+      <VdIcon name="rocket-launch" />Getting started
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -86,9 +86,7 @@ import { VdCard, VdButton } from '@vanduo-oss/vd3';
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <i class="ph ph-number-circle-one"></i> Scaffold a Vue project
-            </h6>
+            <h6><VdIcon name="number-circle-one" /> Scaffold a Vue project</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :shell="scaffoldShell" :default-open="true" />
@@ -102,7 +100,7 @@ import { VdCard, VdButton } from '@vanduo-oss/vd3';
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <i class="ph ph-number-circle-two"></i> Register VD3 UI &amp; its
+              <VdIcon name="number-circle-two" /> Register VD3 UI &amp; its
               styles
             </h6>
           </div>
@@ -115,13 +113,12 @@ import { VdCard, VdButton } from '@vanduo-oss/vd3';
             </p>
             <DocCodeSnippet :js="mainJs" :default-open="true" />
             <div class="vd-alert vd-alert-info vd-mt-4">
-              <i class="ph ph-tree"></i>
+              <VdIcon name="tree" />
               <div>
                 <strong>What tree-shakes.</strong> Named JS imports
                 (<code>VdButton</code>, <code>useToast</code>) tree-shake.
-                <code>@vanduo-oss/vd3/css</code> is the full stylesheet — not a
-                PurgeCSS slice. Use <code>@vanduo-oss/vd3/css/core</code> only
-                if you want the same tree without bundled icon fonts.
+                <code>@vanduo-oss/vd3/css</code> is the single stylesheet entry
+                — zero bundled third-party icon fonts.
               </div>
             </div>
           </div>
@@ -133,9 +130,7 @@ import { VdCard, VdButton } from '@vanduo-oss/vd3';
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <i class="ph ph-number-circle-three"></i> Use the components
-            </h6>
+            <h6><VdIcon name="number-circle-three" /> Use the components</h6>
           </div>
           <div class="vd-card-body">
             <p>
@@ -150,7 +145,7 @@ import { VdCard, VdButton } from '@vanduo-oss/vd3';
               <VdButton variant="primary" size="lg">Get started</VdButton>
             </VdCard>
             <DocCodeSnippet :js="pageJs" :default-open="true" />
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               Add <code>@vanduo-oss/vd3-charts</code> or
               <code>@vanduo-oss/vd3-flowchart</code> for data visualization or
               diagram editing.

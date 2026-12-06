@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdImageBox, useImageBox, type VdImageItem } from "@vanduo-oss/vd3";
+import {
+  VdImageBox,
+  useImageBox,
+  type VdImageItem,
+  VdIcon,
+} from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 const box = useImageBox(root);
@@ -72,9 +77,7 @@ root.value?.addEventListener('imageBox:change', (event) => {
 
 <template>
   <section id="image-box">
-    <h5 class="demo-title">
-      <i class="ph ph-image-square"></i>Image galleries
-    </h5>
+    <h5 class="demo-title"><VdIcon name="image-square" />Image galleries</h5>
     <p class="vd-mb-8">
       <code>VdImageBox</code> lays thumbnails out as a grid, masonry, bento, or
       filmstrip and opens a shared lightbox. Arrow keys, on-screen controls, and
@@ -173,14 +176,14 @@ root.value?.addEventListener('imageBox:change', (event) => {
             class="vd-btn vd-btn-outline vd-btn-sm"
             @click="box.open(0)"
           >
-            <i class="ph ph-arrows-out-simple"></i> Open first image
+            <VdIcon name="arrows-out-simple" /> Open first image
           </button>
           <button
             type="button"
             class="vd-btn vd-btn-outline vd-btn-sm"
             @click="box.open(1)"
           >
-            <i class="ph ph-arrows-out-simple"></i> Open second image
+            <VdIcon name="arrows-out-simple" /> Open second image
           </button>
         </div>
       </div>

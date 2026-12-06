@@ -6,12 +6,23 @@ import { nav } from "../../src/nav.ts";
 import { docsConfig } from "../../src/docs.config.ts";
 
 const clean = (text) => (text ?? "").replace(/\s+/g, " ").trim();
-const entries = nav.pages.map((page) => ({
-  ...page,
-  category: "Overview",
-  tab: "pages",
-  tabTitle: "Overview",
-}));
+const entries = [];
+for (const page of nav.pages) {
+  entries.push({
+    ...page,
+    category: "Overview",
+    tab: "pages",
+    tabTitle: "Overview",
+  });
+  for (const child of page.children ?? []) {
+    entries.push({
+      ...child,
+      category: page.title,
+      tab: "pages",
+      tabTitle: page.title,
+    });
+  }
+}
 for (const tab of nav.tabs) {
   for (const category of tab.categories) {
     for (const section of category.sections) {

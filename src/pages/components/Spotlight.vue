@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useSpotlight } from "@vanduo-oss/vd3";
+import { useSpotlight, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 useSpotlight(root);
@@ -116,7 +116,7 @@ const jsRows: [string, string][] = [
 <template>
   <section id="spotlight" ref="root">
     <h5 class="demo-title">
-      <i class="ph ph-flashlight"></i>Spotlight / Feature Discovery
+      <VdIcon name="flashlight" />Spotlight / Feature Discovery
     </h5>
     <p class="vd-mb-8">
       Guide users through your interface with step-by-step tours. An overlay
@@ -130,7 +130,7 @@ const jsRows: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-map-trifold"></i> Interactive Tour</h6>
+            <h6><VdIcon name="map-trifold" /> Interactive Tour</h6>
           </div>
           <div class="vd-card-body">
             <p>
@@ -142,7 +142,7 @@ const jsRows: [string, string][] = [
                 class="vd-btn vd-btn-primary"
                 :data-vd-spotlight="tourSteps"
               >
-                <i class="ph ph-play mr-1"></i> Start Tour
+                <VdIcon name="play" class="mr-1" /> Start Tour
               </button>
             </div>
             <div
@@ -159,11 +159,11 @@ const jsRows: [string, string][] = [
                 style="flex: 1; min-width: 150px; text-align: center"
               >
                 <div class="vd-card-body">
-                  <i
-                    class="ph ph-magnifying-glass"
+                  <VdIcon
+                    name="magnifying-glass"
                     style="font-size: 1.75rem; color: var(--vd-color-primary)"
-                  ></i>
-                  <p class="vd-mb-0 vd-mt-2"><strong>Search Bar</strong></p>
+                  />
+                  <p class="vd-mb-0 vd-mt-4"><strong>Search Bar</strong></p>
                 </div>
               </div>
               <div
@@ -172,11 +172,11 @@ const jsRows: [string, string][] = [
                 style="flex: 1; min-width: 150px; text-align: center"
               >
                 <div class="vd-card-body">
-                  <i
-                    class="ph ph-bell"
+                  <VdIcon
+                    name="bell"
                     style="font-size: 1.75rem; color: var(--vd-color-warning)"
-                  ></i>
-                  <p class="vd-mb-0 vd-mt-2"><strong>Notifications</strong></p>
+                  />
+                  <p class="vd-mb-0 vd-mt-4"><strong>Notifications</strong></p>
                 </div>
               </div>
               <div
@@ -185,11 +185,11 @@ const jsRows: [string, string][] = [
                 style="flex: 1; min-width: 150px; text-align: center"
               >
                 <div class="vd-card-body">
-                  <i
-                    class="ph ph-user-circle"
+                  <VdIcon
+                    name="user-circle"
                     style="font-size: 1.75rem; color: var(--vd-color-success)"
-                  ></i>
-                  <p class="vd-mb-0 vd-mt-2"><strong>Profile Menu</strong></p>
+                  />
+                  <p class="vd-mb-0 vd-mt-4"><strong>Profile Menu</strong></p>
                 </div>
               </div>
             </div>
@@ -204,7 +204,7 @@ const jsRows: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-code"></i> Engine wiring</h6>
+            <h6><VdIcon name="code" /> Engine wiring</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :js="vue3Wiring" />
@@ -218,7 +218,7 @@ const jsRows: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-list-dashes"></i> API Reference</h6>
+            <h6><VdIcon name="list-dashes" /> API Reference</h6>
           </div>
           <div class="vd-card-body">
             <h4>CSS Classes</h4>
@@ -290,7 +290,7 @@ const jsRows: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-wheelchair"></i> Accessibility</h6>
+            <h6><VdIcon name="wheelchair" /> Accessibility</h6>
           </div>
           <div class="vd-card-body">
             <ul>

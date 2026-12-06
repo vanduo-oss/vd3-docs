@@ -347,7 +347,7 @@ const brandSpinApi: [string, string][] = [
 
 <template>
   <section id="dock">
-    <h5 class="demo-title"><i class="ph ph-rows"></i>Oola Dock</h5>
+    <h5 class="demo-title"><VdIcon name="rows" />Oola Dock</h5>
     <p class="vd-mb-8">
       <strong>VdDock</strong> places navigation on any screen edge and animates
       between horizontal and vertical layouts. Use the customizer to try
@@ -368,7 +368,7 @@ const brandSpinApi: [string, string][] = [
           :class="{ 'is-expanded docs-stage-fullscreen': expanded }"
         >
           <div class="vd-card-header dock-customizer-header">
-            <h6><i class="ph ph-sliders-horizontal"></i>Live customizer</h6>
+            <h6><VdIcon name="sliders-horizontal" />Live customizer</h6>
             <button
               type="button"
               class="vd-btn vd-btn-outline vd-btn-sm"
@@ -599,7 +599,7 @@ const brandSpinApi: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-palette"></i>Open Color tints</h6>
+            <h6><VdIcon name="palette" />Open Color tints</h6>
           </div>
           <div class="vd-card-body">
             <div class="dock-tint-grid">
@@ -626,10 +626,10 @@ const brandSpinApi: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-drop-half"></i>Surface vs accent tint</h6>
+            <h6><VdIcon name="drop-half" />Surface vs accent tint</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               <code>tintMode</code> decides what <code>:tint</code> paints.
               <code>surface</code> (the default, left) washes the pill itself.
               <code>accent</code> (right) holds the pill at constant ink and
@@ -678,10 +678,10 @@ const brandSpinApi: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-code"></i>Fixed app chrome</h6>
+            <h6><VdIcon name="code" />Fixed app chrome</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               <code>position="fixed"</code> pins to the viewport like oolasite.
               Default edge is <code>placement="bottom"</code>. Offset your main
               with <code>--vd-dock-height</code> and
@@ -742,7 +742,7 @@ const brandSpinApi: [string, string][] = [
                 </tr>
               </tbody>
             </table>
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               Dock items with tooltips automatically apply
               <code>data-tooltip-variant="dock"</code> (styled by
               <code>.vd-tooltip-dock</code>) and position the bubble away from
@@ -760,7 +760,7 @@ const brandSpinApi: [string, string][] = [
             <h6>useDockOrientation &amp; useDockBrandSpin API</h6>
           </div>
           <div class="vd-card-body">
-            <h6 class="vd-mb-2"><code>useDockOrientation(options?)</code></h6>
+            <h6 class="vd-mb-4"><code>useDockOrientation(options?)</code></h6>
             <table class="vd-table vd-mb-6">
               <thead>
                 <tr>
@@ -778,7 +778,7 @@ const brandSpinApi: [string, string][] = [
               </tbody>
             </table>
 
-            <h6 class="vd-mb-2">
+            <h6 class="vd-mb-4">
               <code>useDockBrandSpin(dockEl, enabled)</code>
             </h6>
             <table class="vd-table">

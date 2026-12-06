@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
-import { VdSpinner } from "@vanduo-oss/vd3";
+import { VdIcon, VdSpinner } from "@vanduo-oss/vd3";
 import { docsConfig } from "@/docs.config";
 import { nav } from "@/nav";
 import type { NavSection } from "../types";
@@ -61,7 +61,7 @@ const toggleMode = (): void => {
 };
 
 const current = computed(
-  () => activeMode.value ?? { id: "", label: "Docs", icon: "ph-book" },
+  () => activeMode.value ?? { id: "", label: "Docs", icon: "book" },
 );
 const next = computed(() => {
   if (modes.value.length < 2) return current.value;
@@ -109,21 +109,18 @@ const tocOpen = ref(false);
       @click="toggleMode"
     >
       <span class="vd-morph-content vd-morph-current" aria-hidden="true">
-        <i class="doc-water-icon ph" :class="current.icon"></i>
+        <VdIcon :name="current.icon" class="doc-water-icon" />
         <span class="doc-water-label">{{ current.label }}</span>
       </span>
       <span class="vd-morph-content vd-morph-next" aria-hidden="true">
-        <i class="doc-water-icon ph" :class="next.icon"></i>
+        <VdIcon :name="next.icon" class="doc-water-icon" />
         <span class="doc-water-label">{{ next.label }}</span>
       </span>
     </button>
   </div>
 
   <div class="doc-sidebar-filter">
-    <i
-      class="ph-bold ph-funnel-simple doc-sidebar-filter-icon"
-      aria-hidden="true"
-    ></i>
+    <VdIcon name="filter" bold class="doc-sidebar-filter-icon" />
     <input
       v-model="filter"
       type="search"
@@ -165,7 +162,7 @@ const tocOpen = ref(false);
             @focus="prefetch(section.route)"
             @click="tocOpen = false"
           >
-            <i :class="`ph-bold ph-${section.icon ?? 'circle'} mr-2`"></i>
+            <VdIcon :name="section.icon ?? 'circle'" bold class="mr-2" />
             <span class="doc-nav-link-text">{{ section.title }}</span>
             <VdSpinner
               v-if="pending?.path === section.route"

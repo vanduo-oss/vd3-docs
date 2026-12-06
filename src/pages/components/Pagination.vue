@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdPagination } from "@vanduo-oss/vd3";
+import { VdPagination, VdIcon } from "@vanduo-oss/vd3";
 
 // Authored page — demos use VdPagination from @vanduo-oss/vd3.
 const basicPage = ref(1);
@@ -127,9 +127,7 @@ const page = ref(1);
 
 <template>
   <section id="pagination">
-    <h5 class="demo-title">
-      <i class="ph ph-dots-three-outline"></i>Pagination
-    </h5>
+    <h5 class="demo-title"><VdIcon name="dots-three-outline" />Pagination</h5>
     <p class="vd-mb-8">
       Page-by-page navigation for lists, tables, and search results. The
       <strong>VdPagination</strong> component renders a numbered control bound
@@ -145,7 +143,7 @@ const page = ref(1);
           <div class="vd-card-header"><h6>Basic</h6></div>
           <div class="vd-card-body">
             <VdPagination v-model="basicPage" :total="5" />
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               Current page: {{ basicPage }}
             </p>
             <DocCodeSnippet :vue="basicHtml" />
@@ -202,7 +200,7 @@ const page = ref(1);
               page, separated by “…”.
             </p>
             <VdPagination v-model="ellipsisPage" :total="20" :max-visible="7" />
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               Current page: {{ ellipsisPage }}
             </p>
             <DocCodeSnippet :vue="ellipsisHtml" />

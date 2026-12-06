@@ -2,7 +2,7 @@
 import { ref } from "vue";
 import { RouterLink } from "vue-router";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useGrid } from "@vanduo-oss/vd3";
+import { useGrid, VdIcon } from "@vanduo-oss/vd3";
 import { useActiveBreakpoint } from "@/shell/composables/useActiveBreakpoint";
 
 // Container-scoped grid switcher. `useGrid(containerRef)` flips the
@@ -105,38 +105,63 @@ const breakpointCols = [
   "info",
 ];
 
+// Each named cap sits on the Fibonacci/Lucas sequence, scaled here against
+// the 2xl tier (1597px) so the bars below stay visually proportional at any
+// viewport width. The live container classes themselves step every smaller
+// tier up to the next cap at each breakpoint (at >=1400px all reach 1597px),
+// so the bars show each tier's own named cap instead of the live width.
+const CONTAINER_2XL = 1597;
+
 const containers = [
   {
     cls: "vd-container-sm",
     bg: "vd-bg-primary",
-    desc: "max 521px from 576px, then grows with each breakpoint",
+    px: 521,
+    seq: "Lucas",
+    from: "576px",
+    desc: "fluid below 576px, capped at 521px from 576px, then steps up at each wider breakpoint",
   },
   {
     cls: "vd-container-md",
     bg: "vd-bg-secondary",
-    desc: "max 610px from 768px, then grows",
+    px: 610,
+    seq: "Fib",
+    from: "768px",
+    desc: "fluid below 768px, capped at 610px from 768px, then steps up",
   },
   {
     cls: "vd-container-lg",
     bg: "vd-bg-info",
-    desc: "max 987px from 992px, then grows",
+    px: 987,
+    seq: "Fib",
+    from: "992px",
+    desc: "fluid below 992px, capped at 987px from 992px, then steps up",
   },
   {
     cls: "vd-container-xl",
     bg: "vd-bg-success",
-    desc: "max 1364px from 1200px, then grows",
+    px: 1364,
+    seq: "Lucas",
+    from: "1200px",
+    desc: "fluid below 1200px, capped at 1364px from 1200px, then steps up",
   },
   {
     cls: "vd-container-2xl",
     bg: "vd-bg-warning",
-    desc: "max 1597px from 1400px",
+    px: 1597,
+    seq: "Fib",
+    from: "1400px",
+    desc: "fluid below 1400px, capped at 1597px from 1400px",
   },
-];
+].map((c) => ({
+  ...c,
+  ratio: c.px / CONTAINER_2XL,
+}));
 </script>
 
 <template>
   <section id="grid-system">
-    <h5 class="demo-title"><i class="ph ph-grid-four"></i>Grid System</h5>
+    <h5 class="demo-title"><VdIcon name="grid-four" />Grid System</h5>
     <p class="vd-mb-8">
       A comprehensive 12-column flexbox grid with Fibonacci/Golden Ratio
       proportional layouts, responsive containers, order utilities, and an
@@ -206,7 +231,7 @@ const containers = [
             <div class="vd-row">
               <div class="vd-col-12 vd-col-md-6 vd-mb-4">
                 <div
-                  class="vd-box"
+                  class="vd-box compare-box"
                   data-pad="fib-13"
                   data-bg="secondary"
                   data-round="md"
@@ -214,8 +239,7 @@ const containers = [
                 >
                   <p class="vd-mb-2">
                     <strong
-                      ><i class="ph ph-grid-four"></i> Standard
-                      12-column</strong
+                      ><VdIcon name="grid-four" /> Standard 12-column</strong
                     >
                   </p>
                   <ul class="vd-mb-0 vd-text-sm">
@@ -229,16 +253,14 @@ const containers = [
               </div>
               <div class="vd-col-12 vd-col-md-6 vd-mb-4">
                 <div
-                  class="vd-box"
+                  class="vd-box compare-box"
                   data-pad="fib-13"
                   data-bg="secondary"
                   data-round="md"
                   style="height: 100%"
                 >
                   <p class="vd-mb-2">
-                    <strong
-                      ><i class="ph ph-spiral"></i> Golden / Fibonacci</strong
-                    >
+                    <strong><VdIcon name="spiral" /> Golden / Fibonacci</strong>
                   </p>
                   <ul class="vd-mb-0 vd-text-sm">
                     <li>Editorial, hero, and marketing layouts</li>
@@ -302,17 +324,40 @@ const containers = [
         <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header"><h6>Responsive Containers</h6></div>
           <div class="vd-card-body">
-            <p class="vd-mb-5 vd-text-sm vd-text-muted">
-              Responsive containers are fluid below their breakpoint and
-              fixed-width above. They scale up at each subsequent breakpoint.
+            <p class="vd-mb-3 vd-text-sm vd-text-muted">
+              Responsive containers are
+              <strong>fluid (100% wide) below their own breakpoint</strong>,
+              then <strong>capped at a named max-width</strong> — a
+              Fibonacci/Lucas number — from that breakpoint up. At every wider
+              breakpoint the cap steps up to the next tier, so at ≥1400px every
+              tier spans the full 1597px.
             </p>
-            <div class="vd-d-flex vd-flex-col vd-gap-5">
-              <div
-                v-for="c in containers"
-                :key="c.cls"
-                :class="`${c.cls} ${c.bg} vd-p-5 vd-rounded-md vd-text-center`"
+            <p class="vd-mb-5 vd-text-sm">
+              Active viewport tier:
+              <span class="vd-badge vd-badge-primary container-live-badge">{{
+                breakpoint
+              }}</span>
+              <span class="vd-text-muted">
+                — the bars below always show each tier's own named cap, scaled
+                proportionally to 1597px.</span
               >
-                <code>.{{ c.cls }}</code> — {{ c.desc }}
+            </p>
+            <div class="vd-d-flex vd-flex-col vd-gap-6">
+              <div v-for="c in containers" :key="c.cls" class="container-track">
+                <div
+                  class="container-bar"
+                  :class="c.bg"
+                  :style="{
+                    '--container-ratio': c.ratio,
+                    '--container-px': `${c.px}px`,
+                  }"
+                >
+                  <code>.{{ c.cls }}</code>
+                  <span class="container-badge"
+                    >{{ c.px }}px · {{ c.seq }}</span
+                  >
+                </div>
+                <p class="container-desc">{{ c.desc }}</p>
               </div>
             </div>
             <DocCodeSnippet class="vd-mt-5" :html="containersHtml" />
@@ -331,42 +376,48 @@ const containers = [
               Reorder columns visually without changing HTML source order.
               Responsive variants available at all breakpoints.
             </p>
-            <div class="vd-row">
-              <div class="vd-col-4 vd-order-3">
-                <div
-                  class="vd-bg-primary vd-p-5 vd-rounded-md vd-text-center vd-mb-3"
-                >
-                  <strong>1st in HTML</strong><br /><code>.vd-order-3</code>
+            <div class="order-demo">
+              <div class="vd-row">
+                <div class="vd-col-4 vd-order-3">
+                  <div
+                    class="order-cell vd-bg-primary vd-p-5 vd-rounded-md vd-text-center vd-mb-3"
+                  >
+                    <strong>1st in HTML</strong><br /><code>.vd-order-3</code>
+                  </div>
+                </div>
+                <div class="vd-col-4 vd-order-1">
+                  <div
+                    class="order-cell vd-bg-success vd-p-5 vd-rounded-md vd-text-center vd-mb-3"
+                  >
+                    <strong>2nd in HTML</strong><br /><code>.vd-order-1</code>
+                  </div>
+                </div>
+                <div class="vd-col-4 vd-order-2">
+                  <div
+                    class="order-cell vd-bg-info vd-p-5 vd-rounded-md vd-text-center vd-mb-3"
+                  >
+                    <strong>3rd in HTML</strong><br /><code>.vd-order-2</code>
+                  </div>
                 </div>
               </div>
-              <div class="vd-col-4 vd-order-1">
-                <div
-                  class="vd-bg-success vd-p-5 vd-rounded-md vd-text-center vd-mb-3"
-                >
-                  <strong>2nd in HTML</strong><br /><code>.vd-order-1</code>
+              <div class="vd-row vd-mt-5">
+                <div class="vd-col-6 vd-order-last">
+                  <div
+                    class="order-cell vd-bg-warning vd-p-5 vd-rounded-md vd-text-center vd-mb-3"
+                  >
+                    <strong>1st in HTML</strong><br /><code
+                      >.vd-order-last</code
+                    >
+                  </div>
                 </div>
-              </div>
-              <div class="vd-col-4 vd-order-2">
-                <div
-                  class="vd-bg-info vd-p-5 vd-rounded-md vd-text-center vd-mb-3"
-                >
-                  <strong>3rd in HTML</strong><br /><code>.vd-order-2</code>
-                </div>
-              </div>
-            </div>
-            <div class="vd-row vd-mt-5">
-              <div class="vd-col-6 vd-order-last">
-                <div
-                  class="vd-bg-warning vd-p-5 vd-rounded-md vd-text-center vd-mb-3"
-                >
-                  <strong>1st in HTML</strong><br /><code>.vd-order-last</code>
-                </div>
-              </div>
-              <div class="vd-col-6 vd-order-first">
-                <div
-                  class="vd-bg-secondary vd-p-5 vd-rounded-md vd-text-center vd-mb-3"
-                >
-                  <strong>2nd in HTML</strong><br /><code>.vd-order-first</code>
+                <div class="vd-col-6 vd-order-first">
+                  <div
+                    class="order-cell vd-bg-secondary vd-p-5 vd-rounded-md vd-text-center vd-mb-3"
+                  >
+                    <strong>2nd in HTML</strong><br /><code
+                      >.vd-order-first</code
+                    >
+                  </div>
                 </div>
               </div>
             </div>
@@ -615,21 +666,18 @@ const containers = [
               (4&nbsp;cols).
             </p>
 
-            <div
-              class="vd-d-flex vd-gap-4 vd-mb-5"
-              style="align-items: center; flex-wrap: wrap"
-            >
+            <div class="vd-d-flex items-center vd-flex-wrap vd-gap-6 vd-mb-6">
               <button
                 class="vd-btn vd-btn-primary"
                 :aria-pressed="mode === 'fibonacci'"
                 @click="toggle"
               >
-                <i class="ph ph-spiral"></i> Toggle Fibonacci / Standard
+                <VdIcon name="spiral" /> Toggle Fibonacci / Standard
               </button>
               <span class="vd-text-sm">
                 Current mode:
                 <span
-                  class="vd-badge"
+                  class="vd-badge mode-badge"
                   :class="
                     mode === 'fibonacci'
                       ? 'vd-badge-primary'
@@ -808,6 +856,12 @@ const containers = [
   gap: 0.75rem;
 }
 
+/* Flex columns must be allowed to shrink below their content so the compact
+   cell can ellipsize instead of breaking a class token mid-string on mobile. */
+.grid-basics-stack [class*="vd-col-"] {
+  min-width: 0;
+}
+
 .grid-basics-cell {
   --cell-accent: var(--vd-color-primary);
 
@@ -821,15 +875,132 @@ const containers = [
   border: 1px solid color-mix(in srgb, var(--cell-accent) 62%, transparent);
   color: var(--vd-text-primary);
   text-align: center;
-  font-size: var(--vd-font-size-sm);
+  font-size: clamp(0.65rem, 2.2vw, 0.8125rem);
   font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .grid-basics-cell code {
   background: transparent;
   padding: 0;
   color: inherit;
-  font-size: 0.82rem;
+  font-size: 0.95em;
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  .grid-basics-cell {
+    padding: 0.5rem 0.25rem;
+  }
+}
+
+/* --- Responsive containers: proportional scale bars -------------------------
+   Each bar's width is its named cap ÷ 1597 (the 2xl tier), so the five tiers
+   stay visually proportional at any viewport; max-width additionally pins
+   the exact pixel cap when the track is at least 1597px wide. */
+.container-track {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.container-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: calc(var(--container-ratio, 1) * 100%);
+  max-width: min(100%, var(--container-px, 100%));
+  min-width: fit-content;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--vd-radius-fib-5, 5px);
+  color: var(--vd-text-on-status);
+}
+
+.container-bar.vd-bg-primary {
+  color: var(--vd-text-on-primary);
+}
+
+.container-bar code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.container-badge {
+  flex: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.1em 0.5em;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+  color: inherit;
+  white-space: nowrap;
+}
+
+.container-desc {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--vd-text-muted);
+}
+
+.container-live-badge {
+  font-size: 0.875rem;
+  padding: 0.35em 0.7em;
+}
+
+/* --- Standard vs Fibonacci comparison boxes: explicit surface in both themes */
+.compare-box {
+  background: var(--vd-bg-tertiary);
+  border: 1px solid var(--vd-border-color);
+}
+
+/* --- Contrast-compliant ink on solid status cells (incl. dark mode) -------- */
+.vd-bg-primary {
+  color: var(--vd-text-on-primary);
+}
+
+.vd-bg-secondary,
+.vd-bg-info,
+.vd-bg-success,
+.vd-bg-warning,
+.vd-bg-error {
+  color: var(--vd-text-on-status);
+}
+
+.vd-bg-primary code,
+.vd-bg-secondary code,
+.vd-bg-info code,
+.vd-bg-success code,
+.vd-bg-warning code,
+.vd-bg-error code {
+  background: transparent;
+  color: inherit;
+}
+
+/* --- Live Grid Toggle: slightly larger current-mode badge ------------------ */
+.mode-badge {
+  font-size: 0.875rem;
+  padding: 0.35em 0.7em;
+}
+
+/* --- Order utilities: keep reordered columns readable on 390px ------------- */
+.order-demo [class*="vd-col-"] {
+  min-width: 0;
+}
+
+.order-cell code {
+  font-size: clamp(0.68rem, 2.4vw, 0.875rem);
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  .order-cell {
+    padding: 0.625rem 0.25rem;
+  }
 }
 
 .grid-basics-cell-primary {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VdIcon } from "@vanduo-oss/vd3";
 import type { Component } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import CbunShowcaseRow from "@/components/cbun/CbunShowcaseRow.vue";
@@ -25,11 +26,13 @@ const vd3Entries: CbunEntry[] = [
     title: "Charts",
     icon: "chart-donut",
     blurb:
-      "Six SVG chart types with keyboard navigation, tooltips, and a data table.",
+      "Sixteen chart types — six SVG built-ins plus ten plugin types — with an opt-in canvas renderer that stays fast at 100k points.",
     strengths: [
-      "SVG-first rendering — no canvas, no d3 dependency",
-      "Labelled marks and keyboard navigation",
-      "A data table for every chart type",
+      "SVG-first by default; canvas renderer kicks in above autoThreshold (default 2000 marks)",
+      "Plugin registry: registerChartType for your own kinds; ./core entry is Node/SSR-safe",
+      "Zoom & brush, crosshair, legend toggle, export to SVG/CSV/PNG",
+      "Log/sqrt/symlog scales, calendar time axes, stacking, locales & RTL, colorblind palette",
+      "Labelled marks, keyboard navigation, and a data table for every chart type",
       "Reads the same --vd-* tokens as the rest of VD3 UI",
     ],
     docsTo: "/canvas/charts",
@@ -42,12 +45,14 @@ const vd3Entries: CbunEntry[] = [
     title: "Flowchart",
     icon: "flow-arrow",
     blurb:
-      "Edit diagrams with connected nodes, automatic layouts, and undo/redo.",
+      "Edit diagrams with a plugin API, containers, waypoints, and interop — fast at 10k nodes.",
     strengths: [
-      "Auto-fit viewport so diagrams stay readable",
-      "Orthogonal and curved edge routing",
+      "Plugin API: custom node types, edge routes, layouts, tools + middleware",
+      "Ports v2 (labels, maxConnections), draggable edge waypoints, swimlane containers",
+      "Mermaid/DOT import-export, ./bpmn stencil, collaboration seam with optional ./yjs",
+      "Orthogonal routing avoids obstacles; step and bus routes; auto junctions",
+      "Auto-fit viewport, undo/redo, document migrators (format 1.4.0), i18n labels",
       "Theme-aware chrome on --vd-* backgrounds",
-      "Built for workflows, architecture sketches, and interactive docs",
     ],
     docsTo: "/canvas/flowchart",
     preview: CbunPreviewFlowchart,
@@ -62,7 +67,7 @@ const vd3Entries: CbunEntry[] = [
     <div class="about-header vd-surface vd-surface-noise">
       <div class="vd-container-responsive">
         <h2 style="color: var(--vd-color-primary)">
-          <i class="ph ph-tree-structure"></i> Canvas Components Bundle
+          <VdIcon name="tree-structure" /> Canvas Components Bundle
         </h2>
         <p class="vd-text-lg vd-text-muted">
           Add data visualization and diagram editing to your Vue app. Both
@@ -87,7 +92,8 @@ const vd3Entries: CbunEntry[] = [
           class="cbun-install"
           :shell="entry.installShell"
           :js="entry.installCss"
-          toggle-label="Installation"
+          toggle-label="Show Installation"
+          expanded-label="Hide Installation"
           :default-open="true"
         />
       </template>

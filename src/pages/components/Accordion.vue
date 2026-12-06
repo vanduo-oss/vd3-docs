@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import AccordionExample from "@/examples/AccordionExample.vue";
 import example from "@/examples/AccordionExample.vue?raw";
@@ -28,7 +29,7 @@ const apiRows = [
 <template>
   <section id="accordion">
     <h5 class="demo-title">
-      <i class="ph ph-list-plus"></i>Accordion / Collapsible
+      <VdIcon name="list-plus" />Accordion / Collapsible
     </h5>
     <p class="vd-mb-8">
       Expandable sections for FAQs and settings. These examples use the shipped

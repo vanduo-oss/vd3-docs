@@ -44,12 +44,12 @@ const repos: [string, string, string][] = [
   [
     "vd3-charts",
     "@vanduo-oss/vd3-charts",
-    "Dedicated SVG charts package (bar, line, area, scatter, donut, pie). Same tokens as VD3 UI. These docs dogfood 1.2.1.",
+    "Dedicated charts package: six SVG built-ins plus ten plugin types (gauge…combo), an opt-in canvas renderer with LTTB decimation for 100k points, zoom/crosshair, export, and i18n/RTL. Same tokens as VD3 UI. These docs dogfood 2.0.0.",
   ],
   [
     "vd3-flowchart",
     "@vanduo-oss/vd3-flowchart",
-    "Dedicated SVG flowchart editor. Same tokens as VD3 UI. These docs dogfood 1.6.1.",
+    "Dedicated flowchart editor with a plugin API, ports v2 + waypoints, containers/swimlanes, mermaid/DOT/BPMN interop, collaboration seam, document migrators (format 1.4.0), and viewport-culled rendering at 10k nodes. Same tokens as VD3 UI. These docs dogfood 2.0.0.",
   ],
   [
     "vd3-docs",
@@ -65,7 +65,7 @@ const installCbun = `# Dedicated charts and flowchart packages
 pnpm add @vanduo-oss/vd3-charts @vanduo-oss/vd3-flowchart`;
 
 const usageJs = `// Components, composables, tokens and CSS all come from one package:
-import { VdButton } from '@vanduo-oss/vd3';
+import { VdButton, VdIcon } from '@vanduo-oss/vd3';
 import '@vanduo-oss/vd3/css';
 
 // Charts and flowchart ship as dedicated packages:
@@ -76,7 +76,7 @@ import { VdFlowchart } from '@vanduo-oss/vd3-flowchart';`;
 <template>
   <section id="vd3-ecosystem">
     <h5 class="demo-title">
-      <i class="ph ph-planet"></i>VD3 UI Ecosystem
+      <VdIcon name="planet" />VD3 UI Ecosystem
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -89,7 +89,7 @@ import { VdFlowchart } from '@vanduo-oss/vd3-flowchart';`;
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-git-branch"></i> The VD3 UI line</h6>
+            <h6><VdIcon name="git-branch" /> The VD3 UI line</h6>
           </div>
           <div class="vd-card-body">
             <div class="vd-table-responsive">
@@ -114,7 +114,7 @@ import { VdFlowchart } from '@vanduo-oss/vd3-flowchart';`;
                 </tbody>
               </table>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               All three packages share theme tokens.
               <RouterLink to="/cbun"
                 >See charts and flowchart examples</RouterLink
@@ -130,20 +130,20 @@ import { VdFlowchart } from '@vanduo-oss/vd3-flowchart';`;
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-package"></i> Install</h6>
+            <h6><VdIcon name="package" /> Install</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-mb-3">
+            <p class="vd-mb-5">
               Start with the design system; add charts, or flowchart only if you
               need them:
             </p>
             <DocCodeSnippet :shell="installVd3" :default-open="true" />
             <DocCodeSnippet
-              class="vd-mt-3"
+              class="vd-mt-5"
               :shell="installCbun"
               :default-open="true"
             />
-            <p class="vd-mt-5 vd-mb-3">
+            <p class="vd-mt-5 vd-mb-5">
               Then import from the packages you need:
             </p>
             <DocCodeSnippet :js="usageJs" :default-open="true" />

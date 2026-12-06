@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdFooter } from "@vanduo-oss/vd3";
+import { VdFooter, VdIcon } from "@vanduo-oss/vd3";
 
 const sections = [
   { title: "Product", links: ["Features", "Pricing", "Docs"] },
@@ -136,7 +136,7 @@ const apiRows: [string, string, string][] = [
 
 <template>
   <section id="footer">
-    <h5 class="demo-title"><i class="ph ph-layout"></i>Footer</h5>
+    <h5 class="demo-title"><VdIcon name="layout" />Footer</h5>
     <p class="vd-mb-8">
       <strong>VdFooter</strong> composes branded multi-column footers. Pass
       <code>columns</code>, <code>dark</code>, and <code>size</code>; drop your

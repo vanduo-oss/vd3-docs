@@ -8,6 +8,8 @@ import {
 } from "@vanduo-oss/vd3";
 import { useThemeStore } from "../stores/theme";
 import { DOCS_PRIMARY_SWATCH_KEYS } from "../constants/docsPrimary";
+import { DOCS_ICON_PACKS } from "../icons/iconPacks";
+import { DOCS_PALETTE_OPTIONS } from "../styles/palettes";
 import { faviconOptions } from "@/brand";
 
 type DockEdge = "bottom" | "top" | "left" | "right";
@@ -166,6 +168,8 @@ defineExpose({
     :persist-studio-size="!narrowStudio"
     @update:studio-size="onStudioSize"
     :swatches="DOCS_PRIMARY_SWATCH_KEYS"
+    :palettes="DOCS_PALETTE_OPTIONS"
+    :icon-packs="DOCS_ICON_PACKS"
     :direction="direction"
     :copyable="false"
     :primary="theme.primary"
@@ -183,6 +187,7 @@ defineExpose({
     @update:neutral="theme.previewNeutral"
     @select:neutral="theme.commitNeutral"
     @select:font="theme.commitFont"
+    @select:icon-pack="theme.commitIconPack"
     @select:radius="theme.commitRadius"
     @select:palette="theme.commitPalette"
     @select:motion="theme.commitMotion"

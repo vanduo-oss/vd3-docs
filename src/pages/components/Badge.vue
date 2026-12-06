@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { VdBadge } from "@vanduo-oss/vd3";
+import { VdBadge, VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 const vue3Usage = `<script setup lang="ts">
 import { VdBadge } from "@vanduo-oss/vd3";
@@ -56,7 +56,7 @@ const positionedHtml = `<!-- Badge on a button -->
 
 <!-- Badge on an icon button -->
 <button class="vd-btn vd-btn-icon vd-btn-secondary" style="position:relative;">
-  <i class="ph ph-envelope"></i>
+  <VdIcon name="envelope" />
   <span class="vd-badge vd-badge-pill vd-badge-primary"
         style="position:absolute; top:-4px; right:-4px;">12</span>
 </button>`;
@@ -106,7 +106,7 @@ const varRows: [string, string][] = [
 
 <template>
   <section id="badges">
-    <h5 class="demo-title"><i class="ph ph-tag"></i>Badges</h5>
+    <h5 class="demo-title"><VdIcon name="tag" />Badges</h5>
     <p class="vd-mb-8">
       Small inline status indicators, counters, and labels. Badges scale with
       their parent font size and support contextual color variants, pill shapes,
@@ -147,7 +147,7 @@ const varRows: [string, string][] = [
             <h6>Pill, Outlined &amp; Sizes</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Pill shape</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Pill shape</p>
             <div
               style="
                 display: flex;
@@ -160,7 +160,7 @@ const varRows: [string, string][] = [
               <VdBadge variant="success" pill>Done</VdBadge>
               <VdBadge variant="danger" pill>Blocked</VdBadge>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Outlined</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Outlined</p>
             <div
               style="
                 display: flex;
@@ -172,7 +172,7 @@ const varRows: [string, string][] = [
               <VdBadge outlined>Pro</VdBadge>
               <VdBadge variant="warning" outlined>Beta</VdBadge>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Sizes</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Sizes</p>
             <div
               style="
                 display: flex;
@@ -219,13 +219,13 @@ const varRows: [string, string][] = [
               class="vd-btn vd-btn-icon vd-btn-secondary"
               style="position: relative"
             >
-              <i class="ph ph-envelope"></i>
+              <VdIcon name="envelope" />
               <VdBadge pill style="position: absolute; top: -4px; right: -4px"
                 >12</VdBadge
               >
             </button>
             <span style="position: relative; display: inline-block">
-              <i class="ph ph-shopping-cart" style="font-size: 1.5rem"></i>
+              <VdIcon name="shopping-cart" style="font-size: 1.5rem" />
               <VdBadge
                 variant="success"
                 size="sm"

@@ -8,8 +8,8 @@ import {
 } from "@vanduo-oss/vd3-charts";
 
 describe("VdChart (@vanduo-oss/vd3-charts integration)", () => {
-  it("resolves @vanduo-oss/vd3-charts v1.2.1", () => {
-    expect(VD_CHARTS_VERSION).toBe("1.2.1");
+  it("resolves @vanduo-oss/vd3-charts v2.0.0", () => {
+    expect(VD_CHARTS_VERSION).toBe("2.0.0");
   });
 
   it("mounts and renders an SVG into a .vd-chart container", async () => {

@@ -6,6 +6,7 @@ import {
   NEUTRAL_COLORS,
   PRIMARY_COLORS,
   VdColorRosette,
+  VdIcon,
 } from "@vanduo-oss/vd3";
 
 const openPrimary = ref("cyan");
@@ -101,7 +102,7 @@ const classRows: [string, string][] = [
 
 <template>
   <section id="color-rosette">
-    <h5 class="demo-title"><i class="ph ph-palette"></i>Color rosette</h5>
+    <h5 class="demo-title"><VdIcon name="palette" />Color rosette</h5>
     <p class="vd-mb-8">
       <strong>VdColorRosette</strong> is the Fibonacci-shape color picker used
       inside
@@ -115,7 +116,7 @@ const classRows: [string, string][] = [
 
     <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
-        <h6><i class="ph ph-swatches"></i>Open Color blades</h6>
+        <h6><VdIcon name="swatches" />Open Color blades</h6>
       </div>
       <div class="vd-card-body color-rosette-stage">
         <VdColorRosette
@@ -132,7 +133,7 @@ const classRows: [string, string][] = [
 
     <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
-        <h6><i class="ph ph-spiral"></i>Fibonacci blades</h6>
+        <h6><VdIcon name="spiral" />Fibonacci blades</h6>
       </div>
       <div class="vd-card-body color-rosette-stage">
         <p class="vd-mb-5">
@@ -154,7 +155,7 @@ const classRows: [string, string][] = [
 
     <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
-        <h6><i class="ph ph-circle"></i>Compact dot ring</h6>
+        <h6><VdIcon name="circle" />Compact dot ring</h6>
       </div>
       <div class="vd-card-body color-rosette-stage">
         <VdColorRosette
@@ -169,7 +170,7 @@ const classRows: [string, string][] = [
 
     <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
-        <h6><i class="ph ph-code"></i>Usage</h6>
+        <h6><VdIcon name="code" />Usage</h6>
       </div>
       <div class="vd-card-body">
         <DocCodeSnippet :vue="vueSnippet" :default-open="true" />
@@ -178,7 +179,7 @@ const classRows: [string, string][] = [
 
     <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
-        <h6><i class="ph ph-list-dashes"></i>API</h6>
+        <h6><VdIcon name="list-dashes" />API</h6>
       </div>
       <div class="vd-card-body">
         <h4>Props</h4>

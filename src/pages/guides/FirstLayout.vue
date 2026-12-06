@@ -2,7 +2,7 @@
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import GuideLinkCards from "@/shell/components/GuideLinkCards.vue";
 import { useActiveBreakpoint } from "@/shell/composables/useActiveBreakpoint";
-import { VdFooter, VdNavbar } from "@vanduo-oss/vd3";
+import { VdFooter, VdNavbar, VdIcon } from "@vanduo-oss/vd3";
 import { RouterLink } from "vue-router";
 
 const breakpoint = useActiveBreakpoint();
@@ -225,7 +225,7 @@ const pitfalls = [
 <template>
   <section id="first-layout">
     <h5 class="demo-title">
-      <i class="ph ph-layout"></i>Your first layout
+      <VdIcon name="layout" />Your first layout
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -239,7 +239,7 @@ const pitfalls = [
     <!-- Anatomy -->
     <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header">
-        <h6><i class="ph ph-tree-structure"></i> Anatomy of a layout</h6>
+        <h6><VdIcon name="tree-structure" /> Anatomy of a layout</h6>
       </div>
       <div class="vd-card-body">
         <div class="vd-row">
@@ -311,7 +311,7 @@ const pitfalls = [
         <h6><span class="fl-step">2</span> Add rows and responsive columns</h6>
       </div>
       <div class="vd-card-body">
-        <p class="vd-mb-3">
+        <p class="vd-mb-5">
           Columns stack on phones, go two-up on tablets, and three-up on
           desktops. Resize the window to watch them reflow.
         </p>
@@ -332,7 +332,7 @@ const pitfalls = [
         </div>
         <DocCodeSnippet :html="gridHtml" :default-open="true" />
 
-        <h6 class="vd-mt-6 vd-mb-3">
+        <h6 class="vd-mt-6 vd-mb-5">
           <span class="fl-step">3</span> Know your breakpoints
         </h6>
         <p class="vd-mb-4 vd-text-sm vd-text-muted">
@@ -393,17 +393,17 @@ const pitfalls = [
                 <ul class="vd-sidenav-nav">
                   <li class="vd-sidenav-item active">
                     <a class="vd-sidenav-link" href="#" @click.prevent
-                      ><i class="ph ph-squares-four"></i> Overview</a
+                      ><VdIcon name="squares-four" /> Overview</a
                     >
                   </li>
                   <li class="vd-sidenav-item">
                     <a class="vd-sidenav-link" href="#" @click.prevent
-                      ><i class="ph ph-users"></i> Customers</a
+                      ><VdIcon name="users" /> Customers</a
                     >
                   </li>
                   <li class="vd-sidenav-item">
                     <a class="vd-sidenav-link" href="#" @click.prevent
-                      ><i class="ph ph-gear"></i> Settings</a
+                      ><VdIcon name="gear" /> Settings</a
                     >
                   </li>
                 </ul>
@@ -434,7 +434,7 @@ const pitfalls = [
                 <div class="vd-card">
                   <div class="vd-card-body">
                     <strong>Recent activity</strong>
-                    <p class="vd-text-sm vd-text-muted vd-mb-0 vd-mt-2">
+                    <p class="vd-text-sm vd-text-muted vd-mb-0 vd-mt-4">
                       Main content lives here — it takes 9 of 12 columns from
                       <code>lg</code> up and the full width below.
                     </p>
@@ -482,8 +482,8 @@ const pitfalls = [
             <h6>{{ recipe.title }}</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">{{ recipe.desc }}</p>
-            <div v-if="recipe.golden" class="vd-row-golden vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">{{ recipe.desc }}</p>
+            <div v-if="recipe.golden" class="vd-row-golden vd-mb-5">
               <div class="vd-col-golden-minor">
                 <div class="first-layout-cell fl-mini">38.2%</div>
               </div>
@@ -491,7 +491,7 @@ const pitfalls = [
                 <div class="first-layout-cell fl-mini">61.8%</div>
               </div>
             </div>
-            <div v-else class="vd-row vd-mb-3">
+            <div v-else class="vd-row vd-mb-5">
               <div v-for="(col, i) in recipe.cols" :key="i" :class="col.cls">
                 <div class="first-layout-cell fl-mini">{{ col.label }}</div>
               </div>
@@ -505,7 +505,7 @@ const pitfalls = [
     <!-- Pitfalls -->
     <div class="vd-card demo-card">
       <div class="vd-card-header">
-        <h6><i class="ph ph-warning-circle"></i> Common pitfalls</h6>
+        <h6><VdIcon name="warning-circle" /> Common pitfalls</h6>
       </div>
       <div class="vd-card-body">
         <div class="vd-row">
@@ -514,7 +514,7 @@ const pitfalls = [
             :key="tip.title"
             class="vd-col-12 vd-col-md-6 vd-mb-4"
           >
-            <strong class="vd-d-block vd-mb-2">{{ tip.title }}</strong>
+            <strong class="vd-d-block vd-mb-4">{{ tip.title }}</strong>
             <p class="vd-text-sm vd-text-muted vd-mb-0">{{ tip.body }}</p>
           </div>
         </div>

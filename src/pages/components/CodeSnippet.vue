@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { VdCodeSnippet } from "@vanduo-oss/vd3";
+import { VdCodeSnippet, VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import { highlightCode } from "@/shell/utils/highlight";
 
@@ -27,8 +27,12 @@ const vue3Api: [string, string][] = [
     ":html / :css / :js / :shell / :vue / :json",
     "Chrome mode: one tab per non-empty string. Presence of any tab prop selects chrome over simple mode.",
   ],
-  [":default-open", "Chrome mode: expand the block on load (default false)."],
-  [":toggle-label", 'Chrome mode: collapsed-row label (default "View Code").'],
+  [
+    ":default-open",
+    "Chrome mode: expand the block on load (VdCodeSnippet default false; the docs' DocCodeSnippet wrapper defaults to true, so all doc snippets start expanded).",
+  ],
+  [":toggle-label", 'Chrome mode: collapsed-row label (default "Show Code").'],
+  [":expanded-label", 'Chrome mode: expanded-row label (default "Hide Code").'],
   [
     ":collapsible",
     "Chrome mode: show the toggle and start from `defaultOpen` (default true).",
@@ -66,7 +70,7 @@ const classRows: [string, string][] = [
   ],
   [
     ".vd-code-snippet-toggle",
-    "Chrome “View Code” row. Hidden when collapsible is false.",
+    "Chrome “Show Code” / “Hide Code” row. Hidden when collapsible is false.",
   ],
   [
     ".vd-code-snippet-toggle-icon",
@@ -103,14 +107,14 @@ const classRows: [string, string][] = [
 
 <template>
   <section id="code-snippet">
-    <h5 class="demo-title"><i class="ph ph-code"></i>Code Snippet</h5>
+    <h5 class="demo-title"><VdIcon name="code" />Code Snippet</h5>
     <p class="vd-mb-8">
       <code>VdCodeSnippet</code> is a copyable source block with two modes. Pass
       <code>:code</code> and <code>:language</code> for a simple figure. Pass
       any tab prop (<code>html</code>, <code>css</code>, <code>js</code>,
       <code>shell</code>, <code>vue</code>, <code>json</code>) for collapsible
-      multi-tab chrome — the same “View Code” control used throughout these docs
-      via <code>DocCodeSnippet</code>. The component does
+      multi-tab chrome — the same “Show Code” / “Hide Code” control used
+      throughout these docs via <code>DocCodeSnippet</code>. The component does
       <strong>not</strong> color tokens unless you pass <code>highlight</code>.
       These pages pass the cbun tokenizer (<code>highlightCode</code>).
     </p>
@@ -122,7 +126,7 @@ const classRows: [string, string][] = [
             <h6>Simple mode (live VdCodeSnippet)</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-mb-3 vd-text-sm vd-text-muted">
+            <p class="vd-mb-5 vd-text-sm vd-text-muted">
               Figure + header Copy (top-right). Color comes from
               <code>:highlight</code> (cbun), not from the component.
             </p>
@@ -131,7 +135,7 @@ const classRows: [string, string][] = [
               language="js"
               :highlight="highlightCode"
             />
-            <p class="vd-mt-4 vd-mb-3 vd-text-sm vd-text-muted">
+            <p class="vd-mt-4 vd-mb-5 vd-text-sm vd-text-muted">
               Same source without <code>highlight</code> — plain text.
             </p>
             <VdCodeSnippet :code="simpleDemo" language="js" />
@@ -147,11 +151,13 @@ const classRows: [string, string][] = [
             <h6>Collapsible (single language)</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-mb-3 vd-text-sm vd-text-muted">
-              The “View Code” toggle stays visible. Expand to reveal HTML and
-              Copy in the header.
+            <p class="vd-mb-5 vd-text-sm vd-text-muted">
+              The “Show Code” toggle stays visible and flips to “Hide Code” once
+              open. Expand to reveal HTML and Copy in the header. Docs snippets
+              default to expanded, so this demo pins
+              <code>:default-open="false"</code> to show the folded row.
             </p>
-            <DocCodeSnippet :html="singleHtml" />
+            <DocCodeSnippet :html="singleHtml" :default-open="false" />
           </div>
         </div>
       </div>
@@ -160,7 +166,7 @@ const classRows: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Multiple language tabs</h6></div>
           <div class="vd-card-body">
-            <p class="vd-mb-3 vd-text-sm vd-text-muted">
+            <p class="vd-mb-5 vd-text-sm vd-text-muted">
               More than one tab prop yields HTML / CSS / JavaScript tabs. Copy
               sends the active tab’s raw source.
             </p>
@@ -175,7 +181,7 @@ const classRows: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Expanded by default</h6></div>
           <div class="vd-card-body">
-            <p class="vd-mb-3 vd-text-sm vd-text-muted">
+            <p class="vd-mb-5 vd-text-sm vd-text-muted">
               <code>default-open</code> renders the chrome open on load.
             </p>
             <DocCodeSnippet :js="demoJs" default-open />

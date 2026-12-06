@@ -7,6 +7,7 @@ import {
   VdInput,
   VdRadioGroup,
   VdSelect,
+  VdIcon,
 } from "@vanduo-oss/vd3";
 
 // Grouped-input components (VdCheckboxGroup / VdRadioGroup / VdSelect) demo state.
@@ -246,7 +247,7 @@ const validationHtml = `<!-- Valid state -->
 const inputGroupsHtml = `<div class="vd-form-group">
   <label for="input-prefix">With prefix</label>
   <div class="vd-input-group">
-    <span class="vd-input-group-prefix"><i class="ph ph-at"></i></span>
+    <span class="vd-input-group-prefix"><VdIcon name="at" /></span>
     <input type="text" id="input-prefix" class="vd-input" placeholder="username">
   </div>
 </div>
@@ -332,9 +333,9 @@ const classRef: [string, string, string][] = [
 
 <template>
   <section id="forms">
-    <h5 class="demo-title"><i class="ph ph-textbox"></i>Forms</h5>
+    <h5 class="demo-title"><VdIcon name="textbox" />Forms</h5>
     <div class="vd-alert vd-alert-info vd-mb-6">
-      <i class="ph ph-info"></i>
+      <VdIcon name="info" />
       <div>
         VD3 UI ships framework-wide defaults for native form controls. Use the
         documented <code>.vd-*</code> form classes for stable component markup,
@@ -390,7 +391,7 @@ const classRef: [string, string, string][] = [
                   :min="0"
                   :step="1"
                 />
-                <p class="vd-text-sm vd-text-muted vd-mt-2">
+                <p class="vd-text-sm vd-text-muted vd-mt-4">
                   Bound value: <strong>{{ amount }}</strong> ({{
                     typeof amount
                   }})
@@ -455,27 +456,27 @@ const classRef: [string, string, string][] = [
             </p>
             <div class="vd-row">
               <div class="vd-col-12 vd-col-md-4">
-                <label class="vd-label vd-mb-2">Checkbox group</label>
+                <label class="vd-label vd-mb-4">Checkbox group</label>
                 <VdCheckboxGroup
                   v-model="checks"
                   :options="checkOptions"
                   name="features"
                 />
-                <p class="vd-text-sm vd-text-muted vd-mt-2">
+                <p class="vd-text-sm vd-text-muted vd-mt-4">
                   Selected: {{ checks.join(", ") || "none" }}
                 </p>
               </div>
               <div class="vd-col-12 vd-col-md-4">
-                <label class="vd-label vd-mb-2">Radio group</label>
+                <label class="vd-label vd-mb-4">Radio group</label>
                 <VdRadioGroup
                   v-model="plan"
                   :options="planOptions"
                   name="plan"
                 />
-                <p class="vd-text-sm vd-text-muted vd-mt-2">Plan: {{ plan }}</p>
+                <p class="vd-text-sm vd-text-muted vd-mt-4">Plan: {{ plan }}</p>
               </div>
               <div class="vd-col-12 vd-col-md-4">
-                <label class="vd-label vd-mb-2" for="framework-select"
+                <label class="vd-label vd-mb-4" for="framework-select"
                   >Native select</label
                 >
                 <VdSelect
@@ -485,7 +486,7 @@ const classRef: [string, string, string][] = [
                   name="framework"
                   placeholder="Choose a framework"
                 />
-                <p class="vd-text-sm vd-text-muted vd-mt-2">
+                <p class="vd-text-sm vd-text-muted vd-mt-4">
                   Framework: {{ framework || "—" }}
                 </p>
               </div>
@@ -576,7 +577,7 @@ const classRef: [string, string, string][] = [
                 id="custom-select-field"
               />
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mb-2">
+            <p class="vd-text-sm vd-text-muted vd-mb-4">
               Custom-select wiring (other inputs are pure CSS):
             </p>
             <DocCodeSnippet :vue="vue3CustomSelect" />

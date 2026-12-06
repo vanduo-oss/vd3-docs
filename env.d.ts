@@ -2,6 +2,9 @@
 
 // Injected by Vite `define` from package.json (see vite.config.ts).
 declare const __APP_VERSION__: string;
+declare const __VD3_VERSION__: string;
+declare const __VD3_CHARTS_VERSION__: string;
+declare const __VD3_FLOWCHART_VERSION__: string;
 
 declare module "*.vue" {
   import type { DefineComponent } from "vue";

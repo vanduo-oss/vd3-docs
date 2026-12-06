@@ -33,8 +33,8 @@ describe("surfaces and glass docs contract", () => {
     const call = "useSurface(driftRoot, { amplitude: 16, speed: 1 })";
     expect(liveScript).toContain(call);
     expect(liveScript).not.toContain("const motionHtml");
-    expect(liveScript).toContain(
-      'import { useSurface } from "@vanduo-oss/vd3"',
+    expect(liveScript).toMatch(
+      /import\s*\{[^}]*\buseSurface\b[^}]*\}\s*from\s*"@vanduo-oss\/vd3"/,
     );
     expect(script).toContain(call);
     const template = surfaces.slice(surfaces.indexOf("<template>"));

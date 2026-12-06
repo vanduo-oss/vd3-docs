@@ -12,7 +12,7 @@ pnpm add @vanduo-oss/vd3-flowchart`;
 
 const mainJs = `// main.ts — register the plugin and the stylesheet once
 import { createApp } from 'vue';
-import { VanduoVue } from '@vanduo-oss/vd3';
+import { VanduoVue, VdIcon } from '@vanduo-oss/vd3';
 import '@vanduo-oss/vd3/css';
 import App from './App.vue';
 
@@ -131,7 +131,7 @@ export default defineNuxtConfig({
 <template>
   <section id="framework-integration">
     <h5 class="demo-title">
-      <i class="ph ph-plug"></i>Installation &amp; Integration
+      <VdIcon name="plug" />Installation &amp; Integration
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -143,7 +143,7 @@ export default defineNuxtConfig({
     </p>
 
     <div class="vd-alert vd-alert-info vd-mb-6">
-      <i class="ph ph-tree"></i>
+      <VdIcon name="tree" />
       <div>
         <strong>What tree-shakes.</strong> Named JS imports tree-shake.
         <code>VanduoVue</code> does not register components globally — import
@@ -157,7 +157,7 @@ export default defineNuxtConfig({
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-number-circle-one"></i> Install the package</h6>
+            <h6><VdIcon name="number-circle-one" /> Install the package</h6>
           </div>
           <div class="vd-card-body">
             <p>
@@ -175,7 +175,7 @@ export default defineNuxtConfig({
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <i class="ph ph-number-circle-two"></i> Register the plugin &amp;
+              <VdIcon name="number-circle-two" /> Register the plugin &amp;
               styles
             </h6>
           </div>
@@ -221,9 +221,7 @@ export default defineNuxtConfig({
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <i class="ph ph-number-circle-three"></i> Use the components
-            </h6>
+            <h6><VdIcon name="number-circle-three" /> Use the components</h6>
           </div>
           <div class="vd-card-body">
             <p>
@@ -232,7 +230,7 @@ export default defineNuxtConfig({
               compose:
             </p>
             <DocCodeSnippet :js="usageJs" :default-open="true" />
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               Import each optional package and its stylesheet:
             </p>
             <DocCodeSnippet :js="cbunJs" />
@@ -243,7 +241,7 @@ export default defineNuxtConfig({
 
     <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header">
-        <h6><i class="ph ph-cloud-arrow-up"></i> vite-ssg &amp; SSR</h6>
+        <h6><VdIcon name="cloud-arrow-up" /> vite-ssg &amp; SSR</h6>
       </div>
       <div class="vd-card-body">
         <p>
@@ -278,7 +276,7 @@ export default defineNuxtConfig({
 
     <div class="vd-card demo-card">
       <div class="vd-card-header">
-        <h6><i class="ph ph-app-window"></i> Nuxt</h6>
+        <h6><VdIcon name="app-window" /> Nuxt</h6>
       </div>
       <div class="vd-card-body">
         <p>
@@ -288,7 +286,7 @@ export default defineNuxtConfig({
         </p>
         <DocCodeSnippet :js="nuxtConfigJs" :default-open="true" />
         <DocCodeSnippet
-          class="vd-mt-3"
+          class="vd-mt-5"
           :js="nuxtPluginJs"
           :default-open="true"
         />
@@ -304,8 +302,8 @@ export default defineNuxtConfig({
           the wrong theme during SSR, stamp <code>data-theme</code> on
           <code>&lt;html&gt;</code> with <code>useHead</code>:
         </p>
-        <DocCodeSnippet class="vd-mt-3" :js="nuxtSsrHeadJs" />
-        <p class="vd-text-sm vd-text-muted vd-mt-3">
+        <DocCodeSnippet class="vd-mt-5" :js="nuxtSsrHeadJs" />
+        <p class="vd-text-sm vd-text-muted vd-mt-5">
           More on the bridge:
           <RouterLink to="/guides/css-variables"
             >CSS variables &amp; theming</RouterLink
@@ -316,7 +314,7 @@ export default defineNuxtConfig({
 
     <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
-        <h6><i class="ph ph-squares-four"></i> Nuxt UI and Tailwind CSS</h6>
+        <h6><VdIcon name="squares-four" /> Nuxt UI and Tailwind CSS</h6>
       </div>
       <div class="vd-card-body">
         <p>
@@ -337,8 +335,8 @@ export default defineNuxtConfig({
           <code>data-theme</code> and the <code>dark</code> class move together.
         </p>
         <DocCodeSnippet :js="nuxtUiConfig" :default-open="true" />
-        <DocCodeSnippet class="vd-mt-3" :css="nuxtUiCss" />
-        <DocCodeSnippet class="vd-mt-3" :js="nuxtBridgeJs" />
+        <DocCodeSnippet class="vd-mt-5" :css="nuxtUiCss" />
+        <DocCodeSnippet class="vd-mt-5" :js="nuxtBridgeJs" />
       </div>
     </div>
 

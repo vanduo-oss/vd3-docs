@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdRating } from "@vanduo-oss/vd3";
+import { VdRating, VdIcon } from "@vanduo-oss/vd3";
 
 const basic = ref(0);
 const preset = ref(3);
@@ -68,7 +68,7 @@ const vue3Api: [string, string][] = [
 
 <template>
   <section id="rating">
-    <h5 class="demo-title"><i class="ph ph-star"></i>Rating</h5>
+    <h5 class="demo-title"><VdIcon name="star" />Rating</h5>
     <p class="vd-mb-8">
       The <strong>VdRating</strong> component renders an interactive star-rating
       widget. Configure the maximum number of stars, pre-set a value, make it
@@ -119,11 +119,11 @@ const vue3Api: [string, string][] = [
         <div id="demo-rating-sizes" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Size Variants</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Small</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Small</p>
             <VdRating v-model="sizeSm" size="sm" />
-            <p class="vd-text-sm vd-text-muted vd-mb-3 vd-mt-4">Default</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-4 vd-mt-5">Default</p>
             <VdRating v-model="sizeMd" />
-            <p class="vd-text-sm vd-text-muted vd-mb-3 vd-mt-4">Large</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-4 vd-mt-5">Large</p>
             <VdRating v-model="sizeLg" size="lg" />
             <DocCodeSnippet :html="sizesHtml" />
           </div>

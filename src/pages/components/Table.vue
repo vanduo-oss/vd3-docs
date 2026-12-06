@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdAvatar, VdBadge, VdDataTable, VdTable } from "@vanduo-oss/vd3";
+import {
+  VdAvatar,
+  VdBadge,
+  VdDataTable,
+  VdTable,
+  VdIcon,
+} from "@vanduo-oss/vd3";
 import type { DataTableColumn } from "@vanduo-oss/vd3";
 import { VdChart } from "@vanduo-oss/vd3-charts";
 
@@ -325,7 +331,7 @@ const apiRows: [string, string, string][] = [
 
 <template>
   <section id="tables">
-    <h5 class="demo-title"><i class="ph ph-table"></i>Tables</h5>
+    <h5 class="demo-title"><VdIcon name="table" />Tables</h5>
     <p class="vd-mb-8">
       Presentational <code>VdTable</code> (CSS table) plus
       <code>VdDataTable</code> — client search, sort, selection, and paging via
@@ -345,7 +351,7 @@ const apiRows: [string, string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>VdTable (Presentational)</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Lightweight presentational wrapper that renders a responsive
               <code>.vd-table</code> with optional <code>striped</code>,
               <code>bordered</code>, <code>hover</code>, and
@@ -368,7 +374,7 @@ const apiRows: [string, string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>VdDataTable</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Sortable headers expose <code>aria-sort</code>.
               <code>columns.variant</code> tints headers here (not on
               <code>VdTable</code>). Search is client-side unless
@@ -402,7 +408,7 @@ const apiRows: [string, string, string][] = [
                 </VdBadge>
               </template>
             </VdDataTable>
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               Selected:
               {{ selected.length ? selected.join(", ") : "none" }}
             </p>
@@ -432,7 +438,7 @@ const apiRows: [string, string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Dashboard recipe</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Composition only — charts come from
               <code>@vanduo-oss/vd3-charts</code>; the table stays in VD3 UI.
             </p>

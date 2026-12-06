@@ -2,7 +2,7 @@
 import { ref } from "vue";
 import { RouterLink } from "vue-router";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useNavbarGlassScroll, VdPagination } from "@vanduo-oss/vd3";
+import { useNavbarGlassScroll, VdPagination, VdIcon } from "@vanduo-oss/vd3";
 import { useSidenav } from "@vanduo-oss/vd3";
 
 const navRoot = ref<HTMLElement | null>(null);
@@ -108,7 +108,7 @@ const stickyHtml = `<!-- Pin inside a framed scroller, not the page viewport -->
 
 <template>
   <section id="navigation">
-    <h5 class="demo-title"><i class="ph ph-compass"></i>Navigation</h5>
+    <h5 class="demo-title"><VdIcon name="compass" />Navigation</h5>
     <p class="vd-mb-8">
       Catalog of VD3 UI's navigation primitives — breadcrumbs, pagination,
       navbar, sidenav, and sticky. Each component has its own dedicated page for
@@ -119,7 +119,7 @@ const stickyHtml = `<!-- Pin inside a framed scroller, not the page viewport -->
       <div class="vd-col-12">
         <div class="vd-card demo-card nav-index-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-list-bullets"></i> Components</h6>
+            <h6><VdIcon name="list-bullets" /> Components</h6>
           </div>
           <div class="vd-card-body">
             <nav class="nav-index" aria-label="Navigation components">
@@ -216,7 +216,7 @@ const stickyHtml = `<!-- Pin inside a framed scroller, not the page viewport -->
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Pagination (JavaScript)</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Pagination is the <code>VdPagination</code> component. Bind
               <code>v-model</code> and <code>:total</code>.
             </p>
@@ -322,7 +322,7 @@ const stickyHtml = `<!-- Pin inside a framed scroller, not the page viewport -->
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Sticky</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Scroll inside the frame. The bar pins to the top of this preview,
               not the page.
             </p>

@@ -83,11 +83,9 @@ html[data-motion="off"] * {
 }`;
 
 const helpersSnippet = `import { ref } from "vue";
-import {
-  useClickOutside,
+import { useClickOutside,
   useFocusTrap,
-  useKeyboardNav,
-} from "@vanduo-oss/vd3";
+  useKeyboardNav,, VdIcon } from "@vanduo-oss/vd3";
 
 const dialogRef = ref<HTMLElement | null>(null);
 const menuRef = ref<HTMLElement | null>(null);
@@ -186,7 +184,7 @@ const dontUndo: [string, string][] = [
 <template>
   <section id="accessibility">
     <h5 class="demo-title">
-      <i class="ph ph-wheelchair"></i>Accessibility
+      <VdIcon name="wheelchair" />Accessibility
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -200,7 +198,7 @@ const dontUndo: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-cursor"></i> Keep focus visible</h6>
+            <h6><VdIcon name="cursor" /> Keep focus visible</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :css="focusCss" :default-open="true" />
@@ -210,7 +208,7 @@ const dontUndo: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-tag"></i> Name every control</h6>
+            <h6><VdIcon name="tag" /> Name every control</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :html="ariaHtml" :default-open="true" />
@@ -223,9 +221,7 @@ const dontUndo: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <i class="ph ph-person-simple-walk"></i> Respect reduced motion
-            </h6>
+            <h6><VdIcon name="person-simple-walk" /> Respect reduced motion</h6>
           </div>
           <div class="vd-card-body">
             <p>
@@ -244,9 +240,7 @@ const dontUndo: [string, string][] = [
 
     <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header">
-        <h6>
-          <i class="ph ph-keyboard"></i> Focus &amp; Keyboard Composables API
-        </h6>
+        <h6><VdIcon name="keyboard" /> Focus &amp; Keyboard Composables API</h6>
       </div>
       <div class="vd-card-body">
         <p class="vd-mb-4">
@@ -281,7 +275,7 @@ const dontUndo: [string, string][] = [
 
     <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header">
-        <h6><i class="ph ph-prohibit"></i> Don't undo this</h6>
+        <h6><VdIcon name="prohibit" /> Don't undo this</h6>
       </div>
       <div class="vd-card-body">
         <div class="vd-table-responsive">
@@ -307,7 +301,7 @@ const dontUndo: [string, string][] = [
 
     <div class="vd-card demo-card">
       <div class="vd-card-header">
-        <h6><i class="ph ph-list-checks"></i> Accessibility checklist</h6>
+        <h6><VdIcon name="list-checks" /> Accessibility checklist</h6>
       </div>
       <div class="vd-card-body">
         <div class="vd-table-responsive">
@@ -328,7 +322,7 @@ const dontUndo: [string, string][] = [
             </tbody>
           </table>
         </div>
-        <p class="vd-text-sm vd-text-muted vd-mt-3">
+        <p class="vd-text-sm vd-text-muted vd-mt-5">
           Consult the component-specific guidance where available, and verify
           the keyboard and screen-reader behavior of your composed interface.
         </p>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VdIcon } from "@vanduo-oss/vd3";
 import { RouterLink } from "vue-router";
 
 const spacing: [string, string][] = [
@@ -130,7 +131,7 @@ const sections: [string, [string, string][]][] = [
 <template>
   <section id="utilities-cheat-sheet">
     <h5 class="demo-title">
-      <i class="ph ph-list-magnifying-glass"></i>Utilities cheat sheet
+      <VdIcon name="list-magnifying-glass" />Utilities cheat sheet
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -174,7 +175,7 @@ const sections: [string, [string, string][]][] = [
 
     <div class="vd-card demo-card">
       <div class="vd-card-header">
-        <h6><i class="ph ph-info"></i> Tip</h6>
+        <h6><VdIcon name="info" /> Tip</h6>
       </div>
       <div class="vd-card-body">
         <p>

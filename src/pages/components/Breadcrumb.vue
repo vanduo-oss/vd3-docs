@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdBreadcrumb } from "@vanduo-oss/vd3";
+import { VdBreadcrumb, VdIcon } from "@vanduo-oss/vd3";
 import type { BreadcrumbItem } from "@vanduo-oss/vd3";
 
 const trail: BreadcrumbItem[] = [
@@ -96,7 +96,7 @@ const vue3Api: [string, string][] = [
 
 <template>
   <section id="breadcrumbs">
-    <h5 class="demo-title"><i class="ph ph-caret-right"></i>Breadcrumbs</h5>
+    <h5 class="demo-title"><VdIcon name="caret-right" />Breadcrumbs</h5>
     <p class="vd-mb-8">
       <strong>VdBreadcrumb</strong> renders an accessible breadcrumb trail from
       an <code>items</code> array (or a custom default slot). It is markup-only
@@ -120,9 +120,9 @@ const vue3Api: [string, string][] = [
         <div id="demo-breadcrumb-sizes" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Size Variants</h6></div>
           <div class="vd-card-body" @click.prevent>
-            <p class="vd-text-sm vd-text-muted vd-mb-2">Small</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-4">Small</p>
             <VdBreadcrumb :items="trail" size="sm" separator="chevron" />
-            <p class="vd-text-sm vd-text-muted vd-mb-2 vd-mt-4">Large</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-4 vd-mt-6">Large</p>
             <VdBreadcrumb :items="trail" size="lg" separator="chevron" />
           </div>
         </div>
@@ -137,9 +137,9 @@ const vue3Api: [string, string][] = [
             <div
               v-for="(sep, i) in separators"
               :key="sep"
-              :class="{ 'vd-mb-4': i < separators.length - 1 }"
+              :class="{ 'vd-mb-5': i < separators.length - 1 }"
             >
-              <p class="vd-text-sm vd-text-muted vd-mb-1">
+              <p class="vd-text-sm vd-text-muted vd-mb-4">
                 <code>separator="{{ sep }}"</code>
               </p>
               <VdBreadcrumb :items="trail" :separator="sep" />
@@ -157,7 +157,7 @@ const vue3Api: [string, string][] = [
             <VdBreadcrumb aria-label="Custom breadcrumb">
               <li class="vd-breadcrumb-item">
                 <a class="vd-breadcrumb-link" href="#breadcrumbs" @click.prevent
-                  ><i class="ph ph-house"></i> Home</a
+                  ><VdIcon name="house" /> Home</a
                 >
               </li>
               <li class="vd-breadcrumb-item">

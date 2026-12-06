@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useTimeline } from "@vanduo-oss/vd3";
+import { useTimeline, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 useTimeline(root);
@@ -195,7 +195,7 @@ const composableRows: [string, string][] = [
 
 <template>
   <section id="timeline" ref="root">
-    <h5 class="demo-title"><i class="ph ph-clock-countdown"></i>Timeline</h5>
+    <h5 class="demo-title"><VdIcon name="clock-countdown" />Timeline</h5>
     <p class="vd-mb-8">
       A vertical (or alternating) spine of dated entries. Markers, icons, and
       entry cards are independently styleable. Add
@@ -208,7 +208,7 @@ const composableRows: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-list-numbers"></i> Basic Timeline</h6>
+            <h6><VdIcon name="list-numbers" /> Basic Timeline</h6>
           </div>
           <div class="vd-card-body">
             <div class="vd-timeline vd-timeline-animated">
@@ -234,7 +234,7 @@ const composableRows: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-palette"></i> Color Variants</h6>
+            <h6><VdIcon name="palette" /> Color Variants</h6>
           </div>
           <div class="vd-card-body">
             <div class="vd-timeline vd-timeline-animated">
@@ -263,9 +263,7 @@ const composableRows: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <i class="ph ph-arrows-left-right"></i> Alternating Timeline
-            </h6>
+            <h6><VdIcon name="arrows-left-right" /> Alternating Timeline</h6>
           </div>
           <div class="vd-card-body">
             <div
@@ -295,7 +293,7 @@ const composableRows: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-play-circle"></i> Playback Timeline</h6>
+            <h6><VdIcon name="play-circle" /> Playback Timeline</h6>
           </div>
           <!-- Toolbar + list MUST share this direct parent (.vd-card-body) -->
           <div class="vd-card-body">
@@ -313,7 +311,7 @@ const composableRows: [string, string][] = [
                 data-vd-timeline-prev
                 aria-label="Previous event"
               >
-                <i class="ph ph-skip-back" aria-hidden="true"></i> Back
+                <VdIcon name="skip-back" /> Back
               </button>
               <button
                 type="button"
@@ -321,7 +319,7 @@ const composableRows: [string, string][] = [
                 data-vd-timeline-next
                 aria-label="Next event"
               >
-                Next <i class="ph ph-skip-forward" aria-hidden="true"></i>
+                Next <VdIcon name="skip-forward" />
               </button>
               <button
                 type="button"
@@ -329,7 +327,7 @@ const composableRows: [string, string][] = [
                 data-vd-timeline-play
                 aria-label="Play timeline"
               >
-                <i class="ph ph-play" aria-hidden="true"></i> Play
+                <VdIcon name="play" /> Play
               </button>
               <button
                 type="button"
@@ -338,7 +336,7 @@ const composableRows: [string, string][] = [
                 aria-label="Pause timeline"
                 disabled
               >
-                <i class="ph ph-pause" aria-hidden="true"></i> Pause
+                <VdIcon name="pause" /> Pause
               </button>
             </div>
             <div
@@ -369,7 +367,7 @@ const composableRows: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-code"></i> Engine wiring</h6>
+            <h6><VdIcon name="code" /> Engine wiring</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :js="vue3Wiring" />
@@ -383,7 +381,7 @@ const composableRows: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-list-dashes"></i> API Reference</h6>
+            <h6><VdIcon name="list-dashes" /> API Reference</h6>
           </div>
           <div class="vd-card-body">
             <h4>Classes &amp; Attributes</h4>
@@ -435,7 +433,7 @@ const composableRows: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-wheelchair"></i> Accessibility</h6>
+            <h6><VdIcon name="wheelchair" /> Accessibility</h6>
           </div>
           <div class="vd-card-body">
             <ul>

@@ -13,13 +13,17 @@ interface Props {
   shell?: string;
   /** Optional Vue SFC shown in a tab (after JavaScript). */
   vue?: string;
-  /** Start expanded (mirrors the Vanilla `data-expanded="true"`). */
+  /** Start expanded (mirrors the Vanilla `data-expanded="true"`). Docs default: true. */
   defaultOpen?: boolean;
-  /** Collapsed toggle label (default "View Code"). */
+  /** Toggle label while collapsed (default "Show Code"). */
   toggleLabel?: string;
+  /** Toggle label while expanded (default "Hide Code"). */
+  expandedLabel?: string;
 }
 const props = withDefaults(defineProps<Props>(), {
-  toggleLabel: "View Code",
+  defaultOpen: true,
+  toggleLabel: "Show Code",
+  expandedLabel: "Hide Code",
 });
 </script>
 

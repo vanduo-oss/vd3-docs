@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useTabs, VdTabs } from "@vanduo-oss/vd3";
+import { useTabs, VdTabs, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 const tab = ref("one");
@@ -173,7 +173,7 @@ const classRows: [string, string][] = [
 
 <template>
   <section id="tabs" ref="root">
-    <h5 class="demo-title"><i class="ph ph-tabs"></i>Tabs</h5>
+    <h5 class="demo-title"><VdIcon name="tabs" />Tabs</h5>
     <p class="vd-mb-8">
       Organize content into switchable panes. Tabs support horizontal and
       vertical layouts, multiple visual styles (default underline, boxed, pills,
@@ -338,7 +338,7 @@ const classRows: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Pills &amp; Bordered</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Pills</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Pills</p>
             <div class="vd-tabs vd-tabs-pills vd-mb-5">
               <ul class="vd-tab-list" role="tablist">
                 <li class="vd-tab-item" role="presentation">
@@ -391,7 +391,7 @@ const classRows: [string, string][] = [
                 </div>
               </div>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Bordered</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Bordered</p>
             <div class="vd-tabs vd-tabs-bordered">
               <ul class="vd-tab-list" role="tablist">
                 <li class="vd-tab-item" role="presentation">
@@ -451,7 +451,7 @@ const classRows: [string, string][] = [
                     aria-selected="true"
                     data-tab-target="tab-v-1"
                   >
-                    <i class="ph ph-user mr-2"></i>Profile
+                    <VdIcon name="user" class="mr-2" />Profile
                   </button>
                 </li>
                 <li class="vd-tab-item" role="presentation">
@@ -461,7 +461,7 @@ const classRows: [string, string][] = [
                     aria-selected="false"
                     data-tab-target="tab-v-2"
                   >
-                    <i class="ph ph-gear mr-2"></i>Settings
+                    <VdIcon name="gear" class="mr-2" />Settings
                   </button>
                 </li>
                 <li class="vd-tab-item" role="presentation">
@@ -471,7 +471,7 @@ const classRows: [string, string][] = [
                     aria-selected="false"
                     data-tab-target="tab-v-3"
                   >
-                    <i class="ph ph-bell mr-2"></i>Notifications
+                    <VdIcon name="bell" class="mr-2" />Notifications
                   </button>
                 </li>
                 <li class="vd-tab-item" role="presentation">
@@ -481,7 +481,7 @@ const classRows: [string, string][] = [
                     aria-selected="false"
                     data-tab-target="tab-v-4"
                   >
-                    <i class="ph ph-credit-card mr-2"></i>Billing
+                    <VdIcon name="credit-card" class="mr-2" />Billing
                   </button>
                 </li>
               </ul>

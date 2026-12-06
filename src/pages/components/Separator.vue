@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdSeparator } from "@vanduo-oss/vd3";
+import { VdSeparator, VdIcon } from "@vanduo-oss/vd3";
 
 const basicHtml = `<hr class="vd-separator" />`;
 
@@ -62,7 +62,7 @@ const vue3Api: [string, string][] = [
 
 <template>
   <section id="separator">
-    <h5 class="demo-title"><i class="ph ph-minus"></i>Separator</h5>
+    <h5 class="demo-title"><VdIcon name="minus" />Separator</h5>
     <p class="vd-mb-8">
       <strong>VdSeparator</strong> is a semantic divider with
       <code>role="separator"</code>. Use it to break up stacked content, label a

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdCollection } from "@vanduo-oss/vd3";
+import { VdCollection, VdIcon } from "@vanduo-oss/vd3";
 
 const componentItems = [
   { id: 1, title: "Ada Lovelace", subtitle: "Analytical Engine Architect" },
@@ -96,7 +96,7 @@ const people = [
 
 <template>
   <section id="collections">
-    <h5 class="demo-title"><i class="ph ph-list"></i>Collections</h5>
+    <h5 class="demo-title"><VdIcon name="list" />Collections</h5>
     <p class="vd-mb-8">
       Vertical lists for grouped content such as menus, settings, and feeds,
       with optional icons, supporting text, and hoverable or linked items.

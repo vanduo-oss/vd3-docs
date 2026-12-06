@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useDraggable } from "@vanduo-oss/vd3";
+import { useDraggable, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 useDraggable(root);
@@ -117,9 +117,7 @@ const eventRows: [string, string][] = [
 
 <template>
   <section id="draggable" ref="root">
-    <h5 class="demo-title">
-      <i class="ph ph-arrows-out-cardinal"></i>Draggable
-    </h5>
+    <h5 class="demo-title"><VdIcon name="arrows-out-cardinal" />Draggable</h5>
     <p class="vd-mb-8">
       Pointer-, touch-, and keyboard-friendly drag-and-drop. Make any element
       draggable, group items into a sortable list, or drop items into a zone —
@@ -166,13 +164,13 @@ const eventRows: [string, string][] = [
               <span class="vd-draggable-handle"
                 ><i class="ph ph-dots-six-vertical"></i
               ></span>
-              <i class="ph ph-image"></i> Photo block
+              <VdIcon name="image" /> Photo block
             </div>
             <div class="vd-draggable" data-draggable="handle-2">
               <span class="vd-draggable-handle"
                 ><i class="ph ph-dots-six-vertical"></i
               ></span>
-              <i class="ph ph-textbox"></i> Text block
+              <VdIcon name="textbox" /> Text block
             </div>
           </div>
         </div>
@@ -223,7 +221,7 @@ const eventRows: [string, string][] = [
               <span class="vd-draggable-handle"
                 ><i class="ph ph-dots-six-vertical"></i
               ></span>
-              <i class="ph ph-package"></i> Drag me into the zone
+              <VdIcon name="package" /> Drag me into the zone
             </div>
             <div
               ref="dropZone"
@@ -267,7 +265,7 @@ const eventRows: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-code"></i> Engine wiring</h6>
+            <h6><VdIcon name="code" /> Engine wiring</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :js="vue3Wiring" />
@@ -281,7 +279,7 @@ const eventRows: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-list-dashes"></i> API Reference</h6>
+            <h6><VdIcon name="list-dashes" /> API Reference</h6>
           </div>
           <div class="vd-card-body">
             <h4>Classes &amp; Attributes</h4>
@@ -351,7 +349,7 @@ const eventRows: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-wheelchair"></i> Accessibility</h6>
+            <h6><VdIcon name="wheelchair" /> Accessibility</h6>
           </div>
           <div class="vd-card-body">
             <ul>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { useSurface } from "@vanduo-oss/vd3";
+import { useSurface, VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 const driftRoot = ref<HTMLElement | null>(null);
@@ -164,7 +164,7 @@ const tokens: [string, string, string][] = [
 <template>
   <section id="surfaces">
     <h5 class="demo-title">
-      <i class="ph ph-checkerboard"></i>Decorative Surfaces
+      <VdIcon name="checkerboard" />Decorative Surfaces
     </h5>
     <p class="vd-mb-6">
       Surfaces are reusable backdrop fills for heroes, marketing bands, and

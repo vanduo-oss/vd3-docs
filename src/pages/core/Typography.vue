@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VdIcon } from "@vanduo-oss/vd3";
 import { computed, ref } from "vue";
 import { RouterLink } from "vue-router";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
@@ -197,7 +198,7 @@ const apiRows: [string, string, string][] = [
 
 <template>
   <section id="typography">
-    <h5 class="demo-title"><i class="ph ph-text-aa"></i>Typography</h5>
+    <h5 class="demo-title"><VdIcon name="text-aa" />Typography</h5>
     <p class="vd-mb-8">
       A fluid, golden-ratio type system: ten size steps, φ-derived line-heights,
       a tracking scale, and six runtime-switchable font families — all driven by
@@ -211,7 +212,7 @@ const apiRows: [string, string, string][] = [
           <div class="vd-card-header"><h6>Golden-ratio type scale</h6></div>
           <div class="vd-card-body">
             <div class="vd-alert vd-alert-info vd-mb-6">
-              <i class="ph ph-info"></i>
+              <VdIcon name="info" />
               <div>
                 <strong>Every two steps multiply by φ (1.618).</strong>
                 The scale steps by <strong>√φ ≈ 1.272</strong>, so each pair of
@@ -265,9 +266,7 @@ const apiRows: [string, string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header">
-            <h6>
-              <i class="ph ph-sliders-horizontal"></i> Type-scale playground
-            </h6>
+            <h6><VdIcon name="sliders-horizontal" /> Type-scale playground</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-mb-5 vd-text-sm vd-text-muted">
@@ -292,7 +291,7 @@ const apiRows: [string, string, string][] = [
               aria-label="Type scale step"
             />
             <div
-              class="vd-mt-3"
+              class="vd-mt-5"
               style="
                 display: flex;
                 justify-content: space-between;
@@ -395,7 +394,7 @@ const apiRows: [string, string, string][] = [
         <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header"><h6>Weights &amp; styles</h6></div>
           <div class="vd-card-body">
-            <p v-for="w in weights" :key="w.cls" :class="w.cls" class="vd-mb-2">
+            <p v-for="w in weights" :key="w.cls" :class="w.cls" class="vd-mb-4">
               {{ w.label }} · <code>{{ w.token }}</code> {{ w.value }}
             </p>
             <p class="vd-text-italic vd-mb-0">
@@ -415,13 +414,13 @@ const apiRows: [string, string, string][] = [
           </div>
           <div class="vd-card-body">
             <div class="vd-alert vd-alert-info vd-mb-5">
-              <i class="ph ph-info"></i>
+              <VdIcon name="info" />
               <div>
                 <strong>Fonts are no longer bundled (v1.8.2).</strong>
                 <code>data-font</code> still switches the stack. The
                 <code>.woff2</code> files are yours to host — only the faces you
                 offer, or <code>system</code> if you want no files at all.
-                <p class="vd-mb-0 vd-mt-2">
+                <p class="vd-mb-0 vd-mt-4">
                   That keeps the package smaller, so installs do not carry
                   families a page never downloads. It also keeps font licensing,
                   subsetting, and weight updates in the app instead of inside

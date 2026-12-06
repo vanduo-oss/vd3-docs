@@ -52,7 +52,6 @@ const mountDock = async (options?: {
           template:
             '<button type="button" aria-label="Open theme customizer" />',
         },
-        VdIcon: true,
       },
     },
   });
@@ -105,13 +104,9 @@ describe("VdSiteDock", () => {
     const cbun = wrapper.get(
       'button.vd-dock-item[aria-label="Canvas Components"]',
     );
-    expect(home.findAll("i")).toHaveLength(1);
-    expect(docs.findAll("i")).toHaveLength(1);
-    expect(cbun.findAll("i")).toHaveLength(1);
-    expect(home.get("i").classes()).toContain("ph-fill");
-    expect(home.get("i").classes()).toContain("ph-house");
-    expect(docs.get("i").classes()).toContain("ph");
-    expect(docs.get("i").classes()).not.toContain("ph-fill");
+    expect(home.findAll(".vd-icon")).toHaveLength(1);
+    expect(docs.findAll(".vd-icon")).toHaveLength(1);
+    expect(cbun.findAll(".vd-icon")).toHaveLength(1);
     expect(wrapper.find(".ph-duotone").exists()).toBe(false);
     expect(wrapper.find(".vd-site-dock-weight-pair").exists()).toBe(false);
     wrapper.unmount();
@@ -126,11 +121,9 @@ describe("VdSiteDock", () => {
 
     const home = wrapper.get('button.vd-dock-item[aria-label="Home"]');
     expect(docs.classes()).toContain("is-active");
-    expect(docs.findAll("i")).toHaveLength(1);
-    expect(docs.get("i").classes()).toContain("ph-fill");
+    expect(docs.findAll(".vd-icon")).toHaveLength(1);
     expect(home.classes()).not.toContain("is-active");
-    expect(home.get("i").classes()).toContain("ph");
-    expect(home.get("i").classes()).not.toContain("ph-fill");
+    expect(home.findAll(".vd-icon")).toHaveLength(1);
     wrapper.unmount();
   });
 

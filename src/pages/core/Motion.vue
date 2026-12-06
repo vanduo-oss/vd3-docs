@@ -8,6 +8,7 @@ import {
   setMotion,
   useReducedMotion,
   type TransitionPreset,
+  VdIcon,
 } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import GuideLinkCards from "@/shell/components/GuideLinkCards.vue";
@@ -233,7 +234,7 @@ onMounted(() => {
 
 <template>
   <section id="motion-system">
-    <h5 class="demo-title"><i class="ph ph-wave-sine"></i>Motion</h5>
+    <h5 class="demo-title"><VdIcon name="wave-sine" />Motion</h5>
     <p class="vd-mb-8">
       VD3 UI provides a harmonic, lightweight motion system built on the
       Fibonacci ladder and golden ratio curves. Transitional animations are
@@ -275,7 +276,7 @@ onMounted(() => {
           </div>
           <div class="vd-card-body">
             <div class="vd-alert vd-alert-info vd-mb-4">
-              <i class="ph ph-info"></i>
+              <VdIcon name="info" />
               <div>
                 <strong>~2.5 KB zero-dependency footprint.</strong>
                 Built with native CSS custom properties, Web Animations API
@@ -297,11 +298,11 @@ onMounted(() => {
     <!-- Duration Ladder Demo -->
     <div class="vd-card demo-card vd-mb-8">
       <div
-        class="vd-card-header vd-d-flex justify-between items-center vd-flex-wrap vd-gap-4"
+        class="vd-card-header vd-d-flex justify-between items-center vd-flex-wrap vd-gap-5"
       >
         <h6>Fibonacci Duration Ladder</h6>
         <VdButton size="sm" variant="primary" outline @click="triggerLadder">
-          <i class="ph ph-play mr-1"></i> Replay ladder
+          <VdIcon name="play" class="mr-1" /> Replay ladder
         </VdButton>
       </div>
       <div class="vd-card-body">
@@ -338,11 +339,11 @@ onMounted(() => {
     <!-- Golden Easing Demo -->
     <div class="vd-card demo-card vd-mb-8">
       <div
-        class="vd-card-header vd-d-flex justify-between items-center vd-flex-wrap vd-gap-4"
+        class="vd-card-header vd-d-flex justify-between items-center vd-flex-wrap vd-gap-5"
       >
         <h6>Golden Easing Curves</h6>
         <VdButton size="sm" variant="primary" outline @click="triggerEasings">
-          <i class="ph ph-play mr-1"></i> Compare curves
+          <VdIcon name="play" class="mr-1" /> Compare curves
         </VdButton>
       </div>
       <div class="vd-card-body">
@@ -382,15 +383,13 @@ onMounted(() => {
             <h6>&lt;VdExpandTransition&gt;</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-secondary vd-mb-4">
+            <p class="vd-text-sm vd-text-secondary vd-mb-5">
               Smooth WAAPI height/opacity collapse for accordions, code blocks,
               and trees. Automatically measures natural content height and picks
               the matching Fibonacci duration.
             </p>
 
-            <div
-              class="motion-expand-controls vd-d-flex vd-gap-4 vd-mb-4 items-center vd-flex-wrap"
-            >
+            <div class="motion-expand-controls docs-control-bar vd-mb-6">
               <VdButton
                 size="sm"
                 variant="primary"
@@ -442,8 +441,8 @@ onMounted(() => {
             <div class="demo-expand-box">
               <VdExpandTransition>
                 <div v-show="expandOpen" class="demo-expand-content">
-                  <div class="vd-alert vd-alert-info vd-mb-3">
-                    <i class="ph ph-check-circle"></i>
+                  <div class="vd-alert vd-alert-info vd-mb-4">
+                    <VdIcon name="check-circle" />
                     <div>
                       Adaptive duration based on content height:
                       <strong>{{
@@ -455,21 +454,21 @@ onMounted(() => {
                       }}</strong>
                     </div>
                   </div>
-                  <p class="vd-text-sm vd-mb-2">
+                  <p class="vd-text-sm vd-mb-4">
                     VdExpandTransition calculates actual scroll height and
                     gracefully manages interruptions without sudden jumps.
                   </p>
                   <template
                     v-if="expandSize === 'medium' || expandSize === 'tall'"
                   >
-                    <p class="vd-text-sm vd-text-secondary vd-mb-2">
+                    <p class="vd-text-sm vd-text-secondary vd-mb-4">
                       When reduced-motion is requested, spatial height sliding
                       is gracefully replaced with a rapid 89ms opacity
                       crossfade.
                     </p>
                   </template>
                   <template v-if="expandSize === 'tall'">
-                    <div class="vd-p-3 vd-bg-secondary vd-rounded vd-text-sm">
+                    <div class="vd-p-5 vd-bg-secondary vd-rounded vd-text-sm">
                       Tall panels automatically ramp up to Fibonacci
                       <code>377ms</code> or <code>610ms</code> to keep the
                       apparent expansion speed natural and pleasing.
@@ -489,12 +488,12 @@ onMounted(() => {
             <h6>&lt;VdTransition&gt; Presets</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-secondary vd-mb-4">
+            <p class="vd-text-sm vd-text-secondary vd-mb-5">
               Declarative Vue transition wrapper providing GPU-accelerated
               presets configured with Fibonacci tokens.
             </p>
 
-            <div class="vd-d-flex vd-gap-4 vd-mb-4 items-center vd-flex-wrap">
+            <div class="docs-control-bar vd-mb-6">
               <VdButton
                 size="sm"
                 variant="primary"
@@ -529,10 +528,11 @@ onMounted(() => {
             <div class="demo-preset-stage">
               <VdTransition :name="currentPreset" :duration="presetDuration">
                 <div v-if="presetVisible" class="demo-preset-card">
-                  <i
-                    class="ph ph-sparkle vd-text-primary"
+                  <VdIcon
+                    name="sparkle"
+                    class="vd-text-primary"
                     style="font-size: 1.5rem"
-                  ></i>
+                  />
                   <div>
                     <strong>Preset: {{ currentPreset }}</strong>
                     <div class="vd-text-xs vd-text-secondary">
@@ -553,17 +553,17 @@ onMounted(() => {
         <h6>Accessibility &amp; Motion Modes</h6>
       </div>
       <div class="vd-card-body">
-        <p class="vd-mb-4">
+        <p class="vd-mb-5">
           VD3 UI respects user intent at all times. Motion is fully customizable
           via <code>setMotion()</code>, <code>useReducedMotion()</code>, and the
           <code>&lt;VdThemeCustomizer&gt;</code> component.
         </p>
 
         <div class="vd-row vd-mb-6">
-          <div class="vd-col-12 vd-col-md-6 vd-mb-4 mb-md-0">
-            <div class="vd-p-4 vd-rounded vd-border vd-bg-light">
-              <h6 class="vd-mb-3">Live Motion Controller</h6>
-              <div class="vd-btn-group vd-mb-3" role="group">
+          <div class="vd-col-12 vd-col-md-6 vd-mb-6 mb-md-0">
+            <div class="vd-p-6 vd-rounded vd-border vd-bg-light">
+              <h6 class="vd-mb-5">Live Motion Controller</h6>
+              <div class="vd-btn-group vd-mb-5" role="group">
                 <button
                   type="button"
                   class="vd-btn vd-btn-sm"
@@ -618,7 +618,7 @@ onMounted(() => {
                 <div>
                   Current mode: <code>data-motion="{{ motionMode }}"</code>
                 </div>
-                <div class="mt-1">
+                <div class="vd-mt-4">
                   Active motion state:
                   <span
                     class="vd-badge"
@@ -674,7 +674,8 @@ onMounted(() => {
 
         <DocCodeSnippet
           :js="composableSnippet"
-          :toggle-label="'View Composable Code'"
+          :toggle-label="'Show Composable Code'"
+          :expanded-label="'Hide Composable Code'"
         />
       </div>
     </div>

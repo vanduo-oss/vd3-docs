@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VdIcon } from "@vanduo-oss/vd3";
 import { computed, ref } from "vue";
 import { RouterLink } from "vue-router";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
@@ -98,7 +99,7 @@ const aspectBadge = (v: "success" | "secondary"): string =>
 
 <template>
   <section id="golden-ratio">
-    <h5 class="demo-title"><i class="ph ph-spiral"></i>Golden Ratio Grid</h5>
+    <h5 class="demo-title"><VdIcon name="spiral" />Golden Ratio Grid</h5>
     <p class="vd-mb-8">
       This framework uses the <strong>Fibonacci sequence</strong> and
       <strong>Golden Ratio (phi = 1.618)</strong> as its proportional
@@ -202,7 +203,7 @@ const aspectBadge = (v: "success" | "secondary"): string =>
               <code>--vd-space-fib-*</code> tokens are rem values that stop at
               55 (see the snippet below).
             </p>
-            <div class="vd-d-flex vd-flex-col vd-gap-2">
+            <div class="vd-d-flex vd-flex-col vd-gap-5">
               <div
                 v-for="n in fibScale"
                 :key="n"

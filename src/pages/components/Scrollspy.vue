@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useScrollspy, useWaypoint } from "@vanduo-oss/vd3";
+import { useScrollspy, useWaypoint, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 useWaypoint(root);
@@ -158,7 +158,7 @@ const events: [string, string, string][] = [
 <template>
   <section id="scrollspy" ref="root">
     <h5 class="demo-title">
-      <i class="ph ph-map-trifold"></i>Waypoint / Scrollspy
+      <VdIcon name="map-trifold" />Waypoint / Scrollspy
     </h5>
     <p class="vd-mb-8">
       Highlights the navigation entry for the section currently in view as the

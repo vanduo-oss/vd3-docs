@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VdIcon } from "@vanduo-oss/vd3";
 import { RouterLink } from "vue-router";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
@@ -51,7 +52,7 @@ const varsCss = `:root {
 
 <template>
   <section id="shadows-glow">
-    <h5 class="demo-title"><i class="ph ph-sun"></i>Shadows &amp; Glow</h5>
+    <h5 class="demo-title"><VdIcon name="sun" />Shadows &amp; Glow</h5>
     <p class="vd-mb-8">
       VD3 UI provides a comprehensive shadow system based on Fibonacci
       proportions, plus glow effects for interactive elements. Shadows create
@@ -67,7 +68,7 @@ const varsCss = `:root {
           </div>
           <div class="vd-card-body">
             <div class="vd-alert vd-alert-info vd-mb-6">
-              <i class="ph ph-info"></i>
+              <VdIcon name="info" />
               <div>
                 <strong
                   >Each level's Y-offset and blur are a Fibonacci pair.</strong
@@ -119,12 +120,12 @@ const varsCss = `:root {
         <div class="vd-card vd-card-glow demo-card">
           <div class="vd-card-header"><h6>Shadow Utilities</h6></div>
           <div class="vd-card-body">
-            <p class="vd-mb-3">Apply shadows with utility classes:</p>
-            <div class="vd-d-flex vd-flex-col vd-gap-3">
+            <p class="vd-mb-5">Apply shadows with utility classes:</p>
+            <div class="vd-d-flex vd-flex-col vd-gap-6">
               <div
                 v-for="cls in shadowUtils"
                 :key="cls"
-                :class="`vd-p-3 vd-rounded-md ${cls}`"
+                :class="`vd-p-6 vd-rounded-md ${cls}`"
                 style="background: var(--vd-bg-primary)"
               >
                 <code>{{ shadowLabel(cls) }}</code>
@@ -138,10 +139,10 @@ const varsCss = `:root {
         <div class="vd-card vd-card-glow demo-card">
           <div class="vd-card-header"><h6>Glow Utilities</h6></div>
           <div class="vd-card-body">
-            <p class="vd-mb-3">Add glowing effects to any element:</p>
-            <div class="vd-d-flex vd-flex-col vd-gap-4">
+            <p class="vd-mb-5">Add glowing effects to any element:</p>
+            <div class="vd-d-flex vd-flex-col vd-gap-6">
               <div
-                class="vd-p-4 vd-rounded-md vd-glow vd-hover-glow"
+                class="vd-p-6 vd-rounded-md vd-glow vd-hover-glow"
                 style="
                   background: var(--vd-bg-primary);
                   border: 1px solid var(--vd-border-color);
@@ -151,7 +152,7 @@ const varsCss = `:root {
                 glow
               </div>
               <div
-                class="vd-p-4 vd-rounded-md vd-hover-glow"
+                class="vd-p-6 vd-rounded-md vd-hover-glow"
                 style="
                   background: var(--vd-bg-primary);
                   border: 1px solid var(--vd-border-color);
@@ -160,7 +161,7 @@ const varsCss = `:root {
                 <code>.hover-glow</code> - glow on hover only
               </div>
               <div
-                class="vd-p-4 vd-rounded-md vd-hover-glow-success"
+                class="vd-p-6 vd-rounded-md vd-hover-glow-success"
                 style="
                   background: var(--vd-bg-primary);
                   border: 1px solid var(--vd-border-color);
@@ -169,7 +170,7 @@ const varsCss = `:root {
                 <code>.hover-glow-success</code> - green glow
               </div>
               <div
-                class="vd-p-4 vd-rounded-md vd-hover-glow-warning"
+                class="vd-p-6 vd-rounded-md vd-hover-glow-warning"
                 style="
                   background: var(--vd-bg-primary);
                   border: 1px solid var(--vd-border-color);
@@ -178,7 +179,7 @@ const varsCss = `:root {
                 <code>.hover-glow-warning</code> - yellow glow
               </div>
               <div
-                class="vd-p-4 vd-rounded-md vd-hover-glow-error"
+                class="vd-p-6 vd-rounded-md vd-hover-glow-error"
                 style="
                   background: var(--vd-bg-primary);
                   border: 1px solid var(--vd-border-color);
@@ -198,12 +199,12 @@ const varsCss = `:root {
         <div class="vd-card vd-card-glow demo-card">
           <div class="vd-card-header"><h6>Glow Intensity Variants</h6></div>
           <div class="vd-card-body">
-            <p class="vd-mb-4">
+            <p class="vd-mb-5">
               Control the glow intensity with size variants:
             </p>
-            <div class="vd-d-flex vd-flex-wrap vd-gap-5">
+            <div class="vd-d-flex vd-flex-wrap vd-gap-6">
               <div
-                class="vd-p-4 vd-rounded-md vd-hover-glow-sm"
+                class="vd-p-6 vd-rounded-md vd-hover-glow-sm"
                 style="
                   background: var(--vd-bg-primary);
                   border: 1px solid var(--vd-border-color);
@@ -214,7 +215,7 @@ const varsCss = `:root {
                 >
               </div>
               <div
-                class="vd-p-4 vd-rounded-md vd-hover-glow-md"
+                class="vd-p-6 vd-rounded-md vd-hover-glow-md"
                 style="
                   background: var(--vd-bg-primary);
                   border: 1px solid var(--vd-border-color);
@@ -225,7 +226,7 @@ const varsCss = `:root {
                 >
               </div>
               <div
-                class="vd-p-4 vd-rounded-md vd-hover-glow-lg"
+                class="vd-p-6 vd-rounded-md vd-hover-glow-lg"
                 style="
                   background: var(--vd-bg-primary);
                   border: 1px solid var(--vd-border-color);
@@ -236,7 +237,7 @@ const varsCss = `:root {
                 >
               </div>
             </div>
-            <DocCodeSnippet class="vd-mt-5" :html="glowHtml" />
+            <DocCodeSnippet class="vd-mt-6" :html="glowHtml" />
           </div>
         </div>
       </div>
@@ -248,18 +249,18 @@ const varsCss = `:root {
         <div class="vd-card vd-card-glow demo-card">
           <div class="vd-card-header"><h6>Colored Shadows</h6></div>
           <div class="vd-card-body">
-            <p class="vd-mb-3">Semantic color shadows for emphasis:</p>
-            <div class="vd-d-flex vd-flex-col vd-gap-3">
-              <div class="vd-p-3 vd-rounded-md vd-shadow-primary vd-bg-primary">
+            <p class="vd-mb-5">Semantic color shadows for emphasis:</p>
+            <div class="vd-d-flex vd-flex-col vd-gap-6">
+              <div class="vd-p-6 vd-rounded-md vd-shadow-primary vd-bg-primary">
                 <code>.shadow-primary</code>
               </div>
-              <div class="vd-p-3 vd-rounded-md vd-shadow-success vd-bg-success">
+              <div class="vd-p-6 vd-rounded-md vd-shadow-success vd-bg-success">
                 <code>.shadow-success</code>
               </div>
-              <div class="vd-p-3 vd-rounded-md vd-shadow-warning vd-bg-warning">
+              <div class="vd-p-6 vd-rounded-md vd-shadow-warning vd-bg-warning">
                 <code>.shadow-warning</code>
               </div>
-              <div class="vd-p-3 vd-rounded-md vd-shadow-error vd-bg-error">
+              <div class="vd-p-6 vd-rounded-md vd-shadow-error vd-bg-error">
                 <code>.shadow-error</code>
               </div>
             </div>
@@ -271,9 +272,9 @@ const varsCss = `:root {
         <div class="vd-card vd-card-glow demo-card">
           <div class="vd-card-header"><h6>CSS Variables</h6></div>
           <div class="vd-card-body">
-            <p class="vd-mb-3">Customize glow colors via CSS variables:</p>
+            <p class="vd-mb-5">Customize glow colors via CSS variables:</p>
             <DocCodeSnippet :css="varsCss" />
-            <p class="vd-mt-3 vd-text-sm vd-text-muted">
+            <p class="vd-mt-5 vd-text-sm vd-text-muted">
               Note: Glow intensity is automatically increased in dark mode for
               better visibility.
             </p>

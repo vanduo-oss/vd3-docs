@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { RouterLink } from "vue-router";
-import { VdModal } from "@vanduo-oss/vd3";
+import { VdModal, VdIcon } from "@vanduo-oss/vd3";
 import {
   VD3_COMPONENT_EXPORTS,
   VD3_COMPOSABLE_MODULES,
@@ -10,6 +10,9 @@ import { nav } from "@/nav";
 
 // Injected at build time from package.json (see vite.config.ts).
 const docsVersion = __APP_VERSION__;
+const vd3Version = __VD3_VERSION__;
+const chartsVersion = __VD3_CHARTS_VERSION__;
+const flowchartVersion = __VD3_FLOWCHART_VERSION__;
 
 const componentsTab = nav.tabs.find((t) => t.id === "components");
 const guideCount =
@@ -78,7 +81,7 @@ const cards: DocsCard[] = [
     highlights: [
       {
         icon: "ph-chart-bar",
-        text: "@vanduo-oss/vd3-charts — SVG chart components",
+        text: "@vanduo-oss/vd3-charts — SVG + canvas chart components",
       },
       {
         icon: "ph-flow-arrow",
@@ -128,7 +131,7 @@ const cards: DocsCard[] = [
     highlights: [
       {
         icon: "ph-sparkle",
-        text: "VD3 UI 1.9.5, charts 1.2.1, flowchart 1.6.1 — latest packages",
+        text: `VD3 UI ${vd3Version}, charts ${chartsVersion}, flowchart ${flowchartVersion} — latest packages`,
       },
       {
         icon: "ph-git-branch",
@@ -143,7 +146,7 @@ const cards: DocsCard[] = [
     tags: ["Releases", "Tokens", "Lifecycle"],
     meta: {
       icon: "ph-calendar-blank",
-      text: "Latest: VD3 UI 1.9.5 · charts 1.2.1 · flowchart 1.6.1",
+      text: `Latest: VD3 UI ${vd3Version} · charts ${chartsVersion} · flowchart ${flowchartVersion}`,
     },
   },
 ];
@@ -169,7 +172,7 @@ interface EcosystemPackage {
 const ecosystemPackages: EcosystemPackage[] = [
   {
     name: "@vanduo-oss/vd3",
-    version: "1.9.5",
+    version: vd3Version,
     icon: "ph-cube",
     accent: "#eab308",
     summary: `${VD3_COMPONENT_EXPORTS} Vue 3 components, ${VD3_COMPOSABLE_MODULES} composables, and Fibonacci token CSS.`,
@@ -184,11 +187,11 @@ const ecosystemPackages: EcosystemPackage[] = [
   },
   {
     name: "@vanduo-oss/vd3-charts",
-    version: "1.2.1",
+    version: chartsVersion,
     icon: "ph-chart-bar",
     accent: "#10b981",
     summary:
-      "Dependency-free SVG charts (bar, line, area, pie, donut, scatter) with Vue 3 wrappers.",
+      "Dependency-free charts: six SVG built-ins plus ten plugin types, opt-in canvas renderer to 100k points, zoom/crosshair/export, locales & RTL. Vue 3 wrappers + framework-agnostic ./core.",
     install: "pnpm add @vanduo-oss/vd3-charts",
     npmHref: "https://www.npmjs.com/package/@vanduo-oss/vd3-charts",
     githubHref: "https://github.com/vanduo-oss/vd3-charts",
@@ -200,11 +203,11 @@ const ecosystemPackages: EcosystemPackage[] = [
   },
   {
     name: "@vanduo-oss/vd3-flowchart",
-    version: "1.6.1",
+    version: flowchartVersion,
     icon: "ph-flow-arrow",
     accent: "#06b6d4",
     summary:
-      "Interactive node-and-edge flowchart editor with tree, radial, and grid layouts, minimap, and undo/redo.",
+      "Interactive node-and-edge editor: plugin API, ports v2 + waypoints, containers, step/bus/orthogonal routes, mermaid/DOT/BPMN, collaboration, undo/redo, fast at 10k nodes.",
     install: "pnpm add @vanduo-oss/vd3-flowchart",
     npmHref: "https://www.npmjs.com/package/@vanduo-oss/vd3-flowchart",
     githubHref: "https://github.com/vanduo-oss/vd3-flowchart",
@@ -348,7 +351,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
     <div class="about-header vd-surface vd-surface-noise">
       <div class="vd-container-responsive">
         <h2 style="color: var(--vd-color-primary)">
-          <i class="ph ph-book-open-text"></i> Documentation
+          <VdIcon name="book-open-text" /> Documentation
         </h2>
         <p class="vd-text-lg vd-text-muted">
           Explore the VD3 UI Ecosystem — UI Components, SVG Charts, Interactive
@@ -363,7 +366,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
         to="/components/button"
         class="vd-badge vd-badge-outlined docs-landing-meta-badge docs-landing-meta-link"
       >
-        <i class="ph ph-cube"></i>
+        <VdIcon name="cube" />
         <span
           >@vanduo-oss/vd3 · {{ VD3_COMPONENT_EXPORTS }} components ·
           {{ VD3_COMPOSABLE_MODULES }} composables</span
@@ -373,14 +376,14 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
         to="/canvas/charts"
         class="vd-badge vd-badge-outlined docs-landing-meta-badge docs-landing-meta-link"
       >
-        <i class="ph ph-chart-bar"></i>
+        <VdIcon name="chart-bar" />
         <span>@vanduo-oss/vd3-charts · SVG Charts</span>
       </RouterLink>
       <RouterLink
         to="/canvas/flowchart"
         class="vd-badge vd-badge-outlined docs-landing-meta-badge docs-landing-meta-link"
       >
-        <i class="ph ph-flow-arrow"></i>
+        <VdIcon name="flow-arrow" />
         <span>@vanduo-oss/vd3-flowchart · Interactive Flowchart</span>
       </RouterLink>
       <span class="docs-landing-version">Documentation v{{ docsVersion }}</span>
@@ -560,7 +563,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
             rel="noopener"
             class="vd-btn vd-btn-primary vd-btn-sm"
           >
-            <i class="ph ph-github-logo" aria-hidden="true"></i> Repository
+            <VdIcon name="github-logo" /> Repository
           </a>
           <a
             :href="pkg.issuesHref"
@@ -568,7 +571,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
             rel="noopener"
             class="vd-btn vd-btn-outline vd-btn-sm"
           >
-            <i class="ph ph-bug" aria-hidden="true"></i> Issues
+            <VdIcon name="bug" /> Issues
           </a>
           <a
             :href="pkg.releasesHref"
@@ -576,7 +579,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
             rel="noopener"
             class="vd-btn vd-btn-outline vd-btn-sm"
           >
-            <i class="ph ph-tag" aria-hidden="true"></i> Releases
+            <VdIcon name="tag" /> Releases
           </a>
           <RouterLink
             :to="pkg.docsRoute"
@@ -602,7 +605,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
         rel="noopener"
         class="vd-btn vd-btn-primary"
       >
-        <i class="ph ph-github-logo" aria-hidden="true"></i>
+        <VdIcon name="github-logo" />
         github.com/vanduo-oss
       </a>
     </template>
@@ -651,7 +654,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
             rel="noopener"
             class="vd-btn vd-btn-primary vd-btn-sm"
           >
-            <i class="ph ph-package" aria-hidden="true"></i> View on npm
+            <VdIcon name="package" /> View on npm
           </a>
           <RouterLink
             :to="pkg.docsRoute"
@@ -677,7 +680,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
         rel="noopener"
         class="vd-btn vd-btn-primary"
       >
-        <i class="ph ph-arrow-square-out" aria-hidden="true"></i>
+        <VdIcon name="arrow-square-out" />
         npmjs.com/org/vanduo-oss
       </a>
     </template>
@@ -725,7 +728,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
             rel="noopener"
             class="vd-btn vd-btn-primary vd-btn-sm"
           >
-            <i class="ph ph-scales" aria-hidden="true"></i> Read LICENSE
+            <VdIcon name="scales" /> Read LICENSE
           </a>
           <a
             :href="pkg.githubHref"
@@ -733,7 +736,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
             rel="noopener"
             class="vd-btn vd-btn-outline vd-btn-sm"
           >
-            <i class="ph ph-github-logo" aria-hidden="true"></i> Repository
+            <VdIcon name="github-logo" /> Repository
           </a>
         </div>
       </div>
@@ -752,7 +755,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
         rel="noopener"
         class="vd-btn vd-btn-primary"
       >
-        <i class="ph ph-github-logo" aria-hidden="true"></i>
+        <VdIcon name="github-logo" />
         vanduo-oss Organization
       </a>
     </template>

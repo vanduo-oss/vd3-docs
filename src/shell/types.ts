@@ -26,6 +26,8 @@ export interface NavPage {
   route: string;
   icon?: string;
   keywords: string[];
+  /** Optional hidden sub-pages owned by this top-level page (excluded from sidebar). */
+  children?: NavSection[];
 }
 
 export interface NavTree {

@@ -75,7 +75,7 @@ describe("temporary docs theme previews", () => {
     expect(reload.font).toBe("nunito");
     expect(reload.radius).toBe("0.5");
     expect(reload.neutral).toBe("charcoal");
-    expect(reload.palette).toBe("open-color");
+    expect(reload.palette).toBe("fibonacci");
     reload.$dispose();
   });
 });

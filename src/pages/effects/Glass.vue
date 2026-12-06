@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useGlass, VdModal } from "@vanduo-oss/vd3";
+import { useGlass, VdModal, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 useGlass(root);
@@ -264,9 +264,7 @@ const glassComponents = [
 
 <template>
   <section id="glass" ref="root">
-    <h5 class="demo-title">
-      <i class="ph ph-drop-half-bottom"></i>Seemore Glass
-    </h5>
+    <h5 class="demo-title"><VdIcon name="drop-half-bottom" />Seemore Glass</h5>
     <p class="vd-mb-6">
       Seemore Glass is VD3 UI’s frosted material system: every strength step
       follows the Fibonacci sequence so blur, tint, edge, and elevation move
@@ -306,14 +304,14 @@ const glassComponents = [
             <h6>Fibonacci strength explorer</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-muted vd-mb-4">
+            <p class="vd-text-muted vd-mb-5">
               Click any step to preview how thickness changes across the scale.
               Default <code>.vd-glass</code> is step <strong>5</strong>. Past
               21, blur rises only a little — tint, edge, and elevation do the
               heavy lifting through <strong>89</strong>. The backdrop row
               changes the Surface behind that same preview.
             </p>
-            <div class="seemore-controls vd-mb-4">
+            <div class="seemore-controls vd-mb-5">
               <span class="vd-text-muted" style="font-size: 0.85rem"
                 >Backdrop</span
               >
@@ -332,7 +330,7 @@ const glassComponents = [
                 {{ opt.label }}
               </label>
             </div>
-            <div class="seemore-step-rail vd-mb-4">
+            <div class="seemore-step-rail vd-mb-6">
               <button
                 v-for="s in fibSteps"
                 :key="s.step"
@@ -405,7 +403,7 @@ const glassComponents = [
                 </div>
               </div>
             </div>
-            <DocCodeSnippet class="vd-mt-4" :html="fibHtml" />
+            <DocCodeSnippet class="vd-mt-6" :html="fibHtml" />
           </div>
         </div>
       </div>
@@ -569,7 +567,7 @@ const glassComponents = [
                 </div>
                 <div class="seemore-fab-row">
                   <button type="button" class="vd-fab vd-fab-glass">
-                    <i class="ph ph-plus" aria-hidden="true"></i>
+                    <VdIcon name="plus" />
                   </button>
                   <RouterLink to="/components/fab" class="vd-text-muted"
                     >.vd-fab-glass</RouterLink
@@ -675,9 +673,9 @@ const glassComponents = [
                 <code>backdrop-filter</code> transition).
               </div>
             </div>
-            <DocCodeSnippet class="vd-mt-4" :html="scrollHtml" />
-            <DocCodeSnippet class="vd-mt-3" :js="scrollJs" />
-            <div class="vd-table-responsive vd-mt-4">
+            <DocCodeSnippet class="vd-mt-6" :html="scrollHtml" />
+            <DocCodeSnippet class="vd-mt-5" :js="scrollJs" />
+            <div class="vd-table-responsive vd-mt-6">
               <table class="vd-table">
                 <thead>
                   <tr>
@@ -804,7 +802,7 @@ const glassComponents = [
 .seemore-step-rail {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.55rem;
   align-items: center;
 }
 .seemore-step-btn {

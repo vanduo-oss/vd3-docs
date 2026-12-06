@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useLazyLoad } from "@vanduo-oss/vd3";
+import { useLazyLoad, VdIcon } from "@vanduo-oss/vd3";
 
 // Live reveal-on-scroll demo. `useLazyLoad().observe()` runs the callback once
 // when the target first intersects the viewport, then auto-unobserves — a
@@ -194,7 +194,7 @@ const tactics: [string, string][] = [
 <template>
   <section id="lazy-loading">
     <h5 class="demo-title">
-      <i class="ph ph-spinner-gap"></i>Lazy loading
+      <VdIcon name="spinner-gap" />Lazy loading
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -210,7 +210,7 @@ const tactics: [string, string][] = [
     <!-- Live composable demo -->
     <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header">
-        <h6><i class="ph ph-eye"></i> Reveal on scroll (useLazyLoad)</h6>
+        <h6><VdIcon name="eye" /> Reveal on scroll (useLazyLoad)</h6>
       </div>
       <div class="vd-card-body">
         <p class="vd-mb-4 vd-text-sm vd-text-muted">
@@ -222,8 +222,7 @@ const tactics: [string, string][] = [
 
         <div ref="lazyBox" class="lazy-scroll">
           <p class="vd-text-sm vd-mb-0">
-            <i class="ph ph-arrow-down"></i> Keep scrolling down inside this
-            box…
+            <VdIcon name="arrow-down" /> Keep scrolling down inside this box…
           </p>
           <div class="lazy-spacer">
             <span class="vd-text-sm vd-text-muted"
@@ -235,7 +234,7 @@ const tactics: [string, string][] = [
             class="lazy-target"
             :class="{ 'is-loaded': revealed }"
           >
-            <i class="ph ph-check-circle"></i>
+            <VdIcon name="check-circle" />
             <div>
               <strong>Revealed!</strong>
               <p class="vd-text-sm vd-mb-0">
@@ -245,15 +244,12 @@ const tactics: [string, string][] = [
           </div>
         </div>
 
-        <div
-          class="vd-d-flex vd-gap-4 vd-mt-4"
-          style="align-items: center; flex-wrap: wrap"
-        >
+        <div class="vd-d-flex items-center vd-flex-wrap vd-gap-6 vd-mt-5">
           <button
             class="vd-btn vd-btn-secondary vd-btn-sm"
             @click="resetReveal"
           >
-            <i class="ph ph-arrow-counter-clockwise"></i> Reset demo
+            <VdIcon name="arrow-counter-clockwise" /> Reset demo
           </button>
           <span class="vd-text-sm">
             Status:
@@ -275,12 +271,10 @@ const tactics: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <i class="ph ph-download-simple"></i> Fetch a section on demand
-            </h6>
+            <h6><VdIcon name="download-simple" /> Fetch a section on demand</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               <code>loadSection</code> shows a skeleton, then fetches and
               injects the (sanitized) HTML the first time the container is seen.
             </p>
@@ -291,10 +285,10 @@ const tactics: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-brackets-angle"></i> Declarative wiring</h6>
+            <h6><VdIcon name="brackets-angle" /> Declarative wiring</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Pass a root ref and every <code>[data-vd-lazy]</code> descendant
               is auto-wired on mount.
             </p>
@@ -309,11 +303,11 @@ const tactics: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-signpost"></i> Route-level code splitting</h6>
+            <h6><VdIcon name="signpost" /> Route-level code splitting</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :js="routeJs" :default-open="true" />
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               This site loads a small set of frequently browsed component pages
               upfront. Other pages, including the changelog and canvas demos,
               load on demand. Sidebar hover or keyboard focus can fetch a lazy
@@ -325,7 +319,7 @@ const tactics: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-cube"></i> Async components</h6>
+            <h6><VdIcon name="cube" /> Async components</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :js="componentJs" :default-open="true" />
@@ -338,7 +332,7 @@ const tactics: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-image"></i> Native lazy assets</h6>
+            <h6><VdIcon name="image" /> Native lazy assets</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :html="imgHtml" :default-open="true" />
@@ -420,7 +414,7 @@ const tactics: [string, string][] = [
         </div>
 
         <h4 class="vd-mt-6">Events (loadSection)</h4>
-        <p class="vd-text-sm vd-text-muted vd-mb-3">
+        <p class="vd-text-sm vd-text-muted vd-mb-5">
           Dispatched on the container as bubbling <code>CustomEvent</code>s.
         </p>
         <div class="vd-table-responsive">
@@ -447,7 +441,7 @@ const tactics: [string, string][] = [
     <!-- Tactics table -->
     <div class="vd-card demo-card">
       <div class="vd-card-header">
-        <h6><i class="ph ph-list-checks"></i> Tactics at a glance</h6>
+        <h6><VdIcon name="list-checks" /> Tactics at a glance</h6>
       </div>
       <div class="vd-card-body">
         <div class="vd-table-responsive">

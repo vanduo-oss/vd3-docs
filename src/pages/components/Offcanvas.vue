@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useSidenav, VdOffcanvas } from "@vanduo-oss/vd3";
+import { useSidenav, VdOffcanvas, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 const panelOpen = ref(false);
@@ -138,7 +138,7 @@ const events: [string, string, string][] = [
 
 <template>
   <section id="offcanvas" ref="root">
-    <h5 class="demo-title"><i class="ph ph-arrows-out"></i>Offcanvas</h5>
+    <h5 class="demo-title"><VdIcon name="arrows-out" />Offcanvas</h5>
     <p class="vd-mb-8">
       Extend the Sidenav into a full offcanvas panel that slides in from any
       edge. Uses the existing <code>useSidenav</code> API with positional
@@ -179,7 +179,7 @@ const events: [string, string, string][] = [
               class="vd-btn vd-btn-primary"
               data-sidenav-toggle="#offcanvas-left-demo"
             >
-              <i class="ph ph-arrow-line-left mr-2"></i>Open Left
+              <VdIcon name="arrow-line-left" class="mr-2" />Open Left
             </button>
           </div>
         </div>
@@ -210,7 +210,7 @@ const events: [string, string, string][] = [
               class="vd-btn vd-btn-primary"
               data-sidenav-toggle="#offcanvas-right-demo"
             >
-              Open Right<i class="ph ph-arrow-line-right ml-2"></i>
+              Open Right<VdIcon name="arrow-line-right" class="ml-2" />
             </button>
           </div>
         </div>
@@ -251,7 +251,7 @@ const events: [string, string, string][] = [
               class="vd-btn vd-btn-outline-primary"
               data-sidenav-toggle="#offcanvas-top-demo"
             >
-              <i class="ph ph-arrow-line-up mr-2"></i>Open Top
+              <VdIcon name="arrow-line-up" class="mr-2" />Open Top
             </button>
           </div>
         </div>
@@ -290,7 +290,7 @@ const events: [string, string, string][] = [
               class="vd-btn vd-btn-outline-primary"
               data-sidenav-toggle="#offcanvas-bottom-demo"
             >
-              <i class="ph ph-arrow-line-down mr-2"></i>Open Bottom
+              <VdIcon name="arrow-line-down" class="mr-2" />Open Bottom
             </button>
           </div>
         </div>

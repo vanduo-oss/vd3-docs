@@ -6,9 +6,10 @@ describe("router", () => {
   it("buildRoutes emits one route per page plus one per section", () => {
     const routes = buildRoutes();
     const sectionCount = flattenNav(nav).length;
-    // +5: /quick-start redirect, /guides/vanduo-ecosystem legacy redirect,
-    // /components/icon legacy redirect, /404 (Pages not-found file), not-found
-    expect(routes.length).toBe(nav.pages.length + sectionCount + 5);
+    // +7: /quick-start redirect, /guides/vanduo-ecosystem legacy redirect,
+    // /components/icon legacy redirect, /components/expanding-cards legacy redirect,
+    // /effects/liquid-gradient legacy redirect, /404 (Pages not-found file), not-found
+    expect(routes.length).toBe(nav.pages.length + sectionCount + 7);
   });
 
   it("every route has a meta.title", () => {

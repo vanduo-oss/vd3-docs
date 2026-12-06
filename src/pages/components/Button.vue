@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import ButtonExample from "@/examples/ButtonExample.vue";
 import vue3Usage from "@/examples/ButtonExample.vue?raw";
@@ -6,7 +7,7 @@ import vue3Usage from "@/examples/ButtonExample.vue?raw";
 const vue3Api: [string, string][] = [
   [
     ":variant",
-    'primary | secondary | success | warning | danger | info, or "ghost" / "ink" (default "primary").',
+    'primary | secondary | success | warning | danger | info | ghost | ink | neutral (default "primary"). "neutral" is the quiet pair: .vd-btn-ghost-subtle at rest, .vd-btn-outline when :outline.',
   ],
   [":size", 'sm | md | lg (default "md").'],
   [
@@ -18,11 +19,27 @@ const vue3Api: [string, string][] = [
     ":ring",
     "Draws a detached outer ring around the button (adds .vd-btn-ring). Layers on any variant and size; default false.",
   ],
-  [":type", 'button | submit | reset (default "button").'],
-  ["@click", "Emitted on click (suppressed while disabled or loading)."],
+  [
+    ":icon",
+    "Adds .vd-btn-icon — a true 1:1 square (sm 34×34, md 42×42, lg 55×55 via aspect-ratio). Pair with :circle to round it. Default false.",
+  ],
+  [
+    ":circle",
+    "Adds .vd-btn-circle (border-radius: 9999px) — rounds an icon button. Default false.",
+  ],
+  [":active", "Persistent selected look — adds .is-active. Default false."],
+  [
+    ":pressed",
+    'Toggle semantics — renders aria-pressed="true/false" when set; when absent no aria-pressed attribute is rendered at all. Default undefined.',
+  ],
+  [
+    ":value",
+    'Segmented-selection token inside a <VdButtonGroup v-model="…">: the matching button gets .is-active + aria-pressed="true" and clicks emit update:modelValue on the group.',
+  ],
   [":outline", "Adds .vd-btn-outline. Default false."],
   [":block", "Adds .vd-btn-block so the button fills its row. Default false."],
-  [":icon", "Adds .vd-btn-icon for a square icon button. Default false."],
+  [":type", 'button | submit | reset (default "button").'],
+  ["@click", "Emitted on click (suppressed while disabled or loading)."],
 ];
 
 const variantsHtml = `<button class="vd-btn vd-btn-primary">Primary</button>
@@ -47,11 +64,21 @@ const variantsCss = `.vd-btn {
 .vd-btn-primary {
   background-color: var(--vd-color-primary);
   color: var(--vd-text-on-primary);
+}
+
+/* .vd-btn-outline keeps a neutral border;
+ * .vd-btn-outline-primary / -secondary take the brand border + fill on hover. */
+.vd-btn-outline {
+  border: 1px solid var(--vd-border-color);
+  color: var(--vd-text-secondary);
 }`;
 
-const sizesHtml = `<button class="vd-btn vd-btn-primary vd-btn-sm">Small</button>
-<button class="vd-btn vd-btn-primary">Default</button>
-<button class="vd-btn vd-btn-primary vd-btn-lg">Large</button>
+const sizesHtml = `<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1rem">
+  <button class="vd-btn vd-btn-primary vd-btn-sm">Small</button>
+  <button class="vd-btn vd-btn-primary">Default</button>
+  <button class="vd-btn vd-btn-primary vd-btn-lg">Large</button>
+</div>
+<!-- Block button sits flush on its own row, left edge at 0 -->
 <button class="vd-btn vd-btn-primary vd-btn-block">Block Button</button>`;
 
 const sizesCss = `.vd-btn-sm {
@@ -123,11 +150,32 @@ const ringCss = `/* The ring is drawn on ::before, outside the border box, so th
   --vd-btn-ring-color: currentcolor;
 }`;
 
-const iconHtml = `<button class="vd-btn vd-btn-icon vd-btn-primary" aria-label="Add item"><i class="ph ph-plus"></i></button>
-<button class="vd-btn vd-btn-icon vd-btn-secondary" aria-label="Edit"><i class="ph ph-pencil-simple"></i></button>
-<button class="vd-btn vd-btn-icon vd-btn-success" aria-label="Confirm"><i class="ph ph-check"></i></button>
-<button class="vd-btn vd-btn-icon vd-btn-danger" aria-label="Delete"><i class="ph ph-trash"></i></button>
-<button class="vd-btn vd-btn-icon vd-btn-outline" aria-label="More options"><i class="ph ph-dots-three"></i></button>`;
+const iconHtml = `<!-- Icon buttons are true 1:1 squares: sm 34×34, md 42×42, lg 55×55 -->
+<button class="vd-btn vd-btn-icon vd-btn-primary vd-btn-sm" aria-label="Add small"><VdIcon name="plus" /></button>
+<button class="vd-btn vd-btn-icon vd-btn-primary" aria-label="Add"><VdIcon name="plus" /></button>
+<button class="vd-btn vd-btn-icon vd-btn-primary vd-btn-lg" aria-label="Add large"><VdIcon name="plus" /></button>
+
+<button class="vd-btn vd-btn-icon vd-btn-secondary" aria-label="Edit"><VdIcon name="pencil-simple" /></button>
+<button class="vd-btn vd-btn-icon vd-btn-success" aria-label="Confirm"><VdIcon name="check" /></button>
+<button class="vd-btn vd-btn-icon vd-btn-danger" aria-label="Delete"><VdIcon name="trash" /></button>
+<button class="vd-btn vd-btn-icon vd-btn-outline" aria-label="More options"><VdIcon name="dots-three" /></button>
+
+<!-- .vd-btn-circle rounds an icon button -->
+<button class="vd-btn vd-btn-icon vd-btn-circle vd-btn-primary" aria-label="Add round"><VdIcon name="plus" /></button>
+<button class="vd-btn vd-btn-icon vd-btn-circle vd-btn-outline" aria-label="More round"><VdIcon name="dots-three" /></button>`;
+
+const iconVue = `<script setup lang="ts">
+import { VdButton, VdIcon } from "@vanduo-oss/vd3";
+<\/script>
+
+<template>
+  <VdButton icon variant="primary" size="sm" aria-label="Add small"><VdIcon name="plus" /></VdButton>
+  <VdButton icon variant="primary" aria-label="Add"><VdIcon name="plus" /></VdButton>
+  <VdButton icon variant="primary" size="lg" aria-label="Add large"><VdIcon name="plus" /></VdButton>
+
+  <!-- round icon button -->
+  <VdButton icon circle variant="outline" aria-label="More options"><VdIcon name="dots-three" /></VdButton>
+</template>`;
 
 const loadingHtml = `<button class="vd-btn vd-btn-primary vd-btn-sm is-loading" aria-busy="true">
   <span class="vd-btn-spinner" aria-hidden="true"></span>
@@ -186,17 +234,17 @@ const classRef: ClassRef[] = [
   { cls: ".vd-btn-info", desc: "Informational action color", type: "Variant" },
   {
     cls: ".vd-btn-outline",
-    desc: "Outlined button (neutral border)",
+    desc: "Outlined button with a neutral border — add -primary / -secondary / … for a brand or status border",
     type: "Variant",
   },
   {
     cls: ".vd-btn-outline-primary",
-    desc: "Outlined button with primary color",
+    desc: "Outlined button with the primary (brand) border and hover fill",
     type: "Variant",
   },
   {
     cls: ".vd-btn-outline-secondary",
-    desc: "Outlined button with secondary color",
+    desc: "Outlined button with the secondary border and hover fill",
     type: "Variant",
   },
   {
@@ -209,19 +257,38 @@ const classRef: ClassRef[] = [
   { cls: ".vd-btn-block", desc: "Full-width block button", type: "Size" },
   {
     cls: ".vd-btn-ghost",
-    desc: "Transparent background with hover tint",
+    desc: "Borderless ghost — transparent background and border, hover tint only",
     type: "Variant",
   },
   {
-    cls: ".vd-btn-ghost-primary … .vd-btn-ghost-subtle",
-    desc: "Ghost with color-tinted hover states",
+    cls: ".vd-btn-ghost-primary … .vd-btn-ghost-error",
+    desc: "Ghost with color-tinted hover/active states (still borderless at rest)",
     type: "Variant",
   },
-  { cls: ".vd-btn-icon", desc: "Circular icon-only button", type: "Modifier" },
+  {
+    cls: ".vd-btn-ghost-subtle",
+    desc: 'The bordered ghost: a subtle 1px --vd-border-color border at rest. Also what VdButton variant="neutral" renders when not outlined',
+    type: "Variant",
+  },
+  {
+    cls: ".vd-btn-icon",
+    desc: "Square icon-only button — true 1:1 via aspect-ratio (sm 34×34, md 42×42, lg 55×55). Requires an aria-label; pair with .vd-btn-circle to round it",
+    type: "Modifier",
+  },
+  {
+    cls: ".vd-btn-circle",
+    desc: "Fully rounds a button (border-radius: 9999px) — the circular modifier for icon buttons (:icon + :circle)",
+    type: "Modifier",
+  },
   {
     cls: ".vd-btn-ring",
     desc: "Detached outer ring with a transparent gap — layers on any variant and size. Suppressed inside .vd-btn-group. Tune with --vd-btn-ring-width / -gap / -color",
     type: "Modifier",
+  },
+  {
+    cls: '.is-active / [aria-pressed="true"]',
+    desc: "Selected/pressed look on outline, ghost and filled variants — set via the class/attribute, VdButton :active / :pressed, or a segmented VdButtonGroup v-model",
+    type: "State (class/attr)",
   },
   {
     cls: ".is-loading",
@@ -248,7 +315,7 @@ const classRef: ClassRef[] = [
 
 <template>
   <section id="buttons">
-    <h5 class="demo-title"><i class="ph ph-cursor-click"></i>Buttons</h5>
+    <h5 class="demo-title"><VdIcon name="cursor-click" />Buttons</h5>
     <p class="vd-mb-8">
       Clickable actions in contextual color variants, three sizes, and outline,
       ink, ghost, ring, and icon looks, with built-in loading and disabled
@@ -258,10 +325,24 @@ const classRef: ClassRef[] = [
     </p>
 
     <div class="vd-row">
-      <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card demo-card">
+      <div class="vd-col-12 vd-col-md-6" style="display: flex">
+        <div
+          class="vd-card demo-card"
+          style="display: flex; flex-direction: column; height: 100%"
+        >
           <div class="vd-card-header"><h6>Button Variants</h6></div>
-          <div class="vd-card-body btn-demo-card-body">
+          <div
+            class="vd-card-body btn-demo-card-body"
+            style="display: flex; flex: 1; flex-direction: column"
+          >
+            <p class="vd-text-sm vd-text-muted vd-mb-4">
+              Filled status variants first, then outlines:
+              <code>.vd-btn-outline</code> keeps a
+              <strong>neutral</strong> border, while
+              <code>.vd-btn-outline-primary</code> /
+              <code>.vd-btn-outline-secondary</code> take the
+              <strong>brand / status border</strong> and fill on hover.
+            </p>
             <div class="btn-demo-grid" data-demo="variants">
               <button class="vd-btn vd-btn-primary">Primary</button>
               <button class="vd-btn vd-btn-secondary">Secondary</button>
@@ -277,30 +358,49 @@ const classRef: ClassRef[] = [
                 Outline Secondary
               </button>
             </div>
+            <DocCodeSnippet
+              :html="variantsHtml"
+              :css="variantsCss"
+              style="margin-top: auto"
+            />
           </div>
         </div>
-        <DocCodeSnippet :html="variantsHtml" :css="variantsCss" />
       </div>
 
-      <div class="vd-col-12 vd-col-md-6">
-        <div class="vd-card demo-card">
+      <div class="vd-col-12 vd-col-md-6" style="display: flex">
+        <div
+          class="vd-card demo-card"
+          style="display: flex; flex-direction: column; height: 100%"
+        >
           <div class="vd-card-header"><h6>Button Sizes</h6></div>
-          <div class="vd-card-body">
-            <button class="vd-btn vd-btn-primary vd-btn-sm">Small</button>
-            <button class="vd-btn vd-btn-primary">Default</button>
-            <button class="vd-btn vd-btn-primary vd-btn-lg">Large</button>
+          <div
+            class="vd-card-body"
+            style="display: flex; flex: 1; flex-direction: column"
+          >
+            <div class="btn-demo-sizes vd-mb-4" data-demo="sizes">
+              <button class="vd-btn vd-btn-primary vd-btn-sm">Small</button>
+              <button class="vd-btn vd-btn-primary">Default</button>
+              <button class="vd-btn vd-btn-primary vd-btn-lg">Large</button>
+            </div>
             <button class="vd-btn vd-btn-primary vd-btn-block">
               Block Button
             </button>
+            <DocCodeSnippet
+              :html="sizesHtml"
+              :css="sizesCss"
+              style="margin-top: auto"
+            />
           </div>
         </div>
-        <DocCodeSnippet :html="sizesHtml" :css="sizesCss" />
       </div>
     </div>
 
     <div class="vd-row">
-      <div class="vd-col-12">
-        <div class="vd-card demo-card">
+      <div class="vd-col-12" style="display: flex">
+        <div
+          class="vd-card demo-card"
+          style="display: flex; flex-direction: column; height: 100%"
+        >
           <div class="vd-card-header"><h6>Button States</h6></div>
           <div class="vd-card-body">
             <p class="vd-text-muted vd-mb-6">
@@ -315,10 +415,25 @@ const classRef: ClassRef[] = [
     </div>
 
     <div class="vd-row">
-      <div class="vd-col-12">
-        <div class="vd-card demo-card">
+      <div class="vd-col-12" style="display: flex">
+        <div
+          class="vd-card demo-card"
+          style="display: flex; flex-direction: column; height: 100%"
+        >
           <div class="vd-card-header"><h6>Ghost Buttons</h6></div>
-          <div class="vd-card-body btn-demo-card-body">
+          <div
+            class="vd-card-body btn-demo-card-body"
+            style="display: flex; flex: 1; flex-direction: column"
+          >
+            <p class="vd-text-sm vd-text-muted vd-mb-4">
+              The <code>.vd-btn-ghost*</code> family is
+              <strong>borderless</strong> at rest — transparent border, hover
+              tint only. <code>.vd-btn-ghost-subtle</code> is the exception: it
+              carries a <strong>subtle 1px</strong>
+              <code>--vd-border-color</code> border, so it reads as a quiet
+              outlined button (it is also <code>variant="neutral"</code> at
+              rest).
+            </p>
             <div class="btn-demo-grid" data-demo="ghost">
               <button class="vd-btn vd-btn-ghost">Ghost</button>
               <button class="vd-btn vd-btn-ghost-primary">Ghost Primary</button>
@@ -329,17 +444,23 @@ const classRef: ClassRef[] = [
               <button class="vd-btn vd-btn-ghost-error">Ghost Error</button>
               <button class="vd-btn vd-btn-ghost-subtle">Ghost Subtle</button>
             </div>
+            <DocCodeSnippet :html="ghostHtml" style="margin-top: auto" />
           </div>
         </div>
-        <DocCodeSnippet :html="ghostHtml" />
       </div>
     </div>
 
     <div class="vd-row">
-      <div class="vd-col-12">
-        <div class="vd-card demo-card">
+      <div class="vd-col-12" style="display: flex">
+        <div
+          class="vd-card demo-card"
+          style="display: flex; flex-direction: column; height: 100%"
+        >
           <div class="vd-card-header"><h6>Ink Buttons</h6></div>
-          <div class="vd-card-body">
+          <div
+            class="vd-card-body"
+            style="display: flex; flex: 1; flex-direction: column"
+          >
             <p class="vd-mb-6">
               A fat single outline on the border box — not the detached
               <code>.vd-btn-ring</code> halo, and not the 1px
@@ -357,17 +478,27 @@ const classRef: ClassRef[] = [
             <div class="vd-mt-6">
               <button class="vd-btn vd-btn-ink vd-btn-ring">Ink + ring</button>
             </div>
+            <DocCodeSnippet
+              :html="inkHtml"
+              :css="inkCss"
+              style="margin-top: auto"
+            />
           </div>
         </div>
-        <DocCodeSnippet :html="inkHtml" :css="inkCss" />
       </div>
     </div>
 
     <div class="vd-row">
-      <div class="vd-col-12">
-        <div class="vd-card demo-card">
+      <div class="vd-col-12" style="display: flex">
+        <div
+          class="vd-card demo-card"
+          style="display: flex; flex-direction: column; height: 100%"
+        >
           <div class="vd-card-header"><h6>Ring Buttons</h6></div>
-          <div class="vd-card-body">
+          <div
+            class="vd-card-body"
+            style="display: flex; flex: 1; flex-direction: column"
+          >
             <p class="vd-mb-6">
               A detached outer ring for the one action you want read first on a
               screen that already uses solid buttons everywhere. It is a
@@ -375,15 +506,16 @@ const classRef: ClassRef[] = [
               whatever button you already have. The gap is transparent, so it
               keeps working on cards, glass and imagery.
             </p>
-            <button class="vd-btn vd-btn-primary vd-btn-ring">Primary</button>
-            <button class="vd-btn vd-btn-success vd-btn-ring">Success</button>
-            <button class="vd-btn vd-btn-danger vd-btn-ring">Danger</button>
-            <button class="vd-btn vd-btn-outline vd-btn-ring">Outline</button>
-            <button class="vd-btn vd-btn-ghost-primary vd-btn-ring">
-              Ghost
-            </button>
-
-            <div class="vd-mt-6">
+            <div class="btn-demo-sizes vd-mb-6">
+              <button class="vd-btn vd-btn-primary vd-btn-ring">Primary</button>
+              <button class="vd-btn vd-btn-success vd-btn-ring">Success</button>
+              <button class="vd-btn vd-btn-danger vd-btn-ring">Danger</button>
+              <button class="vd-btn vd-btn-outline vd-btn-ring">Outline</button>
+              <button class="vd-btn vd-btn-ghost-primary vd-btn-ring">
+                Ghost
+              </button>
+            </div>
+            <div class="btn-demo-sizes">
               <button class="vd-btn vd-btn-primary vd-btn-ring vd-btn-sm">
                 Small
               </button>
@@ -392,59 +524,116 @@ const classRef: ClassRef[] = [
                 Large
               </button>
             </div>
+            <DocCodeSnippet
+              :html="ringHtml"
+              :css="ringCss"
+              style="margin-top: auto"
+            />
           </div>
         </div>
-        <DocCodeSnippet :html="ringHtml" :css="ringCss" />
       </div>
     </div>
 
     <div class="vd-row">
-      <div class="vd-col-12">
-        <div class="vd-card demo-card">
+      <div class="vd-col-12" style="display: flex">
+        <div
+          class="vd-card demo-card"
+          style="display: flex; flex-direction: column; height: 100%"
+        >
           <div class="vd-card-header"><h6>Icon Buttons</h6></div>
-          <div class="vd-card-body">
-            <button
-              class="vd-btn vd-btn-icon vd-btn-primary"
-              aria-label="Add item"
-            >
-              <i class="ph ph-plus"></i>
-            </button>
-            <button
-              class="vd-btn vd-btn-icon vd-btn-secondary"
-              aria-label="Edit"
-            >
-              <i class="ph ph-pencil-simple"></i>
-            </button>
-            <button
-              class="vd-btn vd-btn-icon vd-btn-success"
-              aria-label="Confirm"
-            >
-              <i class="ph ph-check"></i>
-            </button>
-            <button
-              class="vd-btn vd-btn-icon vd-btn-danger"
-              aria-label="Delete"
-            >
-              <i class="ph ph-trash"></i>
-            </button>
-            <button
-              class="vd-btn vd-btn-icon vd-btn-outline"
-              aria-label="More options"
-            >
-              <i class="ph ph-dots-three"></i>
-            </button>
+          <div
+            class="vd-card-body"
+            style="display: flex; flex: 1; flex-direction: column"
+          >
+            <p class="vd-text-sm vd-text-muted vd-mb-4">
+              <code>.vd-btn-icon</code> makes a true 1:1 square —
+              <code>sm</code> 34×34, <code>md</code> 42×42,
+              <code>lg</code> 55×55 — via <code>aspect-ratio: 1</code>. Add
+              <code>.vd-btn-circle</code> to round it. Icon-only buttons need an
+              explicit <code>aria-label</code>.
+            </p>
+            <div class="btn-demo-sizes vd-mb-4" data-demo="icon-sizes">
+              <button
+                class="vd-btn vd-btn-icon vd-btn-primary vd-btn-sm"
+                aria-label="Add small"
+              >
+                <VdIcon name="plus" />
+              </button>
+              <button
+                class="vd-btn vd-btn-icon vd-btn-primary"
+                aria-label="Add"
+              >
+                <VdIcon name="plus" />
+              </button>
+              <button
+                class="vd-btn vd-btn-icon vd-btn-primary vd-btn-lg"
+                aria-label="Add large"
+              >
+                <VdIcon name="plus" />
+              </button>
+            </div>
+            <div class="btn-demo-sizes vd-mb-4" data-demo="icon-variants">
+              <button
+                class="vd-btn vd-btn-icon vd-btn-secondary"
+                aria-label="Edit"
+              >
+                <VdIcon name="pencil-simple" />
+              </button>
+              <button
+                class="vd-btn vd-btn-icon vd-btn-success"
+                aria-label="Confirm"
+              >
+                <VdIcon name="check" />
+              </button>
+              <button
+                class="vd-btn vd-btn-icon vd-btn-danger"
+                aria-label="Delete"
+              >
+                <VdIcon name="trash" />
+              </button>
+              <button
+                class="vd-btn vd-btn-icon vd-btn-outline"
+                aria-label="More options"
+              >
+                <VdIcon name="dots-three" />
+              </button>
+            </div>
+            <div class="btn-demo-sizes" data-demo="icon-circle">
+              <button
+                class="vd-btn vd-btn-icon vd-btn-circle vd-btn-primary"
+                aria-label="Add round"
+              >
+                <VdIcon name="plus" />
+              </button>
+              <button
+                class="vd-btn vd-btn-icon vd-btn-circle vd-btn-outline"
+                aria-label="More round"
+              >
+                <VdIcon name="dots-three" />
+              </button>
+            </div>
+            <DocCodeSnippet
+              :html="iconHtml"
+              :vue="iconVue"
+              style="margin-top: auto"
+            />
           </div>
         </div>
-        <DocCodeSnippet :html="iconHtml" />
       </div>
     </div>
 
     <div class="vd-row">
-      <div class="vd-col-12">
-        <div class="vd-card demo-card">
+      <div class="vd-col-12" style="display: flex">
+        <div
+          class="vd-card demo-card"
+          style="display: flex; flex-direction: column; height: 100%"
+        >
           <div class="vd-card-header"><h6>Loading State</h6></div>
-          <div class="vd-card-body">
-            <div class="btn-demo-sizes" data-demo="loading-sizes">
+          <div
+            class="vd-card-body"
+            style="display: flex; flex: 1; flex-direction: column"
+          >
+            <div class="btn-demo-sizes vd-mb-6" data-demo="loading-sizes">
               <button
                 class="vd-btn vd-btn-primary vd-btn-sm is-loading"
                 aria-busy="true"
@@ -464,28 +653,31 @@ const classRef: ClassRef[] = [
                 Large
               </button>
             </div>
-            <div class="vd-mt-6">
+            <div>
               <button class="vd-btn vd-btn-outline is-loading" aria-busy="true">
                 <span class="vd-btn-spinner" aria-hidden="true"></span>
                 Outline
               </button>
             </div>
+            <DocCodeSnippet :html="loadingHtml" style="margin-top: auto" />
           </div>
         </div>
-        <DocCodeSnippet :html="loadingHtml" />
       </div>
     </div>
 
     <div class="vd-row">
-      <div class="vd-col-12">
-        <div class="vd-card demo-card">
+      <div class="vd-col-12" style="display: flex">
+        <div
+          class="vd-card demo-card"
+          style="display: flex; flex-direction: column; height: 100%"
+        >
           <div class="vd-card-header">
             <h6>
-              <i
-                class="ph ph-list-dashes mr-2"
+              <VdIcon
+                name="list-dashes"
+                class="mr-2"
                 style="color: var(--vd-color-primary)"
-              ></i
-              >Class Reference
+              />Class Reference
             </h6>
           </div>
           <div class="vd-card-body">
@@ -540,15 +732,18 @@ const classRef: ClassRef[] = [
     </div>
 
     <div class="vd-row vd-mt-6">
-      <div class="vd-col-12">
-        <div class="vd-card demo-card">
+      <div class="vd-col-12" style="display: flex">
+        <div
+          class="vd-card demo-card"
+          style="display: flex; flex-direction: column; height: 100%"
+        >
           <div class="vd-card-header">
             <h6>
-              <i
-                class="ph ph-wheelchair mr-2"
+              <VdIcon
+                name="wheelchair"
+                class="mr-2"
                 style="color: var(--vd-color-primary)"
-              ></i
-              >Accessibility
+              />Accessibility
             </h6>
           </div>
           <div class="vd-card-body">
@@ -563,6 +758,12 @@ const classRef: ClassRef[] = [
                 Icon-only buttons (<code>.vd-btn-icon</code> or
                 <code>:icon="true"</code>) must provide an explicit
                 <code>aria-label</code> describing the action.
+              </li>
+              <li>
+                Toggle buttons expose their state through
+                <code>aria-pressed</code> — the <code>:pressed</code> prop on a
+                single button, or automatically on valued buttons inside a
+                segmented <code>&lt;VdButtonGroup v-model&gt;</code>.
               </li>
               <li>
                 When <code>:loading="true"</code>, <code>VdButton</code> sets

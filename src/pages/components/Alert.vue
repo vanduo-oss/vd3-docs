@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdAlert } from "@vanduo-oss/vd3";
+import { VdAlert, VdIcon } from "@vanduo-oss/vd3";
 
 const dismissed = ref(false);
 const componentDismissed = ref(false);
@@ -36,13 +36,13 @@ const vue3Api: [string, string][] = [
 
 const variantsHtml = `<!-- Primary alert -->
 <div class="vd-alert vd-alert-primary">
-  <i class="ph ph-info"></i>
+  <VdIcon name="info" />
   <div><strong>Primary.</strong> A general message.</div>
 </div>
 
 <!-- Success alert -->
 <div class="vd-alert vd-alert-success">
-  <i class="ph ph-check-circle"></i>
+  <VdIcon name="check-circle" />
   <div>Your changes have been saved.</div>
 </div>
 
@@ -57,14 +57,14 @@ const variantsHtml = `<!-- Primary alert -->
 
 const dismissibleHtml = `<!-- Dismissible alert -->
 <div class="vd-alert vd-alert-success vd-alert-dismissible">
-  <i class="ph ph-check-circle"></i>
+  <VdIcon name="check-circle" />
   <div>Profile updated.</div>
   <button class="vd-alert-close" aria-label="Close alert">&times;</button>
 </div>
 
 <!-- Alert with link -->
 <div class="vd-alert vd-alert-warning">
-  <i class="ph ph-warning"></i>
+  <VdIcon name="warning" />
   <div>
     Storage warning. <a href="#" class="vd-alert-link">Upgrade now</a>
   </div>
@@ -72,7 +72,7 @@ const dismissibleHtml = `<!-- Dismissible alert -->
 
 <!-- Alert with heading -->
 <div class="vd-alert vd-alert-primary">
-  <i class="ph ph-info"></i>
+  <VdIcon name="info" />
   <div>
     <h5 class="vd-alert-title">New features</h5>
     <p class="vd-mb-0 vd-text-sm">Dark mode and more.</p>
@@ -150,7 +150,7 @@ const classRows: [string, string][] = [
 
 <template>
   <section id="alerts">
-    <h5 class="demo-title"><i class="ph ph-bell"></i>Alerts</h5>
+    <h5 class="demo-title"><VdIcon name="bell" />Alerts</h5>
     <p class="vd-mb-8">
       Contextual feedback messages for typical user actions. Choose from
       semantic color variants, add dismissible close buttons, or combine icons
@@ -163,35 +163,35 @@ const classRows: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Semantic Variants</h6></div>
           <div class="vd-card-body">
-            <div class="vd-alert vd-alert-primary vd-mb-3">
-              <i class="ph ph-info"></i>
+            <div class="vd-alert vd-alert-primary vd-mb-5">
+              <VdIcon name="info" />
               <div>
                 <strong>Primary.</strong> A general informational message for
                 the user.
               </div>
             </div>
-            <div class="vd-alert vd-alert-success vd-mb-3">
-              <i class="ph ph-check-circle"></i>
+            <div class="vd-alert vd-alert-success vd-mb-5">
+              <VdIcon name="check-circle" />
               <div>
                 <strong>Success.</strong> Your changes have been saved
                 successfully.
               </div>
             </div>
-            <div class="vd-alert vd-alert-warning vd-mb-3">
-              <i class="ph ph-warning"></i>
+            <div class="vd-alert vd-alert-warning vd-mb-5">
+              <VdIcon name="warning" />
               <div>
                 <strong>Warning.</strong> Your subscription expires in 3 days.
               </div>
             </div>
-            <div class="vd-alert vd-alert-danger vd-mb-3">
-              <i class="ph ph-x-circle"></i>
+            <div class="vd-alert vd-alert-danger vd-mb-5">
+              <VdIcon name="x-circle" />
               <div>
                 <strong>Danger.</strong> Unable to connect to the server. Please
                 try again.
               </div>
             </div>
             <div class="vd-alert vd-alert-info vd-mb-0">
-              <i class="ph ph-lightbulb"></i>
+              <VdIcon name="lightbulb" />
               <div>
                 <strong>Tip.</strong> You can customize alert colors via CSS
                 variables.
@@ -210,9 +210,9 @@ const classRows: [string, string][] = [
           <div class="vd-card-body">
             <div
               v-if="!dismissed"
-              class="vd-alert vd-alert-success vd-alert-dismissible vd-mb-3"
+              class="vd-alert vd-alert-success vd-alert-dismissible vd-mb-5"
             >
-              <i class="ph ph-check-circle"></i>
+              <VdIcon name="check-circle" />
               <div>Profile updated successfully.</div>
               <button
                 class="vd-alert-close"
@@ -222,8 +222,8 @@ const classRows: [string, string][] = [
                 &times;
               </button>
             </div>
-            <div class="vd-alert vd-alert-warning vd-mb-3">
-              <i class="ph ph-warning"></i>
+            <div class="vd-alert vd-alert-warning vd-mb-5">
+              <VdIcon name="warning" />
               <div>
                 <strong>Storage warning.</strong> You are using 95% of your
                 quota.
@@ -231,7 +231,7 @@ const classRows: [string, string][] = [
               </div>
             </div>
             <div class="vd-alert vd-alert-primary vd-mb-0">
-              <i class="ph ph-info"></i>
+              <VdIcon name="info" />
               <div>
                 <h5 class="vd-alert-title">New features available</h5>
                 <p class="vd-mb-0 vd-text-sm">
@@ -295,7 +295,7 @@ const classRows: [string, string][] = [
           <div class="vd-card-body">
             <h4>VdAlert Component</h4>
             <div class="vd-mb-4">
-              <VdAlert variant="success" title="Saved" class="vd-mb-3">
+              <VdAlert variant="success" title="Saved" class="vd-mb-5">
                 Your changes are saved via <code>&lt;VdAlert&gt;</code>.
               </VdAlert>
               <VdAlert
