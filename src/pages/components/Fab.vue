@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdFab } from "@vanduo-oss/vd3";
+import { VdFab, VdIcon } from "@vanduo-oss/vd3";
 
 const sizesHtml = `<button class="vd-fab vd-fab-sm" aria-label="Small">...</button>   <!-- 40px -->
 <button class="vd-fab" aria-label="Default">...</button>            <!-- 56px -->
@@ -51,12 +51,12 @@ import { VdFab } from "@vanduo-oss/vd3";
 <template>
   <!-- Pinned single-action FAB -->
   <VdFab position="bottom-right" aria-label="Compose" @click="onCompose">
-    <i class="ph ph-pencil-simple"></i>
+    <VdIcon name="pencil-simple" />
   </VdFab>
 
   <!-- Extended (pill) FAB with a visible label -->
   <VdFab extended label="New item" variant="success">
-    <i class="ph ph-plus"></i>
+    <VdIcon name="plus" />
   </VdFab>
 </template>`;
 
@@ -129,7 +129,7 @@ const vue3Api: [string, string][] = [
 <template>
   <section id="fab">
     <h5 class="demo-title">
-      <i class="ph ph-plus-circle"></i>Floating Action Button
+      <VdIcon name="plus-circle" />Floating Action Button
     </h5>
     <p class="vd-mb-8">
       <strong>VdFab</strong> surfaces a primary action as a round, elevated
@@ -154,13 +154,13 @@ const vue3Api: [string, string][] = [
             "
           >
             <VdFab size="sm" aria-label="Small">
-              <i class="ph ph-plus"></i>
+              <VdIcon name="plus" />
             </VdFab>
             <VdFab aria-label="Default">
-              <i class="ph ph-plus"></i>
+              <VdIcon name="plus" />
             </VdFab>
             <VdFab size="lg" aria-label="Large">
-              <i class="ph ph-plus"></i>
+              <VdIcon name="plus" />
             </VdFab>
           </div>
         </div>
@@ -183,10 +183,10 @@ const vue3Api: [string, string][] = [
             "
           >
             <VdFab extended label="New" aria-label="Create new item">
-              <i class="ph ph-plus"></i>
+              <VdIcon name="plus" />
             </VdFab>
             <VdFab extended label="Save" variant="success" aria-label="Save">
-              <i class="ph ph-check"></i>
+              <VdIcon name="check" />
             </VdFab>
           </div>
         </div>
@@ -205,19 +205,19 @@ const vue3Api: [string, string][] = [
             "
           >
             <VdFab aria-label="New">
-              <i class="ph ph-plus"></i>
+              <VdIcon name="plus" />
             </VdFab>
             <VdFab variant="secondary" aria-label="Edit">
-              <i class="ph ph-pencil-simple"></i>
+              <VdIcon name="pencil-simple" />
             </VdFab>
             <VdFab variant="success" aria-label="Confirm">
-              <i class="ph ph-check"></i>
+              <VdIcon name="check" />
             </VdFab>
             <VdFab variant="danger" aria-label="Delete">
-              <i class="ph ph-trash"></i>
+              <VdIcon name="trash" />
             </VdFab>
             <VdFab glass aria-label="Favourite">
-              <i class="ph ph-star"></i>
+              <VdIcon name="star" />
             </VdFab>
           </div>
         </div>
@@ -248,22 +248,22 @@ const vue3Api: [string, string][] = [
             >
               <div style="position: absolute; top: 1rem; left: 1rem">
                 <VdFab size="sm" aria-label="Top-left">
-                  <i class="ph ph-arrow-up-left"></i>
+                  <VdIcon name="arrow-up-left" />
                 </VdFab>
               </div>
               <div style="position: absolute; top: 1rem; right: 1rem">
                 <VdFab size="sm" aria-label="Top-right">
-                  <i class="ph ph-arrow-up-right"></i>
+                  <VdIcon name="arrow-up-right" />
                 </VdFab>
               </div>
               <div style="position: absolute; bottom: 1rem; left: 1rem">
                 <VdFab size="sm" aria-label="Bottom-left">
-                  <i class="ph ph-arrow-down-left"></i>
+                  <VdIcon name="arrow-down-left" />
                 </VdFab>
               </div>
               <div style="position: absolute; bottom: 1rem; right: 1rem">
                 <VdFab aria-label="Bottom-right (default)">
-                  <i class="ph ph-pencil-simple"></i>
+                  <VdIcon name="pencil-simple" />
                 </VdFab>
               </div>
             </div>
@@ -288,16 +288,16 @@ const vue3Api: [string, string][] = [
             "
           >
             <VdFab aria-label="Toggle speed dial">
-              <i class="ph ph-plus"></i>
+              <VdIcon name="plus" />
               <template #actions>
                 <VdFab size="sm" variant="success" aria-label="Upload">
-                  <i class="ph ph-upload-simple"></i>
+                  <VdIcon name="upload-simple" />
                 </VdFab>
                 <VdFab size="sm" aria-label="Photo">
-                  <i class="ph ph-image"></i>
+                  <VdIcon name="image" />
                 </VdFab>
                 <VdFab size="sm" variant="danger" aria-label="Record">
-                  <i class="ph ph-microphone"></i>
+                  <VdIcon name="microphone" />
                 </VdFab>
               </template>
             </VdFab>
@@ -317,7 +317,7 @@ const vue3Api: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-list-dashes"></i> API Reference</h6>
+            <h6><VdIcon name="list-dashes" /> API Reference</h6>
           </div>
           <div class="vd-card-body">
             <h4>Usage</h4>
@@ -395,7 +395,7 @@ const vue3Api: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-wheelchair"></i> Accessibility</h6>
+            <h6><VdIcon name="wheelchair" /> Accessibility</h6>
           </div>
           <div class="vd-card-body">
             <ul>

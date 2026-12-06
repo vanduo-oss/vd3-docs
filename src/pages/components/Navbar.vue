@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useNavbarGlassScroll, VdNavbar } from "@vanduo-oss/vd3";
+import { useNavbarGlassScroll, VdNavbar, VdIcon } from "@vanduo-oss/vd3";
 
 // The live demos render the real VdNavbar. `@toggle` reports the mobile-menu
 // state (visible when the viewport is below the lg breakpoint / the hamburger
@@ -141,7 +141,7 @@ const cssClassRows: [string, string][] = [
   ],
   [
     ".vd-navbar-glass",
-    "Seemore frosted chrome: translucent white wash, saturate blur, inset specular rim (CodePen-inspired). Same frost recipe in light and dark — dark stays near-transparent (no grey fog). Scroll-activated with .vd-navbar-scrolled.",
+    "Seemore frosted chrome: translucent white wash, saturate blur, golden-angle specular rim. Same frost recipe in light and dark — dark stays near-transparent (no grey fog). Scroll-activated with .vd-navbar-scrolled.",
   ],
 ];
 
@@ -219,7 +219,7 @@ const composableRows: [string, string][] = [
 
 <template>
   <section id="navbar" ref="glassRoot">
-    <h5 class="demo-title"><i class="ph ph-list"></i>Navbar</h5>
+    <h5 class="demo-title"><VdIcon name="list" />Navbar</h5>
     <p class="vd-mb-8">
       <strong>VdNavbar</strong> is a responsive top navigation bar with
       <code>brand</code>, <code>default</code>, and <code>actions</code> slots,
@@ -234,7 +234,7 @@ const composableRows: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-play-circle"></i>Live Demo</h6>
+            <h6><VdIcon name="play-circle" />Live Demo</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VdIcon } from "@vanduo-oss/vd3";
 import { computed, ref } from "vue";
 import { RouterLink } from "vue-router";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
@@ -197,7 +198,7 @@ const apiRows: [string, string, string][] = [
 
 <template>
   <section id="typography">
-    <h5 class="demo-title"><i class="ph ph-text-aa"></i>Typography</h5>
+    <h5 class="demo-title"><VdIcon name="text-aa" />Typography</h5>
     <p class="vd-mb-8">
       A fluid, golden-ratio type system: ten size steps, φ-derived line-heights,
       a tracking scale, and six runtime-switchable font families — all driven by
@@ -211,7 +212,7 @@ const apiRows: [string, string, string][] = [
           <div class="vd-card-header"><h6>Golden-ratio type scale</h6></div>
           <div class="vd-card-body">
             <div class="vd-alert vd-alert-info vd-mb-6">
-              <i class="ph ph-info"></i>
+              <VdIcon name="info" />
               <div>
                 <strong>Every two steps multiply by φ (1.618).</strong>
                 The scale steps by <strong>√φ ≈ 1.272</strong>, so each pair of
@@ -266,7 +267,7 @@ const apiRows: [string, string, string][] = [
         <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header">
             <h6>
-              <i class="ph ph-sliders-horizontal"></i> Type-scale playground
+              <VdIcon name="sliders-horizontal" /> Type-scale playground
             </h6>
           </div>
           <div class="vd-card-body">
@@ -415,7 +416,7 @@ const apiRows: [string, string, string][] = [
           </div>
           <div class="vd-card-body">
             <div class="vd-alert vd-alert-info vd-mb-5">
-              <i class="ph ph-info"></i>
+              <VdIcon name="info" />
               <div>
                 <strong>Fonts are no longer bundled (v1.8.2).</strong>
                 <code>data-font</code> still switches the stack. The

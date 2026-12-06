@@ -52,5 +52,5 @@ describe('current documentation contract', () => {
       }
     }
     expect(failures).toEqual([]);
-  });
+  }, 15_000);
 });

@@ -65,7 +65,7 @@ const installCbun = `# Dedicated charts and flowchart packages
 pnpm add @vanduo-oss/vd3-charts @vanduo-oss/vd3-flowchart`;
 
 const usageJs = `// Components, composables, tokens and CSS all come from one package:
-import { VdButton } from '@vanduo-oss/vd3';
+import { VdButton, VdIcon } from '@vanduo-oss/vd3';
 import '@vanduo-oss/vd3/css';
 
 // Charts and flowchart ship as dedicated packages:
@@ -76,7 +76,7 @@ import { VdFlowchart } from '@vanduo-oss/vd3-flowchart';`;
 <template>
   <section id="vd3-ecosystem">
     <h5 class="demo-title">
-      <i class="ph ph-planet"></i>VD3 UI Ecosystem
+      <VdIcon name="planet" />VD3 UI Ecosystem
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -89,7 +89,7 @@ import { VdFlowchart } from '@vanduo-oss/vd3-flowchart';`;
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-git-branch"></i> The VD3 UI line</h6>
+            <h6><VdIcon name="git-branch" /> The VD3 UI line</h6>
           </div>
           <div class="vd-card-body">
             <div class="vd-table-responsive">
@@ -130,7 +130,7 @@ import { VdFlowchart } from '@vanduo-oss/vd3-flowchart';`;
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-package"></i> Install</h6>
+            <h6><VdIcon name="package" /> Install</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-mb-3">

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdBreadcrumb } from "@vanduo-oss/vd3";
+import { VdBreadcrumb, VdIcon } from "@vanduo-oss/vd3";
 import type { BreadcrumbItem } from "@vanduo-oss/vd3";
 
 const trail: BreadcrumbItem[] = [
@@ -96,7 +96,7 @@ const vue3Api: [string, string][] = [
 
 <template>
   <section id="breadcrumbs">
-    <h5 class="demo-title"><i class="ph ph-caret-right"></i>Breadcrumbs</h5>
+    <h5 class="demo-title"><VdIcon name="caret-right" />Breadcrumbs</h5>
     <p class="vd-mb-8">
       <strong>VdBreadcrumb</strong> renders an accessible breadcrumb trail from
       an <code>items</code> array (or a custom default slot). It is markup-only
@@ -157,7 +157,7 @@ const vue3Api: [string, string][] = [
             <VdBreadcrumb aria-label="Custom breadcrumb">
               <li class="vd-breadcrumb-item">
                 <a class="vd-breadcrumb-link" href="#breadcrumbs" @click.prevent
-                  ><i class="ph ph-house"></i> Home</a
+                  ><VdIcon name="house" /> Home</a
                 >
               </li>
               <li class="vd-breadcrumb-item">

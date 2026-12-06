@@ -288,11 +288,11 @@ export const nav: NavTree = {
               keywords: ["ripple", "click", "material"],
             },
             {
-              id: "expanding-cards",
-              title: "Expanding Cards",
-              route: "/components/expanding-cards",
+              id: "flex-deck",
+              title: "Flex Deck",
+              route: "/components/flex-deck",
               icon: "squares-four",
-              keywords: ["expanding", "cards", "gallery", "showcase"],
+              keywords: ["flex", "deck", "expanding", "cards", "gallery", "showcase"],
             },
             {
               id: "spotlight",
@@ -689,11 +689,13 @@ export const nav: NavTree = {
               keywords: ["parallax", "scroll", "background"],
             },
             {
-              id: "liquid-gradient",
-              title: "Liquid Gradient",
-              route: "/effects/liquid-gradient",
+              id: "water-field",
+              title: "Water Field",
+              route: "/effects/water-field",
               icon: "wave-sine",
               keywords: [
+                "water",
+                "field",
                 "liquid",
                 "gradient",
                 "webgl",

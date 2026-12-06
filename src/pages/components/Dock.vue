@@ -347,7 +347,7 @@ const brandSpinApi: [string, string][] = [
 
 <template>
   <section id="dock">
-    <h5 class="demo-title"><i class="ph ph-rows"></i>Oola Dock</h5>
+    <h5 class="demo-title"><VdIcon name="rows" />Oola Dock</h5>
     <p class="vd-mb-8">
       <strong>VdDock</strong> places navigation on any screen edge and animates
       between horizontal and vertical layouts. Use the customizer to try
@@ -368,7 +368,7 @@ const brandSpinApi: [string, string][] = [
           :class="{ 'is-expanded docs-stage-fullscreen': expanded }"
         >
           <div class="vd-card-header dock-customizer-header">
-            <h6><i class="ph ph-sliders-horizontal"></i>Live customizer</h6>
+            <h6><VdIcon name="sliders-horizontal" />Live customizer</h6>
             <button
               type="button"
               class="vd-btn vd-btn-outline vd-btn-sm"
@@ -599,7 +599,7 @@ const brandSpinApi: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-palette"></i>Open Color tints</h6>
+            <h6><VdIcon name="palette" />Open Color tints</h6>
           </div>
           <div class="vd-card-body">
             <div class="dock-tint-grid">
@@ -626,7 +626,7 @@ const brandSpinApi: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-drop-half"></i>Surface vs accent tint</h6>
+            <h6><VdIcon name="drop-half" />Surface vs accent tint</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -678,7 +678,7 @@ const brandSpinApi: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-code"></i>Fixed app chrome</h6>
+            <h6><VdIcon name="code" />Fixed app chrome</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">

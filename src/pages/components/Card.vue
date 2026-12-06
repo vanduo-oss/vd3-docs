@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdCard } from "@vanduo-oss/vd3";
+import { VdCard, VdIcon } from "@vanduo-oss/vd3";
 const morphFlipped = ref(false);
 
 const vue3Usage = `<script setup lang="ts">
@@ -106,8 +106,7 @@ const imageHtml = `<div class="vd-card">
 
 const actionableHtml = `<div class="vd-card vd-card-interactive vd-card-glow" role="button" tabindex="0">
   <div class="vd-card-body">
-    <i class="ph ph-rocket-launch" style="font-size: 2rem; color: var(--vd-color-primary);
-       margin-bottom: 0.75rem; display: block;"></i>
+    <VdIcon name="rocket-launch" style="font-size: 2rem; color: var(--vd-color-primary); margin-bottom: 0.75rem; display: block;" />
     <h5>Get Started</h5>
     <p class="vd-text-sm vd-text-muted vd-mb-0">Click this card to navigate — the whole surface is interactive.</p>
   </div>
@@ -162,7 +161,7 @@ const classRef: [string, string, string][] = [
 
 <template>
   <section id="cards">
-    <h5 class="demo-title"><i class="ph ph-rectangle"></i>Cards</h5>
+    <h5 class="demo-title"><VdIcon name="rectangle" />Cards</h5>
     <p class="vd-mb-8">
       Cards group content with consistent padding, borders, and elevation.
       Combine variants with <code>.vd-card-glow</code>,
@@ -170,7 +169,7 @@ const classRef: [string, string, string][] = [
     </p>
 
     <!-- Variants -->
-    <h5 class="vd-mb-3"><i class="ph ph-squares-four mr-1"></i>Variants</h5>
+    <h5 class="vd-mb-3"><VdIcon name="squares-four" class="mr-1" />Variants</h5>
     <p class="vd-text-sm vd-text-muted vd-mb-4">
       <strong>Elevated</strong> is the default: medium shadow (stronger in dark
       mode). <strong>Outlined</strong> drops the shadow for a crisp border.
@@ -222,7 +221,7 @@ const classRef: [string, string, string][] = [
     </div>
 
     <!-- Glow -->
-    <h5 class="vd-mb-3"><i class="ph ph-sparkle mr-1"></i>Glow on hover</h5>
+    <h5 class="vd-mb-3"><VdIcon name="sparkle" class="mr-1" />Glow on hover</h5>
     <p class="vd-text-sm vd-text-muted vd-mb-4">
       Add <code>.vd-card-glow</code> for a soft primary-tinted halo and border
       shift on hover (in addition to the elevated hover lift when applicable).
@@ -243,7 +242,7 @@ const classRef: [string, string, string][] = [
 
     <!-- Glass -->
     <h5 class="vd-mb-3">
-      <i class="ph ph-drop-half-bottom mr-1"></i>Glass (frosted)
+      <VdIcon name="drop-half-bottom" class="mr-1" />Glass (frosted)
     </h5>
     <p class="vd-text-sm vd-text-muted vd-mb-4">
       <code>.vd-card-glass</code> applies the glass token stack from the Glass
@@ -266,7 +265,7 @@ const classRef: [string, string, string][] = [
     </div>
 
     <!-- Morph -->
-    <h5 class="vd-mb-3"><i class="ph ph-drop mr-1"></i>Morph inside a card</h5>
+    <h5 class="vd-mb-3"><VdIcon name="drop" class="mr-1" />Morph inside a card</h5>
     <p class="vd-text-sm vd-text-muted vd-mb-4">
       Pair a card shell with the Water Morph effect to swap summary ↔ detail.
       Uses <code>.vd-morph-lg</code> for a slower wave.
@@ -309,7 +308,7 @@ const classRef: [string, string, string][] = [
 
     <!-- Density -->
     <h5 class="vd-mb-3">
-      <i class="ph ph-arrows-out-line-horizontal mr-1"></i>Compact &amp;
+      <VdIcon name="arrows-out-line-horizontal" class="mr-1" />Compact &amp;
       spacious
     </h5>
     <div class="vd-row vd-mb-10">
@@ -342,7 +341,7 @@ const classRef: [string, string, string][] = [
     </div>
 
     <!-- Card Groups -->
-    <h5 class="vd-mb-3"><i class="ph ph-cards mr-1"></i>Card Groups</h5>
+    <h5 class="vd-mb-3"><VdIcon name="cards" class="mr-1" />Card Groups</h5>
     <p class="vd-text-sm vd-text-muted vd-mb-4">
       Use <code>.vd-card-group</code> to connect cards with shared borders and
       no gaps — great for pricing tiers or feature lists.
@@ -379,7 +378,7 @@ const classRef: [string, string, string][] = [
     </div>
 
     <!-- Image Cards -->
-    <h5 class="vd-mb-3"><i class="ph ph-image mr-1"></i>Image Cards</h5>
+    <h5 class="vd-mb-3"><VdIcon name="image" class="mr-1" />Image Cards</h5>
     <p class="vd-text-sm vd-text-muted vd-mb-4">
       Cards with top images using <code>.vd-card-image</code> or
       <code>.vd-card-image-container</code> for overlay text.
@@ -428,7 +427,7 @@ const classRef: [string, string, string][] = [
 
     <!-- Actionable Cards -->
     <h5 class="vd-mb-3">
-      <i class="ph ph-hand-pointing mr-1"></i>Actionable Cards
+      <VdIcon name="hand-pointing" class="mr-1" />Actionable Cards
     </h5>
     <p class="vd-text-sm vd-text-muted vd-mb-4">
       Add <code>.vd-card-interactive</code> for hover lift, cursor pointer, and
@@ -442,15 +441,7 @@ const classRef: [string, string, string][] = [
           tabindex="0"
         >
           <div class="vd-card-body">
-            <i
-              class="ph ph-rocket-launch"
-              style="
-                font-size: 2rem;
-                color: var(--vd-color-primary);
-                margin-bottom: 0.75rem;
-                display: block;
-              "
-            ></i>
+            <VdIcon name="rocket-launch" style=" font-size: 2rem; color: var(--vd-color-primary); margin-bottom: 0.75rem; display: block; " />
             <h5>Get Started</h5>
             <p class="vd-text-sm vd-text-muted vd-mb-0">
               Click this card to navigate — the whole surface is interactive.

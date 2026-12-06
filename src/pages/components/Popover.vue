@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { usePopover } from "@vanduo-oss/vd3";
+import { usePopover, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 usePopover(root);
@@ -151,7 +151,7 @@ const eventRows: [string, string][] = [
 <template>
   <section id="popover" ref="root">
     <h5 class="demo-title">
-      <i class="ph ph-chat-circle-dots"></i>Popover / Bubble
+      <VdIcon name="chat-circle-dots" />Popover / Bubble
     </h5>
     <p class="vd-mb-8">
       Attribute-driven popover bubbles. Drop <code>data-vd-bubble="…"</code> on
@@ -359,7 +359,7 @@ const eventRows: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-code"></i> Engine wiring</h6>
+            <h6><VdIcon name="code" /> Engine wiring</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :js="vue3Wiring" />
@@ -373,7 +373,7 @@ const eventRows: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-list-dashes"></i> API Reference</h6>
+            <h6><VdIcon name="list-dashes" /> API Reference</h6>
           </div>
           <div class="vd-card-body">
             <h4>CSS Classes</h4>
@@ -481,7 +481,7 @@ const eventRows: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-wheelchair"></i> Accessibility</h6>
+            <h6><VdIcon name="wheelchair" /> Accessibility</h6>
           </div>
           <div class="vd-card-body">
             <ul>

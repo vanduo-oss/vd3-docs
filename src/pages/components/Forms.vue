@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import {
-  VdCheckboxGroup,
+import { VdCheckboxGroup,
   VdCustomSelect,
   VdInput,
   VdRadioGroup,
-  VdSelect,
-} from "@vanduo-oss/vd3";
+  VdSelect, VdIcon } from "@vanduo-oss/vd3";
 
 // Grouped-input components (VdCheckboxGroup / VdRadioGroup / VdSelect) demo state.
 const checks = ref<string[]>(["a11y"]);
@@ -246,7 +244,7 @@ const validationHtml = `<!-- Valid state -->
 const inputGroupsHtml = `<div class="vd-form-group">
   <label for="input-prefix">With prefix</label>
   <div class="vd-input-group">
-    <span class="vd-input-group-prefix"><i class="ph ph-at"></i></span>
+    <span class="vd-input-group-prefix"><VdIcon name="at" /></span>
     <input type="text" id="input-prefix" class="vd-input" placeholder="username">
   </div>
 </div>
@@ -332,9 +330,9 @@ const classRef: [string, string, string][] = [
 
 <template>
   <section id="forms">
-    <h5 class="demo-title"><i class="ph ph-textbox"></i>Forms</h5>
+    <h5 class="demo-title"><VdIcon name="textbox" />Forms</h5>
     <div class="vd-alert vd-alert-info vd-mb-6">
-      <i class="ph ph-info"></i>
+      <VdIcon name="info" />
       <div>
         VD3 UI ships framework-wide defaults for native form controls. Use the
         documented <code>.vd-*</code> form classes for stable component markup,

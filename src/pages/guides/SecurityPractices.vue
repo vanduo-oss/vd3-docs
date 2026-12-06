@@ -2,7 +2,7 @@
 import { ref } from "vue";
 import { RouterLink } from "vue-router";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useSuggest } from "@vanduo-oss/vd3";
+import { useSuggest, VdIcon } from "@vanduo-oss/vd3";
 
 const suggestRoot = ref<HTMLElement | null>(null);
 useSuggest(suggestRoot);
@@ -154,7 +154,7 @@ const practices: [string, string][] = [
 <template>
   <section id="security-practices">
     <h5 class="demo-title">
-      <i class="ph ph-shield-check"></i>Security
+      <VdIcon name="shield-check" />Security
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -168,7 +168,7 @@ const practices: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-lock-key"></i> Content Security Policy</h6>
+            <h6><VdIcon name="lock-key" /> Content Security Policy</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -187,7 +187,7 @@ const practices: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <i class="ph ph-globe-hemisphere-west"></i> Remote data is
+              <VdIcon name="globe-hemisphere-west" /> Remote data is
               allow-listed
             </h6>
           </div>
@@ -206,7 +206,7 @@ const practices: [string, string][] = [
 
     <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header">
-        <h6><i class="ph ph-sign-in"></i> Auth UI vs app responsibility</h6>
+        <h6><VdIcon name="sign-in" /> Auth UI vs app responsibility</h6>
       </div>
       <div class="vd-card-body">
         <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -233,7 +233,7 @@ const practices: [string, string][] = [
 
     <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header">
-        <h6><i class="ph ph-magnifying-glass"></i> Suggest, wired</h6>
+        <h6><VdIcon name="magnifying-glass" /> Suggest, wired</h6>
       </div>
       <div class="vd-card-body">
         <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -255,7 +255,7 @@ const practices: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <i class="ph ph-code-block"></i> Treat v-html as a sharp tool
+              <VdIcon name="code-block" /> Treat v-html as a sharp tool
             </h6>
           </div>
           <div class="vd-card-body">
@@ -274,7 +274,7 @@ const practices: [string, string][] = [
     <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header">
         <h6>
-          <i class="ph ph-funnel"></i> Rich-Text &amp; HTML sanitizer
+          <VdIcon name="funnel" /> Rich-Text &amp; HTML sanitizer
           (<code>sanitizeHtml</code>)
         </h6>
       </div>
@@ -330,7 +330,7 @@ const practices: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <i class="ph ph-package"></i> Supply-chain &amp; dependency
+              <VdIcon name="package" /> Supply-chain &amp; dependency
               hardening
             </h6>
           </div>
@@ -360,7 +360,7 @@ const practices: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <i class="ph ph-scan"></i> Continuous scanning (Snyk SAST/SCA)
+              <VdIcon name="scan" /> Continuous scanning (Snyk SAST/SCA)
               &amp; hardened CI
             </h6>
           </div>
@@ -386,7 +386,7 @@ const practices: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <i class="ph ph-desktop-tower"></i> Developer workstation &amp;
+              <VdIcon name="desktop-tower" /> Developer workstation &amp;
               AI-assisted coding guardrails
             </h6>
           </div>
@@ -415,7 +415,7 @@ const practices: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <i class="ph ph-hard-drives"></i> SSR cross-request state
+              <VdIcon name="hard-drives" /> SSR cross-request state
               isolation
             </h6>
           </div>
@@ -447,7 +447,7 @@ const practices: [string, string][] = [
 
     <div class="vd-card demo-card">
       <div class="vd-card-header">
-        <h6><i class="ph ph-list-checks"></i> Checklist</h6>
+        <h6><VdIcon name="list-checks" /> Checklist</h6>
       </div>
       <div class="vd-card-body">
         <div class="vd-table-responsive">

@@ -9,7 +9,7 @@ pnpm add @vanduo-oss/vd3-flowchart@1.6.1`;
 
 const entryJs = `// main.ts — CSS once, plugin once, named JS imports elsewhere
 import { createApp } from 'vue';
-import { VanduoVue } from '@vanduo-oss/vd3';
+import { VanduoVue, VdIcon } from '@vanduo-oss/vd3';
 import '@vanduo-oss/vd3/css';
 import App from './App.vue';
 
@@ -59,7 +59,7 @@ const practices: [string, string][] = [
 <template>
   <section id="production-best-practices">
     <h5 class="demo-title">
-      <i class="ph ph-rocket"></i>Production
+      <VdIcon name="rocket" />Production
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -72,7 +72,7 @@ const practices: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-package"></i> Pin versions</h6>
+            <h6><VdIcon name="package" /> Pin versions</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :shell="pinShell" :default-open="true" />
@@ -82,7 +82,7 @@ const practices: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-plug"></i> Entry file</h6>
+            <h6><VdIcon name="plug" /> Entry file</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :js="entryJs" :default-open="true" />
@@ -97,7 +97,7 @@ const practices: [string, string][] = [
 
     <div class="vd-card demo-card">
       <div class="vd-card-header">
-        <h6><i class="ph ph-list-checks"></i> Production checklist</h6>
+        <h6><VdIcon name="list-checks" /> Production checklist</h6>
       </div>
       <div class="vd-card-body">
         <div class="vd-table-responsive">

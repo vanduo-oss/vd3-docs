@@ -3,7 +3,7 @@
 // @vanduo-oss/vd3, @vanduo-oss/vd3-charts, and @vanduo-oss/vd3-flowchart.
 // It NEVER tracks docs-site changes (see the changelog-content policy).
 import { onMounted, ref } from "vue";
-import { useAffix } from "@vanduo-oss/vd3";
+import { useAffix, VdIcon } from "@vanduo-oss/vd3";
 
 // Sticky column headers via vd3's own affix composable (dogfooding): useAffix
 // wires every `.vd-affix` inside `root` — position: sticky + an `.is-stuck`
@@ -35,7 +35,7 @@ useAffix(root);
     <div class="changelog-header vd-surface vd-surface-noise">
       <div class="vd-container-responsive">
         <h2 style="color: var(--vd-color-primary)">
-          <i class="ph ph-scroll" style="color: var(--vd-color-primary)"></i>
+          <VdIcon name="scroll" style="color: var(--vd-color-primary)" />
           Changelog
         </h2>
         <p class="vd-text-lg vd-text-muted">
@@ -51,13 +51,271 @@ useAffix(root);
       <div class="changelog-col">
         <div class="changelog-col-head vd-affix">
           <h3 class="changelog-col-title">
-            <i class="ph ph-atom" style="color: var(--vd-color-primary)"></i
-            ><code>@vanduo-oss/vd3</code>
+            <VdIcon name="atom" style="color: var(--vd-color-primary)" /><code>@vanduo-oss/vd3</code>
           </h3>
           <p class="changelog-col-sub">
             The standalone Vue 3 design system &amp; component library.
           </p>
         </div>
+        <article class="version-card" id="vd3-2-0-0">
+          <header class="version-header">
+            <span
+              class="vd-badge vd-badge-primary"
+              style="font-size: 1rem; padding: 0.5rem 1rem"
+              >v2.0.0</span
+            >
+            <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
+              <VdIcon name="calendar" class="mr-1" />December 2026
+            </span>
+            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
+              >Latest</span
+            >
+          </header>
+          <div class="version-body">
+            <div class="vd-row">
+              <div class="vd-col-12">
+                <p class="vd-text-muted" style="margin: 0 0 1.25rem">
+                  <strong
+                    >Zero third-party licenses, Fibonacci-only default palette,
+                    pluggable icon packs, and clean-room component rewrites</strong
+                  >
+                  — <code>@vanduo-oss/vd3</code> now ships 100% first-party MIT
+                  code and assets with zero bundled third-party licenses,
+                  first-party SVG chrome icons, a pluggable palette &amp; icon
+                  adapter API, clean-room <code>VdFlexDeck</code>,
+                  <code>WaterField</code>, and Seemore Glass navbar
+                  implementations, plus the new <code>VdStepper</code>,
+                  <code>VdDatepicker</code>, <code>VdTimepicker</code>, and
+                  <code>useSlider</code> exports.
+                </p>
+                <div class="change-group">
+                  <h5>Breaking Changes</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <VdIcon name="shield-check" style="color: var(--vd-color-primary)" />
+                      <div>
+                        <strong>Zero third-party licenses</strong>
+                        <p>
+                          Removed <code>THIRD-PARTY-LICENSES</code> and all
+                          third-party licensed tokens, icon fonts, and derived
+                          code from <code>@vanduo-oss/vd3</code>.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon name="palette" style="color: var(--vd-color-primary)" />
+                      <div>
+                        <strong>Fibonacci-only built-in color system</strong>
+                        <p>
+                          Removed bundled Open Color (<code>--vd-oc-*</code>)
+                          from the package.
+                          <RouterLink to="/core/color-palette"
+                            >Fibonacci (OKLCH)</RouterLink
+                          >
+                          is now the sole built-in palette and default, with
+                          <code>secondary</code> placed at golden-angle harmonic
+                          <code>k = 5</code> (seafoam-teal). External palettes
+                          (Open Color, Radix, Catppuccin) plug in via
+                          <code>paletteOptions</code>.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon name="images" style="color: var(--vd-color-primary)" />
+                      <div>
+                        <strong>Zero bundled icon fonts</strong>
+                        <p>
+                          Removed vendored Phosphor font files and the redundant
+                          <code>@vanduo-oss/vd3/css/core</code> export.
+                          <RouterLink to="/core/icons">VdIcon</RouterLink> and
+                          internal chrome render minimal first-party Vanduo
+                          inline SVGs by default, with live switching via
+                          <code>iconPackOptions</code> and
+                          <code>useIconPack()</code>.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon name="cards" style="color: var(--vd-color-primary)" />
+                      <div>
+                        <strong>Flex Deck, Water Field &amp; Seemore Glass Navbar</strong>
+                        <p>
+                          Replaced <code>expanding-cards</code> with
+                          <RouterLink to="/components/flex-deck"
+                            >VdFlexDeck</RouterLink
+                          >
+                          (<code>useFlexDeck</code>, global
+                          <code>--vd-radius-scale</code> adherence), replaced
+                          <code>liquid-gradient</code> with
+                          <RouterLink to="/effects/water-field"
+                            >WaterField</RouterLink
+                          >
+                          (<code>createWaterField</code> /
+                          <code>useWaterField</code>), and unified
+                          <RouterLink to="/components/navbar"
+                            >Seemore Glass Navbar</RouterLink
+                          >
+                          on Vanduo's <code>137.508deg</code> golden-angle
+                          sheen.
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="change-group">
+                  <h5>Added</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <VdIcon name="swatches" style="color: var(--vd-color-success)" />
+                      <div>
+                        <strong>Pluggable Palette &amp; Icon Pack APIs</strong>
+                        <p>
+                          Added <code>setPaletteOptions</code>,
+                          <code>getPaletteOptions</code>,
+                          <code>useIconPack</code>,
+                          <code>setIconPackOptions</code>,
+                          <code>setIconPack</code>,
+                          <code>BUILTIN_ICON_PACK</code>, and
+                          <RouterLink to="/components/theme-customizer"
+                            >VdThemeCustomizer</RouterLink
+                          >
+                          <code>:palettes</code> / <code>:iconPacks</code>
+                          support.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon name="steps" style="color: var(--vd-color-success)" />
+                      <div>
+                        <strong
+                          ><code>VdStepper</code>, <code>VdDatepicker</code>,
+                          <code>VdTimepicker</code> &amp;
+                          <code>useSlider</code></strong
+                        >
+                        <p>
+                          New first-class Vue 3 components —
+                          <RouterLink to="/components/stepper"
+                            ><code>VdStepper</code></RouterLink
+                          >
+                          (with the <code>StepperStep</code> type),
+                          <RouterLink to="/components/datepicker"
+                            ><code>VdDatepicker</code></RouterLink
+                          >
+                          (with the <code>DateRangeValue</code> type),
+                          <RouterLink to="/components/timepicker"
+                            ><code>VdTimepicker</code></RouterLink
+                          >, and
+                          <RouterLink to="/components/slider"
+                            ><code>VdSlider</code> with the
+                            <code>useSlider</code> composable</RouterLink
+                          >
+                          for CSS progress sync.
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="change-group">
+                  <h5>Changed</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <VdIcon name="steps" style="color: var(--vd-color-primary)" />
+                      <div>
+                        <strong>Stepper upgrade</strong>
+                        <p>
+                          <RouterLink to="/components/stepper"
+                            >Stepper</RouterLink
+                          >
+                          gains a directional
+                          <code>circle -&gt; rail -&gt; circle</code>
+                          GPU-composited (<code>scaleX</code> /
+                          <code>scaleY</code>) progression, automatic
+                          checkmark &harr; step-number swapping in
+                          <code>useStepper</code>, unified
+                          <code>--vd-color-primary</code> steps with a
+                          <code>.vd-stepper-success</code> opt-in, and centered
+                          vertical rails.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon name="calendar-dots" style="color: var(--vd-color-primary)" />
+                      <div>
+                        <strong>Datepicker &amp; Timepicker upgrade</strong>
+                        <p>
+                          <RouterLink to="/components/datepicker"
+                            ><code>VdDatepicker</code></RouterLink
+                          >
+                          and
+                          <RouterLink to="/components/timepicker"
+                            ><code>VdTimepicker</code></RouterLink
+                          >
+                          add a Nuxt-inspired
+                          <code>« [ ‹ ] Month Year [ › ] »</code> header with
+                          keyboard-focusable title drill-up, inline calendar
+                          mode, date-range selection,
+                          <code>Today</code>/<code>Clear</code> &amp;
+                          <code>Now</code>/<code>Clear</code> footers, and a
+                          dual-mode (<code>columns</code> + <code>list</code>)
+                          Timepicker with trailing input icons.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon name="sliders-horizontal" style="color: var(--vd-color-primary)" />
+                      <div>
+                        <strong>Slider &amp; Switch upgrade</strong>
+                        <p>
+                          <RouterLink to="/components/slider"
+                            ><code>VdSlider</code></RouterLink
+                          >
+                          adds a live <code>--vd-slider-progress</code> track
+                          fill, <code>:focus-visible</code> thumb halo,
+                          ticks/marks, a floating tooltip, and dual-thumb range
+                          mode (<code>v-model="[min, max]"</code>);
+                          <RouterLink to="/components/switch"
+                            ><code>VdSwitch</code></RouterLink
+                          >
+                          pills are rebalanced to golden-ratio
+                          <code>34×20</code>, <code>44×26</code>,
+                          <code>55×34</code> sizes and preserve checked
+                          contrast when disabled.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon name="cursor-click" style="color: var(--vd-color-primary)" />
+                      <div>
+                        <strong
+                          >Button, Button Group &amp; Flow upgrade</strong
+                        >
+                        <p>
+                          True <code>1:1</code> <code>.vd-btn-icon</code> +
+                          <code>.vd-btn-circle</code> on
+                          <RouterLink to="/components/button"
+                            ><code>VdButton</code></RouterLink
+                          >, neutral <code>.vd-btn-outline</code>, solid
+                          <code>.vd-btn-group</code> segment dividers, segmented
+                          <code>v-model</code> &amp; <code>toolbar</code> roving
+                          keyboard nav on
+                          <RouterLink to="/components/button-groups"
+                            ><code>VdButtonGroup</code></RouterLink
+                          >, and frosted high-contrast
+                          <RouterLink to="/components/flow"
+                            ><code>VdFlow</code></RouterLink
+                          >
+                          controls with <code>&ge;24×24px</code> indicator
+                          targets, a WCAG Pause/Play autoplay toggle, and full
+                          <code>VdFlow</code> prop parity.
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
         <article class="version-card" id="vd3-1-9-5">
           <header class="version-header">
             <span
@@ -66,11 +324,8 @@ useAffix(root);
               >v1.9.5</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>November 2026
+              <VdIcon name="calendar" class="mr-1" />November 2026
             </span>
-            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
-              >Latest</span
-            >
           </header>
           <div class="version-body">
             <div class="vd-row">
@@ -90,10 +345,7 @@ useAffix(root);
                   <h5>Added</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-arrows-clockwise"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="arrows-clockwise" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Studio WAAPI motion</strong>
                         <p>
@@ -119,10 +371,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-drop"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="drop" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Studio glass presets</strong>
                         <p>
@@ -138,10 +387,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-floppy-disk"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="floppy-disk" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >Studio title, size persistence, and trigger
@@ -166,10 +412,7 @@ useAffix(root);
                   <h5>Changed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-drop"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="drop" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Default studio glass</strong>
                         <p>
@@ -189,10 +432,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-lightning"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="lightning" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Studio backdrop</strong>
                         <p>
@@ -210,10 +450,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-frame-corners"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="frame-corners" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Four-edge dock positioning</strong>
                         <p>
@@ -248,7 +485,7 @@ useAffix(root);
               >v1.9.4</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>November 2026
+              <VdIcon name="calendar" class="mr-1" />November 2026
             </span>
           </header>
           <div class="version-body">
@@ -271,10 +508,7 @@ useAffix(root);
                   <h5>Added</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-waves"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="waves" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Fibonacci and golden-ratio surfaces</strong>
                         <p>
@@ -297,10 +531,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-drop"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="drop" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Seemore Glass phi upgrades</strong>
                         <p>
@@ -318,10 +549,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-path"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="path" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong><code>useSurface</code> composable</strong>
                         <p>
@@ -342,10 +570,7 @@ useAffix(root);
                   <h5>Changed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-circles-three"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="circles-three" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Surface intensity steps</strong>
                         <p>
@@ -373,10 +598,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-frame-corners"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="frame-corners" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Theme Studio narrow layout</strong>
                         <p>
@@ -393,10 +615,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-hand-pointing"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="hand-pointing" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Theme Studio neutral hover preview</strong>
                         <p>
@@ -423,7 +642,7 @@ useAffix(root);
               >v1.9.3</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>November 2026
+              <VdIcon name="calendar" class="mr-1" />November 2026
             </span>
           </header>
           <div class="version-body">
@@ -450,10 +669,7 @@ useAffix(root);
                   <h5>Added</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-swatches"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="swatches" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           ><code>VdThemeCustomizer</code> Studio Unfold
@@ -490,10 +706,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-palette"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="palette" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           ><RouterLink to="/components/color-rosette"
@@ -511,10 +724,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-yin-yang"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="yin-yang" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           ><code>Unified | Split</code> primary color scope
@@ -538,10 +748,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-palette"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="palette" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >24 vivid primaries, 12 temperature neutrals,
@@ -566,10 +773,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-layout"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="layout" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >Backward-compatible <code>VdTabs</code> named panel
@@ -598,10 +802,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-wave-sine"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="wave-sine" style="color: var(--vd-color-info)" />
                       <div>
                         <strong
                           >Plugin <code>motion</code> option persistence</strong
@@ -619,10 +820,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-sidebar"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="sidebar" style="color: var(--vd-color-info)" />
                       <div>
                         <strong
                           >Overlay scroll-lock, focus trap &amp;
@@ -646,10 +844,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-wheelchair"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="wheelchair" style="color: var(--vd-color-success)" />
                       <div>
                         <strong>Accessibility &amp; copy feedback</strong>
                         <p>
@@ -670,10 +865,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-timer"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="timer" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Multi-line motion token guard</strong>
                         <p>
@@ -705,7 +897,7 @@ useAffix(root);
               >v1.9.2</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>November 2026
+              <VdIcon name="calendar" class="mr-1" />November 2026
             </span>
           </header>
           <div class="version-body">
@@ -725,10 +917,7 @@ useAffix(root);
                   <h5>Added</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-arrows-out"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="arrows-out" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           ><code>size="2xl"</code> 95% viewport Golden Ratio
@@ -748,10 +937,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-frame-corners"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="frame-corners" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >Default <code>golden</code> &amp;
@@ -782,10 +968,7 @@ useAffix(root);
                   <h5>Changed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-layout"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="layout" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >Fibonacci modal width ladder &amp; viewport
@@ -812,10 +995,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-corners-out"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="corners-out" style="color: var(--vd-color-info)" />
                       <div>
                         <strong
                           >Immediate Fibonacci fade-out on modal close</strong
@@ -832,10 +1012,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-drop"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="drop" style="color: var(--vd-color-info)" />
                       <div>
                         <strong
                           >Dark-mode glass token inheritance &amp; tab focus
@@ -866,7 +1043,7 @@ useAffix(root);
               >v1.9.1</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>November 2026
+              <VdIcon name="calendar" class="mr-1" />November 2026
             </span>
           </header>
           <div class="version-body">
@@ -883,10 +1060,7 @@ useAffix(root);
                   <h5>Changed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-palette"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="palette" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Fibonacci palette upgrade</strong>
                         <p>
@@ -910,10 +1084,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-sliders-horizontal"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="sliders-horizontal" style="color: var(--vd-color-info)" />
                       <div>
                         <strong
                           >Theme Customizer layout, contrast &amp; swatch
@@ -934,10 +1105,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-corners-out"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="corners-out" style="color: var(--vd-color-info)" />
                       <div>
                         <strong
                           >Dock <code>data-motion="off"</code> centering &amp;
@@ -959,10 +1127,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-caret-down"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="caret-down" style="color: var(--vd-color-info)" />
                       <div>
                         <strong
                           >Native select indicator &amp; font-select chevron
@@ -979,10 +1144,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-moon"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="moon" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >Fibonacci dark neutral scale calibration</strong
@@ -1010,7 +1172,7 @@ useAffix(root);
               >v1.9.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>November 2026
+              <VdIcon name="calendar" class="mr-1" />November 2026
             </span>
           </header>
           <div class="version-body">
@@ -1027,10 +1189,7 @@ useAffix(root);
                   <h5>Added</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-wave-sine"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="wave-sine" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Fibonacci &amp; golden-ratio motion</strong>
                         <p>
@@ -1052,10 +1211,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-arrows-out"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="arrows-out" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           ><code>VdTransition</code> &amp;
@@ -1078,10 +1234,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-sliders-horizontal"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="sliders-horizontal" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           ><code>useMotion</code> &amp; default
@@ -1110,10 +1263,7 @@ useAffix(root);
                   <h5>Changed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-corners-out"
-                        style="color: var(--vd-color-warning)"
-                      ></i>
+                      <VdIcon name="corners-out" style="color: var(--vd-color-warning)" />
                       <div>
                         <strong>Dock 4-corner waypoint morph</strong>
                         <p>
@@ -1136,10 +1286,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-timer"
-                        style="color: var(--vd-color-warning)"
-                      ></i>
+                      <VdIcon name="timer" style="color: var(--vd-color-warning)" />
                       <div>
                         <strong>Fibonacci duration retoken</strong>
                         <p>
@@ -1167,7 +1314,7 @@ useAffix(root);
               >v1.8.2</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>November 2026
+              <VdIcon name="calendar" class="mr-1" />November 2026
             </span>
           </header>
           <div class="version-body">
@@ -1182,10 +1329,7 @@ useAffix(root);
                   <h5>Changed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-text-aa"
-                        style="color: var(--vd-color-warning)"
-                      ></i>
+                      <VdIcon name="text-aa" style="color: var(--vd-color-warning)" />
                       <div>
                         <strong>Bundled text fonts removed</strong>
                         <p>
@@ -1202,10 +1346,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-paint-roller"
-                        style="color: var(--vd-color-warning)"
-                      ></i>
+                      <VdIcon name="paint-roller" style="color: var(--vd-color-warning)" />
                       <div>
                         <strong>Custom font catalogs</strong>
                         <p>
@@ -1226,10 +1367,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-sidebar"
-                        style="color: var(--vd-color-warning)"
-                      ></i>
+                      <VdIcon name="sidebar" style="color: var(--vd-color-warning)" />
                       <div>
                         <strong>Sidenav &amp; waypoint link polish</strong>
                         <p>
@@ -1249,10 +1387,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-calendar-dots"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="calendar-dots" style="color: var(--vd-color-info)" />
                       <div>
                         <strong
                           >Datepicker popup sizing &amp; weekday
@@ -1273,10 +1408,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-arrows-out"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="arrows-out" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Offcanvas &amp; Sidenav body padding</strong>
                         <p>
@@ -1292,10 +1424,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-map-trifold"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="map-trifold" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Waypoint overflow-container scrolling</strong>
                         <p>
@@ -1311,10 +1440,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-lock-open"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="lock-open" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Sidenav scroll lock &amp; trigger state</strong>
                         <p>
@@ -1351,7 +1477,7 @@ useAffix(root);
               >v1.8.1</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>November 2026
+              <VdIcon name="calendar" class="mr-1" />November 2026
             </span>
           </header>
           <div class="version-body">
@@ -1371,10 +1497,7 @@ useAffix(root);
                   <h5>Added</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-image-square"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="image-square" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           ><code>VdImageBox</code> &amp; gallery
@@ -1403,10 +1526,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-rows"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="rows" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Oola Dock polish &amp; brand spin</strong>
                         <p>
@@ -1433,10 +1553,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-squares-four"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="squares-four" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Tailwind CSS &amp; Nuxt UI coexistence</strong>
                         <p>
@@ -1457,10 +1574,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-shield-check"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="shield-check" style="color: var(--vd-color-success)" />
                       <div>
                         <strong
                           >Dependency &amp; lockfile security refresh</strong
@@ -1490,7 +1604,7 @@ useAffix(root);
               >v1.8.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>October 2026
+              <VdIcon name="calendar" class="mr-1" />October 2026
             </span>
           </header>
           <div class="version-body">
@@ -1509,10 +1623,7 @@ useAffix(root);
                   <h5>Added</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-layout"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="layout" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Layout primitive prop parity</strong>
                         <p>
@@ -1535,10 +1646,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-toggle-right"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="toggle-right" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>UI atom prop parity &amp; form types</strong>
                         <p>
@@ -1573,10 +1681,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-drop"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="drop" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Ripple attributes &amp; Nunito font</strong>
                         <p>
@@ -1602,10 +1707,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-palette"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="palette" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >Theme runtime, shadows &amp; neutral tokens</strong
@@ -1634,10 +1736,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-wheelchair"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="wheelchair" style="color: var(--vd-color-success)" />
                       <div>
                         <strong>Accessibility &amp; DOM cleanups</strong>
                         <p>
@@ -1665,10 +1764,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-keyboard"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="keyboard" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Composable hardening</strong>
                         <p>
@@ -1701,7 +1797,7 @@ useAffix(root);
               >v1.7.6</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>October 2026
+              <VdIcon name="calendar" class="mr-1" />October 2026
             </span>
           </header>
           <div class="version-body">
@@ -1720,10 +1816,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-shield-check"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="shield-check" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Detached-DOM HTML sanitization</strong>
                         <p>
@@ -1741,10 +1834,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-arrows-clockwise"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="arrows-clockwise" style="color: var(--vd-color-info)" />
                       <div>
                         <strong
                           >Instance-scoped
@@ -1763,10 +1853,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-lock-key"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="lock-key" style="color: var(--vd-color-success)" />
                       <div>
                         <strong>Dependency &amp; audit hardening</strong>
                         <p>
@@ -1793,7 +1880,7 @@ useAffix(root);
               >v1.7.5</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>October 2026
+              <VdIcon name="calendar" class="mr-1" />October 2026
             </span>
           </header>
           <div class="version-body">
@@ -1812,10 +1899,7 @@ useAffix(root);
                   <h5>Added</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-sliders-horizontal"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="sliders-horizontal" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >Bootstrap
@@ -1832,10 +1916,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-swatches"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="swatches" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >Customizer <code>select:primary</code> &amp; gradient
@@ -1861,10 +1942,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-layout"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="layout" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Dock, Footer &amp; Navbar chrome</strong>
                         <p>
@@ -1886,10 +1964,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-palette"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="palette" style="color: var(--vd-color-info)" />
                       <div>
                         <strong
                           >Palette RGB helpers &amp; Fibonacci hover
@@ -1909,10 +1984,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-chat-centered-text"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="chat-centered-text" style="color: var(--vd-color-success)" />
                       <div>
                         <strong
                           >Popover anchor tracking, SSR guidance &amp; release
@@ -1950,7 +2022,7 @@ useAffix(root);
               >v1.7.4</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>September 2026
+              <VdIcon name="calendar" class="mr-1" />September 2026
             </span>
           </header>
           <div class="version-body">
@@ -1966,10 +2038,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-shield-check"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="shield-check" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Anchor sanitizer</strong>
                         <p>
@@ -1984,10 +2053,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-chat-teardrop-text"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="chat-teardrop-text" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Tooltip</strong>
                         <p>
@@ -2002,10 +2068,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-magnifying-glass"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="magnifying-glass" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Global search overlay</strong>
                         <p>
@@ -2019,10 +2082,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-circle-half"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="circle-half" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Shared foreground tokens</strong>
                         <p>
@@ -2048,7 +2108,7 @@ useAffix(root);
               >v1.7.3</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>September 2026
+              <VdIcon name="calendar" class="mr-1" />September 2026
             </span>
           </header>
           <div class="version-body">
@@ -2064,10 +2124,7 @@ useAffix(root);
                   <h5>Added</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-code"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="code" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong><code>@vanduo-oss/vd3/highlight</code></strong>
                         <p>
@@ -2091,10 +2148,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-circle-half"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="circle-half" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>On-fill contrast for color utilities</strong>
                         <p>
@@ -2124,7 +2178,7 @@ useAffix(root);
               >v1.7.2</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>September 2026
+              <VdIcon name="calendar" class="mr-1" />September 2026
             </span>
           </header>
           <div class="version-body">
@@ -2142,10 +2196,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-circle-half"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="circle-half" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Contrast-aware on-fill ink</strong>
                         <p>
@@ -2179,7 +2230,7 @@ useAffix(root);
               >v1.7.1</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>September 2026
+              <VdIcon name="calendar" class="mr-1" />September 2026
             </span>
           </header>
           <div class="version-body">
@@ -2193,10 +2244,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-code"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="code" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Snippet Copy header (mobile)</strong>
                         <p>
@@ -2224,7 +2272,7 @@ useAffix(root);
               >v1.7.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>August 2026
+              <VdIcon name="calendar" class="mr-1" />August 2026
             </span>
           </header>
           <div class="version-body">
@@ -2241,10 +2289,7 @@ useAffix(root);
                   <h5>New</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-magnifying-glass-plus"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="magnifying-glass-plus" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>VdGlobalSearch + useGlobalSearch</strong>
                         <p>
@@ -2264,10 +2309,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-drop-half"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="drop-half" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>VdDock <code>tintMode</code></strong>
                         <p>
@@ -2285,10 +2327,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-swatches"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="swatches" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >VdThemeCustomizer <code>variant="swatches"</code> +
@@ -2313,10 +2352,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-timer"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="timer" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >useTooltips <code>showDelay</code> + dock
@@ -2352,7 +2388,7 @@ useAffix(root);
               >v1.6.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>August 2026
+              <VdIcon name="calendar" class="mr-1" />August 2026
             </span>
           </header>
           <div class="version-body">
@@ -2368,10 +2404,7 @@ useAffix(root);
                   <h5>New</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-code"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="code" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>VdCodeSnippet chrome mode</strong>
                         <p>
@@ -2392,10 +2425,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-drop"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="drop" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>VdButton ink</strong>
                         <p>
@@ -2417,10 +2447,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-copy"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="copy" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Copy header + tab ARIA</strong>
                         <p>
@@ -2449,7 +2476,7 @@ useAffix(root);
               >v1.5.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>August 2026
+              <VdIcon name="calendar" class="mr-1" />August 2026
             </span>
           </header>
           <div class="version-body">
@@ -2464,10 +2491,7 @@ useAffix(root);
                   <h5>New</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-rows"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="rows" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>VdDock + VdDockItem</strong>
                         <p>
@@ -2499,7 +2523,7 @@ useAffix(root);
               >v1.4.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>August 2026
+              <VdIcon name="calendar" class="mr-1" />August 2026
             </span>
           </header>
           <div class="version-body">
@@ -2515,10 +2539,7 @@ useAffix(root);
                   <h5>New</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-sign-in"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="sign-in" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Auth screens</strong>
                         <p>
@@ -2538,10 +2559,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-table"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="table" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Data table</strong>
                         <p>
@@ -2573,7 +2591,7 @@ useAffix(root);
               >v1.3.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>August 2026
+              <VdIcon name="calendar" class="mr-1" />August 2026
             </span>
           </header>
           <div class="version-body">
@@ -2590,10 +2608,7 @@ useAffix(root);
                   <h5>New</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-drop-half-bottom"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="drop-half-bottom" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Seemore Glass</strong>
                         <p>
@@ -2612,10 +2627,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-checkerboard"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="checkerboard" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Decorative Surfaces</strong>
                         <p>
@@ -2629,10 +2641,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-app-window"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="app-window" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Floating navbar capsule</strong>
                         <p>
@@ -2661,7 +2670,7 @@ useAffix(root);
               >v1.2.3</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>August 2026
+              <VdIcon name="calendar" class="mr-1" />August 2026
             </span>
           </header>
           <div class="version-body">
@@ -2678,10 +2687,7 @@ useAffix(root);
                   <h5>New</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-hard-drives"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="hard-drives" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Theme <code>storagePrefix</code></strong>
                         <p>
@@ -2714,7 +2720,7 @@ useAffix(root);
               >v1.2.2</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>August 2026
+              <VdIcon name="calendar" class="mr-1" />August 2026
             </span>
           </header>
           <div class="version-body">
@@ -2731,10 +2737,7 @@ useAffix(root);
                   <h5>New</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-wave-sine"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="wave-sine" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Liquid Gradient effect</strong>
                         <p>
@@ -2758,10 +2761,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-caret-down"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="caret-down" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Native select chevron tiling</strong>
                         <p>
@@ -2789,7 +2789,7 @@ useAffix(root);
               >v1.2.1</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>August 2026
+              <VdIcon name="calendar" class="mr-1" />August 2026
             </span>
           </header>
           <div class="version-body">
@@ -2807,10 +2807,7 @@ useAffix(root);
                   <h5>New</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-drop"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="drop" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           ><code>VdModal</code> <code>glass</code> prop</strong
@@ -2831,10 +2828,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-stairs"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="stairs" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Stepper scroll-reveal</strong>
                         <p>
@@ -2857,10 +2851,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-spinner"
-                        style="color: var(--vd-color-warning)"
-                      ></i>
+                      <VdIcon name="spinner" style="color: var(--vd-color-warning)" />
                       <div>
                         <strong
                           >Loading spinner on outline / ghost / plain</strong
@@ -2877,10 +2868,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-flashlight"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="flashlight" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Spotlight cutout</strong>
                         <p>
@@ -2893,10 +2881,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-arrows-merge"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="arrows-merge" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Morph settle</strong>
                         <p>
@@ -2909,10 +2894,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-rows"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="rows" style="color: var(--vd-color-success)" />
                       <div>
                         <strong>Vertical button groups &amp; transfer</strong>
                         <p>
@@ -2930,10 +2912,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-stack"
-                        style="color: var(--vd-color-warning)"
-                      ></i>
+                      <VdIcon name="stack" style="color: var(--vd-color-warning)" />
                       <div>
                         <strong
                           >Collections clip &amp; stepper connectors</strong
@@ -2963,7 +2942,7 @@ useAffix(root);
               >v1.2.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>July 2026
+              <VdIcon name="calendar" class="mr-1" />July 2026
             </span>
           </header>
           <div class="version-body">
@@ -2979,10 +2958,7 @@ useAffix(root);
                   <h5>New</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-circles-three"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="circles-three" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Button ring (<code>.vd-btn-ring</code>)</strong>
                         <p>
@@ -3016,7 +2992,7 @@ useAffix(root);
               >v1.1.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>July 2026
+              <VdIcon name="calendar" class="mr-1" />July 2026
             </span>
           </header>
           <div class="version-body">
@@ -3036,10 +3012,7 @@ useAffix(root);
                   <h5>New</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-frame-corners"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="frame-corners" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           ><code>VdModal</code> <code>xl</code> size</strong
@@ -3063,10 +3036,7 @@ useAffix(root);
                   <h5>Accessibility</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-keyboard"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="keyboard" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Dialogs, tabs, selects &amp; ratings</strong>
                         <p>
@@ -3104,10 +3074,7 @@ useAffix(root);
                   <h5>Security &amp; fixes</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-shield-check"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="shield-check" style="color: var(--vd-color-success)" />
                       <div>
                         <strong>HTML sanitizer hardening</strong>
                         <p>
@@ -3129,10 +3096,7 @@ useAffix(root);
                   <h5>Internal</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-git-diff"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="git-diff" style="color: var(--vd-color-success)" />
                       <div>
                         <strong>Token-parity gate</strong>
                         <p>
@@ -3156,7 +3120,7 @@ useAffix(root);
               >v1.0.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>July 2026
+              <VdIcon name="calendar" class="mr-1" />July 2026
             </span>
             <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
               >Initial</span
@@ -3176,10 +3140,7 @@ useAffix(root);
                   <h5>New</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-file-css"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="file-css" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Standalone tokens &amp; CSS</strong>
                         <p>
@@ -3196,10 +3157,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-stack"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="stack" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Complete component surface</strong>
                         <p>
@@ -3210,10 +3168,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-plus-circle"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="plus-circle" style="color: var(--vd-color-success)" />
                       <div>
                         <strong>Seven new components</strong>
                         <p>
@@ -3244,10 +3199,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-function"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="function" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>New composables</strong>
                         <p>
@@ -3268,10 +3220,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-toggle-right"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="toggle-right" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >VdMenu &amp; pure-Vue interactive composables</strong
@@ -3300,10 +3249,7 @@ useAffix(root);
                   <h5>Changed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-tree-view"
-                        style="color: var(--vd-color-warning)"
-                      ></i>
+                      <VdIcon name="tree-view" style="color: var(--vd-color-warning)" />
                       <div>
                         <strong>VdTree cascade default</strong>
                         <p>
@@ -3324,10 +3270,7 @@ useAffix(root);
                   <h5>Migration notes</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-plug"
-                        style="color: var(--vd-color-warning)"
-                      ></i>
+                      <VdIcon name="plug" style="color: var(--vd-color-warning)" />
                       <div>
                         <strong>Standalone by design</strong>
                         <p>
@@ -3339,10 +3282,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-database"
-                        style="color: var(--vd-color-warning)"
-                      ></i>
+                      <VdIcon name="database" style="color: var(--vd-color-warning)" />
                       <div>
                         <strong>Pinia-free toast</strong>
                         <p>
@@ -3382,7 +3322,7 @@ useAffix(root);
               >v1.2.1</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>November 2026
+              <VdIcon name="calendar" class="mr-1" />November 2026
             </span>
             <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
               >Latest</span
@@ -3406,10 +3346,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-palette"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="palette" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >Line &amp; Area <code>color</code> field
@@ -3424,10 +3361,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-frame-corners"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="frame-corners" style="color: var(--vd-color-info)" />
                       <div>
                         <strong
                           >Area baseline clamping &amp; plot
@@ -3444,10 +3378,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-chart-pie"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="chart-pie" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >Narrow polar legends &amp; tooltip ergonomics</strong
@@ -3462,10 +3393,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-wheelchair"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="wheelchair" style="color: var(--vd-color-success)" />
                       <div>
                         <strong
                           >Scale pins, empty data tables &amp;
@@ -3506,7 +3434,7 @@ useAffix(root);
               >v1.2.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>November 2026
+              <VdIcon name="calendar" class="mr-1" />November 2026
             </span>
           </header>
           <div class="version-body">
@@ -3527,10 +3455,7 @@ useAffix(root);
                   <h5>Added</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-sliders-horizontal"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="sliders-horizontal" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Full Vue wrapper prop parity</strong>
                         <p>
@@ -3554,10 +3479,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-moon-stars"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="moon-stars" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Automatic theme reactivity</strong>
                         <p>
@@ -3575,10 +3497,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-palette"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="palette" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >Polar <code>color</code> &amp;
@@ -3596,10 +3515,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-shield-check"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="shield-check" style="color: var(--vd-color-success)" />
                       <div>
                         <strong>Release &amp; pack consumer checks</strong>
                         <p>
@@ -3616,10 +3532,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-paint-brush"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="paint-brush" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>CSS color strings in <code>color</code></strong>
                         <p>
@@ -3633,10 +3546,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-cursor-click"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="cursor-click" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Typed wrapper click emits</strong>
                         <p>
@@ -3648,10 +3558,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-text-aa"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="text-aa" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           ><code>centerLabel: true</code> renders the
@@ -3668,10 +3575,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-chart-bar"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="chart-bar" style="color: var(--vd-color-info)" />
                       <div>
                         <strong
                           ><code>xScale: 'band'</code> is implemented</strong
@@ -3686,10 +3590,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-polygon"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="polygon" style="color: var(--vd-color-success)" />
                       <div>
                         <strong
                           >Multi-series area honors <code>fill</code></strong
@@ -3702,10 +3603,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-sidebar"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="sidebar" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Right-side legends reserve a gutter</strong>
                         <p>
@@ -3719,10 +3617,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-eye"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="eye" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Theme observer coalesces and re-arms</strong>
                         <p>
@@ -3748,7 +3643,7 @@ useAffix(root);
               >v1.1.1</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>September 2026
+              <VdIcon name="calendar" class="mr-1" />September 2026
             </span>
           </header>
           <div class="version-body">
@@ -3763,10 +3658,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-chart-pie"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="chart-pie" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Pie defaults</strong>
                         <p>
@@ -3780,10 +3672,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-arrows-clockwise"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="arrows-clockwise" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Updates</strong>
                         <p>
@@ -3809,7 +3698,7 @@ useAffix(root);
               >v1.1.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>September 2026
+              <VdIcon name="calendar" class="mr-1" />September 2026
             </span>
           </header>
           <div class="version-body">
@@ -3827,10 +3716,7 @@ useAffix(root);
                   <h5>Added</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-package"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="package" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >Standalone
@@ -3848,10 +3734,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-cursor-click"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="cursor-click" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Chart mark clicks</strong>
                         <p>
@@ -3872,10 +3755,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-wheelchair"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="wheelchair" style="color: var(--vd-color-success)" />
                       <div>
                         <strong>Accessibility, sizing, and SVG roles</strong>
                         <p>
@@ -3902,7 +3782,7 @@ useAffix(root);
               >v1.0.1</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>July 2026
+              <VdIcon name="calendar" class="mr-1" />July 2026
             </span>
           </header>
           <div class="version-body">
@@ -3916,10 +3796,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-chart-bar"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="chart-bar" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Bar baseline clamp</strong>
                         <p>
@@ -3947,7 +3824,7 @@ useAffix(root);
               >v1.0.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>July 2026
+              <VdIcon name="calendar" class="mr-1" />July 2026
             </span>
             <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
               >Initial</span
@@ -3966,10 +3843,7 @@ useAffix(root);
                   <h5>New</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-chart-line"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="chart-line" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Charts</strong>
                         <p>
@@ -4007,7 +3881,7 @@ useAffix(root);
               >v1.6.1</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>November 2026
+              <VdIcon name="calendar" class="mr-1" />November 2026
             </span>
             <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
               >Latest</span
@@ -4032,10 +3906,7 @@ useAffix(root);
                   <h5>Added</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-arrows-clockwise"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="arrows-clockwise" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >Vue <code>@history</code> event forwarding</strong
@@ -4056,10 +3927,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-lock-key"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="lock-key" style="color: var(--vd-color-info)" />
                       <div>
                         <strong
                           >Locked node <code>cutSelection()</code> and
@@ -4075,10 +3943,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-moon-stars"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="moon-stars" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >Dark-theme and animated
@@ -4096,10 +3961,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-shield-check"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="shield-check" style="color: var(--vd-color-success)" />
                       <div>
                         <strong
                           >Mid-drag <code>readonly</code> teardown, load
@@ -4131,7 +3993,7 @@ useAffix(root);
               >v1.6.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>November 2026
+              <VdIcon name="calendar" class="mr-1" />November 2026
             </span>
           </header>
           <div class="version-body">
@@ -4153,10 +4015,7 @@ useAffix(root);
                   <h5>Added</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-palette"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="palette" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >12 theme-adaptive color presets and custom
@@ -4184,10 +4043,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-stack"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="stack" style="color: var(--vd-color-info)" />
                       <div>
                         <strong
                           >Layer order, multi-select align/distribute, stroke
@@ -4217,10 +4073,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-flow-arrow"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="flow-arrow" style="color: var(--vd-color-success)" />
                       <div>
                         <strong
                           >Arrowheads stop cleanly at outer shape
@@ -4248,7 +4101,7 @@ useAffix(root);
               >v1.5.1</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>November 2026
+              <VdIcon name="calendar" class="mr-1" />November 2026
             </span>
           </header>
           <div class="version-body">
@@ -4265,10 +4118,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-circle"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="circle" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Shape editors stay transparent</strong>
                         <p>
@@ -4279,10 +4129,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-moon"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="moon" style="color: var(--vd-color-info)" />
                       <div>
                         <strong
                           >Dark outlines and no viewport focus ring</strong
@@ -4300,10 +4147,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-arrows-out"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="arrows-out" style="color: var(--vd-color-success)" />
                       <div>
                         <strong
                           >Room between nodes, direct orthogonal routes</strong
@@ -4332,7 +4176,7 @@ useAffix(root);
               >v1.5.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>October 2026
+              <VdIcon name="calendar" class="mr-1" />October 2026
             </span>
           </header>
           <div class="version-body">
@@ -4352,10 +4196,7 @@ useAffix(root);
                   <h5>Added</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-magnifying-glass-plus"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="magnifying-glass-plus" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Opt-in bounds and fitNode</strong>
                         <p>
@@ -4371,10 +4212,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-resize"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="resize" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Small-node rendering and adaptive grid</strong>
                         <p>
@@ -4393,10 +4231,7 @@ useAffix(root);
                   <h5>Unchanged</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-file-code"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="file-code" style="color: var(--vd-color-success)" />
                       <div>
                         <strong>Document format 1.3.0</strong>
                         <p>
@@ -4421,7 +4256,7 @@ useAffix(root);
               >v1.4.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>October 2026
+              <VdIcon name="calendar" class="mr-1" />October 2026
             </span>
           </header>
           <div class="version-body">
@@ -4441,10 +4276,7 @@ useAffix(root);
                   <h5>Added</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-git-branch"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="git-branch" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Connection ports and mind-map keys</strong>
                         <p>
@@ -4459,10 +4291,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-selection-all"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="selection-all" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Multi-select and collapse</strong>
                         <p>
@@ -4473,10 +4302,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-map-trifold"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="map-trifold" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Guides, minimap, labels, autoLayout</strong>
                         <p>
@@ -4492,10 +4318,7 @@ useAffix(root);
                   <h5>Changed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-file-code"
-                        style="color: var(--vd-color-warning)"
-                      ></i>
+                      <VdIcon name="file-code" style="color: var(--vd-color-warning)" />
                       <div>
                         <strong>Document format 1.3.0</strong>
                         <p>
@@ -4520,7 +4343,7 @@ useAffix(root);
               >v1.3.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>September 2026
+              <VdIcon name="calendar" class="mr-1" />September 2026
             </span>
           </header>
           <div class="version-body">
@@ -4536,10 +4359,7 @@ useAffix(root);
                   <h5>Added</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-keyboard"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="keyboard" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Keyboard canvas navigation</strong>
                         <p>
@@ -4552,10 +4372,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-file-code"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="file-code" style="color: var(--vd-color-info)" />
                       <div>
                         <strong><code>FLOWCHART_DOCUMENT_VERSION</code></strong>
                         <p>
@@ -4570,10 +4387,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-arrows-clockwise"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="arrows-clockwise" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Option updates</strong>
                         <p>
@@ -4584,10 +4398,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-warning-circle"
-                        style="color: var(--vd-color-warning)"
-                      ></i>
+                      <VdIcon name="warning-circle" style="color: var(--vd-color-warning)" />
                       <div>
                         <strong>Malformed JSON</strong>
                         <p>
@@ -4598,20 +4409,14 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-prohibit"
-                        style="color: var(--vd-color-warning)"
-                      ></i>
+                      <VdIcon name="prohibit" style="color: var(--vd-color-warning)" />
                       <div>
                         <strong>Self-connection</strong>
                         <p>Graph outline refuses self-connection.</p>
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-arrows-out-cardinal"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="arrows-out-cardinal" style="color: var(--vd-color-success)" />
                       <div>
                         <strong>Node drag</strong>
                         <p>
@@ -4634,7 +4439,7 @@ useAffix(root);
               >v1.2.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>September 2026
+              <VdIcon name="calendar" class="mr-1" />September 2026
             </span>
           </header>
           <div class="version-body">
@@ -4653,10 +4458,7 @@ useAffix(root);
                   <h5>Added</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-package"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="package" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong
                           >Standalone
@@ -4682,10 +4484,7 @@ useAffix(root);
                   <h5>Fixed</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-moon-stars"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="moon-stars" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Dark-aware flowchart chrome</strong>
                         <p>
@@ -4697,10 +4496,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-toolbox"
-                        style="color: var(--vd-color-info)"
-                      ></i>
+                      <VdIcon name="toolbox" style="color: var(--vd-color-info)" />
                       <div>
                         <strong>Icon toolbar &amp; Arrange select</strong>
                         <p>
@@ -4712,10 +4508,7 @@ useAffix(root);
                       </div>
                     </li>
                     <li class="change-item">
-                      <i
-                        class="ph ph-shield-check"
-                        style="color: var(--vd-color-success)"
-                      ></i>
+                      <VdIcon name="shield-check" style="color: var(--vd-color-success)" />
                       <div>
                         <strong>Bounded document loading</strong>
                         <p>
@@ -4742,7 +4535,7 @@ useAffix(root);
               >v1.2.0</span
             >
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
-              <i class="ph ph-calendar mr-1"></i>July 2026
+              <VdIcon name="calendar" class="mr-1" />July 2026
             </span>
             <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
               >Initial</span
@@ -4766,10 +4559,7 @@ useAffix(root);
                   <h5>New</h5>
                   <ul class="change-list">
                     <li class="change-item">
-                      <i
-                        class="ph ph-flow-arrow"
-                        style="color: var(--vd-color-primary)"
-                      ></i>
+                      <VdIcon name="flow-arrow" style="color: var(--vd-color-primary)" />
                       <div>
                         <strong>Flowchart</strong>
                         <p>

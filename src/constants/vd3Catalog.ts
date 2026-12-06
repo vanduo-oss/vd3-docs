@@ -5,5 +5,5 @@
  * Composables: `export * from "./composables/use*"` modules in that barrel
  * (not every `use*` function — `useToast` also exports `useToastStore`).
  */
-export const VD3_COMPONENT_EXPORTS = 67;
-export const VD3_COMPOSABLE_MODULES = 43;
+export const VD3_COMPONENT_EXPORTS = 71;
+export const VD3_COMPOSABLE_MODULES = 45;

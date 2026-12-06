@@ -6,7 +6,7 @@ const issues: [string, string, string][] = [
   [
     "Components look unstyled",
     "The VD3 UI stylesheet is not loaded.",
-    "Add import '@vanduo-oss/vd3/css'; once in your entry file (or '@vanduo-oss/vd3/css/core' if you supply your own icon fonts).",
+    "Add import '@vanduo-oss/vd3/css'; once in your entry file.",
   ],
   [
     "A Vd* component renders but does nothing",
@@ -47,7 +47,7 @@ const issues: [string, string, string][] = [
 
 const vdVsComposable = `<script setup lang="ts">
 import { ref } from 'vue';
-import { VdButton, useSuggest } from '@vanduo-oss/vd3';
+import { VdButton, useSuggest, VdIcon } from '@vanduo-oss/vd3';
 
 // Vd* components self-wire — no composable call.
 const root = ref<HTMLElement | null>(null);
@@ -66,7 +66,7 @@ useSuggest(root); // only needed for [data-vd-suggest] markup
 <template>
   <section id="troubleshooting">
     <h5 class="demo-title">
-      <i class="ph ph-wrench"></i>Troubleshooting
+      <VdIcon name="wrench" />Troubleshooting
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -78,7 +78,7 @@ useSuggest(root); // only needed for [data-vd-suggest] markup
 
     <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header">
-        <h6><i class="ph ph-first-aid-kit"></i> Symptoms &amp; fixes</h6>
+        <h6><VdIcon name="first-aid-kit" /> Symptoms &amp; fixes</h6>
       </div>
       <div class="vd-card-body">
         <div class="vd-table-responsive">
@@ -113,7 +113,7 @@ useSuggest(root); // only needed for [data-vd-suggest] markup
 
     <div class="vd-card demo-card">
       <div class="vd-card-header">
-        <h6><i class="ph ph-plugs-connected"></i> Vd* vs class-markup</h6>
+        <h6><VdIcon name="plugs-connected" /> Vd* vs class-markup</h6>
       </div>
       <div class="vd-card-body">
         <p class="vd-mb-3">

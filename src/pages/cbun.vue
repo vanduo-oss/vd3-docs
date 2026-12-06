@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VdIcon } from "@vanduo-oss/vd3";
 import type { Component } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import CbunShowcaseRow from "@/components/cbun/CbunShowcaseRow.vue";
@@ -62,7 +63,7 @@ const vd3Entries: CbunEntry[] = [
     <div class="about-header vd-surface vd-surface-noise">
       <div class="vd-container-responsive">
         <h2 style="color: var(--vd-color-primary)">
-          <i class="ph ph-tree-structure"></i> Canvas Components Bundle
+          <VdIcon name="tree-structure" /> Canvas Components Bundle
         </h2>
         <p class="vd-text-lg vd-text-muted">
           Add data visualization and diagram editing to your Vue app. Both

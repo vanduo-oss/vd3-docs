@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdTransfer } from "@vanduo-oss/vd3";
+import { VdTransfer, VdIcon } from "@vanduo-oss/vd3";
 
 const items = [
   { id: "html", label: "HTML" },
@@ -100,7 +100,7 @@ const vue3Api: [string, string][] = [
 <template>
   <section id="transfer">
     <h5 class="demo-title">
-      <i class="ph ph-arrows-left-right"></i>Transfer / Dual List
+      <VdIcon name="arrows-left-right" />Transfer / Dual List
     </h5>
     <p class="vd-mb-8">
       The <strong>VdTransfer</strong> component renders a dual-panel picker —

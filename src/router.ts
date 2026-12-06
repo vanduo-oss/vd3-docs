@@ -62,8 +62,7 @@ const ButtonGroupsPage = () => import("@/pages/components/ButtonGroups.vue");
 const DropdownPage = () => import("@/pages/components/Dropdown.vue");
 const RipplePage = () => import("@/pages/components/Ripple.vue");
 const FabPage = () => import("@/pages/components/Fab.vue");
-const ExpandingCardsPage = () =>
-  import("@/pages/components/ExpandingCards.vue");
+const FlexDeckPage = () => import("@/pages/components/FlexDeck.vue");
 const SpotlightPage = () => import("@/pages/components/Spotlight.vue");
 const TimelinePage = () => import("@/pages/components/Timeline.vue");
 const DraggablePage = () => import("@/pages/interactive/Draggable.vue");
@@ -102,7 +101,7 @@ const UtilitiesCheatSheetPage = () =>
 const Vd3EcosystemPage = () => import("@/pages/guides/Vd3Ecosystem.vue");
 const MorphPage = () => import("@/pages/effects/Morph.vue");
 const ParallaxPage = () => import("@/pages/effects/Parallax.vue");
-const LiquidGradientPage = () => import("@/pages/effects/LiquidGradient.vue");
+const WaterFieldPage = () => import("@/pages/effects/WaterField.vue");
 const TypographyPage = () => import("@/pages/core/Typography.vue");
 const IconsPage = () => import("@/pages/core/Icons.vue");
 const GoldenRatioPage = () => import("@/pages/core/GoldenRatio.vue");
@@ -161,7 +160,7 @@ const componentPages: Record<string, ReturnType<typeof definePage>> = {
   dropdown: DropdownPage,
   ripple: RipplePage,
   fab: FabPage,
-  "expanding-cards": ExpandingCardsPage,
+  "flex-deck": FlexDeckPage,
   spotlight: SpotlightPage,
   timeline: TimelinePage,
   draggable: DraggablePage,
@@ -184,7 +183,7 @@ const componentPages: Record<string, ReturnType<typeof definePage>> = {
   surfaces: SurfacesPage,
   morph: MorphPage,
   parallax: ParallaxPage,
-  "liquid-gradient": LiquidGradientPage,
+  "water-field": WaterFieldPage,
   "theme-switcher": ThemeSwitcherPage,
   "theme-customizer": ThemeCustomizerPage,
   "color-rosette": ColorRosettePage,
@@ -268,6 +267,18 @@ export const buildRoutes = (): RouteRecordRaw[] => {
     path: "/components/icon",
     redirect: "/core/icons",
     meta: { title: "Icon", keywords: [] },
+  });
+
+  routes.push({
+    path: "/components/expanding-cards",
+    redirect: "/components/flex-deck",
+    meta: { title: "Flex Deck", keywords: [] },
+  });
+
+  routes.push({
+    path: "/effects/liquid-gradient",
+    redirect: "/effects/water-field",
+    meta: { title: "Water Field", keywords: [] },
   });
 
   // Emits dist/404.html. Cloudflare Pages serves that file for unknown

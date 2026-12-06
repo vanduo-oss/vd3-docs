@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdAvatar, VdBadge, VdDataTable, VdTable } from "@vanduo-oss/vd3";
+import { VdAvatar, VdBadge, VdDataTable, VdTable, VdIcon } from "@vanduo-oss/vd3";
 import type { DataTableColumn } from "@vanduo-oss/vd3";
 import { VdChart } from "@vanduo-oss/vd3-charts";
 
@@ -325,7 +325,7 @@ const apiRows: [string, string, string][] = [
 
 <template>
   <section id="tables">
-    <h5 class="demo-title"><i class="ph ph-table"></i>Tables</h5>
+    <h5 class="demo-title"><VdIcon name="table" />Tables</h5>
     <p class="vd-mb-8">
       Presentational <code>VdTable</code> (CSS table) plus
       <code>VdDataTable</code> — client search, sort, selection, and paging via

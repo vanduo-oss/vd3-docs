@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdModal, VdSlider, VdSwitch } from "@vanduo-oss/vd3";
+import { VdModal, VdSlider, VdSwitch, VdIcon } from "@vanduo-oss/vd3";
 
 type ModalId = "sm" | "md" | "lg" | "xl" | "2xl" | "glass" | "static" | null;
 
@@ -275,7 +275,7 @@ const classRows: [string, string][] = [
 
 <template>
   <section id="modals">
-    <h5 class="demo-title"><i class="ph ph-squares-four"></i>Modals</h5>
+    <h5 class="demo-title"><VdIcon name="squares-four" />Modals</h5>
     <p class="vd-mb-8">
       <strong>VdModal</strong> renders a viewport-safe overlay dialog sized by
       the Fibonacci ladder and landscape Golden Ratio (1.618:1) by default.
@@ -364,7 +364,7 @@ const classRows: [string, string][] = [
                     class="vd-btn vd-btn-primary"
                     @click="openModal('glass')"
                   >
-                    <i class="ph ph-sparkle mr-1"></i>Open Live Glass Studio
+                    <VdIcon name="sparkle" class="mr-1" />Open Live Glass Studio
                   </button>
                   <button
                     type="button"
@@ -638,7 +638,7 @@ const classRows: [string, string][] = [
       </select>
     </div>
     <div class="vd-alert vd-alert-info vd-mb-0">
-      <i class="ph ph-lightbulb"></i>
+      <VdIcon name="lightbulb" />
       <div>
         Invited members receive a link to join your workspace instantly.
       </div>
@@ -646,7 +646,7 @@ const classRows: [string, string][] = [
     <template #footer>
       <button class="vd-btn vd-btn-outline" @click="closeModal">Cancel</button>
       <button class="vd-btn vd-btn-primary" @click="closeModal">
-        <i class="ph ph-paper-plane-tilt mr-1"></i>Send Invite
+        <VdIcon name="paper-plane-tilt" class="mr-1" />Send Invite
       </button>
     </template>
   </VdModal>
@@ -675,7 +675,7 @@ const classRows: [string, string][] = [
             :class="{ 'is-active': lgTab === 'general' }"
             @click="lgTab = 'general'"
           >
-            <i class="ph ph-sliders-horizontal mr-1"></i>General
+            <VdIcon name="sliders-horizontal" class="mr-1" />General
           </button>
         </li>
         <li class="vd-tab-item" role="presentation">
@@ -687,7 +687,7 @@ const classRows: [string, string][] = [
             :class="{ 'is-active': lgTab === 'design' }"
             @click="lgTab = 'design'"
           >
-            <i class="ph ph-palette mr-1"></i>Design
+            <VdIcon name="palette" class="mr-1" />Design
           </button>
         </li>
         <li class="vd-tab-item" role="presentation">
@@ -699,7 +699,7 @@ const classRows: [string, string][] = [
             :class="{ 'is-active': lgTab === 'notify' }"
             @click="lgTab = 'notify'"
           >
-            <i class="ph ph-bell mr-1"></i>Notifications
+            <VdIcon name="bell" class="mr-1" />Notifications
           </button>
         </li>
       </ul>
@@ -730,7 +730,7 @@ A Fibonacci-scaled component library for modern web apps.</textarea>
           role="tabpanel"
         >
           <div class="vd-alert vd-alert-primary vd-mb-0">
-            <i class="ph ph-sparkle"></i>
+            <VdIcon name="sparkle" />
             <div>
               Theme changes apply instantly across all connected components.
             </div>
@@ -760,7 +760,7 @@ A Fibonacci-scaled component library for modern web apps.</textarea>
     <template #footer>
       <button class="vd-btn vd-btn-outline" @click="closeModal">Cancel</button>
       <button class="vd-btn vd-btn-primary" @click="closeModal">
-        <i class="ph ph-floppy-disk mr-1"></i>Save Changes
+        <VdIcon name="floppy-disk" class="mr-1" />Save Changes
       </button>
     </template>
   </VdModal>
@@ -798,7 +798,7 @@ A Fibonacci-scaled component library for modern web apps.</textarea>
             :aria-selected="xlTab === 'overview'"
             @click="xlTab = 'overview'"
           >
-            <i class="ph ph-squares-four mr-1"></i>Overview
+            <VdIcon name="squares-four" class="mr-1" />Overview
           </button>
         </li>
         <li class="vd-tab-item" role="presentation">
@@ -810,7 +810,7 @@ A Fibonacci-scaled component library for modern web apps.</textarea>
             :aria-selected="xlTab === 'changelog'"
             @click="xlTab = 'changelog'"
           >
-            <i class="ph ph-list-dashes mr-1"></i>Changelog
+            <VdIcon name="list-dashes" class="mr-1" />Changelog
           </button>
         </li>
         <li class="vd-tab-item" role="presentation">
@@ -822,7 +822,7 @@ A Fibonacci-scaled component library for modern web apps.</textarea>
             :aria-selected="xlTab === 'team'"
             @click="xlTab = 'team'"
           >
-            <i class="ph ph-users mr-1"></i>Team
+            <VdIcon name="users" class="mr-1" />Team
           </button>
         </li>
       </ul>
@@ -867,10 +867,7 @@ Viewport-bounded Golden Ratio proportions, stable tab heights, 2xl near-fullscre
               <h6 class="vd-mb-6">Highlights</h6>
               <ul style="list-style: none; padding: 0; margin: 0">
                 <li class="vd-d-flex items-start vd-gap-5 vd-mb-6">
-                  <i
-                    class="ph ph-check-circle"
-                    style="color: var(--vd-color-success); margin-top: 0.125rem"
-                  ></i>
+                  <VdIcon name="check-circle" style="color: var(--vd-color-success); margin-top: 0.125rem" />
                   <div>
                     <strong>size=&quot;xl&quot; &amp; &quot;2xl&quot;</strong>
                     <p class="vd-text-sm vd-text-muted vd-mb-0">
@@ -880,10 +877,7 @@ Viewport-bounded Golden Ratio proportions, stable tab heights, 2xl near-fullscre
                   </div>
                 </li>
                 <li class="vd-d-flex items-start vd-gap-5 vd-mb-6">
-                  <i
-                    class="ph ph-check-circle"
-                    style="color: var(--vd-color-success); margin-top: 0.125rem"
-                  ></i>
+                  <VdIcon name="check-circle" style="color: var(--vd-color-success); margin-top: 0.125rem" />
                   <div>
                     <strong>Stable tabbed height</strong>
                     <p class="vd-text-sm vd-text-muted vd-mb-0">
@@ -893,10 +887,7 @@ Viewport-bounded Golden Ratio proportions, stable tab heights, 2xl near-fullscre
                   </div>
                 </li>
                 <li class="vd-d-flex items-start vd-gap-5 vd-mb-0">
-                  <i
-                    class="ph ph-check-circle"
-                    style="color: var(--vd-color-success); margin-top: 0.125rem"
-                  ></i>
+                  <VdIcon name="check-circle" style="color: var(--vd-color-success); margin-top: 0.125rem" />
                   <div>
                     <strong>Focus &amp; Escape</strong>
                     <p class="vd-text-sm vd-text-muted vd-mb-0">
@@ -907,7 +898,7 @@ Viewport-bounded Golden Ratio proportions, stable tab heights, 2xl near-fullscre
                 </li>
               </ul>
               <div class="vd-alert vd-alert-primary vd-mt-6 vd-mb-0">
-                <i class="ph ph-rocket-launch"></i>
+                <VdIcon name="rocket-launch" />
                 <div>
                   Every modal automatically fits inside the viewport and scrolls
                   internally inside <code>.vd-modal-body</code>.
@@ -1011,19 +1002,19 @@ Viewport-bounded Golden Ratio proportions, stable tab heights, 2xl near-fullscre
           <ul style="list-style: none; padding: 0; margin: 0">
             <li class="vd-d-flex items-center justify-between vd-mb-6">
               <span class="vd-d-flex items-center vd-gap-5">
-                <i class="ph ph-user-circle"></i>Alex Rivera
+                <VdIcon name="user-circle" />Alex Rivera
               </span>
               <span class="vd-badge vd-badge-primary">Owner</span>
             </li>
             <li class="vd-d-flex items-center justify-between vd-mb-6">
               <span class="vd-d-flex items-center vd-gap-5">
-                <i class="ph ph-user-circle"></i>Sam Chen
+                <VdIcon name="user-circle" />Sam Chen
               </span>
               <span class="vd-badge vd-badge-outlined">Reviewer</span>
             </li>
             <li class="vd-d-flex items-center justify-between vd-mb-0">
               <span class="vd-d-flex items-center vd-gap-5">
-                <i class="ph ph-user-circle"></i>Jordan Lee
+                <VdIcon name="user-circle" />Jordan Lee
               </span>
               <span class="vd-badge vd-badge-outlined">QA</span>
             </li>
@@ -1034,7 +1025,7 @@ Viewport-bounded Golden Ratio proportions, stable tab heights, 2xl near-fullscre
     <template #footer>
       <button class="vd-btn vd-btn-outline" @click="closeModal">Close</button>
       <button class="vd-btn vd-btn-primary" @click="closeModal">
-        <i class="ph ph-floppy-disk mr-1"></i>Save draft
+        <VdIcon name="floppy-disk" class="mr-1" />Save draft
       </button>
     </template>
   </VdModal>
@@ -1276,7 +1267,7 @@ Viewport-bounded Golden Ratio proportions, stable tab heights, 2xl near-fullscre
     </div>
 
     <div class="vd-alert vd-alert-info vd-mb-0">
-      <i class="ph ph-drop"></i>
+      <VdIcon name="drop" />
       <div>
         Live CSS tokens: <code>blur: {{ glassBlur }}px</code> ·
         <code>saturate: {{ glassSaturate }}</code> ·
@@ -1303,7 +1294,7 @@ Viewport-bounded Golden Ratio proportions, stable tab heights, 2xl near-fullscre
     @close="closeModal"
   >
     <div class="vd-alert vd-alert-warning vd-mb-6">
-      <i class="ph ph-warning"></i>
+      <VdIcon name="warning" />
       <div>
         <strong>This action cannot be undone.</strong> Clicking the backdrop
         will not close this modal — you must choose explicitly.
@@ -1316,7 +1307,7 @@ Viewport-bounded Golden Ratio proportions, stable tab heights, 2xl near-fullscre
     <template #footer>
       <button class="vd-btn vd-btn-outline" @click="closeModal">Cancel</button>
       <button class="vd-btn vd-btn-danger" @click="closeModal">
-        <i class="ph ph-trash mr-1"></i>Delete Permanently
+        <VdIcon name="trash" class="mr-1" />Delete Permanently
       </button>
     </template>
   </VdModal>

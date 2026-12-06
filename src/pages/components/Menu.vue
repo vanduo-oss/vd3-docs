@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdMenu } from "@vanduo-oss/vd3";
+import { VdMenu, VdIcon } from "@vanduo-oss/vd3";
 
 const lastAction = ref("—");
 const lastSort = ref("—");
@@ -105,7 +105,7 @@ const vue3Api: [string, string][] = [
 
 <template>
   <section id="menu">
-    <h5 class="demo-title"><i class="ph ph-list-dashes"></i>Menu</h5>
+    <h5 class="demo-title"><VdIcon name="list-dashes" />Menu</h5>
     <p class="vd-mb-8">
       <strong>VdMenu</strong> is a declarative dropdown menu: pass a
       <code>label</code> and an <code>items</code> array and it renders an

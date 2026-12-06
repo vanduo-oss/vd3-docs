@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useSidenav, VdSidenav } from "@vanduo-oss/vd3";
+import { useSidenav, VdSidenav, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 const sidenavOpen = ref(false);
@@ -142,7 +142,7 @@ const apiRows: [string, string, string][] = [
 
 <template>
   <section id="sidenav" ref="root">
-    <h5 class="demo-title"><i class="ph ph-sidebar"></i>Sidenav</h5>
+    <h5 class="demo-title"><VdIcon name="sidebar" />Sidenav</h5>
     <p class="vd-mb-8">
       Create overlay, push, or fixed side drawers with canonical
       <code>vd-sidenav-*</code> variants.
@@ -178,7 +178,7 @@ const apiRows: [string, string, string][] = [
               class="vd-btn vd-btn-primary"
               data-sidenav-toggle="#demo-sidenav-inline"
             >
-              <i class="ph ph-sidebar"></i> Open Sidenav
+              <VdIcon name="sidebar" /> Open Sidenav
             </button>
           </div>
         </div>
@@ -197,7 +197,7 @@ const apiRows: [string, string, string][] = [
                   class="vd-sidenav-link"
                   href="#"
                   @click.prevent="activeDemoItem = 'home'"
-                  ><i class="ph ph-house"></i> Home</a
+                  ><VdIcon name="house" /> Home</a
                 >
               </li>
               <li
@@ -208,7 +208,7 @@ const apiRows: [string, string, string][] = [
                   class="vd-sidenav-link"
                   href="#"
                   @click.prevent="activeDemoItem = 'profile'"
-                  ><i class="ph ph-user"></i> Profile</a
+                  ><VdIcon name="user" /> Profile</a
                 >
               </li>
               <li
@@ -219,7 +219,7 @@ const apiRows: [string, string, string][] = [
                   class="vd-sidenav-link"
                   href="#"
                   @click.prevent="activeDemoItem = 'settings'"
-                  ><i class="ph ph-gear"></i> Settings</a
+                  ><VdIcon name="gear" /> Settings</a
                 >
               </li>
             </ul>

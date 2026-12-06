@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
-import {
-  VdButton,
+import { VdButton,
   VdExpandTransition,
   VdTransition,
   motionMode,
   setMotion,
   useReducedMotion,
-  type TransitionPreset,
-} from "@vanduo-oss/vd3";
+  type TransitionPreset, VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import GuideLinkCards from "@/shell/components/GuideLinkCards.vue";
 
@@ -233,7 +231,7 @@ onMounted(() => {
 
 <template>
   <section id="motion-system">
-    <h5 class="demo-title"><i class="ph ph-wave-sine"></i>Motion</h5>
+    <h5 class="demo-title"><VdIcon name="wave-sine" />Motion</h5>
     <p class="vd-mb-8">
       VD3 UI provides a harmonic, lightweight motion system built on the
       Fibonacci ladder and golden ratio curves. Transitional animations are
@@ -275,7 +273,7 @@ onMounted(() => {
           </div>
           <div class="vd-card-body">
             <div class="vd-alert vd-alert-info vd-mb-4">
-              <i class="ph ph-info"></i>
+              <VdIcon name="info" />
               <div>
                 <strong>~2.5 KB zero-dependency footprint.</strong>
                 Built with native CSS custom properties, Web Animations API
@@ -301,7 +299,7 @@ onMounted(() => {
       >
         <h6>Fibonacci Duration Ladder</h6>
         <VdButton size="sm" variant="primary" outline @click="triggerLadder">
-          <i class="ph ph-play mr-1"></i> Replay ladder
+          <VdIcon name="play" class="mr-1" /> Replay ladder
         </VdButton>
       </div>
       <div class="vd-card-body">
@@ -342,7 +340,7 @@ onMounted(() => {
       >
         <h6>Golden Easing Curves</h6>
         <VdButton size="sm" variant="primary" outline @click="triggerEasings">
-          <i class="ph ph-play mr-1"></i> Compare curves
+          <VdIcon name="play" class="mr-1" /> Compare curves
         </VdButton>
       </div>
       <div class="vd-card-body">
@@ -443,7 +441,7 @@ onMounted(() => {
               <VdExpandTransition>
                 <div v-show="expandOpen" class="demo-expand-content">
                   <div class="vd-alert vd-alert-info vd-mb-3">
-                    <i class="ph ph-check-circle"></i>
+                    <VdIcon name="check-circle" />
                     <div>
                       Adaptive duration based on content height:
                       <strong>{{
@@ -529,10 +527,7 @@ onMounted(() => {
             <div class="demo-preset-stage">
               <VdTransition :name="currentPreset" :duration="presetDuration">
                 <div v-if="presetVisible" class="demo-preset-card">
-                  <i
-                    class="ph ph-sparkle vd-text-primary"
-                    style="font-size: 1.5rem"
-                  ></i>
+                  <VdIcon name="sparkle" class="vd-text-primary" style="font-size: 1.5rem" />
                   <div>
                     <strong>Preset: {{ currentPreset }}</strong>
                     <div class="vd-text-xs vd-text-secondary">

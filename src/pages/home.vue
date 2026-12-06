@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { RouterLink } from "vue-router";
-import { useParallax } from "@vanduo-oss/vd3";
+import { useParallax, VdIcon } from "@vanduo-oss/vd3";
 import Vd3Mark from "@/components/Vd3Mark.vue";
 import {
   VD3_COMPONENT_EXPORTS,
@@ -188,10 +188,10 @@ const iconWeights = [
               to="/guides/getting-started"
               class="vd-btn vd-btn-outline vd-btn-ring"
             >
-              <i class="ph ph-rocket" aria-hidden="true"></i> Getting Started
+              <VdIcon name="rocket" /> Getting Started
             </RouterLink>
             <RouterLink to="/components/button" class="vd-btn vd-btn-ink">
-              <i class="ph ph-cube" aria-hidden="true"></i> Browse Components
+              <VdIcon name="cube" /> Browse Components
             </RouterLink>
             <a
               href="https://github.com/vanduo-oss/vd3"
@@ -199,7 +199,7 @@ const iconWeights = [
               target="_blank"
               rel="noopener"
             >
-              <i class="ph ph-github-logo" aria-hidden="true"></i> GitHub
+              <VdIcon name="github-logo" /> GitHub
             </a>
           </div>
         </div>
@@ -229,7 +229,7 @@ const iconWeights = [
             >
               <div class="home-stage-header-row">
                 <span class="home-stage-eyebrow">
-                  <i class="ph ph-spiral" aria-hidden="true"></i>
+                  <VdIcon name="spiral" />
                   01 · PROPORTION &amp; MOTION
                 </span>
                 <code class="home-surface-tag">.vd-surface-grid</code>
@@ -265,15 +265,15 @@ const iconWeights = [
 
               <div class="home-stage-ctas">
                 <RouterLink to="/core/motion" class="vd-btn vd-btn-ink">
-                  <i class="ph ph-waveform" aria-hidden="true"></i> Motion
+                  <VdIcon name="waveform" /> Motion
                   System
                 </RouterLink>
                 <RouterLink to="/guides/fibonacci" class="vd-btn vd-btn-ink">
-                  <i class="ph ph-spiral" aria-hidden="true"></i> Fibonacci
+                  <VdIcon name="spiral" /> Fibonacci
                   Scale
                 </RouterLink>
                 <RouterLink to="/core/golden-ratio" class="vd-btn vd-btn-ink">
-                  <i class="ph ph-ruler" aria-hidden="true"></i> Golden Ratio
+                  <VdIcon name="ruler" /> Golden Ratio
                 </RouterLink>
               </div>
             </div>
@@ -285,7 +285,7 @@ const iconWeights = [
               <div class="home-spec-block">
                 <div class="home-spec-header">
                   <span class="home-spec-title">
-                    <i class="ph ph-timer" aria-hidden="true"></i>
+                    <VdIcon name="timer" />
                     Fibonacci Duration Ladder
                   </span>
                   <code class="home-spec-badge">--vd-duration-*</code>
@@ -325,7 +325,7 @@ const iconWeights = [
               <div class="home-spec-block">
                 <div class="home-spec-header">
                   <span class="home-spec-title">
-                    <i class="ph ph-ruler" aria-hidden="true"></i>
+                    <VdIcon name="ruler" />
                     Fibonacci Spatial Scale
                   </span>
                   <RouterLink to="/core/grid-system" class="home-spec-link">
@@ -378,7 +378,7 @@ const iconWeights = [
               <div class="home-spec-block">
                 <div class="home-spec-header">
                   <span class="home-spec-title">
-                    <i class="ph ph-palette" aria-hidden="true"></i>
+                    <VdIcon name="palette" />
                     Open Color &amp; 137.5° Fibonacci Palettes
                   </span>
                   <RouterLink to="/core/color-palette" class="home-spec-link">
@@ -428,7 +428,7 @@ const iconWeights = [
               <div class="home-spec-block">
                 <div class="home-spec-header">
                   <span class="home-spec-title">
-                    <i class="ph ph-sparkle" aria-hidden="true"></i>
+                    <VdIcon name="sparkle" />
                     Seemore Glass &amp; Surface Steps
                   </span>
                   <RouterLink to="/effects/surfaces" class="home-spec-link">
@@ -483,7 +483,7 @@ const iconWeights = [
             >
               <div class="home-stage-header-row">
                 <span class="home-stage-eyebrow">
-                  <i class="ph ph-paint-brush-broad" aria-hidden="true"></i>
+                  <VdIcon name="paint-brush-broad" />
                   02 · THEMING, PALETTES &amp; GLASS
                 </span>
                 <code class="home-surface-tag">.vd-surface-dots</code>
@@ -520,17 +520,17 @@ const iconWeights = [
 
               <div class="home-stage-ctas">
                 <RouterLink to="/effects/surfaces" class="vd-btn vd-btn-ink">
-                  <i class="ph ph-checkerboard" aria-hidden="true"></i>
+                  <VdIcon name="checkerboard" />
                   Surfaces Demo
                 </RouterLink>
                 <RouterLink to="/effects/glass" class="vd-btn vd-btn-ink">
-                  <i class="ph ph-sparkle" aria-hidden="true"></i> Seemore Glass
+                  <VdIcon name="sparkle" /> Seemore Glass
                 </RouterLink>
                 <RouterLink
                   to="/guides/css-variables"
                   class="vd-btn vd-btn-ink"
                 >
-                  <i class="ph ph-sliders-horizontal" aria-hidden="true"></i>
+                  <VdIcon name="sliders-horizontal" />
                   CSS Tokens
                 </RouterLink>
               </div>
@@ -563,7 +563,7 @@ const iconWeights = [
             >
               <div class="home-stage-header-row">
                 <span class="home-stage-eyebrow">
-                  <i class="ph ph-stack" aria-hidden="true"></i>
+                  <VdIcon name="stack" />
                   03 · ECOSYSTEM &amp; DOCUMENTATION
                 </span>
                 <code class="home-surface-tag">.vd-surface-noise</code>
@@ -596,14 +596,14 @@ const iconWeights = [
 
               <div class="home-stage-ctas">
                 <RouterLink to="/docs-landing" class="vd-btn vd-btn-ink">
-                  <i class="ph ph-book-open" aria-hidden="true"></i> Explore
+                  <VdIcon name="book-open" /> Explore
                   Documentation
                 </RouterLink>
                 <RouterLink to="/cbun" class="vd-btn vd-btn-ink">
-                  <i class="ph ph-graph" aria-hidden="true"></i> Canvas Bundle
+                  <VdIcon name="graph" /> Canvas Bundle
                 </RouterLink>
                 <RouterLink to="/about" class="vd-btn vd-btn-ink">
-                  <i class="ph ph-compass" aria-hidden="true"></i> About VD3 UI
+                  <VdIcon name="compass" /> About VD3 UI
                 </RouterLink>
               </div>
             </div>
@@ -615,7 +615,7 @@ const iconWeights = [
               <div class="home-spec-block">
                 <div class="home-spec-header">
                   <span class="home-spec-title">
-                    <i class="ph ph-stack" aria-hidden="true"></i>
+                    <VdIcon name="stack" />
                     @vanduo-oss Ecosystem
                   </span>
                   <code class="home-spec-badge">MIT · ESM + d.ts</code>
@@ -639,10 +639,7 @@ const iconWeights = [
                       </span>
                       <span class="home-pkg-summary">{{ pkg.summary }}</span>
                     </span>
-                    <i
-                      class="ph ph-arrow-up-right home-pkg-arrow"
-                      aria-hidden="true"
-                    ></i>
+                    <VdIcon name="arrow-up-right" class="home-pkg-arrow" />
                   </RouterLink>
                 </div>
               </div>
@@ -652,7 +649,7 @@ const iconWeights = [
               <div class="home-spec-block">
                 <div class="home-spec-header">
                   <span class="home-spec-title">
-                    <i class="ph ph-sparkle" aria-hidden="true"></i>
+                    <VdIcon name="sparkle" />
                     Phosphor Icons · 1,500+ Local Glyphs
                   </span>
                   <RouterLink to="/core/icons" class="home-spec-link">

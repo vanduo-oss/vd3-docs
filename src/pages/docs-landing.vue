@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { RouterLink } from "vue-router";
-import { VdModal } from "@vanduo-oss/vd3";
+import { VdModal, VdIcon } from "@vanduo-oss/vd3";
 import {
   VD3_COMPONENT_EXPORTS,
   VD3_COMPOSABLE_MODULES,
@@ -348,7 +348,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
     <div class="about-header vd-surface vd-surface-noise">
       <div class="vd-container-responsive">
         <h2 style="color: var(--vd-color-primary)">
-          <i class="ph ph-book-open-text"></i> Documentation
+          <VdIcon name="book-open-text" /> Documentation
         </h2>
         <p class="vd-text-lg vd-text-muted">
           Explore the VD3 UI Ecosystem — UI Components, SVG Charts, Interactive
@@ -363,7 +363,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
         to="/components/button"
         class="vd-badge vd-badge-outlined docs-landing-meta-badge docs-landing-meta-link"
       >
-        <i class="ph ph-cube"></i>
+        <VdIcon name="cube" />
         <span
           >@vanduo-oss/vd3 · {{ VD3_COMPONENT_EXPORTS }} components ·
           {{ VD3_COMPOSABLE_MODULES }} composables</span
@@ -373,14 +373,14 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
         to="/canvas/charts"
         class="vd-badge vd-badge-outlined docs-landing-meta-badge docs-landing-meta-link"
       >
-        <i class="ph ph-chart-bar"></i>
+        <VdIcon name="chart-bar" />
         <span>@vanduo-oss/vd3-charts · SVG Charts</span>
       </RouterLink>
       <RouterLink
         to="/canvas/flowchart"
         class="vd-badge vd-badge-outlined docs-landing-meta-badge docs-landing-meta-link"
       >
-        <i class="ph ph-flow-arrow"></i>
+        <VdIcon name="flow-arrow" />
         <span>@vanduo-oss/vd3-flowchart · Interactive Flowchart</span>
       </RouterLink>
       <span class="docs-landing-version">Documentation v{{ docsVersion }}</span>
@@ -560,7 +560,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
             rel="noopener"
             class="vd-btn vd-btn-primary vd-btn-sm"
           >
-            <i class="ph ph-github-logo" aria-hidden="true"></i> Repository
+            <VdIcon name="github-logo" /> Repository
           </a>
           <a
             :href="pkg.issuesHref"
@@ -568,7 +568,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
             rel="noopener"
             class="vd-btn vd-btn-outline vd-btn-sm"
           >
-            <i class="ph ph-bug" aria-hidden="true"></i> Issues
+            <VdIcon name="bug" /> Issues
           </a>
           <a
             :href="pkg.releasesHref"
@@ -576,7 +576,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
             rel="noopener"
             class="vd-btn vd-btn-outline vd-btn-sm"
           >
-            <i class="ph ph-tag" aria-hidden="true"></i> Releases
+            <VdIcon name="tag" /> Releases
           </a>
           <RouterLink
             :to="pkg.docsRoute"
@@ -602,7 +602,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
         rel="noopener"
         class="vd-btn vd-btn-primary"
       >
-        <i class="ph ph-github-logo" aria-hidden="true"></i>
+        <VdIcon name="github-logo" />
         github.com/vanduo-oss
       </a>
     </template>
@@ -651,7 +651,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
             rel="noopener"
             class="vd-btn vd-btn-primary vd-btn-sm"
           >
-            <i class="ph ph-package" aria-hidden="true"></i> View on npm
+            <VdIcon name="package" /> View on npm
           </a>
           <RouterLink
             :to="pkg.docsRoute"
@@ -677,7 +677,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
         rel="noopener"
         class="vd-btn vd-btn-primary"
       >
-        <i class="ph ph-arrow-square-out" aria-hidden="true"></i>
+        <VdIcon name="arrow-square-out" />
         npmjs.com/org/vanduo-oss
       </a>
     </template>
@@ -725,7 +725,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
             rel="noopener"
             class="vd-btn vd-btn-primary vd-btn-sm"
           >
-            <i class="ph ph-scales" aria-hidden="true"></i> Read LICENSE
+            <VdIcon name="scales" /> Read LICENSE
           </a>
           <a
             :href="pkg.githubHref"
@@ -733,7 +733,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
             rel="noopener"
             class="vd-btn vd-btn-outline vd-btn-sm"
           >
-            <i class="ph ph-github-logo" aria-hidden="true"></i> Repository
+            <VdIcon name="github-logo" /> Repository
           </a>
         </div>
       </div>
@@ -752,7 +752,7 @@ function onResourceCardClick(event: MouseEvent, card: ResourceCard): void {
         rel="noopener"
         class="vd-btn vd-btn-primary"
       >
-        <i class="ph ph-github-logo" aria-hidden="true"></i>
+        <VdIcon name="github-logo" />
         vanduo-oss Organization
       </a>
     </template>

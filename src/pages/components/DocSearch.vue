@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import {
-  VdDocSearch,
+import { VdDocSearch,
   useDocSearch,
   type DocSearchDoc,
-  type DocSearchResult,
-} from "@vanduo-oss/vd3";
+  type DocSearchResult, VdIcon } from "@vanduo-oss/vd3";
 
 // A small documentation index that feeds every demo on this page. Each entry is
 // a DocSearchDoc — the fields the ranker searches (title > category > keywords >
@@ -354,7 +352,7 @@ const resultFields: [string, string][] = [
 
 <template>
   <section id="doc-search">
-    <h5 class="demo-title"><i class="ph ph-magnifying-glass"></i>Doc Search</h5>
+    <h5 class="demo-title"><VdIcon name="magnifying-glass" />Doc Search</h5>
     <p class="vd-mb-8">
       <strong>VdDocSearch</strong> searches a document list you provide. It
       includes ranked matches, highlighting, keyboard navigation, and a ⌘K /

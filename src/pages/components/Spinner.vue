@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
-import { VdSpinner } from "@vanduo-oss/vd3";
+import { VdSpinner, VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 const vue3Usage = `<script setup lang="ts">
@@ -127,7 +127,7 @@ const flexRow =
 
 <template>
   <section id="spinner">
-    <h5 class="demo-title"><i class="ph ph-spinner"></i>Spinners</h5>
+    <h5 class="demo-title"><VdIcon name="spinner" />Spinners</h5>
     <p class="vd-mb-8">
       Canonical reference for VD3 UI loading spinners: border spinner, dot
       bounce, growing pulse, sizes and color modifiers, plus the signature

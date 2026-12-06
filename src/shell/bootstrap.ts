@@ -7,7 +7,9 @@ import {
   DOCS_DEFAULT_PRIMARY_DARK,
   DOCS_DEFAULT_PRIMARY_LIGHT,
 } from "./constants/docsPrimary";
+import { DOCS_ICON_PACKS } from "./icons/iconPacks";
 import { createNavigation, navigationKey } from "./navigation";
+import { DOCS_PALETTE_OPTIONS } from "./styles/palettes";
 
 export const docsScrollBehavior: RouterScrollBehavior = (
   to,
@@ -56,7 +58,11 @@ export function setupDocsShell({
     ...(docsConfig.theme.storagePrefix
       ? { storagePrefix: docsConfig.theme.storagePrefix }
       : {}),
+    paletteOptions: DOCS_PALETTE_OPTIONS,
+    iconPackOptions: DOCS_ICON_PACKS,
+    defaultIconPack: "phosphor",
     themeDefaults: {
+      PALETTE: "fibonacci",
       PRIMARY_MODE: "split",
       PRIMARY_LIGHT: DOCS_DEFAULT_PRIMARY_LIGHT,
       PRIMARY_DARK: DOCS_DEFAULT_PRIMARY_DARK,

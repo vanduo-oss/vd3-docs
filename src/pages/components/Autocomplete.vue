@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useSuggest } from "@vanduo-oss/vd3";
+import { useSuggest, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 useSuggest(root);
@@ -110,7 +110,7 @@ const events: [string, string][] = [
 <template>
   <section id="autocomplete" ref="root">
     <h5 class="demo-title">
-      <i class="ph ph-magnifying-glass"></i>Autocomplete / Suggest
+      <VdIcon name="magnifying-glass" />Autocomplete / Suggest
     </h5>
     <p class="vd-mb-8">
       The <strong>suggest</strong> control adds type-ahead suggestions to any

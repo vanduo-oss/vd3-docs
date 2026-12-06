@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useParallax } from "@vanduo-oss/vd3";
+import { useParallax, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 useParallax(root);
@@ -75,7 +75,7 @@ const apiRows: [string, string, string][] = [
 
 <template>
   <section id="parallax" ref="root">
-    <h5 class="demo-title"><i class="ph ph-stack"></i>Parallax</h5>
+    <h5 class="demo-title"><VdIcon name="stack" />Parallax</h5>
     <p class="vd-mb-6">
       Depth-on-scroll. Layers inside a <code>.vd-parallax</code> container
       translate at different rates as the container moves through the viewport,
@@ -113,7 +113,7 @@ const apiRows: [string, string, string][] = [
               ></div>
               <div class="vd-parallax-content">
                 <span
-                  ><i class="ph ph-arrows-down-up"></i>Scroll — the colour band
+                  ><VdIcon name="arrows-down-up" />Scroll — the colour band
                   shifts as the dot grid races ahead</span
                 >
               </div>

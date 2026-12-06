@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VdIcon } from "@vanduo-oss/vd3";
 import { RouterLink } from "vue-router";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import GuideLinkCards from "@/shell/components/GuideLinkCards.vue";
@@ -132,7 +133,7 @@ const relatedComponents = [
 <template>
   <section id="fibonacci">
     <h5 class="demo-title">
-      <i class="ph ph-spiral"></i>Fibonacci scale
+      <VdIcon name="spiral" />Fibonacci scale
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -147,7 +148,7 @@ const relatedComponents = [
     <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header">
         <h6>
-          <i class="ph ph-math-operations"></i> What is the Fibonacci sequence?
+          <VdIcon name="math-operations" /> What is the Fibonacci sequence?
         </h6>
       </div>
       <div class="vd-card-body">
@@ -173,7 +174,7 @@ const relatedComponents = [
     <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header">
         <h6>
-          <i class="ph ph-swap"></i> Before / after: equal vs Fibonacci columns
+          <VdIcon name="swap" /> Before / after: equal vs Fibonacci columns
         </h6>
       </div>
       <div class="vd-card-body">
@@ -237,7 +238,7 @@ const relatedComponents = [
       <div class="vd-col-12 vd-col-md-6 vd-mb-4">
         <div class="vd-card demo-card fib-fill">
           <div class="vd-card-header">
-            <h6><i class="ph ph-ruler"></i> The spacing scale, to scale</h6>
+            <h6><VdIcon name="ruler" /> The spacing scale, to scale</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">
@@ -256,7 +257,7 @@ const relatedComponents = [
       <div class="vd-col-12 vd-col-md-6 vd-mb-4">
         <div class="vd-card demo-card fib-fill">
           <div class="vd-card-header">
-            <h6><i class="ph ph-brackets-curly"></i> Utilities &amp; tokens</h6>
+            <h6><VdIcon name="brackets-curly" /> Utilities &amp; tokens</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :html="spacingHtml" :default-open="true" />
@@ -273,7 +274,7 @@ const relatedComponents = [
     <!-- Layout classes -->
     <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header">
-        <h6><i class="ph ph-grid-four"></i> Fibonacci layout classes</h6>
+        <h6><VdIcon name="grid-four" /> Fibonacci layout classes</h6>
       </div>
       <div class="vd-card-body">
         <p class="vd-mb-4">
@@ -359,7 +360,7 @@ const relatedComponents = [
       <div class="vd-col-12 vd-col-md-6 vd-mb-4">
         <div class="vd-card demo-card fib-fill">
           <div class="vd-card-header">
-            <h6><i class="ph ph-stack"></i> How to reach for each step</h6>
+            <h6><VdIcon name="stack" /> How to reach for each step</h6>
           </div>
           <div class="vd-card-body">
             <div class="vd-table-responsive">
@@ -386,7 +387,7 @@ const relatedComponents = [
       <div class="vd-col-12 vd-col-md-6 vd-mb-4">
         <div class="vd-card demo-card fib-fill">
           <div class="vd-card-header">
-            <h6><i class="ph ph-info"></i> Why not a linear scale?</h6>
+            <h6><VdIcon name="info" /> Why not a linear scale?</h6>
           </div>
           <div class="vd-card-body">
             <p>
@@ -409,7 +410,7 @@ const relatedComponents = [
     <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
         <h6>
-          <i class="ph ph-wave-sine"></i> Fibonacci in Motion &amp; Animation
+          <VdIcon name="wave-sine" /> Fibonacci in Motion &amp; Animation
         </h6>
       </div>
       <div class="vd-card-body">

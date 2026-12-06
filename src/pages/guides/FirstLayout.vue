@@ -2,7 +2,7 @@
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import GuideLinkCards from "@/shell/components/GuideLinkCards.vue";
 import { useActiveBreakpoint } from "@/shell/composables/useActiveBreakpoint";
-import { VdFooter, VdNavbar } from "@vanduo-oss/vd3";
+import { VdFooter, VdNavbar, VdIcon } from "@vanduo-oss/vd3";
 import { RouterLink } from "vue-router";
 
 const breakpoint = useActiveBreakpoint();
@@ -225,7 +225,7 @@ const pitfalls = [
 <template>
   <section id="first-layout">
     <h5 class="demo-title">
-      <i class="ph ph-layout"></i>Your first layout
+      <VdIcon name="layout" />Your first layout
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -239,7 +239,7 @@ const pitfalls = [
     <!-- Anatomy -->
     <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header">
-        <h6><i class="ph ph-tree-structure"></i> Anatomy of a layout</h6>
+        <h6><VdIcon name="tree-structure" /> Anatomy of a layout</h6>
       </div>
       <div class="vd-card-body">
         <div class="vd-row">
@@ -393,17 +393,17 @@ const pitfalls = [
                 <ul class="vd-sidenav-nav">
                   <li class="vd-sidenav-item active">
                     <a class="vd-sidenav-link" href="#" @click.prevent
-                      ><i class="ph ph-squares-four"></i> Overview</a
+                      ><VdIcon name="squares-four" /> Overview</a
                     >
                   </li>
                   <li class="vd-sidenav-item">
                     <a class="vd-sidenav-link" href="#" @click.prevent
-                      ><i class="ph ph-users"></i> Customers</a
+                      ><VdIcon name="users" /> Customers</a
                     >
                   </li>
                   <li class="vd-sidenav-item">
                     <a class="vd-sidenav-link" href="#" @click.prevent
-                      ><i class="ph ph-gear"></i> Settings</a
+                      ><VdIcon name="gear" /> Settings</a
                     >
                   </li>
                 </ul>
@@ -505,7 +505,7 @@ const pitfalls = [
     <!-- Pitfalls -->
     <div class="vd-card demo-card">
       <div class="vd-card-header">
-        <h6><i class="ph ph-warning-circle"></i> Common pitfalls</h6>
+        <h6><VdIcon name="warning-circle" /> Common pitfalls</h6>
       </div>
       <div class="vd-card-body">
         <div class="vd-row">

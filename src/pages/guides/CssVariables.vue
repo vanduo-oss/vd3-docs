@@ -57,7 +57,7 @@ const darkCss = `/* Flipping data-theme (or useThemePreference().setTheme) is en
 
 // useThemeBridge — sync an app-owned light/dark toggle onto vd3.
 const bridgeJs = `import { computed } from 'vue';
-import { useThemeBridge } from '@vanduo-oss/vd3';
+import { useThemeBridge, VdIcon } from '@vanduo-oss/vd3';
 import { useColorMode } from '@nuxtjs/color-mode'; // any owner of light/dark
 
 // vd3 keys dark mode off [data-theme] on <html>. When another system owns
@@ -71,7 +71,7 @@ useThemeBridge(computed(() => colorMode.preference));
 const tiers: [string, string][] = [
   [
     "Palette",
-    "--vd-blue-6, --vd-gray-0…9 — active scales (Open Color by default; --vd-oc-*/--vd-fib-* are the raw palette sources)",
+    "--vd-blue-6, --vd-gray-0…9 — active scales (Fibonacci by default; --vd-fib-* are the raw palette sources)",
   ],
   [
     "Semantic",
@@ -84,7 +84,7 @@ const tiers: [string, string][] = [
 <template>
   <section id="css-variables">
     <h5 class="demo-title">
-      <i class="ph ph-paint-roller"></i>CSS variables &amp; theming
+      <VdIcon name="paint-roller" />CSS variables &amp; theming
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -98,7 +98,7 @@ const tiers: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-globe"></i> Global overrides</h6>
+            <h6><VdIcon name="globe" /> Global overrides</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :css="overrideCss" :default-open="true" />
@@ -108,7 +108,7 @@ const tiers: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-selection"></i> Scoped overrides</h6>
+            <h6><VdIcon name="selection" /> Scoped overrides</h6>
           </div>
           <div class="vd-card-body">
             <p>Custom properties cascade, so you can re-theme one subtree:</p>
@@ -122,7 +122,7 @@ const tiers: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-stack"></i> The three token tiers</h6>
+            <h6><VdIcon name="stack" /> The three token tiers</h6>
           </div>
           <div class="vd-card-body">
             <div class="vd-table-responsive">
@@ -157,7 +157,7 @@ const tiers: [string, string][] = [
 
     <div class="vd-card demo-card">
       <div class="vd-card-header">
-        <h6><i class="ph ph-moon"></i> Dark mode is the same mechanism</h6>
+        <h6><VdIcon name="moon" /> Dark mode is the same mechanism</h6>
       </div>
       <div class="vd-card-body">
         <DocCodeSnippet :css="darkCss" :default-open="true" />
@@ -175,7 +175,7 @@ const tiers: [string, string][] = [
     <div id="theme-bridge" class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
         <h6>
-          <i class="ph ph-arrows-left-right"></i> Bridge an app-owned toggle
+          <VdIcon name="arrows-left-right" /> Bridge an app-owned toggle
           <code class="vd-text-sm">Vue 3</code>
         </h6>
       </div>
@@ -198,7 +198,7 @@ const tiers: [string, string][] = [
 
     <div id="motion-tokens" class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
-        <h6><i class="ph ph-wave-sine"></i> Motion &amp; Animation Tokens</h6>
+        <h6><VdIcon name="wave-sine" /> Motion &amp; Animation Tokens</h6>
       </div>
       <div class="vd-card-body">
         <p>

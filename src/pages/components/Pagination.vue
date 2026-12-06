@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdPagination } from "@vanduo-oss/vd3";
+import { VdPagination, VdIcon } from "@vanduo-oss/vd3";
 
 // Authored page — demos use VdPagination from @vanduo-oss/vd3.
 const basicPage = ref(1);
@@ -128,7 +128,7 @@ const page = ref(1);
 <template>
   <section id="pagination">
     <h5 class="demo-title">
-      <i class="ph ph-dots-three-outline"></i>Pagination
+      <VdIcon name="dots-three-outline" />Pagination
     </h5>
     <p class="vd-mb-8">
       Page-by-page navigation for lists, tables, and search results. The

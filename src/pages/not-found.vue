@@ -19,13 +19,13 @@
     </p>
     <div class="vd-d-flex vd-gap-3 vd-flex-wrap justify-center vd-mt-4">
       <RouterLink to="/" class="vd-btn vd-btn-primary">
-        <i class="ph ph-house" aria-hidden="true"></i> Home
+        <VdIcon name="house" /> Home
       </RouterLink>
       <RouterLink to="/guides/getting-started" class="vd-btn vd-btn-outline">
-        <i class="ph ph-rocket" aria-hidden="true"></i> Getting Started
+        <VdIcon name="rocket" /> Getting Started
       </RouterLink>
       <RouterLink to="/docs-landing" class="vd-btn vd-btn-outline">
-        <i class="ph ph-book" aria-hidden="true"></i> Documentation
+        <VdIcon name="book" /> Documentation
       </RouterLink>
     </div>
     <p class="vd-text-sm vd-text-muted vd-mt-6">

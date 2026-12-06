@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { VdAvatar } from "@vanduo-oss/vd3";
+import { VdAvatar, VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 const vue3Usage = `<script setup lang="ts">
@@ -51,7 +51,7 @@ const apiRows: [string, string, string][] = [
 
 <template>
   <section id="avatars">
-    <h5 class="demo-title"><i class="ph ph-user-circle"></i>Avatars</h5>
+    <h5 class="demo-title"><VdIcon name="user-circle" />Avatars</h5>
     <p class="vd-mb-8">
       Represent a user or entity with an image, initials, or icon across a range
       of sizes and shapes, and combine several into a stacked group.

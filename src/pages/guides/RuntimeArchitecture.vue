@@ -46,11 +46,7 @@ const entryPoints: [string, string][] = [
     "@vanduo-oss/vd3/highlight",
     "Optional dependency-free highlightCode / highlight helpers.",
   ],
-  ["@vanduo-oss/vd3/css", "Full CSS, including icons. Import once."],
-  [
-    "@vanduo-oss/vd3/css/core",
-    "Full CSS without bundled icons. Supply your own icons.",
-  ],
+  ["@vanduo-oss/vd3/css", "Full CSS with zero-dep SVG icon styles. Import once."],
   [
     "@vanduo-oss/vd3/tokens.json",
     'Flat { "--vd-name": value } map for tooling.',
@@ -60,14 +56,14 @@ const entryPoints: [string, string][] = [
 const buildChain = `# How the package is built (you consume the prebuilt dist/)
 clean-dist         # wipe dist/
 build-tokens.mjs   # DTCG JSON  ->  generated color CSS + tokens.json
-build-css.mjs      # inline every layer  ->  vd3.min.css (+ core, icon-free)
+build-css.mjs      # inline every layer  ->  vd3.min.css
 vite build         # SFCs + optional highlighter -> ESM/CJS entries
 vue-tsc            # emit .d.ts types
 check-class-coverage.mjs   # verify every documented class ships`;
 
 const consumerJs = `// main.ts — optional theme defaults; import components in your .vue files
 import { createApp } from 'vue';
-import { VanduoVue } from '@vanduo-oss/vd3';
+import { VanduoVue, VdIcon } from '@vanduo-oss/vd3';
 import '@vanduo-oss/vd3/css';          // choose one stylesheet
 import App from './App.vue';
 
@@ -87,7 +83,7 @@ theme.setTheme('dark');`;
 <template>
   <section id="runtime-architecture">
     <h5 class="demo-title">
-      <i class="ph ph-circuitry"></i>VD3 UI Architecture
+      <VdIcon name="circuitry" />VD3 UI Architecture
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -122,7 +118,7 @@ theme.setTheme('dark');`;
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-package"></i> What you import</h6>
+            <h6><VdIcon name="package" /> What you import</h6>
           </div>
           <div class="vd-card-body">
             <p>
@@ -156,7 +152,7 @@ theme.setTheme('dark');`;
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-gear"></i> How the package is built</h6>
+            <h6><VdIcon name="gear" /> How the package is built</h6>
           </div>
           <div class="vd-card-body">
             <p>
@@ -170,7 +166,7 @@ theme.setTheme('dark');`;
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-plug"></i> Wiring an app</h6>
+            <h6><VdIcon name="plug" /> Wiring an app</h6>
           </div>
           <div class="vd-card-body">
             <p>
@@ -186,7 +182,7 @@ theme.setTheme('dark');`;
 
     <div class="vd-card demo-card">
       <div class="vd-card-header">
-        <h6><i class="ph ph-atom"></i> Lifecycle and shared state</h6>
+        <h6><VdIcon name="atom" /> Lifecycle and shared state</h6>
       </div>
       <div class="vd-card-body">
         <p>

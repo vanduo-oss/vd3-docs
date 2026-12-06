@@ -7,7 +7,9 @@ import {
   loadPreference,
   motionMode,
   persistPreference,
+  setIconPack,
   setMotion,
+  useIconPack,
   useThemePreference,
   type MotionMode,
   type Palette,
@@ -47,8 +49,9 @@ export const useThemeStore = defineStore("theme", () => {
   const savedMode = ref<ThemeMode>("system");
   /** Docs defaults to `split` (`Light = Black`, `Dark = Cyan`) so both schemes stay legible on first visit. */
   const savedPrimaryMode = ref<PrimaryColorMode>("split");
-  const savedPalette = ref<Palette>("open-color");
+  const savedPalette = ref<Palette>("fibonacci");
   const savedFont = ref<string>(docsConfig.theme.defaultFont);
+  const savedIconPack = ref<string>("phosphor");
   const savedRadius = ref<RadiusOption>("0.5");
   const savedNeutral = ref<string | null>(null);
   const savedMotion = ref<MotionMode>("auto");
@@ -66,6 +69,8 @@ export const useThemeStore = defineStore("theme", () => {
   const primaryModeStorageKey = (): string =>
     `${getStoragePrefix()}primary-mode`;
   const motionStorageKey = (): string => `${getStoragePrefix()}motion`;
+  const iconPackStorageKey = (): string => `${getStoragePrefix()}icon-pack`;
+  const iconPackApi = useIconPack();
 
   const readLocal = (key: string): string | null => {
     if (typeof window === "undefined") return null;
@@ -143,6 +148,7 @@ export const useThemeStore = defineStore("theme", () => {
       motionStorageKey(),
       savedMotion.value === "auto" ? null : savedMotion.value,
     );
+    writeLocal(iconPackStorageKey(), savedIconPack.value);
   };
 
   watch(
@@ -181,11 +187,12 @@ export const useThemeStore = defineStore("theme", () => {
     savedPalette.value =
       readLocal(`${getStoragePrefix()}palette`) !== null
         ? stored.palette
-        : "open-color";
+        : "fibonacci";
     savedFont.value =
       readLocal(`${getStoragePrefix()}font-preference`) !== null
         ? stored.font
         : "nunito";
+    savedIconPack.value = readLocal(iconPackStorageKey()) || "phosphor";
     savedRadius.value =
       readLocal(`${getStoragePrefix()}radius`) !== null ? stored.radius : "0.5";
     savedNeutral.value =
@@ -210,6 +217,7 @@ export const useThemeStore = defineStore("theme", () => {
     Object.assign(prefs, brandPreference(savedMode.value));
     applyPreview();
     setMotion(savedMotion.value, { persist: false });
+    setIconPack(savedIconPack.value, { persist: false });
     ready.value = true;
 
     if (
@@ -295,16 +303,24 @@ export const useThemeStore = defineStore("theme", () => {
     saveDock();
   };
 
+  const commitIconPack = (packKey: string): void => {
+    savedIconPack.value = packKey;
+    setIconPack(packKey, { persist: false });
+    saveDock();
+  };
+
   const reset = (): void => {
     Object.assign(prefs, brandPreference(savedMode.value));
     applyPreview();
     setMotion(savedMotion.value, { persist: false });
+    setIconPack(savedIconPack.value, { persist: false });
   };
 
   const commitReset = (): void => {
     savedPrimaryMode.value = "split";
-    savedPalette.value = "open-color";
+    savedPalette.value = "fibonacci";
     savedFont.value = "nunito";
+    savedIconPack.value = "phosphor";
     savedRadius.value = "0.5";
     savedNeutral.value = null;
     savedMotion.value = "auto";
@@ -312,6 +328,7 @@ export const useThemeStore = defineStore("theme", () => {
     Object.assign(prefs, brandPreference(savedMode.value));
     applyPreview();
     setMotion("auto", { persist: false });
+    setIconPack("phosphor", { persist: false });
     saveDock();
   };
 
@@ -327,6 +344,7 @@ export const useThemeStore = defineStore("theme", () => {
     neutral: computed(() => prefs.neutral),
     radius: computed(() => prefs.radius),
     font: computed(() => prefs.font),
+    iconPack: computed(() => iconPackApi.activePackKey.value),
     motion: computed(() => motionMode.value),
     init,
     setTheme,
@@ -336,6 +354,7 @@ export const useThemeStore = defineStore("theme", () => {
     commitPrimaryMode,
     commitNeutral,
     commitFont,
+    commitIconPack,
     commitRadius,
     commitPalette,
     commitMotion,

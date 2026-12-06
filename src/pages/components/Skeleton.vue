@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { VdSkeleton } from "@vanduo-oss/vd3";
+import { VdSkeleton, VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 const vue3Usage = `<script setup lang="ts">
@@ -152,7 +152,7 @@ const classRows: [string, string][] = [
 
 <template>
   <section id="skeleton">
-    <h5 class="demo-title"><i class="ph ph-circles-three"></i>Skeleton</h5>
+    <h5 class="demo-title"><VdIcon name="circles-three" />Skeleton</h5>
     <p class="vd-mb-8">
       Loading placeholders that mimic the shape of content before it arrives.
       Skeletons use a shimmering animation by default and support text lines,

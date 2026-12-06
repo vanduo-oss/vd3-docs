@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useTooltips } from "@vanduo-oss/vd3";
+import { useTooltips, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 useTooltips(root);
@@ -209,7 +209,7 @@ const dataAttrs: [string, string][] = [
 
 <template>
   <section id="tooltips" ref="root">
-    <h5 class="demo-title"><i class="ph ph-chat-centered"></i>Tooltips</h5>
+    <h5 class="demo-title"><VdIcon name="chat-centered" />Tooltips</h5>
     <p class="vd-mb-8">
       Contextual hover overlays that display supplementary information. Tooltips
       support four directional placements (top, bottom, left, right),
@@ -546,7 +546,7 @@ const dataAttrs: [string, string][] = [
               </table>
             </div>
             <div class="vd-alert vd-alert-info vd-mt-4">
-              <i class="ph ph-shield-check"></i>
+              <VdIcon name="shield-check" />
               <div>
                 v1.4.1 sanitizes tooltip HTML with inline styles disabled by
                 default for framework call sites. Prefer

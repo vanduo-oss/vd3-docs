@@ -24,13 +24,22 @@ describe("package changelog", () => {
     const columns = wrapper.findAll(".changelog-col");
     expect(columns).toHaveLength(3);
 
-    const vd3Cards = columns[0].findAll(".version-card");
+    const allVd3Cards = columns[0].findAll(".version-card");
+    expect(allVd3Cards[0].attributes("id")).toBe("vd3-2-0-0");
+    expect(headerText(allVd3Cards[0])).toContain("v2.0.0");
+    expect(headerText(allVd3Cards[0])).toContain("December 2026");
+    expect(allVd3Cards[0].text()).not.toContain("not published");
+    expect(allVd3Cards[0].text()).not.toContain("release candidate");
+    expect(headerText(allVd3Cards[0])).toContain("Latest");
+    expect(allVd3Cards[0].text()).toContain("Fibonacci");
+    expect(allVd3Cards[0].text()).toContain("VdFlexDeck");
+    expect(allVd3Cards[0].text()).toContain("WaterField");
+    expect(allVd3Cards[0].text()).toContain("useIconPack");
+    const vd3Cards = allVd3Cards.slice(1);
     expect(vd3Cards[0].attributes("id")).toBe("vd3-1-9-5");
     expect(headerText(vd3Cards[0])).toContain("v1.9.5");
     expect(headerText(vd3Cards[0])).toContain("November 2026");
-    expect(vd3Cards[0].text()).not.toContain("not published");
-    expect(vd3Cards[0].text()).not.toContain("release candidate");
-    expect(headerText(vd3Cards[0])).toContain("Latest");
+    expect(headerText(vd3Cards[0])).not.toContain("Latest");
     expect(vd3Cards[0].text()).toContain("studioMotion");
     expect(vd3Cards[0].text()).toContain("studioMotionSpeed");
     expect(vd3Cards[0].text()).toContain("spring");
@@ -117,7 +126,7 @@ describe("package changelog", () => {
     expect(headerText(vd3Cards.at(-1)!)).toContain("v1.0.0");
     expect(headerText(vd3Cards.at(-1)!)).toContain("Initial");
     expect(
-      vd3Cards.filter((card) => headerText(card).includes("Latest")),
+      allVd3Cards.filter((card) => headerText(card).includes("Latest")),
     ).toHaveLength(1);
 
     expect(columns[0].text()).not.toContain("@vanduo-oss/vd3-cbun");
@@ -227,7 +236,7 @@ describe("package changelog", () => {
 
       const header = el.querySelector(".version-header");
       expect(header).not.toBeNull();
-      expect(header!.querySelector("i.ph.ph-calendar")).not.toBeNull();
+      expect(header!.querySelector(".vd-icon")).not.toBeNull();
       expect(header!.textContent ?? "").toMatch(
         /(January|February|March|April|May|June|July|August|September|October|November|December) 202\d\b/,
       );
@@ -253,7 +262,7 @@ describe("package changelog", () => {
       expect(allLis.length).toBeGreaterThanOrEqual(1);
       for (const li of allLis) {
         expect(li.classList.contains("change-item")).toBe(true);
-        expect(li.querySelector("i.ph")).not.toBeNull();
+        expect(li.querySelector(".vd-icon")).not.toBeNull();
         expect(li.querySelector("strong")).not.toBeNull();
         expect(li.querySelector("p")).not.toBeNull();
       }

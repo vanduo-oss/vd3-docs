@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from "vue-router";
-import { VdPreloader } from "@vanduo-oss/vd3";
+import { VdPreloader, VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 const vue3Usage = `<script setup lang="ts">
@@ -26,7 +26,7 @@ const vue3Api: [string, string][] = [
 <template>
   <section id="preloader">
     <h5 class="demo-title">
-      <i class="ph ph-circle-notch"></i>Preloader &amp; loading patterns
+      <VdIcon name="circle-notch" />Preloader &amp; loading patterns
     </h5>
     <p class="vd-mb-8">
       Patterns for showing progress during navigation, lazy-loaded sections, and

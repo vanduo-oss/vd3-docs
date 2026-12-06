@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { VdCodeSnippet } from "@vanduo-oss/vd3";
+import { VdCodeSnippet, VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import { highlightCode } from "@/shell/utils/highlight";
 
@@ -103,7 +103,7 @@ const classRows: [string, string][] = [
 
 <template>
   <section id="code-snippet">
-    <h5 class="demo-title"><i class="ph ph-code"></i>Code Snippet</h5>
+    <h5 class="demo-title"><VdIcon name="code" />Code Snippet</h5>
     <p class="vd-mb-8">
       <code>VdCodeSnippet</code> is a copyable source block with two modes. Pass
       <code>:code</code> and <code>:language</code> for a simple figure. Pass

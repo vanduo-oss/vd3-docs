@@ -25,7 +25,7 @@ export interface Route {
 export const VISUAL_PARITY_EXCLUSIONS: ReadonlySet<string> = new Set<string>([
   // Continuous WebGL liquid animation cannot produce two consecutive stable
   // screenshots (Playwright animations:'disabled' only covers CSS).
-  "/effects/liquid-gradient",
+  "/effects/water-field",
 ]);
 
 export const ROUTES: readonly Route[] = [
@@ -55,7 +55,7 @@ export const ROUTES: readonly Route[] = [
   { path: '/components/global-search', label: 'components-global-search' },
   { path: '/components/fab', label: 'components-fab' },
   { path: '/components/ripple', label: 'components-ripple' },
-  { path: '/components/expanding-cards', label: 'components-expanding-cards' },
+  { path: '/components/flex-deck', label: 'components-flex-deck' },
   { path: '/components/spotlight', label: 'components-spotlight' },
   { path: '/components/timeline', label: 'components-timeline' },
   { path: '/components/template', label: 'components-template' },

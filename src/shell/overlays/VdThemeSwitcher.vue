@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useThemeStore } from "../stores/theme";
-import type { ThemeMode } from "@vanduo-oss/vd3";
+import { VdIcon, type ThemeMode } from "@vanduo-oss/vd3";
 
 const props = withDefaults(
   defineProps<{
@@ -16,9 +16,9 @@ const theme = useThemeStore();
 const MODES: ThemeMode[] = ["system", "light", "dark"];
 
 const options: Record<ThemeMode, { icon: string; label: string }> = {
-  system: { icon: "ph-desktop", label: "System" },
-  light: { icon: "ph-sun", label: "Light" },
-  dark: { icon: "ph-moon", label: "Dark" },
+  system: { icon: "monitor", label: "System" },
+  light: { icon: "sun", label: "Light" },
+  dark: { icon: "moon", label: "Dark" },
 };
 
 const current = computed(() => options[theme.theme] ?? options.system);
@@ -55,12 +55,7 @@ const dockTooltipBind = computed(() =>
       v-bind="dockTooltipBind"
       @click="cycle"
     >
-      <i
-        class="ph-bold"
-        :class="current.icon"
-        data-theme-icon
-        aria-hidden="true"
-      ></i>
+      <VdIcon :name="current.icon" bold data-theme-icon />
     </button>
   </div>
 </template>

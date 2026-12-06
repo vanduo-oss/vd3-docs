@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useValidate } from "@vanduo-oss/vd3";
+import { useValidate, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 useValidate(root);
@@ -132,7 +132,7 @@ const noop = (e: Event): void => e.preventDefault();
 <template>
   <section id="form-validation" ref="root">
     <h5 class="demo-title">
-      <i class="ph ph-shield-check"></i>Form Validation
+      <VdIcon name="shield-check" />Form Validation
     </h5>
     <p class="vd-mb-8">
       The <strong>useValidate</strong> composable provides declarative,

@@ -28,11 +28,11 @@ const relatedComponents = [
 ];
 
 const storeJs = `// VD3 UI theming is a reactive singleton, not global JS calls
-import { useThemePreference, useThemeFavicon } from '@vanduo-oss/vd3';
+import { useThemePreference, useThemeFavicon, VdIcon } from '@vanduo-oss/vd3';
 
 const theme = useThemePreference();
 theme.setTheme('dark');           // 'system' | 'light' | 'dark'
-theme.setPalette('fibonacci');     // 'open-color' | 'fibonacci'
+theme.setPalette('fibonacci');     // 'fibonacci' (built-in) or registered adapter key
 theme.setPrimaryMode('split');     // 'unified' (shared) | 'split' (per Light/Dark)
 theme.setPrimary('crimson');       // brand hue (saved per scheme when 'split')
 theme.setNeutral('obsidian');      // 12 temperature-graded neutral scales
@@ -47,7 +47,7 @@ const attrsHtml = `<!-- Explicit dark example. For theme === 'system', data-them
      (not set to "system") so prefers-color-scheme can apply. -->
 <html
   data-theme="dark"
-  data-palette="open-color"
+  data-palette="fibonacci"
   data-primary="violet"
   data-neutral="slate"
   data-radius="0.5"
@@ -69,8 +69,8 @@ const attrs: [string, string, string][] = [
   ],
   [
     "data-palette",
-    "open-color · fibonacci",
-    "Active color palette (Open Color is the default).",
+    "fibonacci (plus registered adapters)",
+    "Active color palette (Fibonacci is the built-in default).",
   ],
   [
     "data-primary",
@@ -99,7 +99,7 @@ const attrs: [string, string, string][] = [
 <template>
   <section id="theme-customizer-guide">
     <h5 class="demo-title">
-      <i class="ph ph-palette"></i>Theme customizer
+      <VdIcon name="palette" />Theme customizer
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -114,7 +114,7 @@ const attrs: [string, string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-database"></i> Setting the theme</h6>
+            <h6><VdIcon name="database" /> Setting the theme</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :js="storeJs" :default-open="true" />
@@ -124,7 +124,7 @@ const attrs: [string, string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-brackets-angle"></i> What it sets</h6>
+            <h6><VdIcon name="brackets-angle" /> What it sets</h6>
           </div>
           <div class="vd-card-body">
             <p>
@@ -141,7 +141,7 @@ const attrs: [string, string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-sliders"></i> Customization attributes</h6>
+            <h6><VdIcon name="sliders" /> Customization attributes</h6>
           </div>
           <div class="vd-card-body">
             <div class="vd-table-responsive">
@@ -179,7 +179,7 @@ const attrs: [string, string, string][] = [
 
     <div class="vd-card demo-card">
       <div class="vd-card-header">
-        <h6><i class="ph ph-floppy-disk"></i> Persistence</h6>
+        <h6><VdIcon name="floppy-disk" /> Persistence</h6>
       </div>
       <div class="vd-card-body">
         <DocCodeSnippet :js="persistJs" :default-open="true" />

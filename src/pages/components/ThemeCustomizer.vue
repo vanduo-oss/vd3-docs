@@ -2,15 +2,13 @@
 import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
 import { RouterLink } from "vue-router";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import {
-  NEUTRAL_COLORS,
+import { NEUTRAL_COLORS,
   PRIMARY_COLORS,
   VdColorRosette,
   VdThemeCustomizer,
   type StudioGlass,
   type StudioMotion,
-  type StudioMotionSpeed,
-} from "@vanduo-oss/vd3";
+  type StudioMotionSpeed, VdIcon } from "@vanduo-oss/vd3";
 
 // Live demo drives the real VdThemeCustomizer. It renders its own paint-roller
 // trigger + a teleported panel, and every control writes through the shared
@@ -523,7 +521,7 @@ const storageRows: [string, string, string][] = [
 <template>
   <section id="theme-customizer">
     <h5 class="demo-title">
-      <i class="ph ph-paint-roller"></i>Theme Customizer
+      <VdIcon name="paint-roller" />Theme Customizer
     </h5>
     <p class="vd-mb-8">
       <strong>VdThemeCustomizer</strong> changes the palette, primary color
@@ -539,7 +537,7 @@ const storageRows: [string, string, string][] = [
     <!-- Studio Mode (Primary Showcase at Top) -->
     <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
-        <h6><i class="ph ph-swatches"></i>Studio Mode</h6>
+        <h6><VdIcon name="swatches" />Studio Mode</h6>
       </div>
       <div class="vd-card-body">
         <p class="vd-mb-5">
@@ -662,7 +660,7 @@ const storageRows: [string, string, string][] = [
 
     <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
-        <h6><i class="ph ph-palette"></i>Fibonacci-shape swatches</h6>
+        <h6><VdIcon name="palette" />Fibonacci-shape swatches</h6>
       </div>
       <div class="vd-card-body">
         <p class="vd-mb-5">
@@ -702,7 +700,7 @@ const storageRows: [string, string, string][] = [
     <!-- Panel variant (Legacy 320px Live Demo) -->
     <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
-        <h6><i class="ph ph-play-circle"></i>Panel variant (Legacy Sidebar)</h6>
+        <h6><VdIcon name="play-circle" />Panel variant (Legacy Sidebar)</h6>
       </div>
       <div class="vd-card-body">
         <p class="vd-mb-5">
@@ -748,7 +746,7 @@ const storageRows: [string, string, string][] = [
     <!-- Swatches variant -->
     <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
-        <h6><i class="ph ph-swatches"></i>Swatches variant</h6>
+        <h6><VdIcon name="swatches" />Swatches variant</h6>
       </div>
       <div class="vd-card-body">
         <p class="vd-mb-5">
@@ -840,7 +838,7 @@ const storageRows: [string, string, string][] = [
     <!-- Controlled mode -->
     <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
-        <h6><i class="ph ph-arrows-left-right"></i>Controlled primary</h6>
+        <h6><VdIcon name="arrows-left-right" />Controlled primary</h6>
       </div>
       <div class="vd-card-body">
         <p class="vd-mb-5">

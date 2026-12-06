@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useSearch } from "@vanduo-oss/vd3";
+import { useSearch, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 const registry = useSearch(root);
@@ -134,7 +134,7 @@ registry.register({
 
 <template>
   <section id="search">
-    <h5 class="demo-title"><i class="ph ph-magnifying-glass"></i>Search</h5>
+    <h5 class="demo-title"><VdIcon name="magnifying-glass" />Search</h5>
     <p class="vd-mb-8">
       The framework ships a small registry for plugging named data sources into
       a search overlay. The package does NOT ship a UI — overlays (e.g. a global
@@ -214,7 +214,7 @@ registry.register({
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-code"></i> Engine wiring</h6>
+            <h6><VdIcon name="code" /> Engine wiring</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :js="vue3Wiring" />
@@ -227,7 +227,7 @@ registry.register({
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-list-dashes"></i> API Reference</h6>
+            <h6><VdIcon name="list-dashes" /> API Reference</h6>
           </div>
           <div class="vd-card-body">
             <div class="vd-table-responsive">
@@ -257,7 +257,7 @@ registry.register({
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-wheelchair"></i> Accessibility</h6>
+            <h6><VdIcon name="wheelchair" /> Accessibility</h6>
           </div>
           <div class="vd-card-body">
             <ul>

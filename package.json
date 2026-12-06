@@ -41,11 +41,19 @@
     "test:theme": "playwright test button-contrast theme-scheme theme-colors copied-examples --project=\"Chromium Desktop\""
   },
   "dependencies": {
+    "@catppuccin/palette": "1.8.0",
+    "@iconify-json/heroicons": "1.2.3",
+    "@iconify-json/lucide": "1.2.164",
+    "@iconify-json/material-symbols": "1.2.102",
+    "@iconify-json/tabler": "1.2.49",
+    "@phosphor-icons/web": "2.1.2",
+    "@radix-ui/colors": "3.0.0",
     "@unhead/vue": "2.1.15",
     "@vanduo-oss/vd3": "1.9.5",
     "@vanduo-oss/vd3-charts": "1.2.1",
     "@vanduo-oss/vd3-flowchart": "1.6.1",
     "fuse.js": "7.5.0",
+    "open-color": "1.9.1",
     "pinia": "^3.0.4",
     "vue": "^3.5.46",
     "vue-router": "^5.5.3"

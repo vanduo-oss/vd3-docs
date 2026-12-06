@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import {
-  VdCheckbox,
+import { VdCheckbox,
   VdForgotPassword,
   VdLogin,
   VdOtpInput,
-  VdSignUp,
-} from "@vanduo-oss/vd3";
+  VdSignUp, VdIcon } from "@vanduo-oss/vd3";
 import type { LoginSubmit, SignUpSubmit } from "@vanduo-oss/vd3";
 
 const lastLogin = ref<string>("");
@@ -157,7 +155,7 @@ const authCardApi: [string, string][] = [
 
 <template>
   <section id="login">
-    <h5 class="demo-title"><i class="ph ph-sign-in"></i>Login</h5>
+    <h5 class="demo-title"><VdIcon name="sign-in" />Login</h5>
     <p class="vd-mb-8">
       Headless auth screens for Vue 3. They emit <code>submit</code> /
       <code>social</code> and never fetch — sessions, CSRF tokens, OAuth SDKs,

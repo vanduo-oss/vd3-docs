@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VdIcon } from "@vanduo-oss/vd3";
 import { RouterLink } from "vue-router";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
@@ -51,7 +52,7 @@ const varsCss = `:root {
 
 <template>
   <section id="shadows-glow">
-    <h5 class="demo-title"><i class="ph ph-sun"></i>Shadows &amp; Glow</h5>
+    <h5 class="demo-title"><VdIcon name="sun" />Shadows &amp; Glow</h5>
     <p class="vd-mb-8">
       VD3 UI provides a comprehensive shadow system based on Fibonacci
       proportions, plus glow effects for interactive elements. Shadows create
@@ -67,7 +68,7 @@ const varsCss = `:root {
           </div>
           <div class="vd-card-body">
             <div class="vd-alert vd-alert-info vd-mb-6">
-              <i class="ph ph-info"></i>
+              <VdIcon name="info" />
               <div>
                 <strong
                   >Each level's Y-offset and blur are a Fibonacci pair.</strong

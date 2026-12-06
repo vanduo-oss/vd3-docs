@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from "vue";
-import { useTooltips } from "@vanduo-oss/vd3";
+import { useTooltips, VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import {
   FLOWCHART_COLOR_PRESETS,
@@ -729,7 +729,7 @@ const shortcuts: [string, string][] = [
 
 <template>
   <section id="vd-flowchart">
-    <h5 class="demo-title"><i class="ph ph-flow-arrow"></i>Flowchart</h5>
+    <h5 class="demo-title"><VdIcon name="flow-arrow" />Flowchart</h5>
     <p class="vd-mb-8">
       <strong>VdFlowchart</strong> edits a flat diagram of nodes and edges, with
       layouts, inline labels, and undo/redo. This page runs package
@@ -747,7 +747,7 @@ const shortcuts: [string, string][] = [
       :class="{ 'is-fullscreen docs-stage-fullscreen': fullscreen }"
     >
       <div class="vd-card-header flowchart-stage-header">
-        <h6><i class="ph ph-flow-arrow"></i> Editor</h6>
+        <h6><VdIcon name="flow-arrow" /> Editor</h6>
         <div class="flowchart-stage-actions">
           <span class="flowchart-scale">
             Scale
@@ -781,7 +781,7 @@ const shortcuts: [string, string][] = [
         >
           <div class="flowchart-stylebar-group">
             <span class="flowchart-stylebar-label">
-              <i class="ph ph-palette"></i> Color
+              <VdIcon name="palette" /> Color
             </span>
             <div class="flowchart-stylebar-swatches">
               <button
@@ -820,7 +820,7 @@ const shortcuts: [string, string][] = [
 
           <div class="flowchart-stylebar-group">
             <span class="flowchart-stylebar-label">
-              <i class="ph ph-stack"></i> Layer
+              <VdIcon name="stack" /> Layer
             </span>
             <button
               type="button"

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useMorph } from "@vanduo-oss/vd3";
+import { useMorph, VdIcon } from "@vanduo-oss/vd3";
 import { useMorphBadges } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
@@ -113,7 +113,7 @@ const cssVars: [string, string, string][] = [
 
 <template>
   <section id="morph" ref="root">
-    <h5 class="demo-title"><i class="ph ph-drop"></i>Water Morph</h5>
+    <h5 class="demo-title"><VdIcon name="drop" />Water Morph</h5>
     <p class="vd-mb-6">
       A liquid wave content-swap effect. Click triggers an expanding radial wave
       from the pointer position while the old content dissolves and the new
@@ -137,11 +137,11 @@ const cssVars: [string, string, string][] = [
                 id="demo-morph-toggle-btn"
               >
                 <span class="vd-morph-content vd-morph-current"
-                  ><i class="ph ph-sun" style="margin-right: 0.4rem"></i> Light
+                  ><VdIcon name="sun" style="margin-right: 0.4rem" /> Light
                   Mode</span
                 >
                 <span class="vd-morph-content vd-morph-next"
-                  ><i class="ph ph-moon" style="margin-right: 0.4rem"></i> Dark
+                  ><VdIcon name="moon" style="margin-right: 0.4rem" /> Dark
                   Mode</span
                 >
               </button>
@@ -166,18 +166,12 @@ const cssVars: [string, string, string][] = [
               style="background: var(--vd-bg-secondary)"
             >
               <span class="vd-morph-content vd-morph-current">
-                <i
-                  class="ph ph-sun morph-theme-icon"
-                  style="color: var(--vd-color-warning, #f59e0b)"
-                ></i>
+                <VdIcon name="sun" class="morph-theme-icon" style="color: var(--vd-color-warning, #f59e0b)" />
                 <span class="morph-theme-label">Light Theme</span>
                 <span class="morph-theme-sub">Clean and bright</span>
               </span>
               <span class="vd-morph-content vd-morph-next">
-                <i
-                  class="ph ph-moon-stars morph-theme-icon"
-                  style="color: var(--vd-color-primary)"
-                ></i>
+                <VdIcon name="moon-stars" class="morph-theme-icon" style="color: var(--vd-color-primary)" />
                 <span class="morph-theme-label">Dark Theme</span>
                 <span class="morph-theme-sub">Easy on the eyes</span>
               </span>
@@ -210,10 +204,10 @@ const cssVars: [string, string, string][] = [
                 <span class="vd-morph-wave" aria-hidden="true"></span>
                 <span class="vd-morph-shine" aria-hidden="true"></span>
                 <span class="vd-morph-content vd-morph-current"
-                  ><i class="ph ph-wifi-high"></i> Online</span
+                  ><VdIcon name="wifi-high" /> Online</span
                 >
                 <span class="vd-morph-content vd-morph-next"
-                  ><i class="ph ph-coffee"></i> Away</span
+                  ><VdIcon name="coffee" /> Away</span
                 >
               </span>
               <span
@@ -227,10 +221,10 @@ const cssVars: [string, string, string][] = [
                 <span class="vd-morph-wave" aria-hidden="true"></span>
                 <span class="vd-morph-shine" aria-hidden="true"></span>
                 <span class="vd-morph-content vd-morph-current"
-                  ><i class="ph ph-circle"></i> Low</span
+                  ><VdIcon name="circle" /> Low</span
                 >
                 <span class="vd-morph-content vd-morph-next"
-                  ><i class="ph ph-warning-circle"></i> Medium</span
+                  ><VdIcon name="warning-circle" /> Medium</span
                 >
               </span>
               <span
@@ -244,10 +238,10 @@ const cssVars: [string, string, string][] = [
                 <span class="vd-morph-wave" aria-hidden="true"></span>
                 <span class="vd-morph-shine" aria-hidden="true"></span>
                 <span class="vd-morph-content vd-morph-current"
-                  ><i class="ph ph-check-circle"></i> Passing</span
+                  ><VdIcon name="check-circle" /> Passing</span
                 >
                 <span class="vd-morph-content vd-morph-next"
-                  ><i class="ph ph-spinner-gap"></i> Running</span
+                  ><VdIcon name="spinner-gap" /> Running</span
                 >
               </span>
             </div>

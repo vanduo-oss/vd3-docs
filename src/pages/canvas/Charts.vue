@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { VdIcon } from "@vanduo-oss/vd3";
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import {
@@ -306,16 +307,16 @@ const keyboardShortcuts: [string, string][] = [
 <template>
   <section id="vd-charts">
     <h5 class="demo-title charts-page-title">
-      <i class="ph ph-chart-donut"></i>Charts
+      <VdIcon name="chart-donut" />Charts
     </h5>
     <div class="vd-badge-group vd-mt-8 vd-mb-8">
       <span class="a11y-pill"
-        ><i class="ph ph-shield-check"></i> Labelled SVG marks</span
+        ><VdIcon name="shield-check" /> Labelled SVG marks</span
       >
       <span class="a11y-pill"
-        ><i class="ph ph-keyboard"></i> Arrow Key Navigation</span
+        ><VdIcon name="keyboard" /> Arrow Key Navigation</span
       >
-      <span class="a11y-pill"><i class="ph ph-table"></i> Data table</span>
+      <span class="a11y-pill"><VdIcon name="table" /> Data table</span>
     </div>
 
     <p class="vd-mb-6">
@@ -332,24 +333,21 @@ const keyboardShortcuts: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <i
-                class="ph ph-keyboard"
-                style="color: var(--vd-color-primary)"
-              ></i>
+              <VdIcon name="keyboard" style="color: var(--vd-color-primary)" />
               Keyboard navigation and data table
             </h6>
           </div>
           <div class="vd-card-body">
             <div class="a11y-instructions vd-mb-4">
               <div class="instruction-item">
-                <i class="ph ph-cursor-click"></i>
+                <VdIcon name="cursor-click" />
                 <span
                   ><strong>Tab</strong> into the chart or click a bar to focus
                   it.</span
                 >
               </div>
               <div class="instruction-item">
-                <i class="ph ph-arrows-horizontal"></i>
+                <VdIcon name="arrows-horizontal" />
                 <span
                   >Use <kbd>→</kbd> / <kbd>←</kbd> or <kbd>↓</kbd> /
                   <kbd>↑</kbd> to cycle between bars with roving focus and live
@@ -357,7 +355,7 @@ const keyboardShortcuts: [string, string][] = [
                 >
               </div>
               <div class="instruction-item">
-                <i class="ph ph-arrow-fat-lines-right"></i>
+                <VdIcon name="arrow-fat-lines-right" />
                 <span
                   >Use <kbd>Home</kbd> / <kbd>End</kbd> to jump to first/last
                   bar; press <kbd>Enter</kbd> or <kbd>Space</kbd> to
@@ -386,7 +384,7 @@ const keyboardShortcuts: [string, string][] = [
 
             <div class="chart-status-bar vd-mt-3">
               <span class="status-chip">
-                <i class="ph ph-hand-pointing"></i>
+                <VdIcon name="hand-pointing" />
                 <template v-if="lastBarClick"
                   >Last selection: <strong>{{ lastBarClick }}</strong></template
                 >
@@ -405,7 +403,7 @@ const keyboardShortcuts: [string, string][] = [
     <!-- Core Chart Types Grid                                                 -->
     <!-- ===================================================================== -->
     <h3 class="vd-mb-2" style="color: var(--vd-color-primary)">
-      <i class="ph ph-chart-line-up" aria-hidden="true"></i> Core Chart Types
+      <VdIcon name="chart-line-up" /> Core Chart Types
     </h3>
     <p class="vd-text-muted vd-mb-6">
       Bar, line, area, scatter, donut, and pie — automatic dimension measurement
@@ -417,7 +415,7 @@ const keyboardShortcuts: [string, string][] = [
       <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-chart-bar"></i> Bar Chart</h6>
+            <h6><VdIcon name="chart-bar" /> Bar Chart</h6>
           </div>
           <div class="vd-card-body">
             <VdChart
@@ -434,7 +432,7 @@ const keyboardShortcuts: [string, string][] = [
       <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-chart-line-up"></i> Line Chart</h6>
+            <h6><VdIcon name="chart-line-up" /> Line Chart</h6>
           </div>
           <div class="vd-card-body">
             <VdChart
@@ -451,7 +449,7 @@ const keyboardShortcuts: [string, string][] = [
       <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-chart-line"></i> Area Chart</h6>
+            <h6><VdIcon name="chart-line" /> Area Chart</h6>
           </div>
           <div class="vd-card-body">
             <VdChart
@@ -470,7 +468,7 @@ const keyboardShortcuts: [string, string][] = [
       <div class="vd-col-12 vd-mb-4">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-chart-donut"></i> Donut Chart</h6>
+            <h6><VdIcon name="chart-donut" /> Donut Chart</h6>
           </div>
           <div class="vd-card-body">
             <div class="vd-row">
@@ -507,7 +505,7 @@ const keyboardShortcuts: [string, string][] = [
             </div>
             <div class="chart-status-bar vd-mt-2">
               <span class="status-chip">
-                <i class="ph ph-hand-pointing"></i>
+                <VdIcon name="hand-pointing" />
                 <template v-if="lastSliceClick"
                   >Last slice: <strong>{{ lastSliceClick }}</strong></template
                 >
@@ -520,7 +518,7 @@ const keyboardShortcuts: [string, string][] = [
       <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-chart-pie"></i> Pie Chart</h6>
+            <h6><VdIcon name="chart-pie" /> Pie Chart</h6>
           </div>
           <div class="vd-card-body">
             <VdPieChart
@@ -540,7 +538,7 @@ const keyboardShortcuts: [string, string][] = [
     <!-- Data Accuracy & Advanced Features                                    -->
     <!-- ===================================================================== -->
     <h3 class="vd-mb-2" style="color: var(--vd-color-primary)">
-      <i class="ph ph-sparkle" aria-hidden="true"></i> Data Accuracy & Advanced
+      <VdIcon name="sparkle" /> Data Accuracy & Advanced
       Features
     </h3>
     <p class="vd-text-muted vd-mb-6">
@@ -554,7 +552,7 @@ const keyboardShortcuts: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <i class="ph ph-trend-up"></i> Profit & Loss (Negative Y-values)
+              <VdIcon name="trend-up" /> Profit & Loss (Negative Y-values)
             </h6>
           </div>
           <div class="vd-card-body">
@@ -573,7 +571,7 @@ const keyboardShortcuts: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <i class="ph ph-chart-bar"></i> Multi-Series Grouped Bar (right
+              <VdIcon name="chart-bar" /> Multi-Series Grouped Bar (right
               legend)
             </h6>
           </div>
@@ -593,7 +591,7 @@ const keyboardShortcuts: [string, string][] = [
       <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-target"></i> Annotations & Pinned Range</h6>
+            <h6><VdIcon name="target" /> Annotations & Pinned Range</h6>
           </div>
           <div class="vd-card-body">
             <VdChart
@@ -617,7 +615,7 @@ const keyboardShortcuts: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <i class="ph ph-dots-nine"></i> Scatter Plot (2D Coordinates)
+              <VdIcon name="dots-nine" /> Scatter Plot (2D Coordinates)
             </h6>
           </div>
           <div class="vd-card-body">
@@ -632,7 +630,7 @@ const keyboardShortcuts: [string, string][] = [
             />
             <div class="chart-status-bar vd-mt-2">
               <span class="status-chip">
-                <i class="ph ph-crosshair"></i>
+                <VdIcon name="crosshair" />
                 <template v-if="lastPointClick"
                   >Point clicked:
                   <strong>{{ lastPointClick }}</strong></template
@@ -648,7 +646,7 @@ const keyboardShortcuts: [string, string][] = [
       <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-funnel"></i> Data Labels & Stage Colors</h6>
+            <h6><VdIcon name="funnel" /> Data Labels & Stage Colors</h6>
           </div>
           <div class="vd-card-body">
             <VdChart
@@ -663,7 +661,7 @@ const keyboardShortcuts: [string, string][] = [
             />
             <div class="chart-status-bar vd-mt-2">
               <span class="status-chip">
-                <i class="ph ph-tag"></i> Top conversion stages highlighted in
+                <VdIcon name="tag" /> Top conversion stages highlighted in
                 green via per-row color callback.
               </span>
             </div>
@@ -694,10 +692,7 @@ const keyboardShortcuts: [string, string][] = [
     <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
-          <i
-            class="ph ph-list-dashes"
-            style="color: var(--vd-color-primary)"
-          ></i>
+          <VdIcon name="list-dashes" style="color: var(--vd-color-primary)" />
           API & Keyboard Reference
         </h6>
       </div>

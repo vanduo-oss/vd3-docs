@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useAffix } from "@vanduo-oss/vd3";
+import { useAffix, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 useAffix(root);
@@ -82,7 +82,7 @@ const events: [string, string][] = [
 
 <template>
   <section id="sticky" ref="root">
-    <h5 class="demo-title"><i class="ph ph-push-pin"></i>Sticky / Affix</h5>
+    <h5 class="demo-title"><VdIcon name="push-pin" />Sticky / Affix</h5>
     <p class="vd-mb-8">
       Pin elements inside the nearest scrollable container as the user scrolls.
       If no scrollable parent exists, the element falls back to the viewport.
@@ -94,7 +94,7 @@ const events: [string, string][] = [
         <div id="demo-sticky-nav" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <i class="ph ph-navigation-arrow"></i> Sticky Navigation Bar
+              <VdIcon name="navigation-arrow" /> Sticky Navigation Bar
             </h6>
           </div>
           <div class="vd-card-body">
@@ -147,7 +147,7 @@ const events: [string, string][] = [
                 "
               >
                 <strong style="color: var(--vd-color-primary)"
-                  ><i class="ph ph-compass"></i> Nav</strong
+                  ><VdIcon name="compass" /> Nav</strong
                 >
                 <a href="#" class="vd-text-sm" @click.prevent>Home</a>
                 <a href="#" class="vd-text-sm" @click.prevent>Features</a>
@@ -198,7 +198,7 @@ const events: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div id="demo-sticky-offset" class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-arrows-vertical"></i> Custom Offset</h6>
+            <h6><VdIcon name="arrows-vertical" /> Custom Offset</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-mb-4">
@@ -214,7 +214,7 @@ const events: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div id="demo-sticky-variants" class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-paint-brush"></i> Style Variants</h6>
+            <h6><VdIcon name="paint-brush" /> Style Variants</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-mb-4">
@@ -348,7 +348,7 @@ const events: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-wheelchair"></i> Accessibility</h6>
+            <h6><VdIcon name="wheelchair" /> Accessibility</h6>
           </div>
           <div class="vd-card-body">
             <ul>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { VdProgress } from "@vanduo-oss/vd3";
+import { VdProgress, VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 const vue3Usage = `<script setup lang="ts">
@@ -126,7 +126,7 @@ const apiRows: [string, string][] = [
 
 <template>
   <section id="progress">
-    <h5 class="demo-title"><i class="ph ph-chart-bar"></i>Progress</h5>
+    <h5 class="demo-title"><VdIcon name="chart-bar" />Progress</h5>
     <p class="vd-mb-8">
       Linear progress bars with semantic color variants, multiple sizes, striped
       and animated styles, and indeterminate mode. Progress bars are fully

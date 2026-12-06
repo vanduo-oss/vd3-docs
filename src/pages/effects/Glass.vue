@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useGlass, VdModal } from "@vanduo-oss/vd3";
+import { useGlass, VdModal, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 useGlass(root);
@@ -265,7 +265,7 @@ const glassComponents = [
 <template>
   <section id="glass" ref="root">
     <h5 class="demo-title">
-      <i class="ph ph-drop-half-bottom"></i>Seemore Glass
+      <VdIcon name="drop-half-bottom" />Seemore Glass
     </h5>
     <p class="vd-mb-6">
       Seemore Glass is VD3 UI’s frosted material system: every strength step
@@ -569,7 +569,7 @@ const glassComponents = [
                 </div>
                 <div class="seemore-fab-row">
                   <button type="button" class="vd-fab vd-fab-glass">
-                    <i class="ph ph-plus" aria-hidden="true"></i>
+                    <VdIcon name="plus" />
                   </button>
                   <RouterLink to="/components/fab" class="vd-text-muted"
                     >.vd-fab-glass</RouterLink

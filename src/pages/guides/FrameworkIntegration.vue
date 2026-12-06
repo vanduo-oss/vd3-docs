@@ -12,7 +12,7 @@ pnpm add @vanduo-oss/vd3-flowchart`;
 
 const mainJs = `// main.ts — register the plugin and the stylesheet once
 import { createApp } from 'vue';
-import { VanduoVue } from '@vanduo-oss/vd3';
+import { VanduoVue, VdIcon } from '@vanduo-oss/vd3';
 import '@vanduo-oss/vd3/css';
 import App from './App.vue';
 
@@ -131,7 +131,7 @@ export default defineNuxtConfig({
 <template>
   <section id="framework-integration">
     <h5 class="demo-title">
-      <i class="ph ph-plug"></i>Installation &amp; Integration
+      <VdIcon name="plug" />Installation &amp; Integration
       <code class="vd-text-sm">Guide</code>
     </h5>
     <p class="vd-mb-6">
@@ -143,7 +143,7 @@ export default defineNuxtConfig({
     </p>
 
     <div class="vd-alert vd-alert-info vd-mb-6">
-      <i class="ph ph-tree"></i>
+      <VdIcon name="tree" />
       <div>
         <strong>What tree-shakes.</strong> Named JS imports tree-shake.
         <code>VanduoVue</code> does not register components globally — import
@@ -157,7 +157,7 @@ export default defineNuxtConfig({
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-number-circle-one"></i> Install the package</h6>
+            <h6><VdIcon name="number-circle-one" /> Install the package</h6>
           </div>
           <div class="vd-card-body">
             <p>
@@ -175,7 +175,7 @@ export default defineNuxtConfig({
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <i class="ph ph-number-circle-two"></i> Register the plugin &amp;
+              <VdIcon name="number-circle-two" /> Register the plugin &amp;
               styles
             </h6>
           </div>
@@ -222,7 +222,7 @@ export default defineNuxtConfig({
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <i class="ph ph-number-circle-three"></i> Use the components
+              <VdIcon name="number-circle-three" /> Use the components
             </h6>
           </div>
           <div class="vd-card-body">
@@ -243,7 +243,7 @@ export default defineNuxtConfig({
 
     <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header">
-        <h6><i class="ph ph-cloud-arrow-up"></i> vite-ssg &amp; SSR</h6>
+        <h6><VdIcon name="cloud-arrow-up" /> vite-ssg &amp; SSR</h6>
       </div>
       <div class="vd-card-body">
         <p>
@@ -278,7 +278,7 @@ export default defineNuxtConfig({
 
     <div class="vd-card demo-card">
       <div class="vd-card-header">
-        <h6><i class="ph ph-app-window"></i> Nuxt</h6>
+        <h6><VdIcon name="app-window" /> Nuxt</h6>
       </div>
       <div class="vd-card-body">
         <p>
@@ -316,7 +316,7 @@ export default defineNuxtConfig({
 
     <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
-        <h6><i class="ph ph-squares-four"></i> Nuxt UI and Tailwind CSS</h6>
+        <h6><VdIcon name="squares-four" /> Nuxt UI and Tailwind CSS</h6>
       </div>
       <div class="vd-card-body">
         <p>

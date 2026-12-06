@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import {
   VdDock,
+  VdIcon,
   dockOrientationOf,
   useTooltips,
   type DockItemLayout,
@@ -413,14 +414,7 @@ onUnmounted(() => {
         :aria-current="activeId === link.id ? 'page' : undefined"
         :aria-label="link.label"
       >
-        <i
-          :class="
-            activeId === link.id
-              ? `ph-fill ph-${link.icon}`
-              : `ph ph-${link.icon}`
-          "
-          aria-hidden="true"
-        ></i>
+        <VdIcon :name="link.icon" :filled="activeId === link.id" />
         <span class="vd-dock-label">{{ link.label }}</span>
       </button>
     </div>
@@ -436,14 +430,7 @@ onUnmounted(() => {
         :data-tooltip="showDockTooltips ? link.label : undefined"
         v-bind="dockTooltipBind"
       >
-        <i
-          :class="
-            activeId === link.id
-              ? `ph-fill ph-${link.icon}`
-              : `ph ph-${link.icon}`
-          "
-          aria-hidden="true"
-        ></i>
+        <VdIcon :name="link.icon" :filled="activeId === link.id" />
         <span class="vd-dock-label">{{ link.label }}</span>
       </button>
     </template>
@@ -459,7 +446,7 @@ onUnmounted(() => {
           aria-label="Open global search"
           @click="onSearchClick"
         >
-          <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
+          <VdIcon name="search" bold />
         </button>
       </template>
       <template v-else>
@@ -469,7 +456,7 @@ onUnmounted(() => {
           aria-label="Open global search"
           @click="onSearchClick"
         >
-          <i class="ph-bold ph-magnifying-glass" aria-hidden="true"></i>
+          <VdIcon name="search" bold />
         </button>
         <VdThemeSwitcher />
         <VdThemeCustomizer />

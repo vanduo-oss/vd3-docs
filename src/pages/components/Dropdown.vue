@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { useDropdown } from "@vanduo-oss/vd3";
+import { useDropdown, VdIcon } from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 useDropdown(root);
@@ -148,7 +148,7 @@ const placementHtml = `<!-- Dropup (opens above) -->
 
 <template>
   <section id="dropdown" ref="root">
-    <h5 class="demo-title"><i class="ph ph-caret-down"></i>Dropdown</h5>
+    <h5 class="demo-title"><VdIcon name="caret-down" />Dropdown</h5>
     <p class="vd-mb-8">
       Toggleable contextual overlays for displaying lists of links, actions, or
       custom content. Dropdowns support directional placement, glass styling,
@@ -173,7 +173,7 @@ const placementHtml = `<!-- Dropup (opens above) -->
                 class="vd-btn vd-btn-primary vd-dropdown-toggle"
                 data-vd-dropdown-toggle
               >
-                Actions <i class="ph ph-caret-down"></i>
+                Actions <VdIcon name="caret-down" />
               </button>
               <ul class="vd-dropdown-menu">
                 <li>
@@ -224,7 +224,7 @@ const placementHtml = `<!-- Dropup (opens above) -->
                 data-vd-dropdown-toggle
                 aria-label="Save options"
               >
-                <i class="ph ph-caret-down"></i>
+                <VdIcon name="caret-down" />
               </button>
               <ul class="vd-dropdown-menu">
                 <li>
@@ -244,7 +244,7 @@ const placementHtml = `<!-- Dropup (opens above) -->
                 class="vd-btn vd-btn-outline vd-dropdown-toggle"
                 data-vd-dropdown-toggle
               >
-                Glass Menu <i class="ph ph-caret-down"></i>
+                Glass Menu <VdIcon name="caret-down" />
               </button>
               <ul class="vd-dropdown-menu">
                 <li>
@@ -326,7 +326,7 @@ const placementHtml = `<!-- Dropup (opens above) -->
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-code"></i> Engine wiring</h6>
+            <h6><VdIcon name="code" /> Engine wiring</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :js="vue3Wiring" />
@@ -340,7 +340,7 @@ const placementHtml = `<!-- Dropup (opens above) -->
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-list-dashes"></i> API Reference</h6>
+            <h6><VdIcon name="list-dashes" /> API Reference</h6>
           </div>
           <div class="vd-card-body">
             <h4>Modifier classes</h4>
@@ -414,7 +414,7 @@ const placementHtml = `<!-- Dropup (opens above) -->
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><i class="ph ph-wheelchair"></i> Accessibility</h6>
+            <h6><VdIcon name="wheelchair" /> Accessibility</h6>
           </div>
           <div class="vd-card-body">
             <ul>

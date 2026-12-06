@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactive } from "vue";
-import { VdChip } from "@vanduo-oss/vd3";
+import { VdChip, VdIcon } from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 const removed = reactive<Record<string, boolean>>({});
@@ -75,7 +75,7 @@ const apiRows: [string, string, string][] = [
 
 <template>
   <section id="chips">
-    <h5 class="demo-title"><i class="ph ph-tag"></i>Chips &amp; Tags</h5>
+    <h5 class="demo-title"><VdIcon name="tag" />Chips &amp; Tags</h5>
     <p class="vd-mb-8">
       Compact tokens for tags, filters, and selections, with contextual colors,
       optional icons, and a removable (dismissible) variant.
