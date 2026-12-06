@@ -383,6 +383,9 @@ const {
   decimation: { threshold: 2000 },
   maxPoints: 150_000,
   crosshair: true,
+  /* 2k–100k points. The sr-only data table is capped at 1000 rows but a
+     table's height is a minimum, so those rows still stretch the page. */
+  dataTable: false,
   title: "Streaming line — renderer and decimation apply live",
   height: 320,
 });
@@ -437,15 +440,20 @@ registerChartType("meter", {
       const y0 = 100 + r * Math.sin(a0);
       const x1 = 100 + r * Math.cos(a1);
       const y1 = 100 + r * Math.sin(a1);
-      return `M${x0},${y0} A${r},${r} 0 ${sweep > 0.5 ? 1 : 0} 1 ${x1},${y1}`;
+      // sweep is a fraction of the upper semicircle, so the angle is at most
+      // 180°. large-arc-flag 1 sends values above 50% the long way out of
+      // the viewBox and over the card header.
+      return `M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}`;
     };
     el.innerHTML = "";
     el.classList.add("vd-chart-root", `vd-chart-${instance.kind}`);
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("class", "vd-chart-svg");
     svg.setAttribute("viewBox", "0 0 200 120");
-    svg.setAttribute("width", "320");
+    svg.setAttribute("width", "100%");
     svg.setAttribute("height", "192");
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    svg.setAttribute("overflow", "hidden");
     svg.setAttribute("role", "graphics-document document");
     svg.setAttribute("aria-roledescription", "meter chart");
     svg.setAttribute("aria-label", `Meter: ${Math.round(ratio * 100)}%`);
@@ -2395,5 +2403,17 @@ kbd {
     var(--vd-bg-secondary, #25282c) 90%,
     var(--vd-border-color, #495057)
   );
+}
+</style>
+
+<style>
+/* A table treats height as a minimum, so the charts sr-only clip
+   (height: 1px; clip: rect(0,0,0,0)) still lays out every row and
+   stretches the page. Keep display:table; contain the box instead.
+   Tooltips stay on .vd-chart-root and are not clipped. */
+.vd-chart-data-table.vd-chart-sr-only {
+  contain: strict;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 </style>

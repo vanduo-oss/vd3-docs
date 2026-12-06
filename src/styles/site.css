@@ -1075,3 +1075,23 @@ html[data-motion="off"] #home .vd-parallax-bg {
     );
   }
 }
+
+/* Canvas child pages have no docs sidebar, so the 13px container padding
+   reads as flush to the viewport. Keep a real side gutter on both. */
+#docs-view.is-child-page .vd-container-responsive {
+  padding-inline: max(
+    var(--docs-space-lg, 2.125rem),
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
+}
+
+@media (min-width: 1200px) {
+  #docs-view.is-child-page .vd-container-responsive {
+    padding-inline: max(
+      var(--docs-space-xl, 3.4375rem),
+      env(safe-area-inset-left, 0px),
+      env(safe-area-inset-right, 0px)
+    );
+  }
+}
