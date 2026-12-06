@@ -24,6 +24,7 @@ import {
   VD3_COMPONENT_EXPORTS,
   VD3_COMPOSABLE_MODULES,
 } from "@/constants/vd3Catalog";
+import "@/styles/hero-display-font.css";
 
 const vd3Version = __VD3_VERSION__;
 const chartsVersion = __VD3_CHARTS_VERSION__;
@@ -150,8 +151,8 @@ const bentoSurfaces: {
 }[] = [
   { eyebrow: "8×8", title: "phi-radial", surface: "phi-radial" },
   { eyebrow: "5×5", title: "golden-wave", surface: "golden-wave" },
-  { eyebrow: "3×3", title: "fib-lattice", surface: "fib-lattice" },
-  { eyebrow: "2×2", title: "caustic", surface: "caustic" },
+  { eyebrow: "3×3", title: "caustic", surface: "caustic" },
+  { eyebrow: "2×2", title: "grid", surface: "grid" },
 ];
 
 const allFourteenSurfaces: Exclude<GoldenSurfaceName, "none">[] = [
@@ -242,8 +243,7 @@ const ecosystemLedger = [
                 <span class="hero-title-ui">UI</span>
               </span>
               <span class="hero-tagline">
-                A 100% first-party Vue 3 design system shaped by Fibonacci
-                geometry, adaptive glass, and theme-reactive surface shaders
+                A Vue 3 design system and component library
               </span>
             </span>
           </h1>
@@ -973,3 +973,42 @@ const ecosystemLedger = [
     </div>
   </div>
 </template>
+
+<style scoped>
+.hero-title {
+  /* Wordmark 1.2em + tagline margin + tagline line box — logo wrap keys off this. */
+  --hero-copy-height: calc(1.2em + 0.5rem + 0.9375rem * 1.4);
+}
+
+.hero-title-ui {
+  color: var(--docs-brand-ui-text);
+  font-size: 1.2em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.hero-title-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 100%;
+  text-align: left;
+}
+
+.hero-tagline {
+  margin-top: 0.5rem;
+  font-family: var(--vd-font-family-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: none;
+  color: var(--vd-text-secondary);
+}
+
+@media (max-width: 600px) {
+  .hero-title-copy {
+    align-items: center;
+    text-align: center;
+  }
+}
+</style>

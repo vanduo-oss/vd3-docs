@@ -2,7 +2,6 @@
 import { computed, ref } from "vue";
 import { RouterLink } from "vue-router";
 import {
-  VdBadge,
   VdButton,
   VdGoldenBento,
   VdGoldenSection,
@@ -65,7 +64,7 @@ const bentoCatalog: {
     eyebrow: "04 · 2×2 accent",
     title: "Spiral Turn",
     surface: "spiral",
-    summary: "Compact 2×2 tile for secondary telemetry or CTAs.",
+    summary: "Compact 2×2 accent tile.",
   },
   {
     eyebrow: "05 · 1×2 detail",
@@ -299,26 +298,20 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
           </RouterLink>
         </template>
         <template #aside>
-          <div class="vd-d-flex vd-flex-column vd-gap-3">
-            <div
-              class="vd-d-flex vd-align-items-center vd-justify-content-between"
-            >
+          <div class="gs-aside-preview">
+            <div class="gs-aside-header">
               <strong>Live Configuration</strong>
-              <VdBadge variant="primary">{{ surface }}</VdBadge>
+              <code class="gs-surface-badge">{{ surface }}</code>
             </div>
-            <div class="vd-row vd-g-3">
-              <div class="vd-col-6">
-                <div class="vd-card vd-p-3">
-                  <div class="vd-text-xs vd-text-muted">Split Ratio</div>
-                  <div class="vd-font-bold">1 : 1.618 (φ)</div>
-                </div>
+            <div class="gs-aside-grid">
+              <div class="gs-stat-card">
+                <div class="gs-stat-label">Split Ratio</div>
+                <div class="gs-stat-value">1 : 1.618 (φ)</div>
               </div>
-              <div class="vd-col-6">
-                <div class="vd-card vd-p-3">
-                  <div class="vd-text-xs vd-text-muted">Glass / Surface</div>
-                  <div class="vd-font-bold">
-                    step {{ glassStep }} / step {{ surfaceStep }}
-                  </div>
+              <div class="gs-stat-card">
+                <div class="gs-stat-label">Glass / Surface</div>
+                <div class="gs-stat-value">
+                  step {{ glassStep }} / step {{ surfaceStep }}
                 </div>
               </div>
             </div>
@@ -355,10 +348,7 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
             title="1.618 : 1 Landscape"
             as="article"
           >
-            <p>
-              Ideal for wide preview tiles, changelog callouts, and horizontal
-              summaries.
-            </p>
+            <p>Wide golden card for horizontal summaries.</p>
           </VdGoldenSection>
         </div>
         <div class="vd-col-md-4">
@@ -601,3 +591,61 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
     </section>
   </div>
 </template>
+
+<style scoped>
+.gs-aside-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.gs-aside-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gs-surface-badge {
+  font-family: var(--vd-font-family-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--vd-radius-fib-3, 4px);
+  border: 1px solid var(--vd-border-color);
+  background-color: var(--vd-bg-secondary);
+  color: var(--vd-color-primary);
+}
+
+.gs-aside-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.gs-stat-card {
+  padding: 0.85rem 1rem;
+  border-radius: var(--vd-radius-fib-5, 0.5rem);
+  border: 1px solid var(--vd-border-color);
+  background-color: var(--vd-bg-secondary);
+}
+
+.gs-stat-label {
+  font-size: 0.75rem;
+  color: var(--vd-text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.gs-stat-value {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--vd-text-primary);
+}
+
+@media (max-width: 600px) {
+  .gs-aside-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
