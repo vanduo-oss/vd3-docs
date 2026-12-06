@@ -344,11 +344,11 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
             variant="tile"
             orientation="landscape"
             surface="golden-wave"
-            eyebrow="aspect: golden · landscape"
-            title="1.618 : 1 Landscape"
+            eyebrow="golden · 1.618:1"
+            title="Landscape"
             as="article"
           >
-            <p>Wide golden card for horizontal summaries.</p>
+            <p>Wide golden rectangle card.</p>
           </VdGoldenSection>
         </div>
         <div class="vd-col-md-4">
@@ -356,8 +356,8 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
             variant="tile"
             orientation="portrait"
             surface="spiral"
-            eyebrow="aspect: golden · portrait"
-            title="1 : 1.618 Portrait"
+            eyebrow="golden · 1:1.618"
+            title="Portrait"
             as="article"
           >
             <p>
@@ -371,8 +371,8 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
             variant="tile"
             aspect="square"
             surface="caustic"
-            eyebrow="aspect: square"
-            title="1 : 1 Square"
+            eyebrow="square · 1:1"
+            title="Square"
             as="article"
           >
             <p>
