@@ -8,6 +8,7 @@ import VdSiteDock from "./layout/VdSiteDock.vue";
 import DocsLayout from "./layout/DocsLayout.vue";
 import NavigationStatus from "./layout/NavigationStatus.vue";
 import GlobalSearchModal from "./overlays/GlobalSearchModal.vue";
+import AgentationToolbar from "./components/AgentationToolbar.vue";
 import { useThemeStore } from "./stores/theme";
 import { useSearchStore } from "./stores/search";
 import { useNavigation } from "./navigation";
@@ -74,4 +75,5 @@ onMounted(() => {
 
   <GlobalSearchModal />
   <VdToastContainer />
+  <AgentationToolbar :key="route.fullPath" />
 </template>

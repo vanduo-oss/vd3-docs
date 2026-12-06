@@ -29,6 +29,18 @@ function packagesRootUrl(): URL {
 
 const packagesRoot = packagesRootUrl();
 
+// Local-only: same-origin proxy to the agentation-mcp server so the embedded
+// Agentation toolbar on localhost dev/preview pages avoids CORS (the MCP
+// server only allows origins listed in AGENTATION_CORS_ORIGINS).
+const agentationProxy = {
+  "/agentation": {
+    target: "http://localhost:4747",
+    changeOrigin: true,
+    rewrite: (path: string) => path.replace(/^\/agentation/, ""),
+    ws: true,
+  },
+};
+
 // Local cross-package QA only. Committed dependencies remain registry pins.
 const localPackageAliases =
   process.env.VD3_LOCAL_PACKAGES === "1"
@@ -114,6 +126,7 @@ export default defineConfig({
     include: ["fuse.js"],
   },
   server: {
+    proxy: agentationProxy,
     fs: {
       // Default allow is the project root (where published packages live under
       // node_modules). Sibling entries let a temporary `pnpm link` / `link:`
@@ -125,6 +138,9 @@ export default defineConfig({
         ),
       ],
     },
+  },
+  preview: {
+    proxy: agentationProxy,
   },
   ssr: {
     // SSG must transform the packages' .vue components (not require them as
