@@ -264,9 +264,7 @@ const glassComponents = [
 
 <template>
   <section id="glass" ref="root">
-    <h5 class="demo-title">
-      <VdIcon name="drop-half-bottom" />Seemore Glass
-    </h5>
+    <h5 class="demo-title"><VdIcon name="drop-half-bottom" />Seemore Glass</h5>
     <p class="vd-mb-6">
       Seemore Glass is VD3 UI’s frosted material system: every strength step
       follows the Fibonacci sequence so blur, tint, edge, and elevation move

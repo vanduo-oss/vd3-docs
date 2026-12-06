@@ -40,6 +40,48 @@ export const nav: NavTree = {
         "auxiliary",
         "npm",
       ],
+      children: [
+        {
+          id: "charts",
+          title: "Charts",
+          route: "/canvas/charts",
+          icon: "chart-donut",
+          keywords: [
+            "charts",
+            "vd3-charts",
+            "chart",
+            "bar",
+            "line",
+            "donut",
+            "svg",
+            "dashboard",
+            "graph",
+          ],
+        },
+        {
+          id: "flowchart",
+          title: "Flowchart",
+          route: "/canvas/flowchart",
+          icon: "flow-arrow",
+          keywords: [
+            "flowchart",
+            "vd3-flowchart",
+            "diagram",
+            "editor",
+            "workflow",
+            "svg",
+            "nodes",
+            "edges",
+            "keyboard",
+            "accessibility",
+            "ports",
+            "minimap",
+            "persistence",
+            "deep zoom",
+            "fitNode",
+          ],
+        },
+      ],
     },
     {
       id: "about",
@@ -107,6 +149,23 @@ export const nav: NavTree = {
               route: "/core/golden-ratio",
               icon: "shapes",
               keywords: ["ratio", "phi", "fibonacci"],
+            },
+            {
+              id: "golden-sections",
+              title: "Golden Sections",
+              route: "/core/golden-sections",
+              icon: "grid-four",
+              keywords: [
+                "golden",
+                "section",
+                "bento",
+                "tile",
+                "row",
+                "spiral",
+                "fibonacci",
+                "layout",
+                "recipe",
+              ],
             },
             {
               id: "grid-system",
@@ -292,7 +351,14 @@ export const nav: NavTree = {
               title: "Flex Deck",
               route: "/components/flex-deck",
               icon: "squares-four",
-              keywords: ["flex", "deck", "expanding", "cards", "gallery", "showcase"],
+              keywords: [
+                "flex",
+                "deck",
+                "expanding",
+                "cards",
+                "gallery",
+                "showcase",
+              ],
             },
             {
               id: "spotlight",
@@ -469,53 +535,6 @@ export const nav: NavTree = {
               route: "/interactive/search",
               icon: "magnifying-glass",
               keywords: ["search", "find", "query", "autocomplete", "registry"],
-            },
-          ],
-        },
-        {
-          id: "canvas",
-          title: "Canvas",
-          icon: "chart-donut",
-          sections: [
-            {
-              id: "charts",
-              title: "Charts",
-              route: "/canvas/charts",
-              icon: "chart-donut",
-              keywords: [
-                "charts",
-                "vd3-charts",
-                "chart",
-                "bar",
-                "line",
-                "donut",
-                "svg",
-                "dashboard",
-                "graph",
-              ],
-            },
-            {
-              id: "flowchart",
-              title: "Flowchart",
-              route: "/canvas/flowchart",
-              icon: "flow-arrow",
-              keywords: [
-                "flowchart",
-                "vd3-flowchart",
-                "diagram",
-                "editor",
-                "workflow",
-                "svg",
-                "nodes",
-                "edges",
-                "keyboard",
-                "accessibility",
-                "ports",
-                "minimap",
-                "persistence",
-                "deep zoom",
-                "fitNode",
-              ],
             },
           ],
         },
@@ -951,6 +970,11 @@ export const nav: NavTree = {
 
 export const flattenNav = (tree: NavTree): NavSection[] => {
   const sections: NavSection[] = [];
+  for (const page of tree.pages) {
+    if (page.children?.length) {
+      sections.push(...page.children);
+    }
+  }
   for (const tab of tree.tabs) {
     for (const category of tab.categories) {
       for (const section of category.sections) {

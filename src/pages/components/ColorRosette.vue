@@ -2,9 +2,12 @@
 import { computed, ref } from "vue";
 import { RouterLink } from "vue-router";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { NEUTRAL_COLORS,
+import {
+  NEUTRAL_COLORS,
   PRIMARY_COLORS,
-  VdColorRosette, VdIcon } from "@vanduo-oss/vd3";
+  VdColorRosette,
+  VdIcon,
+} from "@vanduo-oss/vd3";
 
 const openPrimary = ref("cyan");
 const fibPrimary = ref("cyan");

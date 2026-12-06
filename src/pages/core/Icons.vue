@@ -22,7 +22,10 @@ let copyTimer: ReturnType<typeof setTimeout> | null = null;
 const packSources: Record<string, { badge: string; pkg: string }> = {
   phosphor: { badge: "Default", pkg: "@phosphor-icons/web" },
   lucide: { badge: "Iconify", pkg: "@iconify-json/lucide" },
-  "material-symbols": { badge: "Iconify", pkg: "@iconify-json/material-symbols" },
+  "material-symbols": {
+    badge: "Iconify",
+    pkg: "@iconify-json/material-symbols",
+  },
   heroicons: { badge: "Iconify", pkg: "@iconify-json/heroicons" },
   tabler: { badge: "Iconify", pkg: "@iconify-json/tabler" },
 };
@@ -47,10 +50,26 @@ const sampleIcons: SampleIcon[] = [
   { name: "trash", tags: "delete remove bin" },
   { name: "pencil", tags: "edit write compose" },
   { name: "heart", tags: "like favorite love", color: "var(--vd-color-error)" },
-  { name: "star", tags: "bookmark rating favorite", color: "var(--vd-color-warning)" },
-  { name: "check-circle", tags: "success done ok", color: "var(--vd-color-success)" },
-  { name: "warning", tags: "caution alert triangle", color: "var(--vd-color-warning)" },
-  { name: "error", tags: "danger close cancel", color: "var(--vd-color-error)" },
+  {
+    name: "star",
+    tags: "bookmark rating favorite",
+    color: "var(--vd-color-warning)",
+  },
+  {
+    name: "check-circle",
+    tags: "success done ok",
+    color: "var(--vd-color-success)",
+  },
+  {
+    name: "warning",
+    tags: "caution alert triangle",
+    color: "var(--vd-color-warning)",
+  },
+  {
+    name: "error",
+    tags: "danger close cancel",
+    color: "var(--vd-color-error)",
+  },
   { name: "info", tags: "help details notice", color: "var(--vd-color-info)" },
   { name: "palette", tags: "color theme paint" },
   { name: "swatches", tags: "colors customizer theme" },
@@ -66,8 +85,7 @@ const filteredIcons = computed(() => {
   const q = query.value.trim().toLowerCase();
   if (!q) return sampleIcons;
   return sampleIcons.filter(
-    (item) =>
-      item.name.includes(q) || item.tags.toLowerCase().includes(q),
+    (item) => item.name.includes(q) || item.tags.toLowerCase().includes(q),
   );
 });
 
@@ -134,7 +152,10 @@ const a11yHtml = `<!-- Decorative: visible label names the button; VdIcon sets a
 </button>`;
 
 const vue3Api: [string, string][] = [
-  [":name", 'Semantic icon key (e.g. "rocket", "search", "close") or pack-native name.'],
+  [
+    ":name",
+    'Semantic icon key (e.g. "rocket", "search", "close") or pack-native name.',
+  ],
   [":filled", "Request filled variant when supported by the active pack."],
   [":bold", "Request bold stroke/weight variant when supported."],
   [":size", "sm | md | lg (default md)."],
@@ -165,7 +186,8 @@ const vue3Api: [string, string][] = [
       <div class="vd-card-header">
         <h6>Live Icon Packs</h6>
         <p class="vd-text-sm vd-text-muted vd-mb-0">
-          Select a pack to switch every <code class="vd-code">&lt;VdIcon&gt;</code>
+          Select a pack to switch every
+          <code class="vd-code">&lt;VdIcon&gt;</code>
           across the docs shell, components, and explorer below.
         </p>
       </div>
@@ -222,8 +244,9 @@ const vue3Api: [string, string][] = [
         <div>
           <h6 class="vd-mb-1">Semantic Icon Explorer</h6>
           <p class="vd-text-sm vd-text-muted vd-mb-0">
-            Click any icon to copy its <code class="vd-code">&lt;VdIcon /&gt;</code>
-            markup. Active pack: <strong>{{ activePackKey }}</strong>.
+            Click any icon to copy its
+            <code class="vd-code">&lt;VdIcon /&gt;</code> markup. Active pack:
+            <strong>{{ activePackKey }}</strong>.
           </p>
         </div>
         <div class="icons-explorer-controls">
@@ -240,7 +263,7 @@ const vue3Api: [string, string][] = [
             aria-label="Icon size"
           >
             <button
-              v-for="sz in (['sm', 'md', 'lg'] as const)"
+              v-for="sz in ['sm', 'md', 'lg'] as const"
               :key="sz"
               type="button"
               class="vd-btn vd-btn-xs"
@@ -256,7 +279,7 @@ const vue3Api: [string, string][] = [
             aria-label="Icon weight"
           >
             <button
-              v-for="w in (['regular', 'filled', 'bold'] as const)"
+              v-for="w in ['regular', 'filled', 'bold'] as const"
               :key="w"
               type="button"
               class="vd-btn vd-btn-xs"
@@ -304,11 +327,7 @@ const vue3Api: [string, string][] = [
         <h6>Usage, Adapter API &amp; Accessibility</h6>
       </div>
       <div class="vd-card-body">
-        <DocCodeSnippet
-          :vue="vue3Usage"
-          :js="adapterUsage"
-          :html="a11yHtml"
-        />
+        <DocCodeSnippet :vue="vue3Usage" :js="adapterUsage" :html="a11yHtml" />
         <div class="vd-table-responsive vd-mt-6">
           <table class="vd-table vd-table-striped">
             <thead>
@@ -372,8 +391,13 @@ const vue3Api: [string, string][] = [
 
 .icons-pack-card:has(> .icons-pack-radio:checked) {
   border-color: var(--vd-color-primary);
-  background: color-mix(in oklab, var(--vd-color-primary) 8%, var(--vd-bg-primary));
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--vd-color-primary) 24%, transparent);
+  background: color-mix(
+    in oklab,
+    var(--vd-color-primary) 8%,
+    var(--vd-bg-primary)
+  );
+  box-shadow: 0 0 0 1px
+    color-mix(in oklab, var(--vd-color-primary) 24%, transparent);
 }
 
 .icons-pack-radio {
@@ -464,7 +488,11 @@ const vue3Api: [string, string][] = [
 
 .icons-sample-tile:hover {
   border-color: var(--vd-color-primary);
-  background: color-mix(in oklab, var(--vd-color-primary) 5%, var(--vd-bg-primary));
+  background: color-mix(
+    in oklab,
+    var(--vd-color-primary) 5%,
+    var(--vd-bg-primary)
+  );
   transform: translateY(-1px);
 }
 

@@ -24,11 +24,9 @@ const shouldMount = (): boolean =>
 
 onMounted(async () => {
   if (!shouldMount()) return;
-  const [{ createElement }, { createRoot }, { Agentation }] = await Promise.all([
-    import("react"),
-    import("react-dom/client"),
-    import("agentation"),
-  ]);
+  const [{ createElement }, { createRoot }, { Agentation }] = await Promise.all(
+    [import("react"), import("react-dom/client"), import("agentation")],
+  );
   host = document.createElement("div");
   host.id = "agentation-root";
   document.body.appendChild(host);

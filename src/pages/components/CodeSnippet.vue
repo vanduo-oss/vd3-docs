@@ -32,10 +32,7 @@ const vue3Api: [string, string][] = [
     "Chrome mode: expand the block on load (VdCodeSnippet default false; the docs' DocCodeSnippet wrapper defaults to true, so all doc snippets start expanded).",
   ],
   [":toggle-label", 'Chrome mode: collapsed-row label (default "Show Code").'],
-  [
-    ":expanded-label",
-    'Chrome mode: expanded-row label (default "Hide Code").',
-  ],
+  [":expanded-label", 'Chrome mode: expanded-row label (default "Hide Code").'],
   [
     ":collapsible",
     "Chrome mode: show the toggle and start from `defaultOpen` (default true).",
@@ -155,9 +152,9 @@ const classRows: [string, string][] = [
           </div>
           <div class="vd-card-body">
             <p class="vd-mb-3 vd-text-sm vd-text-muted">
-              The “Show Code” toggle stays visible and flips to “Hide Code”
-              once open. Expand to reveal HTML and Copy in the header. Docs
-              snippets default to expanded, so this demo pins
+              The “Show Code” toggle stays visible and flips to “Hide Code” once
+              open. Expand to reveal HTML and Copy in the header. Docs snippets
+              default to expanded, so this demo pins
               <code>:default-open="false"</code> to show the folded row.
             </p>
             <DocCodeSnippet :html="singleHtml" :default-open="false" />

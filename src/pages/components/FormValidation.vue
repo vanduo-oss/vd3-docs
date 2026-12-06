@@ -131,9 +131,7 @@ const noop = (e: Event): void => e.preventDefault();
 
 <template>
   <section id="form-validation" ref="root">
-    <h5 class="demo-title">
-      <VdIcon name="shield-check" />Form Validation
-    </h5>
+    <h5 class="demo-title"><VdIcon name="shield-check" />Form Validation</h5>
     <p class="vd-mb-8">
       The <strong>useValidate</strong> composable provides declarative,
       attribute-driven form validation. Chain rules with pipe syntax

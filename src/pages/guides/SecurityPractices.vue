@@ -254,9 +254,7 @@ const practices: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <VdIcon name="code-block" /> Treat v-html as a sharp tool
-            </h6>
+            <h6><VdIcon name="code-block" /> Treat v-html as a sharp tool</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :js="vhtmlJs" :default-open="true" />
@@ -330,8 +328,7 @@ const practices: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <VdIcon name="package" /> Supply-chain &amp; dependency
-              hardening
+              <VdIcon name="package" /> Supply-chain &amp; dependency hardening
             </h6>
           </div>
           <div class="vd-card-body">
@@ -360,8 +357,8 @@ const practices: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <VdIcon name="scan" /> Continuous scanning (Snyk SAST/SCA)
-              &amp; hardened CI
+              <VdIcon name="scan" /> Continuous scanning (Snyk SAST/SCA) &amp;
+              hardened CI
             </h6>
           </div>
           <div class="vd-card-body">
@@ -415,8 +412,7 @@ const practices: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header">
             <h6>
-              <VdIcon name="hard-drives" /> SSR cross-request state
-              isolation
+              <VdIcon name="hard-drives" /> SSR cross-request state isolation
             </h6>
           </div>
           <div class="vd-card-body">

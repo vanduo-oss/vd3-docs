@@ -195,7 +195,7 @@ const cssClasses: [string, string][] = [
   ],
   [
     ".vd-stepper-vertical",
-    "Stacks steps vertically with a clearly visible connecting rail on the left (VdStepper orientation=\"vertical\").",
+    'Stacks steps vertically with a clearly visible connecting rail on the left (VdStepper orientation="vertical").',
   ],
   [
     ".vd-stepper-clickable",
@@ -207,7 +207,7 @@ const cssClasses: [string, string][] = [
   ],
   [
     ".vd-stepper-success",
-    "Success variant: completed circles and rails use the success color (VdStepper variant=\"success\").",
+    'Success variant: completed circles and rails use the success color (VdStepper variant="success").',
   ],
   [
     ".is-revealed",
@@ -231,15 +231,15 @@ const cssClasses: [string, string][] = [
   ],
   [
     ".is-active",
-    "Marks the currently active step with a primary-colored circle and bold label (aria-current=\"step\").",
+    'Marks the currently active step with a primary-colored circle and bold label (aria-current="step").',
   ],
   [
     ".is-completed",
-    "Marks a step as finished. Swaps the number for a check icon (aria-label=\"Completed\").",
+    'Marks a step as finished. Swaps the number for a check icon (aria-label="Completed").',
   ],
   [
     ".is-error",
-    "Marks a step as having an error. Danger-colored circle with a warning icon (aria-label=\"Error\").",
+    'Marks a step as having an error. Danger-colored circle with a warning icon (aria-label="Error").',
   ],
   [
     ".vd-stepper-pop",
@@ -258,7 +258,7 @@ const vdStepperProps: [string, string][] = [
   ],
   [
     "orientation",
-    "\"horizontal\" (default) or \"vertical\" — vertical adds .vd-stepper-vertical with a left rail.",
+    '"horizontal" (default) or "vertical" — vertical adds .vd-stepper-vertical with a left rail.',
   ],
   [
     "clickable",
@@ -270,7 +270,7 @@ const vdStepperProps: [string, string][] = [
   ],
   [
     "variant",
-    "\"primary\" (default) or \"success\" — success adds .vd-stepper-success.",
+    '"primary" (default) or "success" — success adds .vd-stepper-success.',
   ],
   [
     "StepperStep.error",
@@ -367,18 +367,14 @@ const vue3Api: [string, string][] = [
             <p class="vd-mb-6">
               Reactive <code>v-model</code> stepper with
               <code>clickable</code> + <code>animated</code>: each navigation
-              plays the directional <code>circle -&gt; rail -&gt; circle</code>
-              progression. Click any step directly, or drive it with the
-              buttons — <strong>Previous</strong> disables at step 0 and
+              plays the directional
+              <code>circle -&gt; rail -&gt; circle</code> progression. Click any
+              step directly, or drive it with the buttons —
+              <strong>Previous</strong> disables at step 0 and
               <strong>Next</strong> becomes <strong>Complete</strong> at the
               final step.
             </p>
-            <VdStepper
-              v-model="vueStep"
-              :steps="vueSteps"
-              clickable
-              animated
-            />
+            <VdStepper v-model="vueStep" :steps="vueSteps" clickable animated />
             <div
               class="vd-d-flex vd-gap-2 items-center justify-between vd-mt-6"
             >
@@ -420,7 +416,9 @@ const vue3Api: [string, string][] = [
       <div class="vd-col-12">
         <div id="demo-stepper-horizontal" class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6><VdIcon name="arrow-right" /> Horizontal Stepper (useStepper)</h6>
+            <h6>
+              <VdIcon name="arrow-right" /> Horizontal Stepper (useStepper)
+            </h6>
           </div>
           <!-- useStepper root is scoped to this demo only — VdStepper renders
                its own .vd-stepper and manages it via v-model, so the
@@ -466,7 +464,9 @@ const vue3Api: [string, string][] = [
                 <div class="vd-stepper-circle">4</div>
                 <div class="vd-stepper-label">
                   Confirmation
-                  <span class="vd-stepper-description">Review &amp; submit</span>
+                  <span class="vd-stepper-description"
+                    >Review &amp; submit</span
+                  >
                 </div>
               </div>
             </div>
@@ -510,9 +510,7 @@ const vue3Api: [string, string][] = [
           style="display: flex; flex-direction: column; height: 100%"
         >
           <div class="vd-card-header">
-            <h6>
-              <VdIcon name="arrow-down" /> Vertical Stepper (Clickable)
-            </h6>
+            <h6><VdIcon name="arrow-down" /> Vertical Stepper (Clickable)</h6>
           </div>
           <div
             class="vd-card-body"
@@ -543,9 +541,7 @@ const vue3Api: [string, string][] = [
           style="display: flex; flex-direction: column; height: 100%"
         >
           <div class="vd-card-header">
-            <h6>
-              <VdIcon name="check-circle" /> Error &amp; Success Modifier
-            </h6>
+            <h6><VdIcon name="check-circle" /> Error &amp; Success Modifier</h6>
           </div>
           <div
             class="vd-card-body"
@@ -711,8 +707,8 @@ const vue3Api: [string, string][] = [
               </li>
               <li>
                 Clickable steppers add <code>tabindex="0"</code> and respond to
-                <kbd>Enter</kbd>, <kbd>Space</kbd>, and the
-                <kbd>Arrow</kbd> / <kbd>Home</kbd> / <kbd>End</kbd> keys.
+                <kbd>Enter</kbd>, <kbd>Space</kbd>, and the <kbd>Arrow</kbd> /
+                <kbd>Home</kbd> / <kbd>End</kbd> keys.
               </li>
               <li>
                 Focus order follows the visual step sequence from first to last.

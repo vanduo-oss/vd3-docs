@@ -222,8 +222,7 @@ const tactics: [string, string][] = [
 
         <div ref="lazyBox" class="lazy-scroll">
           <p class="vd-text-sm vd-mb-0">
-            <VdIcon name="arrow-down" /> Keep scrolling down inside this
-            box…
+            <VdIcon name="arrow-down" /> Keep scrolling down inside this box…
           </p>
           <div class="lazy-spacer">
             <span class="vd-text-sm vd-text-muted"
@@ -275,9 +274,7 @@ const tactics: [string, string][] = [
       <div class="vd-col-12 vd-col-md-6">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <VdIcon name="download-simple" /> Fetch a section on demand
-            </h6>
+            <h6><VdIcon name="download-simple" /> Fetch a section on demand</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-3">

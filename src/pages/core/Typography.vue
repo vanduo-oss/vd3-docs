@@ -266,9 +266,7 @@ const apiRows: [string, string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header">
-            <h6>
-              <VdIcon name="sliders-horizontal" /> Type-scale playground
-            </h6>
+            <h6><VdIcon name="sliders-horizontal" /> Type-scale playground</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-mb-5 vd-text-sm vd-text-muted">

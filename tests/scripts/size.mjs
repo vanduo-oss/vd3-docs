@@ -15,9 +15,11 @@ const ROOT = resolve("dist");
 // Fibonacci surfaces and Seemore Glass phi copy measured 351688 search bytes
 // against the previous 350000 ceiling. 356000 leaves about 4 KiB.
 // v1.9.5 published Theme Studio CSS measured homepage 408.5 KiB gzip (418255 bytes).
+// v2.0.0 8-chapter home story + /core/golden-sections measured 377855 search bytes
+// across 95 routes against 356000; 390000 leaves ~12 KB headroom (homepage dropped to 377.7 KiB).
 const MAX_INITIAL_GZIP_KIB = 540;
 const MAX_HOME_GZIP_KIB = 408.5;
-const MAX_SEARCH_BYTES = 356_000;
+const MAX_SEARCH_BYTES = 390_000;
 const ROUTES = [
   "index.html",
   "components/button.html",

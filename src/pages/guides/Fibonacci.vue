@@ -409,9 +409,7 @@ const relatedComponents = [
     <!-- Fibonacci in Motion -->
     <div class="vd-card demo-card vd-mt-6">
       <div class="vd-card-header">
-        <h6>
-          <VdIcon name="wave-sine" /> Fibonacci in Motion &amp; Animation
-        </h6>
+        <h6><VdIcon name="wave-sine" /> Fibonacci in Motion &amp; Animation</h6>
       </div>
       <div class="vd-card-body">
         <p>

@@ -221,9 +221,7 @@ const dontUndo: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <VdIcon name="person-simple-walk" /> Respect reduced motion
-            </h6>
+            <h6><VdIcon name="person-simple-walk" /> Respect reduced motion</h6>
           </div>
           <div class="vd-card-body">
             <p>
@@ -242,9 +240,7 @@ const dontUndo: [string, string][] = [
 
     <div class="vd-card demo-card vd-mb-6">
       <div class="vd-card-header">
-        <h6>
-          <VdIcon name="keyboard" /> Focus &amp; Keyboard Composables API
-        </h6>
+        <h6><VdIcon name="keyboard" /> Focus &amp; Keyboard Composables API</h6>
       </div>
       <div class="vd-card-body">
         <p class="vd-mb-4">

@@ -156,7 +156,7 @@ const apiRows: [string, string, string][] = [
     "Modifier",
   ],
   [
-    ".is-active / [aria-pressed=\"true\"]",
+    '.is-active / [aria-pressed="true"]',
     "Selected segment inside a group — outline/ghost variants tint, filled variants fill.",
     "State",
   ],
@@ -322,7 +322,11 @@ const apiRows: [string, string, string][] = [
               <button class="vd-btn vd-btn-primary">Middle</button>
               <button class="vd-btn vd-btn-primary">Right</button>
             </div>
-            <div class="vd-btn-group vd-mb-2" role="group" aria-label="Segmented example">
+            <div
+              class="vd-btn-group vd-mb-2"
+              role="group"
+              aria-label="Segmented example"
+            >
               <button
                 type="button"
                 class="vd-btn vd-btn-outline"

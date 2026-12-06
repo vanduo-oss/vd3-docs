@@ -86,9 +86,7 @@ import { VdCard, VdButton } from '@vanduo-oss/vd3';
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <VdIcon name="number-circle-one" /> Scaffold a Vue project
-            </h6>
+            <h6><VdIcon name="number-circle-one" /> Scaffold a Vue project</h6>
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :shell="scaffoldShell" :default-open="true" />
@@ -119,8 +117,8 @@ import { VdCard, VdButton } from '@vanduo-oss/vd3';
               <div>
                 <strong>What tree-shakes.</strong> Named JS imports
                 (<code>VdButton</code>, <code>useToast</code>) tree-shake.
-                <code>@vanduo-oss/vd3/css</code> is the single stylesheet
-                entry — zero bundled third-party icon fonts.
+                <code>@vanduo-oss/vd3/css</code> is the single stylesheet entry
+                — zero bundled third-party icon fonts.
               </div>
             </div>
           </div>
@@ -132,9 +130,7 @@ import { VdCard, VdButton } from '@vanduo-oss/vd3';
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <VdIcon name="number-circle-three" /> Use the components
-            </h6>
+            <h6><VdIcon name="number-circle-three" /> Use the components</h6>
           </div>
           <div class="vd-card-body">
             <p>

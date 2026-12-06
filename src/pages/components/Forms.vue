@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdCheckboxGroup,
+import {
+  VdCheckboxGroup,
   VdCustomSelect,
   VdInput,
   VdRadioGroup,
-  VdSelect, VdIcon } from "@vanduo-oss/vd3";
+  VdSelect,
+  VdIcon,
+} from "@vanduo-oss/vd3";
 
 // Grouped-input components (VdCheckboxGroup / VdRadioGroup / VdSelect) demo state.
 const checks = ref<string[]>(["a11y"]);

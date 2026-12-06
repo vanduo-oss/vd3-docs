@@ -4,12 +4,19 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL, URL } from "node:url";
 
-const APP_VERSION = JSON.parse(
-  readFileSync(
-    fileURLToPath(new URL("./package.json", import.meta.url)),
-    "utf8",
-  ),
-).version as string;
+const readPkgVersion = (pkgPath: string): string =>
+  JSON.parse(
+    readFileSync(fileURLToPath(new URL(pkgPath, import.meta.url)), "utf8"),
+  ).version as string;
+
+const APP_VERSION = readPkgVersion("./package.json");
+const VD3_VERSION = readPkgVersion("./node_modules/@vanduo-oss/vd3/package.json");
+const VD3_CHARTS_VERSION = readPkgVersion(
+  "./node_modules/@vanduo-oss/vd3-charts/package.json",
+);
+const VD3_FLOWCHART_VERSION = readPkgVersion(
+  "./node_modules/@vanduo-oss/vd3-flowchart/package.json",
+);
 
 const docsAppVue = fileURLToPath(new URL("./src/App.vue", import.meta.url));
 
@@ -95,6 +102,9 @@ export default defineConfig({
   plugins: [stubSnippetAppVueDuringDepScan(), vue()],
   define: {
     __APP_VERSION__: JSON.stringify(APP_VERSION),
+    __VD3_VERSION__: JSON.stringify(VD3_VERSION),
+    __VD3_CHARTS_VERSION__: JSON.stringify(VD3_CHARTS_VERSION),
+    __VD3_FLOWCHART_VERSION__: JSON.stringify(VD3_FLOWCHART_VERSION),
   },
   resolve: {
     alias: [

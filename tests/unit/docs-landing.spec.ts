@@ -47,7 +47,11 @@ describe("docs-landing resources", () => {
       githubDialog
         .findAll(".docs-landing-modal-pkg .vd-badge")
         .map((b) => b.text()),
-    ).toEqual(["v1.9.5", "v1.2.1", "v1.6.1"]);
+    ).toEqual([
+      `v${__VD3_VERSION__}`,
+      `v${__VD3_CHARTS_VERSION__}`,
+      `v${__VD3_FLOWCHART_VERSION__}`,
+    ]);
     expect(
       githubDialog.find(".vd-modal-footer button.vd-btn-outline").exists(),
     ).toBe(true);
@@ -143,7 +147,7 @@ describe("docs-landing resources", () => {
     expect(wrapper.text()).toContain(`${guideCount} guided walkthroughs`);
     expect(wrapper.text()).toContain(`Documentation v${__APP_VERSION__}`);
     expect(wrapper.text()).toContain(
-      "Latest: VD3 UI 1.9.5 · charts 1.2.1 · flowchart 1.6.1",
+      `Latest: VD3 UI ${__VD3_VERSION__} · charts ${__VD3_CHARTS_VERSION__} · flowchart ${__VD3_FLOWCHART_VERSION__}`,
     );
   });
 });

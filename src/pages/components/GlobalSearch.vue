@@ -2,9 +2,12 @@
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import GuideLinkCards from "@/shell/components/GuideLinkCards.vue";
-import { VdGlobalSearch,
+import {
+  VdGlobalSearch,
   type GlobalSearchAdapter,
-  type GlobalSearchHit, VdIcon } from "@vanduo-oss/vd3";
+  type GlobalSearchHit,
+  VdIcon,
+} from "@vanduo-oss/vd3";
 
 const demoHits: GlobalSearchHit[] = [
   {
@@ -113,9 +116,7 @@ const guideLinks = [
 
 <template>
   <section id="global-search">
-    <h5 class="demo-title">
-      <VdIcon name="magnifying-glass" />Global search
-    </h5>
+    <h5 class="demo-title"><VdIcon name="magnifying-glass" />Global search</h5>
     <p class="vd-mb-8">
       <strong>VdGlobalSearch</strong> is a site-wide command palette: glass
       overlay, grouped results, and keyboard navigation. Pass a

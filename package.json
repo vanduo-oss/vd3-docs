@@ -19,7 +19,7 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite-ssg build && node scripts/shell/generate-sitemap.mjs && node scripts/shell/generate-search.mjs",
+    "build": "vite-ssg build && node scripts/shell/generate-sitemap.mjs && node scripts/shell/generate-search.mjs && node scripts/shell/generate-markdown.mjs",
     "preview": "vite preview --port 8787 --host",
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix",
@@ -35,6 +35,7 @@
     "test:a11y": "playwright test a11y-smoke --project='Chromium Desktop'",
     "search:refresh": "node scripts/shell/generate-search.mjs --refresh",
     "test:content": "node scripts/shell/generate-search.mjs --check",
+    "test:markdown": "node scripts/shell/generate-markdown.mjs --check",
     "sync:shell": "node scripts/sync-shell.mjs",
     "sync:shell:check": "node scripts/sync-shell.mjs --check",
     "test:smoke": "playwright test global-search docs-navigation cbun-flowchart-responsive flowchart-interaction --project=\"Chromium Desktop\"",

@@ -38,6 +38,7 @@ export const ROUTES: readonly Route[] = [
   { path: '/core/typography', label: 'core-typography' },
   { path: '/core/icons', label: 'core-icons' },
   { path: '/core/golden-ratio', label: 'core-golden-ratio' },
+  { path: '/core/golden-sections', label: 'core-golden-sections' },
   { path: '/core/grid-system', label: 'core-grid-system' },
   { path: '/core/shadows-glow', label: 'core-shadows-glow' },
   { path: '/core/motion', label: 'core-motion' },

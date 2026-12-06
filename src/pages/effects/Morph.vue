@@ -166,12 +166,20 @@ const cssVars: [string, string, string][] = [
               style="background: var(--vd-bg-secondary)"
             >
               <span class="vd-morph-content vd-morph-current">
-                <VdIcon name="sun" class="morph-theme-icon" style="color: var(--vd-color-warning, #f59e0b)" />
+                <VdIcon
+                  name="sun"
+                  class="morph-theme-icon"
+                  style="color: var(--vd-color-warning, #f59e0b)"
+                />
                 <span class="morph-theme-label">Light Theme</span>
                 <span class="morph-theme-sub">Clean and bright</span>
               </span>
               <span class="vd-morph-content vd-morph-next">
-                <VdIcon name="moon-stars" class="morph-theme-icon" style="color: var(--vd-color-primary)" />
+                <VdIcon
+                  name="moon-stars"
+                  class="morph-theme-icon"
+                  style="color: var(--vd-color-primary)"
+                />
                 <span class="morph-theme-label">Dark Theme</span>
                 <span class="morph-theme-sub">Easy on the eyes</span>
               </span>

@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdImageBox, useImageBox, type VdImageItem, VdIcon } from "@vanduo-oss/vd3";
+import {
+  VdImageBox,
+  useImageBox,
+  type VdImageItem,
+  VdIcon,
+} from "@vanduo-oss/vd3";
 
 const root = ref<HTMLElement | null>(null);
 const box = useImageBox(root);
@@ -72,9 +77,7 @@ root.value?.addEventListener('imageBox:change', (event) => {
 
 <template>
   <section id="image-box">
-    <h5 class="demo-title">
-      <VdIcon name="image-square" />Image galleries
-    </h5>
+    <h5 class="demo-title"><VdIcon name="image-square" />Image galleries</h5>
     <p class="vd-mb-8">
       <code>VdImageBox</code> lays thumbnails out as a grid, masonry, bento, or
       filmstrip and opens a shared lightbox. Arrow keys, on-screen controls, and

@@ -46,7 +46,10 @@ const entryPoints: [string, string][] = [
     "@vanduo-oss/vd3/highlight",
     "Optional dependency-free highlightCode / highlight helpers.",
   ],
-  ["@vanduo-oss/vd3/css", "Full CSS with zero-dep SVG icon styles. Import once."],
+  [
+    "@vanduo-oss/vd3/css",
+    "Full CSS with zero-dep SVG icon styles. Import once.",
+  ],
   [
     "@vanduo-oss/vd3/tokens.json",
     'Flat { "--vd-name": value } map for tooling.',

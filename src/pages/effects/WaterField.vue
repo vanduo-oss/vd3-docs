@@ -95,7 +95,8 @@ const tokenRows: [string, string, string][] = [
     <h5 class="demo-title"><VdIcon name="wave-sine" />Water Field</h5>
     <p class="vd-mb-8">
       Zero-dependency WebGL fluid surface driven by golden-angle harmonic domain
-      warping and a GPU-native concentric ripple ring buffer. Colors bind live to
+      warping and a GPU-native concentric ripple ring buffer. Colors bind live
+      to
       <code class="vd-code">--vd-color-primary</code>,
       <code class="vd-code">--vd-neutral-*</code>, and
       <code class="vd-code">--vd-bg-primary</code>.
@@ -104,7 +105,9 @@ const tokenRows: [string, string, string][] = [
     <div class="vd-row">
       <div class="vd-col-12">
         <div class="vd-card demo-card">
-          <div class="vd-card-header"><h6>Interactive Field &amp; Knobs</h6></div>
+          <div class="vd-card-header">
+            <h6>Interactive Field &amp; Knobs</h6>
+          </div>
           <div class="vd-card-body">
             <p class="vd-mb-4">
               Move your pointer across the field to emit concentric water

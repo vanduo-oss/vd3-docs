@@ -120,11 +120,7 @@ const tocOpen = ref(false);
   </div>
 
   <div class="doc-sidebar-filter">
-    <VdIcon
-      name="filter"
-      bold
-      class="doc-sidebar-filter-icon"
-    />
+    <VdIcon name="filter" bold class="doc-sidebar-filter-icon" />
     <input
       v-model="filter"
       type="search"

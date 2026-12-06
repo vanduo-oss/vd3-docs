@@ -538,8 +538,7 @@ const keyboardShortcuts: [string, string][] = [
     <!-- Data Accuracy & Advanced Features                                    -->
     <!-- ===================================================================== -->
     <h3 class="vd-mb-2" style="color: var(--vd-color-primary)">
-      <VdIcon name="sparkle" /> Data Accuracy & Advanced
-      Features
+      <VdIcon name="sparkle" /> Data Accuracy & Advanced Features
     </h3>
     <p class="vd-text-muted vd-mb-6">
       Handles mixed positive and negative values from zero baseline,
@@ -614,9 +613,7 @@ const keyboardShortcuts: [string, string][] = [
       <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <VdIcon name="dots-nine" /> Scatter Plot (2D Coordinates)
-            </h6>
+            <h6><VdIcon name="dots-nine" /> Scatter Plot (2D Coordinates)</h6>
           </div>
           <div class="vd-card-body">
             <VdChart
@@ -661,8 +658,8 @@ const keyboardShortcuts: [string, string][] = [
             />
             <div class="chart-status-bar vd-mt-2">
               <span class="status-chip">
-                <VdIcon name="tag" /> Top conversion stages highlighted in
-                green via per-row color callback.
+                <VdIcon name="tag" /> Top conversion stages highlighted in green
+                via per-row color callback.
               </span>
             </div>
           </div>

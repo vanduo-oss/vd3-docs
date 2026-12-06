@@ -159,7 +159,10 @@ const jsRows: [string, string][] = [
                 style="flex: 1; min-width: 150px; text-align: center"
               >
                 <div class="vd-card-body">
-                  <VdIcon name="magnifying-glass" style="font-size: 1.75rem; color: var(--vd-color-primary)" />
+                  <VdIcon
+                    name="magnifying-glass"
+                    style="font-size: 1.75rem; color: var(--vd-color-primary)"
+                  />
                   <p class="vd-mb-0 vd-mt-2"><strong>Search Bar</strong></p>
                 </div>
               </div>
@@ -169,7 +172,10 @@ const jsRows: [string, string][] = [
                 style="flex: 1; min-width: 150px; text-align: center"
               >
                 <div class="vd-card-body">
-                  <VdIcon name="bell" style="font-size: 1.75rem; color: var(--vd-color-warning)" />
+                  <VdIcon
+                    name="bell"
+                    style="font-size: 1.75rem; color: var(--vd-color-warning)"
+                  />
                   <p class="vd-mb-0 vd-mt-2"><strong>Notifications</strong></p>
                 </div>
               </div>
@@ -179,7 +185,10 @@ const jsRows: [string, string][] = [
                 style="flex: 1; min-width: 150px; text-align: center"
               >
                 <div class="vd-card-body">
-                  <VdIcon name="user-circle" style="font-size: 1.75rem; color: var(--vd-color-success)" />
+                  <VdIcon
+                    name="user-circle"
+                    style="font-size: 1.75rem; color: var(--vd-color-success)"
+                  />
                   <p class="vd-mb-0 vd-mt-2"><strong>Profile Menu</strong></p>
                 </div>
               </div>

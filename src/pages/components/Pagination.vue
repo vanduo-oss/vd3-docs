@@ -127,9 +127,7 @@ const page = ref(1);
 
 <template>
   <section id="pagination">
-    <h5 class="demo-title">
-      <VdIcon name="dots-three-outline" />Pagination
-    </h5>
+    <h5 class="demo-title"><VdIcon name="dots-three-outline" />Pagination</h5>
     <p class="vd-mb-8">
       Page-by-page navigation for lists, tables, and search results. The
       <strong>VdPagination</strong> component renders a numbered control bound

@@ -10,6 +10,9 @@ import { nav } from "@/nav";
 
 // Injected at build time from package.json (see vite.config.ts).
 const docsVersion = __APP_VERSION__;
+const vd3Version = __VD3_VERSION__;
+const chartsVersion = __VD3_CHARTS_VERSION__;
+const flowchartVersion = __VD3_FLOWCHART_VERSION__;
 
 const componentsTab = nav.tabs.find((t) => t.id === "components");
 const guideCount =
@@ -128,7 +131,7 @@ const cards: DocsCard[] = [
     highlights: [
       {
         icon: "ph-sparkle",
-        text: "VD3 UI 1.9.5, charts 1.2.1, flowchart 1.6.1 — latest packages",
+        text: `VD3 UI ${vd3Version}, charts ${chartsVersion}, flowchart ${flowchartVersion} — latest packages`,
       },
       {
         icon: "ph-git-branch",
@@ -143,7 +146,7 @@ const cards: DocsCard[] = [
     tags: ["Releases", "Tokens", "Lifecycle"],
     meta: {
       icon: "ph-calendar-blank",
-      text: "Latest: VD3 UI 1.9.5 · charts 1.2.1 · flowchart 1.6.1",
+      text: `Latest: VD3 UI ${vd3Version} · charts ${chartsVersion} · flowchart ${flowchartVersion}`,
     },
   },
 ];
@@ -169,7 +172,7 @@ interface EcosystemPackage {
 const ecosystemPackages: EcosystemPackage[] = [
   {
     name: "@vanduo-oss/vd3",
-    version: "1.9.5",
+    version: vd3Version,
     icon: "ph-cube",
     accent: "#eab308",
     summary: `${VD3_COMPONENT_EXPORTS} Vue 3 components, ${VD3_COMPOSABLE_MODULES} composables, and Fibonacci token CSS.`,
@@ -184,7 +187,7 @@ const ecosystemPackages: EcosystemPackage[] = [
   },
   {
     name: "@vanduo-oss/vd3-charts",
-    version: "1.2.1",
+    version: chartsVersion,
     icon: "ph-chart-bar",
     accent: "#10b981",
     summary:
@@ -200,7 +203,7 @@ const ecosystemPackages: EcosystemPackage[] = [
   },
   {
     name: "@vanduo-oss/vd3-flowchart",
-    version: "1.6.1",
+    version: flowchartVersion,
     icon: "ph-flow-arrow",
     accent: "#06b6d4",
     summary:

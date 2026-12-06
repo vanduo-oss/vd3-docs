@@ -85,7 +85,8 @@ const cssColorToHex = (
   if (match) {
     return `#${toHex(Number(match[1]))}${toHex(Number(match[2]))}${toHex(Number(match[3]))}`;
   }
-  if (!ctx || !color || color === "none" || color === "transparent") return null;
+  if (!ctx || !color || color === "none" || color === "transparent")
+    return null;
   ctx.clearRect(0, 0, 1, 1);
   ctx.fillStyle = color;
   ctx.fillRect(0, 0, 1, 1);
@@ -213,9 +214,15 @@ const hues = computed<HueTile[]>(() =>
 );
 
 const allProbeVars = [
-  ...["primary", "secondary", "gray", "danger", "success", "warning", "info"].flatMap(
-    (fam) => Array.from({ length: 10 }, (_, i) => `--vd-${fam}-${i}`),
-  ),
+  ...[
+    "primary",
+    "secondary",
+    "gray",
+    "danger",
+    "success",
+    "warning",
+    "info",
+  ].flatMap((fam) => Array.from({ length: 10 }, (_, i) => `--vd-${fam}-${i}`)),
   ...Array.from({ length: 8 }, (_, i) => `--vd-golden-${i + 1}`),
   ...hueNames.map((h) => `--vd-${h}-5`),
 ];
@@ -345,9 +352,7 @@ const cssUsage = `/* Active scales follow the active palette (Fibonacci by defau
     <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header cp-card-header-row">
         <div>
-          <h6 class="vd-mb-1">
-            <VdIcon name="swatches" /> Active Palette
-          </h6>
+          <h6 class="vd-mb-1"><VdIcon name="swatches" /> Active Palette</h6>
           <p class="vd-text-sm vd-text-muted vd-mb-0">
             Select a palette to repaint every scale, semantic surface, and WCAG
             readout live. Click any swatch to copy.
@@ -431,20 +436,23 @@ const cssUsage = `/* Active scales follow the active palette (Fibonacci by defau
       </div>
       <div class="vd-card-body">
         <p class="vd-mb-6">
-          The scales below react to the active palette
-          (<code>{{ theme.palette }}</code>). The <strong>semantic</strong>
-          tokens (<code>--vd-bg-*</code>, <code>--vd-text-*</code>,
-          <code>--vd-border-color</code>, <code>--vd-color-*</code>) remap
-          automatically per theme:
+          The scales below react to the active palette (<code>{{
+            theme.palette
+          }}</code
+          >). The <strong>semantic</strong> tokens (<code>--vd-bg-*</code>,
+          <code>--vd-text-*</code>, <code>--vd-border-color</code>,
+          <code>--vd-color-*</code>) remap automatically per theme:
         </p>
         <div class="cp-surfaces-grid">
           <div
-            v-for="mode in (['light', 'dark'] as const)"
+            v-for="mode in ['light', 'dark'] as const"
             :key="mode"
             :data-theme="mode"
             class="cp-surface-sample"
           >
-            <p class="vd-text-sm vd-text-muted vd-mb-2 vd-d-flex items-center vd-gap-1">
+            <p
+              class="vd-text-sm vd-text-muted vd-mb-2 vd-d-flex items-center vd-gap-1"
+            >
               <VdIcon :name="mode === 'light' ? 'sun' : 'moon'" size="sm" />
               {{ mode === "light" ? "Light" : "Dark" }}
             </p>
@@ -552,9 +560,9 @@ const cssUsage = `/* Active scales follow the active palette (Fibonacci by defau
       </div>
       <div class="vd-card-body">
         <p class="vd-mb-4">
-          Every <code class="vd-code">data-primary</code> hue renders at
-          step 5 for the active palette (<code>{{ theme.palette }}</code>).
-          Click any hue to copy its active value.
+          Every <code class="vd-code">data-primary</code> hue renders at step 5
+          for the active palette (<code>{{ theme.palette }}</code
+          >). Click any hue to copy its active value.
         </p>
         <div class="cp-hues-grid">
           <button
@@ -680,8 +688,13 @@ const cssUsage = `/* Active scales follow the active palette (Fibonacci by defau
 
 .cp-palette-card:has(> .cp-palette-radio:checked) {
   border-color: var(--vd-color-primary);
-  background: color-mix(in oklab, var(--vd-color-primary) 8%, var(--vd-bg-primary));
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--vd-color-primary) 24%, transparent);
+  background: color-mix(
+    in oklab,
+    var(--vd-color-primary) 8%,
+    var(--vd-bg-primary)
+  );
+  box-shadow: 0 0 0 1px
+    color-mix(in oklab, var(--vd-color-primary) 24%, transparent);
 }
 
 .cp-palette-radio {
@@ -856,7 +869,9 @@ const cssUsage = `/* Active scales follow the active palette (Fibonacci by defau
   cursor: pointer;
   forced-color-adjust: none;
   text-align: left;
-  transition: transform 0.14s ease, filter 0.14s ease;
+  transition:
+    transform 0.14s ease,
+    filter 0.14s ease;
 }
 
 .cp-hue-btn {

@@ -1054,7 +1054,9 @@ section:last-of-type {
 }
 
 .demo-card .vd-card-body h3:not(.vd-flow *, .vd-carousel *),
-.demo-card .vd-card-body h4:not(.vd-footer-heading, .vd-flow *, .vd-carousel *) {
+.demo-card
+  .vd-card-body
+  h4:not(.vd-footer-heading, .vd-flow *, .vd-carousel *) {
   color: var(--vd-color-primary);
 }
 
@@ -3939,4 +3941,53 @@ html[data-theme="light"] .tc-fan-item {
 html[data-palette]:not([data-font]) {
   --vd-font-family-sans:
     -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
+}
+
+/* ── Agent Page Actions & Child Page Header ───────────────────────────────── */
+.doc-content-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--vd-space-fib-8, 0.75rem);
+}
+
+.doc-child-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vd-space-fib-8, 0.75rem);
+  margin-bottom: var(--vd-space-fib-21, 1.3125rem);
+  padding-bottom: var(--vd-space-fib-8, 0.75rem);
+  border-bottom: 1px solid var(--vd-border-color);
+}
+
+.doc-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--vd-text-primary);
+  text-decoration: none;
+}
+
+.doc-back-link:hover,
+.doc-back-link:focus-visible {
+  color: var(--vd-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.doc-page-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.doc-page-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
 }

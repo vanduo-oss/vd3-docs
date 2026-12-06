@@ -117,9 +117,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <VdIcon name="dots-three-outline" /> Inline — wrapping row
-            </h6>
+            <h6><VdIcon name="dots-three-outline" /> Inline — wrapping row</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">
@@ -168,9 +166,7 @@ const switcherVue = `<VdSwitcher threshold="fib-610" gap="fib-5">
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <VdIcon name="frame-corners" /> Cover — fill &amp; center
-            </h6>
+            <h6><VdIcon name="frame-corners" /> Cover — fill &amp; center</h6>
           </div>
           <div class="vd-card-body">
             <p class="vd-text-sm vd-text-muted vd-mb-4">

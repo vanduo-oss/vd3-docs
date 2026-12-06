@@ -21,6 +21,7 @@ import {
 } from "../composables/useDocsColorScheme";
 import { playSiteDockNarrowBrandMorph } from "../composables/siteDockNarrowBrandMorph";
 import { useDocsDockNarrow } from "../composables/useDocsDockNarrow";
+import { useNavParent } from "../composables/useNavParent";
 import { useSiteDockBrandSpin } from "../composables/useSiteDockBrandSpin";
 
 /** Site nav keeps 1.5rem radius, matching home and playground docks (DOCS_DOCK_RADIUS). */
@@ -49,6 +50,7 @@ type DockExposed = {
 const route = useRoute();
 const router = useRouter();
 const { dockAccent } = useDocsColorScheme();
+const navParent = useNavParent();
 const placement = ref<DockPlacement>("top");
 const tooltipRoot = ref<HTMLElement | null>(null);
 const dockEl = ref<HTMLElement | null>(null);
@@ -116,6 +118,7 @@ const links = computed(() =>
 
 const isActive = (to: string): boolean => {
   if (to === "/") return route.path === "/";
+  if (navParent.value?.route === to) return true;
   return route.path === to || route.path.startsWith(`${to}/`);
 };
 

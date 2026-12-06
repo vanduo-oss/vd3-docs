@@ -867,7 +867,10 @@ Viewport-bounded Golden Ratio proportions, stable tab heights, 2xl near-fullscre
               <h6 class="vd-mb-6">Highlights</h6>
               <ul style="list-style: none; padding: 0; margin: 0">
                 <li class="vd-d-flex items-start vd-gap-5 vd-mb-6">
-                  <VdIcon name="check-circle" style="color: var(--vd-color-success); margin-top: 0.125rem" />
+                  <VdIcon
+                    name="check-circle"
+                    style="color: var(--vd-color-success); margin-top: 0.125rem"
+                  />
                   <div>
                     <strong>size=&quot;xl&quot; &amp; &quot;2xl&quot;</strong>
                     <p class="vd-text-sm vd-text-muted vd-mb-0">
@@ -877,7 +880,10 @@ Viewport-bounded Golden Ratio proportions, stable tab heights, 2xl near-fullscre
                   </div>
                 </li>
                 <li class="vd-d-flex items-start vd-gap-5 vd-mb-6">
-                  <VdIcon name="check-circle" style="color: var(--vd-color-success); margin-top: 0.125rem" />
+                  <VdIcon
+                    name="check-circle"
+                    style="color: var(--vd-color-success); margin-top: 0.125rem"
+                  />
                   <div>
                     <strong>Stable tabbed height</strong>
                     <p class="vd-text-sm vd-text-muted vd-mb-0">
@@ -887,7 +893,10 @@ Viewport-bounded Golden Ratio proportions, stable tab heights, 2xl near-fullscre
                   </div>
                 </li>
                 <li class="vd-d-flex items-start vd-gap-5 vd-mb-0">
-                  <VdIcon name="check-circle" style="color: var(--vd-color-success); margin-top: 0.125rem" />
+                  <VdIcon
+                    name="check-circle"
+                    style="color: var(--vd-color-success); margin-top: 0.125rem"
+                  />
                   <div>
                     <strong>Focus &amp; Escape</strong>
                     <p class="vd-text-sm vd-text-muted vd-mb-0">

@@ -27,10 +27,7 @@ const vue3Api: [string, string][] = [
     ":circle",
     "Adds .vd-btn-circle (border-radius: 9999px) — rounds an icon button. Default false.",
   ],
-  [
-    ":active",
-    "Persistent selected look — adds .is-active. Default false.",
-  ],
+  [":active", "Persistent selected look — adds .is-active. Default false."],
   [
     ":pressed",
     'Toggle semantics — renders aria-pressed="true/false" when set; when absent no aria-pressed attribute is rendered at all. Default undefined.',
@@ -289,7 +286,7 @@ const classRef: ClassRef[] = [
     type: "Modifier",
   },
   {
-    cls: ".is-active / [aria-pressed=\"true\"]",
+    cls: '.is-active / [aria-pressed="true"]',
     desc: "Selected/pressed look on outline, ghost and filled variants — set via the class/attribute, VdButton :active / :pressed, or a segmented VdButtonGroup v-model",
     type: "State (class/attr)",
   },
@@ -340,8 +337,9 @@ const classRef: ClassRef[] = [
           >
             <p class="vd-text-sm vd-text-muted vd-mb-4">
               Filled status variants first, then outlines:
-              <code>.vd-btn-outline</code> keeps a <strong>neutral</strong> border,
-              while <code>.vd-btn-outline-primary</code> /
+              <code>.vd-btn-outline</code> keeps a
+              <strong>neutral</strong> border, while
+              <code>.vd-btn-outline-primary</code> /
               <code>.vd-btn-outline-secondary</code> take the
               <strong>brand / status border</strong> and fill on hover.
             </p>
@@ -549,8 +547,8 @@ const classRef: ClassRef[] = [
           >
             <p class="vd-text-sm vd-text-muted vd-mb-4">
               <code>.vd-btn-icon</code> makes a true 1:1 square —
-              <code>sm</code> 34×34, <code>md</code> 42×42, <code>lg</code>
-              55×55 — via <code>aspect-ratio: 1</code>. Add
+              <code>sm</code> 34×34, <code>md</code> 42×42,
+              <code>lg</code> 55×55 — via <code>aspect-ratio: 1</code>. Add
               <code>.vd-btn-circle</code> to round it. Icon-only buttons need an
               explicit <code>aria-label</code>.
             </p>

@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
-import { VdButton,
+import {
+  VdButton,
   VdExpandTransition,
   VdTransition,
   motionMode,
   setMotion,
   useReducedMotion,
-  type TransitionPreset, VdIcon } from "@vanduo-oss/vd3";
+  type TransitionPreset,
+  VdIcon,
+} from "@vanduo-oss/vd3";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import GuideLinkCards from "@/shell/components/GuideLinkCards.vue";
 
@@ -527,7 +530,11 @@ onMounted(() => {
             <div class="demo-preset-stage">
               <VdTransition :name="currentPreset" :duration="presetDuration">
                 <div v-if="presetVisible" class="demo-preset-card">
-                  <VdIcon name="sparkle" class="vd-text-primary" style="font-size: 1.5rem" />
+                  <VdIcon
+                    name="sparkle"
+                    class="vd-text-primary"
+                    style="font-size: 1.5rem"
+                  />
                   <div>
                     <strong>Preset: {{ currentPreset }}</strong>
                     <div class="vd-text-xs vd-text-secondary">

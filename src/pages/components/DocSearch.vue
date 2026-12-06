@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdDocSearch,
+import {
+  VdDocSearch,
   useDocSearch,
   type DocSearchDoc,
-  type DocSearchResult, VdIcon } from "@vanduo-oss/vd3";
+  type DocSearchResult,
+  VdIcon,
+} from "@vanduo-oss/vd3";
 
 // A small documentation index that feeds every demo on this page. Each entry is
 // a DocSearchDoc — the fields the ranker searches (title > category > keywords >

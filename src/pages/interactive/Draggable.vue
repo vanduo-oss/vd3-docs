@@ -117,9 +117,7 @@ const eventRows: [string, string][] = [
 
 <template>
   <section id="draggable" ref="root">
-    <h5 class="demo-title">
-      <VdIcon name="arrows-out-cardinal" />Draggable
-    </h5>
+    <h5 class="demo-title"><VdIcon name="arrows-out-cardinal" />Draggable</h5>
     <p class="vd-mb-8">
       Pointer-, touch-, and keyboard-friendly drag-and-drop. Make any element
       draggable, group items into a sortable list, or drop items into a zone —

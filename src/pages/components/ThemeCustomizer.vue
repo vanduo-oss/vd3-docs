@@ -2,13 +2,16 @@
 import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
 import { RouterLink } from "vue-router";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { NEUTRAL_COLORS,
+import {
+  NEUTRAL_COLORS,
   PRIMARY_COLORS,
   VdColorRosette,
   VdThemeCustomizer,
   type StudioGlass,
   type StudioMotion,
-  type StudioMotionSpeed, VdIcon } from "@vanduo-oss/vd3";
+  type StudioMotionSpeed,
+  VdIcon,
+} from "@vanduo-oss/vd3";
 
 // Live demo drives the real VdThemeCustomizer. It renders its own paint-roller
 // trigger + a teleported panel, and every control writes through the shared
@@ -520,9 +523,7 @@ const storageRows: [string, string, string][] = [
 
 <template>
   <section id="theme-customizer">
-    <h5 class="demo-title">
-      <VdIcon name="paint-roller" />Theme Customizer
-    </h5>
+    <h5 class="demo-title"><VdIcon name="paint-roller" />Theme Customizer</h5>
     <p class="vd-mb-8">
       <strong>VdThemeCustomizer</strong> changes the palette, primary color
       (<code>Unified | Split</code> across Light &amp; Dark), neutral scale,

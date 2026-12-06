@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
-import { VdCheckbox,
+import {
+  VdCheckbox,
   VdForgotPassword,
   VdLogin,
   VdOtpInput,
-  VdSignUp, VdIcon } from "@vanduo-oss/vd3";
+  VdSignUp,
+  VdIcon,
+} from "@vanduo-oss/vd3";
 import type { LoginSubmit, SignUpSubmit } from "@vanduo-oss/vd3";
 
 const lastLogin = ref<string>("");

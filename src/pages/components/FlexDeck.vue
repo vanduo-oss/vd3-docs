@@ -116,10 +116,26 @@ useFlexDeck(root); // Wires .vd-flex-deck click, Arrow/Home/End/Enter/Space & AR
 const tokenRows: [string, string, string][] = [
   ["--vd-flex-deck-height", "25rem", "Desktop strip height"],
   ["--vd-flex-deck-max-width", "56.25rem", "Maximum deck width"],
-  ["--vd-flex-deck-gap", "var(--vd-space-fib-13)", "Fibonacci gap between cards"],
-  ["--vd-flex-deck-radius", "calc(var(--vd-border-radius-xl) * 1.5)", "Collapsed card radius (tracks Theme Customizer)"],
-  ["--vd-flex-deck-active-radius", "calc(var(--vd-border-radius-2xl) * 1.5)", "Expanded card radius (tracks Theme Customizer)"],
-  ["--vd-flex-deck-badge-radius", "clamp(0px, calc(var(--vd-radius-scale) * 40px), 9999px)", "Icon badge corner radius"],
+  [
+    "--vd-flex-deck-gap",
+    "var(--vd-space-fib-13)",
+    "Fibonacci gap between cards",
+  ],
+  [
+    "--vd-flex-deck-radius",
+    "calc(var(--vd-border-radius-xl) * 1.5)",
+    "Collapsed card radius (tracks Theme Customizer)",
+  ],
+  [
+    "--vd-flex-deck-active-radius",
+    "calc(var(--vd-border-radius-2xl) * 1.5)",
+    "Expanded card radius (tracks Theme Customizer)",
+  ],
+  [
+    "--vd-flex-deck-badge-radius",
+    "clamp(0px, calc(var(--vd-radius-scale) * 40px), 9999px)",
+    "Icon badge corner radius",
+  ],
 ];
 </script>
 
@@ -127,10 +143,13 @@ const tokenRows: [string, string, string][] = [
   <section id="flex-deck">
     <h5 class="demo-title"><VdIcon name="squares-four" />Flex Deck</h5>
     <p class="vd-mb-8">
-      Interactive expanding card strip (<code class="vd-code">&lt;VdFlexDeck&gt;</code>
+      Interactive expanding card strip (<code class="vd-code"
+        >&lt;VdFlexDeck&gt;</code
+      >
       and <code class="vd-code">useFlexDeck</code>) built on Vanduo&rsquo;s
-      Fibonacci spacing, golden-track accents (<code class="vd-code">--vd-golden-1..6</code>),
-      global <code class="vd-code">--vd-radius-scale</code> adherence, and
+      Fibonacci spacing, golden-track accents (<code class="vd-code"
+        >--vd-golden-1..6</code
+      >), global <code class="vd-code">--vd-radius-scale</code> adherence, and
       mobile vertical accordion stacking.
     </p>
 

@@ -58,7 +58,10 @@ const slide = ref(0);
 </template>`;
 
 const vdFlowComponentApi: [string, string][] = [
-  ["v-model (modelValue)", "number — zero-based active slide index (default 0)."],
+  [
+    "v-model (modelValue)",
+    "number — zero-based active slide index (default 0).",
+  ],
   [":total", "number — total number of slides to render (required)."],
   [
     ":loop",
@@ -75,7 +78,7 @@ const vdFlowComponentApi: [string, string][] = [
   [":interval", "Autoplay period in milliseconds (default 5000)."],
   [
     ":indicators",
-    "Render dot indicators (.vd-flow-indicators > .vd-flow-indicator); the active dot gets .is-active + aria-current=\"true\". Default false.",
+    'Render dot indicators (.vd-flow-indicators > .vd-flow-indicator); the active dot gets .is-active + aria-current="true". Default false.',
   ],
   [
     ":controls",
@@ -215,7 +218,7 @@ const cssClasses: [string, string, string][] = [
   ],
   [
     ".vd-flow-controls",
-    "Inline control bar with position counter (.vd-flow-position), used by VdFlow controls=\"inline\"",
+    'Inline control bar with position counter (.vd-flow-position), used by VdFlow controls="inline"',
     "Control",
   ],
   [
@@ -279,73 +282,69 @@ const dataAttrs: [string, string, string][] = [
         style="display: flex; flex: 1; flex-direction: column"
       >
         <VdFlow
-              v-model="slide"
-              :total="3"
-              controls="overlay"
-              :indicators="true"
-              :loop="true"
-              aria-label="Featured stories"
+          v-model="slide"
+          :total="3"
+          controls="overlay"
+          :indicators="true"
+          :loop="true"
+          aria-label="Featured stories"
+        >
+          <template #slide-0>
+            <div
+              style="
+                background: linear-gradient(135deg, #1e1b4b, #4f46e5);
+                color: #fff;
+                padding: 2.5rem;
+                text-align: center;
+                border-radius: var(--vd-radius-fib-5);
+              "
             >
-              <template #slide-0>
-                <div
-                  style="
-                    background: linear-gradient(135deg, #1e1b4b, #4f46e5);
-                    color: #fff;
-                    padding: 2.5rem;
-                    text-align: center;
-                    border-radius: var(--vd-radius-fib-5);
-                  "
-                >
-                  <h4 style="margin: 0 0 0.35rem">First Slide</h4>
-                  <p style="margin: 0; opacity: 0.9">
-                    v-model slide {{ slide + 1 }} of 3 — overlay arrows + dots
-                  </p>
-                </div>
-              </template>
-              <template #slide-1>
-                <div
-                  style="
-                    background: linear-gradient(135deg, #052e16, #15803d);
-                    color: #fff;
-                    padding: 2.5rem;
-                    text-align: center;
-                    border-radius: var(--vd-radius-fib-5);
-                  "
-                >
-                  <h4 style="margin: 0 0 0.35rem">Second Slide</h4>
-                  <p style="margin: 0; opacity: 0.9">
-                    Rendered in named slot #slide-1
-                  </p>
-                </div>
-              </template>
-              <template #slide-2>
-                <div
-                  style="
-                    background: linear-gradient(135deg, #4a044e, #a21caf);
-                    color: #fff;
-                    padding: 2.5rem;
-                    text-align: center;
-                    border-radius: var(--vd-radius-fib-5);
-                  "
-                >
-                  <h4 style="margin: 0 0 0.35rem">Third Slide</h4>
-                  <p style="margin: 0; opacity: 0.9">
-                    Loop wraps — exposed go, prev, next, index on a template
-                    ref
-                  </p>
-                </div>
-              </template>
-            </VdFlow>
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
-              <code>v-model</code> is the slide index. Slots are
-              <code>#slide-0</code> through <code>#slide-n</code>. The exposed
-              controller is <code>go</code>, <code>prev</code>,
-              <code>next</code>, and <code>index</code>.
-            </p>
-            <DocCodeSnippet
-              :vue="vue3ComponentSnippet"
-              style="margin-top: auto"
-            />
+              <h4 style="margin: 0 0 0.35rem">First Slide</h4>
+              <p style="margin: 0; opacity: 0.9">
+                v-model slide {{ slide + 1 }} of 3 — overlay arrows + dots
+              </p>
+            </div>
+          </template>
+          <template #slide-1>
+            <div
+              style="
+                background: linear-gradient(135deg, #052e16, #15803d);
+                color: #fff;
+                padding: 2.5rem;
+                text-align: center;
+                border-radius: var(--vd-radius-fib-5);
+              "
+            >
+              <h4 style="margin: 0 0 0.35rem">Second Slide</h4>
+              <p style="margin: 0; opacity: 0.9">
+                Rendered in named slot #slide-1
+              </p>
+            </div>
+          </template>
+          <template #slide-2>
+            <div
+              style="
+                background: linear-gradient(135deg, #4a044e, #a21caf);
+                color: #fff;
+                padding: 2.5rem;
+                text-align: center;
+                border-radius: var(--vd-radius-fib-5);
+              "
+            >
+              <h4 style="margin: 0 0 0.35rem">Third Slide</h4>
+              <p style="margin: 0; opacity: 0.9">
+                Loop wraps — exposed go, prev, next, index on a template ref
+              </p>
+            </div>
+          </template>
+        </VdFlow>
+        <p class="vd-text-sm vd-text-muted vd-mt-3">
+          <code>v-model</code> is the slide index. Slots are
+          <code>#slide-0</code> through <code>#slide-n</code>. The exposed
+          controller is <code>go</code>, <code>prev</code>, <code>next</code>,
+          and <code>index</code>.
+        </p>
+        <DocCodeSnippet :vue="vue3ComponentSnippet" style="margin-top: auto" />
       </div>
     </div>
 
@@ -712,117 +711,117 @@ const dataAttrs: [string, string, string][] = [
         </h6>
       </div>
       <div class="vd-card-body">
-            <h4>Wiring</h4>
-            <DocCodeSnippet :js="vue3Wiring" :default-open="true" />
+        <h4>Wiring</h4>
+        <DocCodeSnippet :js="vue3Wiring" :default-open="true" />
 
-            <h4 class="vd-mt-6">CSS Classes</h4>
-            <div class="vd-table-responsive">
-              <table class="vd-table vd-table-striped">
-                <thead>
-                  <tr>
-                    <th>Class</th>
-                    <th>Description</th>
-                    <th>Type</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="row in cssClasses" :key="row[0]">
-                    <td>
-                      <code>{{ row[0] }}</code>
-                    </td>
-                    <td>{{ row[1] }}</td>
-                    <td>{{ row[2] }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <h4 class="vd-mt-6">CSS Classes</h4>
+        <div class="vd-table-responsive">
+          <table class="vd-table vd-table-striped">
+            <thead>
+              <tr>
+                <th>Class</th>
+                <th>Description</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="row in cssClasses" :key="row[0]">
+                <td>
+                  <code>{{ row[0] }}</code>
+                </td>
+                <td>{{ row[1] }}</td>
+                <td>{{ row[2] }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <h4 class="vd-mt-6">Data Attributes</h4>
-            <div class="vd-table-responsive">
-              <table class="vd-table vd-table-striped">
-                <thead>
-                  <tr>
-                    <th>Attribute</th>
-                    <th>Description</th>
-                    <th>Default</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="row in dataAttrs" :key="row[0]">
-                    <td>
-                      <code>{{ row[0] }}</code>
-                    </td>
-                    <td>{{ row[1] }}</td>
-                    <td>
-                      <code>{{ row[2] }}</code>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <h4 class="vd-mt-6">Data Attributes</h4>
+        <div class="vd-table-responsive">
+          <table class="vd-table vd-table-striped">
+            <thead>
+              <tr>
+                <th>Attribute</th>
+                <th>Description</th>
+                <th>Default</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="row in dataAttrs" :key="row[0]">
+                <td>
+                  <code>{{ row[0] }}</code>
+                </td>
+                <td>{{ row[1] }}</td>
+                <td>
+                  <code>{{ row[2] }}</code>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <h4 class="vd-mt-6">VdFlow Component API</h4>
-            <div class="vd-table-responsive vd-mb-6">
-              <table class="vd-table vd-table-striped">
-                <thead>
-                  <tr>
-                    <th>Prop / Slot / Exposed</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="row in vdFlowComponentApi" :key="row[0]">
-                    <td>
-                      <code>{{ row[0] }}</code>
-                    </td>
-                    <td>{{ row[1] }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <h4 class="vd-mt-6">VdFlow Component API</h4>
+        <div class="vd-table-responsive vd-mb-6">
+          <table class="vd-table vd-table-striped">
+            <thead>
+              <tr>
+                <th>Prop / Slot / Exposed</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="row in vdFlowComponentApi" :key="row[0]">
+                <td>
+                  <code>{{ row[0] }}</code>
+                </td>
+                <td>{{ row[1] }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <h4 class="vd-mt-6">Composable API (useFlow)</h4>
-            <div class="vd-table-responsive">
-              <table class="vd-table vd-table-striped">
-                <thead>
-                  <tr>
-                    <th>Symbol</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="row in vue3Api" :key="row[0]">
-                    <td>
-                      <code>{{ row[0] }}</code>
-                    </td>
-                    <td>{{ row[1] }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <h4 class="vd-mt-6">Composable API (useFlow)</h4>
+        <div class="vd-table-responsive">
+          <table class="vd-table vd-table-striped">
+            <thead>
+              <tr>
+                <th>Symbol</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="row in vue3Api" :key="row[0]">
+                <td>
+                  <code>{{ row[0] }}</code>
+                </td>
+                <td>{{ row[1] }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-            <h4 class="vd-mt-6">Events</h4>
-            <div class="vd-table-responsive">
-              <table class="vd-table vd-table-striped">
-                <thead>
-                  <tr>
-                    <th>Event</th>
-                    <th>Description</th>
-                    <th>Detail</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code>flow:change</code></td>
-                    <td>
-                      Fired on the <code>.vd-flow</code> element after a slide
-                      transition completes
-                    </td>
-                    <td><code>{ current, previous, total }</code></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+        <h4 class="vd-mt-6">Events</h4>
+        <div class="vd-table-responsive">
+          <table class="vd-table vd-table-striped">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Description</th>
+                <th>Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>flow:change</code></td>
+                <td>
+                  Fired on the <code>.vd-flow</code> element after a slide
+                  transition completes
+                </td>
+                <td><code>{ current, previous, total }</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
 
@@ -838,42 +837,42 @@ const dataAttrs: [string, string, string][] = [
         </h6>
       </div>
       <div class="vd-card-body">
-            <ul>
-              <li>
-                Every <code>.vd-flow</code> region carries an
-                <code>aria-label</code> (name the carousel, e.g.
-                <code>aria-label="Large Carousel"</code>) with
-                <code>role="region"</code> and
-                <code>aria-roledescription="carousel"</code>
-              </li>
-              <li>
-                Navigation buttons include <code>aria-label</code> attributes
-                for screen readers
-              </li>
-              <li>
-                Indicator buttons use <code>aria-label="Go to slide N"</code>
-                for identification
-              </li>
-              <li>
-                Active indicator receives <code>aria-current="true"</code> and
-                <code>.is-active</code> class
-              </li>
-              <li>
-                Autoplay pauses on <code>:hover</code> and
-                <code>:focus-within</code>, renders a
-                <code>.vd-flow-pause</code> play/pause toggle (WCAG 2.2.2), and
-                never runs under <code>prefers-reduced-motion</code>
-              </li>
-              <li>
-                Keyboard navigation: <kbd>ArrowLeft</kbd> /
-                <kbd>ArrowRight</kbd> move between slides when focused
-              </li>
-              <li>
-                Each slide uses <code>role="group"</code> and
-                <code>aria-roledescription="slide"</code> with
-                <code>aria-label="Slide N of M"</code>
-              </li>
-            </ul>
+        <ul>
+          <li>
+            Every <code>.vd-flow</code> region carries an
+            <code>aria-label</code> (name the carousel, e.g.
+            <code>aria-label="Large Carousel"</code>) with
+            <code>role="region"</code> and
+            <code>aria-roledescription="carousel"</code>
+          </li>
+          <li>
+            Navigation buttons include <code>aria-label</code> attributes for
+            screen readers
+          </li>
+          <li>
+            Indicator buttons use <code>aria-label="Go to slide N"</code>
+            for identification
+          </li>
+          <li>
+            Active indicator receives <code>aria-current="true"</code> and
+            <code>.is-active</code> class
+          </li>
+          <li>
+            Autoplay pauses on <code>:hover</code> and
+            <code>:focus-within</code>, renders a
+            <code>.vd-flow-pause</code> play/pause toggle (WCAG 2.2.2), and
+            never runs under <code>prefers-reduced-motion</code>
+          </li>
+          <li>
+            Keyboard navigation: <kbd>ArrowLeft</kbd> /
+            <kbd>ArrowRight</kbd> move between slides when focused
+          </li>
+          <li>
+            Each slide uses <code>role="group"</code> and
+            <code>aria-roledescription="slide"</code> with
+            <code>aria-label="Slide N of M"</code>
+          </li>
+        </ul>
       </div>
     </div>
   </section>

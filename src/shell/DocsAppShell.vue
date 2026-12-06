@@ -1,23 +1,26 @@
 <script setup lang="ts">
 import { computed, onMounted } from "vue";
-import { RouterView, useRoute } from "vue-router";
+import { RouterLink, RouterView, useRoute } from "vue-router";
 import { useHead } from "@unhead/vue";
-import { VdToastContainer } from "@vanduo-oss/vd3";
+import { VdIcon, VdToastContainer } from "@vanduo-oss/vd3";
 import { docsConfig } from "@/docs.config";
 import VdSiteDock from "./layout/VdSiteDock.vue";
 import DocsLayout from "./layout/DocsLayout.vue";
 import NavigationStatus from "./layout/NavigationStatus.vue";
 import GlobalSearchModal from "./overlays/GlobalSearchModal.vue";
 import AgentationToolbar from "./components/AgentationToolbar.vue";
+import DocPageActions from "./components/DocPageActions.vue";
 import { useThemeStore } from "./stores/theme";
 import { useSearchStore } from "./stores/search";
 import { useNavigation } from "./navigation";
+import { useNavParent } from "./composables/useNavParent";
 import { docsDocumentTitle } from "./lib/document-title";
 
 const route = useRoute();
 const theme = useThemeStore();
 const search = useSearchStore();
 const { pending } = useNavigation();
+const navParent = useNavParent();
 
 const baseUrl = docsConfig.site.baseUrl.replace(/\/+$/, "");
 
@@ -35,10 +38,16 @@ const pageDescription = computed(() => {
 });
 
 const canonical = computed(() => `${baseUrl}${route.path}`);
+const markdownUrl = computed(() =>
+  route.path === "/" ? `${baseUrl}/index.md` : `${baseUrl}${route.path}.md`,
+);
 
 useHead({
   title: pageTitle,
-  link: [{ rel: "canonical", href: canonical }],
+  link: [
+    { rel: "canonical", href: canonical },
+    { rel: "alternate", type: "text/markdown", href: markdownUrl },
+  ],
   meta: [
     { name: "description", content: pageDescription },
     { property: "og:title", content: pageTitle },
@@ -68,6 +77,30 @@ onMounted(() => {
         <RouterView />
       </slot>
     </DocsLayout>
+    <div
+      v-else-if="route.meta.layout === 'child'"
+      id="docs-view"
+      class="is-active is-child-page"
+    >
+      <div class="vd-container-responsive">
+        <div class="doc-content">
+          <div class="doc-child-header">
+            <RouterLink
+              v-if="navParent"
+              :to="navParent.route"
+              class="doc-back-link"
+            >
+              <VdIcon name="arrow-left" size="sm" />
+              <span>{{ navParent.title }}</span>
+            </RouterLink>
+            <DocPageActions />
+          </div>
+          <slot>
+            <RouterView />
+          </slot>
+        </div>
+      </div>
+    </div>
     <slot v-else>
       <RouterView />
     </slot>

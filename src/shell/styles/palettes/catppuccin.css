@@ -24,16 +24,48 @@
   --vd-primary-9: color-mix(in oklab, var(--ctp-latte-blue, #1e66f5) 56%, #000);
   --vd-primary-rgb-light: 30, 102, 245;
   --vd-primary-rgb-dark: 137, 180, 250;
-  --vd-secondary-0: color-mix(in oklab, var(--ctp-latte-teal, #179299) 12%, #fff);
-  --vd-secondary-1: color-mix(in oklab, var(--ctp-latte-teal, #179299) 24%, #fff);
-  --vd-secondary-2: color-mix(in oklab, var(--ctp-latte-teal, #179299) 40%, #fff);
-  --vd-secondary-3: color-mix(in oklab, var(--ctp-latte-teal, #179299) 62%, #fff);
+  --vd-secondary-0: color-mix(
+    in oklab,
+    var(--ctp-latte-teal, #179299) 12%,
+    #fff
+  );
+  --vd-secondary-1: color-mix(
+    in oklab,
+    var(--ctp-latte-teal, #179299) 24%,
+    #fff
+  );
+  --vd-secondary-2: color-mix(
+    in oklab,
+    var(--ctp-latte-teal, #179299) 40%,
+    #fff
+  );
+  --vd-secondary-3: color-mix(
+    in oklab,
+    var(--ctp-latte-teal, #179299) 62%,
+    #fff
+  );
   --vd-secondary-4: var(--ctp-mocha-teal, #94e2d5);
   --vd-secondary-5: var(--ctp-latte-teal, #179299);
-  --vd-secondary-6: color-mix(in oklab, var(--ctp-latte-teal, #179299) 85%, #000);
-  --vd-secondary-7: color-mix(in oklab, var(--ctp-latte-teal, #179299) 70%, #000);
-  --vd-secondary-8: color-mix(in oklab, var(--ctp-latte-teal, #179299) 55%, #000);
-  --vd-secondary-9: color-mix(in oklab, var(--ctp-latte-teal, #179299) 40%, #000);
+  --vd-secondary-6: color-mix(
+    in oklab,
+    var(--ctp-latte-teal, #179299) 85%,
+    #000
+  );
+  --vd-secondary-7: color-mix(
+    in oklab,
+    var(--ctp-latte-teal, #179299) 70%,
+    #000
+  );
+  --vd-secondary-8: color-mix(
+    in oklab,
+    var(--ctp-latte-teal, #179299) 55%,
+    #000
+  );
+  --vd-secondary-9: color-mix(
+    in oklab,
+    var(--ctp-latte-teal, #179299) 40%,
+    #000
+  );
   --vd-danger-0: color-mix(in oklab, var(--ctp-latte-red, #d20f39) 12%, #fff);
   --vd-danger-1: color-mix(in oklab, var(--ctp-latte-red, #d20f39) 24%, #fff);
   --vd-danger-2: color-mix(in oklab, var(--ctp-latte-red, #d20f39) 40%, #fff);
@@ -54,36 +86,120 @@
   --vd-error-7: var(--vd-danger-7);
   --vd-error-8: var(--vd-danger-8);
   --vd-error-9: var(--vd-danger-9);
-  --vd-success-0: color-mix(in oklab, var(--ctp-latte-green, #40a02b) 12%, #fff);
-  --vd-success-1: color-mix(in oklab, var(--ctp-latte-green, #40a02b) 24%, #fff);
-  --vd-success-2: color-mix(in oklab, var(--ctp-latte-green, #40a02b) 40%, #fff);
-  --vd-success-3: color-mix(in oklab, var(--ctp-latte-green, #40a02b) 62%, #fff);
+  --vd-success-0: color-mix(
+    in oklab,
+    var(--ctp-latte-green, #40a02b) 12%,
+    #fff
+  );
+  --vd-success-1: color-mix(
+    in oklab,
+    var(--ctp-latte-green, #40a02b) 24%,
+    #fff
+  );
+  --vd-success-2: color-mix(
+    in oklab,
+    var(--ctp-latte-green, #40a02b) 40%,
+    #fff
+  );
+  --vd-success-3: color-mix(
+    in oklab,
+    var(--ctp-latte-green, #40a02b) 62%,
+    #fff
+  );
   --vd-success-4: var(--ctp-mocha-green, #a6e3a1);
   --vd-success-5: var(--ctp-latte-green, #40a02b);
   --vd-success-6: var(--ctp-latte-green, #40a02b);
-  --vd-success-7: color-mix(in oklab, var(--ctp-latte-green, #40a02b) 82%, #000);
-  --vd-success-8: color-mix(in oklab, var(--ctp-latte-green, #40a02b) 66%, #000);
-  --vd-success-9: color-mix(in oklab, var(--ctp-latte-green, #40a02b) 50%, #000);
-  --vd-warning-0: color-mix(in oklab, var(--ctp-latte-yellow, #df8e1d) 14%, #fff);
-  --vd-warning-1: color-mix(in oklab, var(--ctp-latte-yellow, #df8e1d) 26%, #fff);
-  --vd-warning-2: color-mix(in oklab, var(--ctp-latte-yellow, #df8e1d) 44%, #fff);
-  --vd-warning-3: color-mix(in oklab, var(--ctp-latte-yellow, #df8e1d) 64%, #fff);
+  --vd-success-7: color-mix(
+    in oklab,
+    var(--ctp-latte-green, #40a02b) 82%,
+    #000
+  );
+  --vd-success-8: color-mix(
+    in oklab,
+    var(--ctp-latte-green, #40a02b) 66%,
+    #000
+  );
+  --vd-success-9: color-mix(
+    in oklab,
+    var(--ctp-latte-green, #40a02b) 50%,
+    #000
+  );
+  --vd-warning-0: color-mix(
+    in oklab,
+    var(--ctp-latte-yellow, #df8e1d) 14%,
+    #fff
+  );
+  --vd-warning-1: color-mix(
+    in oklab,
+    var(--ctp-latte-yellow, #df8e1d) 26%,
+    #fff
+  );
+  --vd-warning-2: color-mix(
+    in oklab,
+    var(--ctp-latte-yellow, #df8e1d) 44%,
+    #fff
+  );
+  --vd-warning-3: color-mix(
+    in oklab,
+    var(--ctp-latte-yellow, #df8e1d) 64%,
+    #fff
+  );
   --vd-warning-4: var(--ctp-mocha-yellow, #f9e2af);
   --vd-warning-5: var(--ctp-latte-yellow, #df8e1d);
   --vd-warning-6: var(--ctp-latte-yellow, #df8e1d);
-  --vd-warning-7: color-mix(in oklab, var(--ctp-latte-yellow, #df8e1d) 82%, #000);
-  --vd-warning-8: color-mix(in oklab, var(--ctp-latte-yellow, #df8e1d) 66%, #000);
-  --vd-warning-9: color-mix(in oklab, var(--ctp-latte-yellow, #df8e1d) 50%, #000);
-  --vd-info-0: color-mix(in oklab, var(--ctp-latte-sapphire, #209fb5) 12%, #fff);
-  --vd-info-1: color-mix(in oklab, var(--ctp-latte-sapphire, #209fb5) 24%, #fff);
-  --vd-info-2: color-mix(in oklab, var(--ctp-latte-sapphire, #209fb5) 40%, #fff);
-  --vd-info-3: color-mix(in oklab, var(--ctp-latte-sapphire, #209fb5) 62%, #fff);
+  --vd-warning-7: color-mix(
+    in oklab,
+    var(--ctp-latte-yellow, #df8e1d) 82%,
+    #000
+  );
+  --vd-warning-8: color-mix(
+    in oklab,
+    var(--ctp-latte-yellow, #df8e1d) 66%,
+    #000
+  );
+  --vd-warning-9: color-mix(
+    in oklab,
+    var(--ctp-latte-yellow, #df8e1d) 50%,
+    #000
+  );
+  --vd-info-0: color-mix(
+    in oklab,
+    var(--ctp-latte-sapphire, #209fb5) 12%,
+    #fff
+  );
+  --vd-info-1: color-mix(
+    in oklab,
+    var(--ctp-latte-sapphire, #209fb5) 24%,
+    #fff
+  );
+  --vd-info-2: color-mix(
+    in oklab,
+    var(--ctp-latte-sapphire, #209fb5) 40%,
+    #fff
+  );
+  --vd-info-3: color-mix(
+    in oklab,
+    var(--ctp-latte-sapphire, #209fb5) 62%,
+    #fff
+  );
   --vd-info-4: var(--ctp-mocha-sapphire, #74c7ec);
   --vd-info-5: var(--ctp-latte-sapphire, #209fb5);
   --vd-info-6: var(--ctp-latte-sapphire, #209fb5);
-  --vd-info-7: color-mix(in oklab, var(--ctp-latte-sapphire, #209fb5) 82%, #000);
-  --vd-info-8: color-mix(in oklab, var(--ctp-latte-sapphire, #209fb5) 66%, #000);
-  --vd-info-9: color-mix(in oklab, var(--ctp-latte-sapphire, #209fb5) 50%, #000);
+  --vd-info-7: color-mix(
+    in oklab,
+    var(--ctp-latte-sapphire, #209fb5) 82%,
+    #000
+  );
+  --vd-info-8: color-mix(
+    in oklab,
+    var(--ctp-latte-sapphire, #209fb5) 66%,
+    #000
+  );
+  --vd-info-9: color-mix(
+    in oklab,
+    var(--ctp-latte-sapphire, #209fb5) 50%,
+    #000
+  );
   --vd-red-4: var(--ctp-mocha-red, #f38ba8);
   --vd-red-5: var(--ctp-latte-red, #d20f39);
   --vd-red-6: var(--ctp-latte-red, #d20f39);

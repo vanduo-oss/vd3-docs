@@ -93,9 +93,7 @@ const events: [string, string][] = [
       <div class="vd-col-12">
         <div id="demo-sticky-nav" class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <VdIcon name="navigation-arrow" /> Sticky Navigation Bar
-            </h6>
+            <h6><VdIcon name="navigation-arrow" /> Sticky Navigation Bar</h6>
           </div>
           <div class="vd-card-body">
             <div

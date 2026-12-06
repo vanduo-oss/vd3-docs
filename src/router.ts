@@ -105,6 +105,7 @@ const WaterFieldPage = () => import("@/pages/effects/WaterField.vue");
 const TypographyPage = () => import("@/pages/core/Typography.vue");
 const IconsPage = () => import("@/pages/core/Icons.vue");
 const GoldenRatioPage = () => import("@/pages/core/GoldenRatio.vue");
+const GoldenSectionsPage = () => import("@/pages/core/GoldenSections.vue");
 const GridSystemPage = () => import("@/pages/core/GridSystem.vue");
 const ShadowsGlowPage = () => import("@/pages/core/ShadowsGlow.vue");
 const MotionPage = () => import("@/pages/core/Motion.vue");
@@ -175,6 +176,7 @@ const componentPages: Record<string, ReturnType<typeof definePage>> = {
   typography: TypographyPage,
   icons: IconsPage,
   "golden-ratio": GoldenRatioPage,
+  "golden-sections": GoldenSectionsPage,
   "grid-system": GridSystemPage,
   "shadows-glow": ShadowsGlowPage,
   motion: MotionPage,
@@ -220,13 +222,30 @@ export const buildRoutes = (): RouteRecordRaw[] => {
 
   for (const page of nav.pages) {
     const component = pageComponents[page.id];
-    if (!component) continue;
-    routes.push({
-      path: page.route,
-      name: `page-${page.id}`,
-      component,
-      meta: { title: page.title, keywords: page.keywords },
-    });
+    if (component) {
+      routes.push({
+        path: page.route,
+        name: `page-${page.id}`,
+        component,
+        meta: { title: page.title, keywords: page.keywords },
+      });
+    }
+    for (const child of page.children ?? []) {
+      const childComponent = componentPages[child.id];
+      if (!childComponent) continue;
+      routes.push({
+        path: child.route,
+        name: `section-${child.id}`,
+        component: childComponent,
+        meta: {
+          title: `${child.title} — ${page.title}`,
+          keywords: child.keywords,
+          category: page.title,
+          sectionId: child.id,
+          layout: "child",
+        },
+      });
+    }
   }
 
   for (const tab of nav.tabs) {

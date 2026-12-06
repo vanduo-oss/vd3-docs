@@ -263,9 +263,7 @@ const composableRows: [string, string][] = [
       <div class="vd-col-12">
         <div class="vd-card demo-card">
           <div class="vd-card-header">
-            <h6>
-              <VdIcon name="arrows-left-right" /> Alternating Timeline
-            </h6>
+            <h6><VdIcon name="arrows-left-right" /> Alternating Timeline</h6>
           </div>
           <div class="vd-card-body">
             <div

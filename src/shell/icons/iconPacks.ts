@@ -46,13 +46,19 @@ function createIconifyPack(options: {
     async load() {
       if (iconifyCache.has(options.key)) return;
       const mod = await options.loader();
-      iconifyCache.set(options.key, mod.default ?? (mod as unknown as IconifyJson));
+      iconifyCache.set(
+        options.key,
+        mod.default ?? (mod as unknown as IconifyJson),
+      );
     },
     resolve(name, { filled }): IconRenderResult | null {
       const data = iconifyCache.get(options.key);
       if (!data) return null;
       const mapped = resolveAlias(name, options.key);
-      const body = lookupIconifyBody(data, options.candidates(mapped, Boolean(filled)));
+      const body = lookupIconifyBody(
+        data,
+        options.candidates(mapped, Boolean(filled)),
+      );
       if (!body) return null;
       const w = data.width ?? 24;
       const h = data.height ?? 24;
@@ -88,7 +94,10 @@ export const LUCIDE_PACK = createIconifyPack({
   name: "Lucide",
   description: "Crisp 24×24 stroke icons.",
   previewIcon: "sparkles",
-  loader: () => import("@iconify-json/lucide/icons.json") as Promise<{ default: IconifyJson }>,
+  loader: () =>
+    import("@iconify-json/lucide/icons.json") as Promise<{
+      default: IconifyJson;
+    }>,
   candidates: (mapped) => [mapped],
 });
 
@@ -123,7 +132,10 @@ export const TABLER_PACK = createIconifyPack({
   name: "Tabler",
   description: "Pixel-perfect 2px stroke icons.",
   previewIcon: "sparkles",
-  loader: () => import("@iconify-json/tabler/icons.json") as Promise<{ default: IconifyJson }>,
+  loader: () =>
+    import("@iconify-json/tabler/icons.json") as Promise<{
+      default: IconifyJson;
+    }>,
   candidates: (mapped, filled) =>
     filled ? [`${mapped}-filled`, mapped] : [mapped],
 });

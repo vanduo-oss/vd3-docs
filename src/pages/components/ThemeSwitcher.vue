@@ -438,7 +438,8 @@ const compareRows: [string, boolean | string, boolean | string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-body">
             <h4>
-              <VdIcon name="check-circle" class="vd-text-success" /> Use both when…
+              <VdIcon name="check-circle" class="vd-text-success" /> Use both
+              when…
             </h4>
             <ul class="vd-mt-4">
               <li>Quick toggle lives in the navbar</li>

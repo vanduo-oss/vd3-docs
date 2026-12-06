@@ -265,7 +265,9 @@ const classRef: [string, string, string][] = [
     </div>
 
     <!-- Morph -->
-    <h5 class="vd-mb-3"><VdIcon name="drop" class="mr-1" />Morph inside a card</h5>
+    <h5 class="vd-mb-3">
+      <VdIcon name="drop" class="mr-1" />Morph inside a card
+    </h5>
     <p class="vd-text-sm vd-text-muted vd-mb-4">
       Pair a card shell with the Water Morph effect to swap summary ↔ detail.
       Uses <code>.vd-morph-lg</code> for a slower wave.
@@ -441,7 +443,15 @@ const classRef: [string, string, string][] = [
           tabindex="0"
         >
           <div class="vd-card-body">
-            <VdIcon name="rocket-launch" style=" font-size: 2rem; color: var(--vd-color-primary); margin-bottom: 0.75rem; display: block; " />
+            <VdIcon
+              name="rocket-launch"
+              style="
+                font-size: 2rem;
+                color: var(--vd-color-primary);
+                margin-bottom: 0.75rem;
+                display: block;
+              "
+            />
             <h5>Get Started</h5>
             <p class="vd-text-sm vd-text-muted vd-mb-0">
               Click this card to navigate — the whole surface is interactive.
