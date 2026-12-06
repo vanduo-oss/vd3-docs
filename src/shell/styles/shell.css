@@ -152,6 +152,8 @@
 /* ── Global ─────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--docs-sticky-offset) + 0.5rem);
+  scroll-padding-bottom: var(--docs-dock-edge-pad-bottom, 0);
   overscroll-behavior-y: none;
   background-color: var(--vd-bg-primary);
 

@@ -441,6 +441,13 @@ export const ICON_ALIASES: Readonly<Record<string, IconAliasEntry>> = {
     heroicons: "cpu-chip",
     tabler: "robot",
   },
+  bot: {
+    phosphor: "robot",
+    lucide: "bot",
+    "material-symbols": "smart-toy",
+    heroicons: "cpu-chip",
+    tabler: "robot",
+  },
   rocket: {
     phosphor: "rocket-launch",
     lucide: "rocket",
@@ -888,6 +895,13 @@ export const ICON_ALIASES: Readonly<Record<string, IconAliasEntry>> = {
     "material-symbols": "merge",
     heroicons: "arrows-pointing-in",
     tabler: "git-merge",
+  },
+  "arrows-in": {
+    phosphor: "arrows-in",
+    lucide: "minimize-2",
+    "material-symbols": "close-fullscreen",
+    heroicons: "arrows-pointing-in",
+    tabler: "arrows-minimize",
   },
   "arrows-out": {
     phosphor: "arrows-out",
@@ -1385,6 +1399,13 @@ export const ICON_ALIASES: Readonly<Record<string, IconAliasEntry>> = {
     "material-symbols": "lock",
     heroicons: "lock-closed",
     tabler: "lock",
+  },
+  "lock-key-open": {
+    phosphor: "lock-key-open",
+    lucide: "lock-open",
+    "material-symbols": "lock-open",
+    heroicons: "lock-open",
+    tabler: "lock-open",
   },
   "magnifying-glass-plus": {
     phosphor: "magnifying-glass-plus",

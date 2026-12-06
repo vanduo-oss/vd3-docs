@@ -1,255 +1,285 @@
 @import url("@catppuccin/palette/css/catppuccin.css");
 
 /* Catppuccin adapter: Mocha-inspired vivid pastel accents + Latte/Mocha neutral ramp */
-[data-palette="catppuccin"] {
-  --vd-gray-0: var(--ctp-latte-base, #eff1f5);
-  --vd-gray-1: var(--ctp-latte-mantle, #e6e9ef);
-  --vd-gray-2: var(--ctp-latte-surface0, #ccd0da);
-  --vd-gray-3: var(--ctp-latte-surface1, #bcc0cc);
-  --vd-gray-4: var(--ctp-latte-surface2, #acb0be);
-  --vd-gray-5: var(--ctp-latte-overlay0, #9ca0b0);
-  --vd-gray-6: var(--ctp-latte-subtext0, #6c6f85);
-  --vd-gray-7: var(--ctp-latte-text, #4c4f69);
-  --vd-gray-8: var(--ctp-mocha-surface0, #313244);
-  --vd-gray-9: var(--ctp-mocha-base, #1e1e2e);
-  --vd-primary-0: color-mix(in oklab, var(--ctp-latte-blue, #1e66f5) 12%, #fff);
-  --vd-primary-1: color-mix(in oklab, var(--ctp-latte-blue, #1e66f5) 22%, #fff);
-  --vd-primary-2: color-mix(in oklab, var(--ctp-latte-blue, #1e66f5) 38%, #fff);
-  --vd-primary-3: color-mix(in oklab, var(--ctp-latte-blue, #1e66f5) 56%, #fff);
-  --vd-primary-4: var(--ctp-mocha-blue, #89b4fa);
-  --vd-primary-5: var(--ctp-latte-blue, #1e66f5);
-  --vd-primary-6: var(--ctp-latte-sapphire, #209fb5);
-  --vd-primary-7: color-mix(in oklab, var(--ctp-latte-blue, #1e66f5) 84%, #000);
-  --vd-primary-8: color-mix(in oklab, var(--ctp-latte-blue, #1e66f5) 70%, #000);
-  --vd-primary-9: color-mix(in oklab, var(--ctp-latte-blue, #1e66f5) 56%, #000);
-  --vd-primary-rgb-light: 30, 102, 245;
-  --vd-primary-rgb-dark: 137, 180, 250;
-  --vd-secondary-0: color-mix(
-    in oklab,
-    var(--ctp-latte-teal, #179299) 12%,
-    #fff
-  );
-  --vd-secondary-1: color-mix(
-    in oklab,
-    var(--ctp-latte-teal, #179299) 24%,
-    #fff
-  );
-  --vd-secondary-2: color-mix(
-    in oklab,
-    var(--ctp-latte-teal, #179299) 40%,
-    #fff
-  );
-  --vd-secondary-3: color-mix(
-    in oklab,
-    var(--ctp-latte-teal, #179299) 62%,
-    #fff
-  );
-  --vd-secondary-4: var(--ctp-mocha-teal, #94e2d5);
-  --vd-secondary-5: var(--ctp-latte-teal, #179299);
-  --vd-secondary-6: color-mix(
-    in oklab,
-    var(--ctp-latte-teal, #179299) 85%,
-    #000
-  );
-  --vd-secondary-7: color-mix(
-    in oklab,
-    var(--ctp-latte-teal, #179299) 70%,
-    #000
-  );
-  --vd-secondary-8: color-mix(
-    in oklab,
-    var(--ctp-latte-teal, #179299) 55%,
-    #000
-  );
-  --vd-secondary-9: color-mix(
-    in oklab,
-    var(--ctp-latte-teal, #179299) 40%,
-    #000
-  );
-  --vd-danger-0: color-mix(in oklab, var(--ctp-latte-red, #d20f39) 12%, #fff);
-  --vd-danger-1: color-mix(in oklab, var(--ctp-latte-red, #d20f39) 24%, #fff);
-  --vd-danger-2: color-mix(in oklab, var(--ctp-latte-red, #d20f39) 40%, #fff);
-  --vd-danger-3: color-mix(in oklab, var(--ctp-latte-red, #d20f39) 62%, #fff);
-  --vd-danger-4: var(--ctp-mocha-red, #f38ba8);
-  --vd-danger-5: var(--ctp-latte-red, #d20f39);
-  --vd-danger-6: var(--ctp-latte-red, #d20f39);
-  --vd-danger-7: color-mix(in oklab, var(--ctp-latte-red, #d20f39) 82%, #000);
-  --vd-danger-8: color-mix(in oklab, var(--ctp-latte-red, #d20f39) 66%, #000);
-  --vd-danger-9: color-mix(in oklab, var(--ctp-latte-red, #d20f39) 50%, #000);
-  --vd-error-0: var(--vd-danger-0);
-  --vd-error-1: var(--vd-danger-1);
-  --vd-error-2: var(--vd-danger-2);
-  --vd-error-3: var(--vd-danger-3);
-  --vd-error-4: var(--ctp-mocha-red, #f38ba8);
-  --vd-error-5: var(--ctp-latte-red, #d20f39);
-  --vd-error-6: var(--ctp-latte-red, #d20f39);
-  --vd-error-7: var(--vd-danger-7);
-  --vd-error-8: var(--vd-danger-8);
-  --vd-error-9: var(--vd-danger-9);
-  --vd-success-0: color-mix(
-    in oklab,
-    var(--ctp-latte-green, #40a02b) 12%,
-    #fff
-  );
-  --vd-success-1: color-mix(
-    in oklab,
-    var(--ctp-latte-green, #40a02b) 24%,
-    #fff
-  );
-  --vd-success-2: color-mix(
-    in oklab,
-    var(--ctp-latte-green, #40a02b) 40%,
-    #fff
-  );
-  --vd-success-3: color-mix(
-    in oklab,
-    var(--ctp-latte-green, #40a02b) 62%,
-    #fff
-  );
-  --vd-success-4: var(--ctp-mocha-green, #a6e3a1);
-  --vd-success-5: var(--ctp-latte-green, #40a02b);
-  --vd-success-6: var(--ctp-latte-green, #40a02b);
-  --vd-success-7: color-mix(
-    in oklab,
-    var(--ctp-latte-green, #40a02b) 82%,
-    #000
-  );
-  --vd-success-8: color-mix(
-    in oklab,
-    var(--ctp-latte-green, #40a02b) 66%,
-    #000
-  );
-  --vd-success-9: color-mix(
-    in oklab,
-    var(--ctp-latte-green, #40a02b) 50%,
-    #000
-  );
-  --vd-warning-0: color-mix(
-    in oklab,
-    var(--ctp-latte-yellow, #df8e1d) 14%,
-    #fff
-  );
-  --vd-warning-1: color-mix(
-    in oklab,
-    var(--ctp-latte-yellow, #df8e1d) 26%,
-    #fff
-  );
-  --vd-warning-2: color-mix(
-    in oklab,
-    var(--ctp-latte-yellow, #df8e1d) 44%,
-    #fff
-  );
-  --vd-warning-3: color-mix(
-    in oklab,
-    var(--ctp-latte-yellow, #df8e1d) 64%,
-    #fff
-  );
-  --vd-warning-4: var(--ctp-mocha-yellow, #f9e2af);
-  --vd-warning-5: var(--ctp-latte-yellow, #df8e1d);
-  --vd-warning-6: var(--ctp-latte-yellow, #df8e1d);
-  --vd-warning-7: color-mix(
-    in oklab,
-    var(--ctp-latte-yellow, #df8e1d) 82%,
-    #000
-  );
-  --vd-warning-8: color-mix(
-    in oklab,
-    var(--ctp-latte-yellow, #df8e1d) 66%,
-    #000
-  );
-  --vd-warning-9: color-mix(
-    in oklab,
-    var(--ctp-latte-yellow, #df8e1d) 50%,
-    #000
-  );
-  --vd-info-0: color-mix(
-    in oklab,
-    var(--ctp-latte-sapphire, #209fb5) 12%,
-    #fff
-  );
-  --vd-info-1: color-mix(
-    in oklab,
-    var(--ctp-latte-sapphire, #209fb5) 24%,
-    #fff
-  );
-  --vd-info-2: color-mix(
-    in oklab,
-    var(--ctp-latte-sapphire, #209fb5) 40%,
-    #fff
-  );
-  --vd-info-3: color-mix(
-    in oklab,
-    var(--ctp-latte-sapphire, #209fb5) 62%,
-    #fff
-  );
-  --vd-info-4: var(--ctp-mocha-sapphire, #74c7ec);
-  --vd-info-5: var(--ctp-latte-sapphire, #209fb5);
-  --vd-info-6: var(--ctp-latte-sapphire, #209fb5);
-  --vd-info-7: color-mix(
-    in oklab,
-    var(--ctp-latte-sapphire, #209fb5) 82%,
-    #000
-  );
-  --vd-info-8: color-mix(
-    in oklab,
-    var(--ctp-latte-sapphire, #209fb5) 66%,
-    #000
-  );
-  --vd-info-9: color-mix(
-    in oklab,
-    var(--ctp-latte-sapphire, #209fb5) 50%,
-    #000
-  );
-  --vd-red-4: var(--ctp-mocha-red, #f38ba8);
-  --vd-red-5: var(--ctp-latte-red, #d20f39);
-  --vd-red-6: var(--ctp-latte-red, #d20f39);
-  --vd-orange-4: var(--ctp-mocha-peach, #fab387);
-  --vd-orange-5: var(--ctp-latte-peach, #fe640b);
-  --vd-orange-6: var(--ctp-latte-peach, #fe640b);
-  --vd-yellow-4: var(--ctp-mocha-yellow, #f9e2af);
-  --vd-yellow-5: var(--ctp-latte-yellow, #df8e1d);
-  --vd-yellow-6: var(--ctp-latte-yellow, #df8e1d);
-  --vd-green-4: var(--ctp-mocha-green, #a6e3a1);
-  --vd-green-5: var(--ctp-latte-green, #40a02b);
-  --vd-green-6: var(--ctp-latte-green, #40a02b);
-  --vd-teal-4: var(--ctp-mocha-teal, #94e2d5);
-  --vd-teal-5: var(--ctp-latte-teal, #179299);
-  --vd-teal-6: var(--ctp-latte-teal, #179299);
-  --vd-sky-4: var(--ctp-mocha-sky, #89dceb);
-  --vd-sky-5: var(--ctp-latte-sky, #04a5e5);
-  --vd-sky-6: var(--ctp-latte-sky, #04a5e5);
-  --vd-cyan-4: var(--ctp-mocha-sapphire, #74c7ec);
-  --vd-cyan-5: var(--ctp-latte-sapphire, #209fb5);
-  --vd-cyan-6: var(--ctp-latte-sapphire, #209fb5);
-  --vd-blue-4: var(--ctp-mocha-blue, #89b4fa);
-  --vd-blue-5: var(--ctp-latte-blue, #1e66f5);
-  --vd-blue-6: var(--ctp-latte-blue, #1e66f5);
-  --vd-indigo-4: var(--ctp-mocha-lavender, #b4befe);
-  --vd-indigo-5: var(--ctp-latte-lavender, #7287fd);
-  --vd-indigo-6: var(--ctp-latte-lavender, #7287fd);
-  --vd-violet-4: var(--ctp-mocha-mauve, #cba6f7);
-  --vd-violet-5: var(--ctp-latte-mauve, #8839ef);
-  --vd-violet-6: var(--ctp-latte-mauve, #8839ef);
-  --vd-purple-4: var(--ctp-mocha-mauve, #cba6f7);
-  --vd-purple-5: var(--ctp-latte-mauve, #8839ef);
-  --vd-purple-6: var(--ctp-latte-mauve, #8839ef);
-  --vd-pink-4: var(--ctp-mocha-pink, #f5c2e7);
-  --vd-pink-5: var(--ctp-latte-pink, #ea76cb);
-  --vd-pink-6: var(--ctp-latte-pink, #ea76cb);
-  --vd-rose-4: var(--ctp-mocha-flamingo, #f2cdcd);
-  --vd-rose-5: var(--ctp-latte-flamingo, #dd7878);
-  --vd-rose-6: var(--ctp-latte-flamingo, #dd7878);
-}
+@layer vd3 {
+  [data-palette="catppuccin"] {
+    --vd-gray-0: var(--ctp-latte-base, #eff1f5);
+    --vd-gray-1: var(--ctp-latte-mantle, #e6e9ef);
+    --vd-gray-2: var(--ctp-latte-surface0, #ccd0da);
+    --vd-gray-3: var(--ctp-latte-surface1, #bcc0cc);
+    --vd-gray-4: var(--ctp-latte-surface2, #acb0be);
+    --vd-gray-5: var(--ctp-latte-overlay0, #9ca0b0);
+    --vd-gray-6: var(--ctp-latte-subtext0, #6c6f85);
+    --vd-gray-7: var(--ctp-latte-text, #4c4f69);
+    --vd-gray-8: var(--ctp-mocha-surface0, #313244);
+    --vd-gray-9: var(--ctp-mocha-base, #1e1e2e);
+    --vd-primary-0: color-mix(
+      in oklab,
+      var(--ctp-latte-blue, #1e66f5) 12%,
+      #fff
+    );
+    --vd-primary-1: color-mix(
+      in oklab,
+      var(--ctp-latte-blue, #1e66f5) 22%,
+      #fff
+    );
+    --vd-primary-2: color-mix(
+      in oklab,
+      var(--ctp-latte-blue, #1e66f5) 38%,
+      #fff
+    );
+    --vd-primary-3: color-mix(
+      in oklab,
+      var(--ctp-latte-blue, #1e66f5) 56%,
+      #fff
+    );
+    --vd-primary-4: var(--ctp-mocha-blue, #89b4fa);
+    --vd-primary-5: var(--ctp-latte-blue, #1e66f5);
+    --vd-primary-6: var(--ctp-latte-sapphire, #209fb5);
+    --vd-primary-7: color-mix(
+      in oklab,
+      var(--ctp-latte-blue, #1e66f5) 84%,
+      #000
+    );
+    --vd-primary-8: color-mix(
+      in oklab,
+      var(--ctp-latte-blue, #1e66f5) 70%,
+      #000
+    );
+    --vd-primary-9: color-mix(
+      in oklab,
+      var(--ctp-latte-blue, #1e66f5) 56%,
+      #000
+    );
+    --vd-primary-rgb-light: 30, 102, 245;
+    --vd-primary-rgb-dark: 137, 180, 250;
+    --vd-secondary-0: color-mix(
+      in oklab,
+      var(--ctp-latte-teal, #179299) 12%,
+      #fff
+    );
+    --vd-secondary-1: color-mix(
+      in oklab,
+      var(--ctp-latte-teal, #179299) 24%,
+      #fff
+    );
+    --vd-secondary-2: color-mix(
+      in oklab,
+      var(--ctp-latte-teal, #179299) 40%,
+      #fff
+    );
+    --vd-secondary-3: color-mix(
+      in oklab,
+      var(--ctp-latte-teal, #179299) 62%,
+      #fff
+    );
+    --vd-secondary-4: var(--ctp-mocha-teal, #94e2d5);
+    --vd-secondary-5: var(--ctp-latte-teal, #179299);
+    --vd-secondary-6: color-mix(
+      in oklab,
+      var(--ctp-latte-teal, #179299) 85%,
+      #000
+    );
+    --vd-secondary-7: color-mix(
+      in oklab,
+      var(--ctp-latte-teal, #179299) 70%,
+      #000
+    );
+    --vd-secondary-8: color-mix(
+      in oklab,
+      var(--ctp-latte-teal, #179299) 55%,
+      #000
+    );
+    --vd-secondary-9: color-mix(
+      in oklab,
+      var(--ctp-latte-teal, #179299) 40%,
+      #000
+    );
+    --vd-danger-0: color-mix(in oklab, var(--ctp-latte-red, #d20f39) 12%, #fff);
+    --vd-danger-1: color-mix(in oklab, var(--ctp-latte-red, #d20f39) 24%, #fff);
+    --vd-danger-2: color-mix(in oklab, var(--ctp-latte-red, #d20f39) 40%, #fff);
+    --vd-danger-3: color-mix(in oklab, var(--ctp-latte-red, #d20f39) 62%, #fff);
+    --vd-danger-4: var(--ctp-mocha-red, #f38ba8);
+    --vd-danger-5: var(--ctp-latte-red, #d20f39);
+    --vd-danger-6: var(--ctp-latte-red, #d20f39);
+    --vd-danger-7: color-mix(in oklab, var(--ctp-latte-red, #d20f39) 82%, #000);
+    --vd-danger-8: color-mix(in oklab, var(--ctp-latte-red, #d20f39) 66%, #000);
+    --vd-danger-9: color-mix(in oklab, var(--ctp-latte-red, #d20f39) 50%, #000);
+    --vd-error-0: var(--vd-danger-0);
+    --vd-error-1: var(--vd-danger-1);
+    --vd-error-2: var(--vd-danger-2);
+    --vd-error-3: var(--vd-danger-3);
+    --vd-error-4: var(--ctp-mocha-red, #f38ba8);
+    --vd-error-5: var(--ctp-latte-red, #d20f39);
+    --vd-error-6: var(--ctp-latte-red, #d20f39);
+    --vd-error-7: var(--vd-danger-7);
+    --vd-error-8: var(--vd-danger-8);
+    --vd-error-9: var(--vd-danger-9);
+    --vd-success-0: color-mix(
+      in oklab,
+      var(--ctp-latte-green, #40a02b) 12%,
+      #fff
+    );
+    --vd-success-1: color-mix(
+      in oklab,
+      var(--ctp-latte-green, #40a02b) 24%,
+      #fff
+    );
+    --vd-success-2: color-mix(
+      in oklab,
+      var(--ctp-latte-green, #40a02b) 40%,
+      #fff
+    );
+    --vd-success-3: color-mix(
+      in oklab,
+      var(--ctp-latte-green, #40a02b) 62%,
+      #fff
+    );
+    --vd-success-4: var(--ctp-mocha-green, #a6e3a1);
+    --vd-success-5: var(--ctp-latte-green, #40a02b);
+    --vd-success-6: var(--ctp-latte-green, #40a02b);
+    --vd-success-7: color-mix(
+      in oklab,
+      var(--ctp-latte-green, #40a02b) 82%,
+      #000
+    );
+    --vd-success-8: color-mix(
+      in oklab,
+      var(--ctp-latte-green, #40a02b) 66%,
+      #000
+    );
+    --vd-success-9: color-mix(
+      in oklab,
+      var(--ctp-latte-green, #40a02b) 50%,
+      #000
+    );
+    --vd-warning-0: color-mix(
+      in oklab,
+      var(--ctp-latte-yellow, #df8e1d) 14%,
+      #fff
+    );
+    --vd-warning-1: color-mix(
+      in oklab,
+      var(--ctp-latte-yellow, #df8e1d) 26%,
+      #fff
+    );
+    --vd-warning-2: color-mix(
+      in oklab,
+      var(--ctp-latte-yellow, #df8e1d) 44%,
+      #fff
+    );
+    --vd-warning-3: color-mix(
+      in oklab,
+      var(--ctp-latte-yellow, #df8e1d) 64%,
+      #fff
+    );
+    --vd-warning-4: var(--ctp-mocha-yellow, #f9e2af);
+    --vd-warning-5: var(--ctp-latte-yellow, #df8e1d);
+    --vd-warning-6: var(--ctp-latte-yellow, #df8e1d);
+    --vd-warning-7: color-mix(
+      in oklab,
+      var(--ctp-latte-yellow, #df8e1d) 82%,
+      #000
+    );
+    --vd-warning-8: color-mix(
+      in oklab,
+      var(--ctp-latte-yellow, #df8e1d) 66%,
+      #000
+    );
+    --vd-warning-9: color-mix(
+      in oklab,
+      var(--ctp-latte-yellow, #df8e1d) 50%,
+      #000
+    );
+    --vd-info-0: color-mix(
+      in oklab,
+      var(--ctp-latte-sapphire, #209fb5) 12%,
+      #fff
+    );
+    --vd-info-1: color-mix(
+      in oklab,
+      var(--ctp-latte-sapphire, #209fb5) 24%,
+      #fff
+    );
+    --vd-info-2: color-mix(
+      in oklab,
+      var(--ctp-latte-sapphire, #209fb5) 40%,
+      #fff
+    );
+    --vd-info-3: color-mix(
+      in oklab,
+      var(--ctp-latte-sapphire, #209fb5) 62%,
+      #fff
+    );
+    --vd-info-4: var(--ctp-mocha-sapphire, #74c7ec);
+    --vd-info-5: var(--ctp-latte-sapphire, #209fb5);
+    --vd-info-6: var(--ctp-latte-sapphire, #209fb5);
+    --vd-info-7: color-mix(
+      in oklab,
+      var(--ctp-latte-sapphire, #209fb5) 82%,
+      #000
+    );
+    --vd-info-8: color-mix(
+      in oklab,
+      var(--ctp-latte-sapphire, #209fb5) 66%,
+      #000
+    );
+    --vd-info-9: color-mix(
+      in oklab,
+      var(--ctp-latte-sapphire, #209fb5) 50%,
+      #000
+    );
+    --vd-red-4: var(--ctp-mocha-red, #f38ba8);
+    --vd-red-5: var(--ctp-latte-red, #d20f39);
+    --vd-red-6: var(--ctp-latte-red, #d20f39);
+    --vd-orange-4: var(--ctp-mocha-peach, #fab387);
+    --vd-orange-5: var(--ctp-latte-peach, #fe640b);
+    --vd-orange-6: var(--ctp-latte-peach, #fe640b);
+    --vd-yellow-4: var(--ctp-mocha-yellow, #f9e2af);
+    --vd-yellow-5: var(--ctp-latte-yellow, #df8e1d);
+    --vd-yellow-6: var(--ctp-latte-yellow, #df8e1d);
+    --vd-green-4: var(--ctp-mocha-green, #a6e3a1);
+    --vd-green-5: var(--ctp-latte-green, #40a02b);
+    --vd-green-6: var(--ctp-latte-green, #40a02b);
+    --vd-teal-4: var(--ctp-mocha-teal, #94e2d5);
+    --vd-teal-5: var(--ctp-latte-teal, #179299);
+    --vd-teal-6: var(--ctp-latte-teal, #179299);
+    --vd-sky-4: var(--ctp-mocha-sky, #89dceb);
+    --vd-sky-5: var(--ctp-latte-sky, #04a5e5);
+    --vd-sky-6: var(--ctp-latte-sky, #04a5e5);
+    --vd-cyan-4: var(--ctp-mocha-sapphire, #74c7ec);
+    --vd-cyan-5: var(--ctp-latte-sapphire, #209fb5);
+    --vd-cyan-6: var(--ctp-latte-sapphire, #209fb5);
+    --vd-blue-4: var(--ctp-mocha-blue, #89b4fa);
+    --vd-blue-5: var(--ctp-latte-blue, #1e66f5);
+    --vd-blue-6: var(--ctp-latte-blue, #1e66f5);
+    --vd-indigo-4: var(--ctp-mocha-lavender, #b4befe);
+    --vd-indigo-5: var(--ctp-latte-lavender, #7287fd);
+    --vd-indigo-6: var(--ctp-latte-lavender, #7287fd);
+    --vd-violet-4: var(--ctp-mocha-mauve, #cba6f7);
+    --vd-violet-5: var(--ctp-latte-mauve, #8839ef);
+    --vd-violet-6: var(--ctp-latte-mauve, #8839ef);
+    --vd-purple-4: var(--ctp-mocha-mauve, #cba6f7);
+    --vd-purple-5: var(--ctp-latte-mauve, #8839ef);
+    --vd-purple-6: var(--ctp-latte-mauve, #8839ef);
+    --vd-pink-4: var(--ctp-mocha-pink, #f5c2e7);
+    --vd-pink-5: var(--ctp-latte-pink, #ea76cb);
+    --vd-pink-6: var(--ctp-latte-pink, #ea76cb);
+    --vd-rose-4: var(--ctp-mocha-flamingo, #f2cdcd);
+    --vd-rose-5: var(--ctp-latte-flamingo, #dd7878);
+    --vd-rose-6: var(--ctp-latte-flamingo, #dd7878);
+  }
 
-html[data-palette="catppuccin"][data-neutral="gray"] {
-  --vd-gray-0: var(--ctp-latte-base, #eff1f5);
-  --vd-gray-1: var(--ctp-latte-mantle, #e6e9ef);
-  --vd-gray-2: var(--ctp-latte-surface0, #ccd0da);
-  --vd-gray-3: var(--ctp-latte-surface1, #bcc0cc);
-  --vd-gray-4: var(--ctp-latte-surface2, #acb0be);
-  --vd-gray-5: var(--ctp-latte-overlay0, #9ca0b0);
-  --vd-gray-6: var(--ctp-latte-subtext0, #6c6f85);
-  --vd-gray-7: var(--ctp-latte-text, #4c4f69);
-  --vd-gray-8: var(--ctp-mocha-surface0, #313244);
-  --vd-gray-9: var(--ctp-mocha-base, #1e1e2e);
+  html[data-palette="catppuccin"][data-neutral="gray"] {
+    --vd-gray-0: var(--ctp-latte-base, #eff1f5);
+    --vd-gray-1: var(--ctp-latte-mantle, #e6e9ef);
+    --vd-gray-2: var(--ctp-latte-surface0, #ccd0da);
+    --vd-gray-3: var(--ctp-latte-surface1, #bcc0cc);
+    --vd-gray-4: var(--ctp-latte-surface2, #acb0be);
+    --vd-gray-5: var(--ctp-latte-overlay0, #9ca0b0);
+    --vd-gray-6: var(--ctp-latte-subtext0, #6c6f85);
+    --vd-gray-7: var(--ctp-latte-text, #4c4f69);
+    --vd-gray-8: var(--ctp-mocha-surface0, #313244);
+    --vd-gray-9: var(--ctp-mocha-base, #1e1e2e);
+  }
 }

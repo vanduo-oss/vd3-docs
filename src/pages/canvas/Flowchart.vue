@@ -1605,7 +1605,7 @@ const flowPerfTable: [string, string][] = [
             :aria-pressed="fullscreen"
             @click="toggleFullscreen"
           >
-            <i :class="fullscreen ? 'ph ph-arrows-in' : 'ph ph-arrows-out'"></i>
+            <VdIcon :name="fullscreen ? 'arrows-in' : 'arrows-out'" />
             {{ fullscreen ? "Exit full screen" : "Full screen" }}
           </button>
         </div>
@@ -1704,11 +1704,7 @@ const flowPerfTable: [string, string][] = [
               :aria-pressed="selectedNodeLocked"
               @click="toggleLockSelected"
             >
-              <i
-                :class="
-                  selectedNodeLocked ? 'ph ph-lock-key-open' : 'ph ph-lock-key'
-                "
-              ></i>
+              <VdIcon :name="selectedNodeLocked ? 'lock-open' : 'lock-key'" />
               {{ selectedNodeLocked ? "Unlock" : "Lock" }}
             </button>
             <span
@@ -1728,7 +1724,7 @@ const flowPerfTable: [string, string][] = [
           :min-node-size="6"
           :max-node-size="4800"
           auto-fit
-          :style="fullscreen ? undefined : { height: '560px' }"
+          :class="{ 'flowchart-main-editor': !fullscreen }"
           @ready="onReady"
           @select="onSelect"
           @viewport="onViewport"
@@ -2221,11 +2217,11 @@ const flowPerfTable: [string, string][] = [
     <div class="vd-card demo-card">
       <div class="vd-card-header">
         <h6>
-          <i
-            class="ph ph-list-dashes mr-2"
+          <VdIcon
+            name="list-dashes"
+            class="mr-2"
             style="color: var(--vd-color-primary)"
-          ></i
-          >API Reference
+          />API Reference
         </h6>
       </div>
       <div class="vd-card-body">
@@ -2575,6 +2571,16 @@ const flowPerfTable: [string, string][] = [
   font-size: 0.78rem;
   color: var(--vd-text-muted);
   margin-left: 0.35rem;
+}
+
+.flowchart-main-editor {
+  height: 560px;
+}
+
+@media (max-width: 840px) {
+  .flowchart-main-editor {
+    height: 780px;
+  }
 }
 
 /* Flex-grow instead of height: 100% so the shell stays inside the padded

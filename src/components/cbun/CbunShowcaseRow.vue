@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
+import { VdIcon } from "@vanduo-oss/vd3";
 
 const props = defineProps<{
   title: string;
@@ -23,7 +24,7 @@ const isExternalDocs = computed(() => /^https?:\/\//i.test(props.docsTo));
 
     <div class="cbun-row-context">
       <h3 class="cbun-row-title">
-        <i :class="`ph ph-${icon}`"></i>
+        <VdIcon :name="icon" />
         {{ title }}
       </h3>
       <p class="cbun-row-blurb vd-text-muted">{{ blurb }}</p>
@@ -38,11 +39,11 @@ const isExternalDocs = computed(() => /^https?:\/\//i.test(props.docsTo));
           rel="noopener noreferrer"
           target="_blank"
         >
-          <i class="ph ph-book-open-text"></i>
+          <VdIcon name="book-open-text" />
           Component Documentation
         </a>
         <RouterLink v-else :to="docsTo" class="vd-btn vd-btn-primary">
-          <i class="ph ph-book-open-text"></i>
+          <VdIcon name="book-open-text" />
           Component Documentation
         </RouterLink>
       </div>

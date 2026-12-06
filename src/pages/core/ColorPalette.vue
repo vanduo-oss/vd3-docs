@@ -447,7 +447,6 @@ const cssUsage = `/* Active scales follow the active palette (Fibonacci by defau
           <div
             v-for="mode in ['light', 'dark'] as const"
             :key="mode"
-            :data-theme="mode"
             class="cp-surface-sample"
           >
             <p
@@ -456,7 +455,7 @@ const cssUsage = `/* Active scales follow the active palette (Fibonacci by defau
               <VdIcon :name="mode === 'light' ? 'sun' : 'moon'" size="sm" />
               {{ mode === "light" ? "Light" : "Dark" }}
             </p>
-            <div class="cp-surface-frame">
+            <div :data-theme="mode" class="cp-surface-frame">
               <div class="cp-surface-row cp-surface-sec">
                 <code>--vd-bg-secondary</code>
               </div>

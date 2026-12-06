@@ -170,10 +170,15 @@ html[data-motion="off"] #home .vd-parallax-bg {
 /* 2px inner / 2px outer / 6px gap — double outline reads thicker.
    Pin ring color so hover fill cannot wash the outer ring out. */
 #home .hero-cta-buttons .vd-btn-outline.vd-btn-ring,
+#home .hero-cta-buttons .vd-btn-outline-primary.vd-btn-ring,
 #home .vd-golden-section-actions .vd-btn-outline.vd-btn-ring,
+#home .vd-golden-section-actions .vd-btn-outline-primary.vd-btn-ring,
 #home .seemore-home-cta .vd-btn-outline.vd-btn-ring,
+#home .seemore-home-cta .vd-btn-outline-primary.vd-btn-ring,
 #home .oola-home-cta .vd-btn-outline.vd-btn-ring,
-#home #cta .vd-btn-outline.vd-btn-ring {
+#home .oola-home-cta .vd-btn-outline-primary.vd-btn-ring,
+#home #cta .vd-btn-outline.vd-btn-ring,
+#home #cta .vd-btn-outline-primary.vd-btn-ring {
   border-width: 2px;
 
   --vd-btn-ring-width: 2px;
@@ -185,17 +190,52 @@ html[data-motion="off"] #home .vd-parallax-bg {
   .hero-cta-buttons
   .vd-btn-outline.vd-btn-ring:hover:not(:disabled, .disabled, .is-disabled),
 #home
+  .hero-cta-buttons
+  .vd-btn-outline-primary.vd-btn-ring:hover:not(
+    :disabled,
+    .disabled,
+    .is-disabled
+  ),
+#home
   .vd-golden-section-actions
   .vd-btn-outline.vd-btn-ring:hover:not(:disabled, .disabled, .is-disabled),
+#home
+  .vd-golden-section-actions
+  .vd-btn-outline-primary.vd-btn-ring:hover:not(
+    :disabled,
+    .disabled,
+    .is-disabled
+  ),
 #home
   .seemore-home-cta
   .vd-btn-outline.vd-btn-ring:hover:not(:disabled, .disabled, .is-disabled),
 #home
+  .seemore-home-cta
+  .vd-btn-outline-primary.vd-btn-ring:hover:not(
+    :disabled,
+    .disabled,
+    .is-disabled
+  ),
+#home
   .oola-home-cta
   .vd-btn-outline.vd-btn-ring:hover:not(:disabled, .disabled, .is-disabled),
 #home
+  .oola-home-cta
+  .vd-btn-outline-primary.vd-btn-ring:hover:not(
+    :disabled,
+    .disabled,
+    .is-disabled
+  ),
+#home
   #cta
-  .vd-btn-outline.vd-btn-ring:hover:not(:disabled, .disabled, .is-disabled) {
+  .vd-btn-outline.vd-btn-ring:hover:not(:disabled, .disabled, .is-disabled),
+#home
+  #cta
+  .vd-btn-outline-primary.vd-btn-ring:hover:not(
+    :disabled,
+    .disabled,
+    .is-disabled
+  ) {
   --vd-btn-ring-color: var(--vd-color-primary);
 
   border-color: var(--vd-color-primary);

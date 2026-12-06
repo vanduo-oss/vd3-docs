@@ -265,14 +265,17 @@ const ecosystemLedger = [
           <div class="hero-cta-buttons vd-mt-6">
             <RouterLink
               to="/docs-landing"
-              class="vd-btn vd-btn-outline vd-btn-ring"
+              class="vd-btn vd-btn-outline-primary vd-btn-ring"
             >
               <VdIcon name="rocket-launch" /> Get Started
             </RouterLink>
             <RouterLink to="/core/golden-sections" class="vd-btn vd-btn-ink">
               <VdIcon name="grid-four" /> Golden Recipes
             </RouterLink>
-            <RouterLink to="/components/button" class="vd-btn vd-btn-outline">
+            <RouterLink
+              to="/components/button"
+              class="vd-btn vd-btn-outline-primary"
+            >
               <VdIcon name="cube" /> Components
             </RouterLink>
           </div>

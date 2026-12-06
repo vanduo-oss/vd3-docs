@@ -144,24 +144,47 @@ test.describe("AI chat demo page", () => {
     const box1 = await panel.boundingBox();
     expect(box1).not.toBeNull();
 
-    // drag the header to the left
+    // drag the header to the left (or down on narrow viewports already at the left margin)
     const header = panel.locator(".vd-chat-palette-header");
     const hb = await header.boundingBox();
-    await page.mouse.move(hb!.x + hb!.width / 2, hb!.y + hb!.height / 2);
+    const startX = hb!.x + hb!.width / 2;
+    const startY = hb!.y + hb!.height / 2;
+    await page.mouse.move(startX, startY);
     await page.mouse.down();
-    await page.mouse.move(40, 40, { steps: 5 });
+    if (box1!.x > 40) {
+      await page.mouse.move(40, 40, { steps: 5 });
+    } else {
+      await page.mouse.move(startX, startY + 80, { steps: 5 });
+    }
     await page.mouse.up();
 
     const box2 = await panel.boundingBox();
-    expect(box2!.x).toBeLessThan(box1!.x);
-    expect(box2!.x).toBeGreaterThanOrEqual(8); // viewport margin clamp
+    if (box1!.x > 40) {
+      expect(box2!.x).toBeLessThan(box1!.x);
+      expect(box2!.x).toBeGreaterThanOrEqual(8); // viewport margin clamp
+    } else {
+      const viewport = page.viewportSize();
+      expect(box2!.y).toBeGreaterThan(box1!.y);
+      expect(box2!.y).toBeGreaterThanOrEqual(8); // viewport margin clamp
+      if (viewport) {
+        expect(box2!.y).toBeLessThanOrEqual(viewport.height - 8);
+      }
+    }
 
     // keyboard resize via the se handle
     const handle = panel.locator(".vd-chat-palette-resize-handle");
     await handle.focus();
-    await page.keyboard.press("ArrowRight");
-    const box3 = await panel.boundingBox();
-    expect(box3!.width).toBeGreaterThan(box2!.width);
+    const vw = page.viewportSize()?.width ?? 1280;
+    if (box2!.width >= vw - 20) {
+      await page.keyboard.press("ArrowLeft");
+      const box3 = await panel.boundingBox();
+      expect(box3!.width).toBeLessThan(box2!.width);
+      expect(box3!.width).toBeGreaterThanOrEqual(280);
+    } else {
+      await page.keyboard.press("ArrowRight");
+      const box3 = await panel.boundingBox();
+      expect(box3!.width).toBeGreaterThan(box2!.width);
+    }
 
     // close via the header close button
     await panel.getByRole("button", { name: "Close chat" }).click();

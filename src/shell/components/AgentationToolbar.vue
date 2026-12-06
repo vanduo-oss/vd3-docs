@@ -19,6 +19,8 @@ let root: Root | null = null;
 
 const shouldMount = (): boolean =>
   typeof location !== "undefined" &&
+  typeof navigator !== "undefined" &&
+  !navigator.webdriver &&
   (location.hostname === "localhost" || location.hostname === "127.0.0.1") &&
   LOCAL_PORTS.has(location.port);
 
