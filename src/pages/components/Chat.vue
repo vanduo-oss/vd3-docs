@@ -90,7 +90,7 @@ const paletteVue = String.raw`<VdChatPalette v-model:open="open" variant="floati
 </VdChatPalette>`;
 
 // ── Static message demos ─────────────────────────────────────────
-const now = Date.now();
+const now = new Date(2026, 11, 6, 10, 15, 0).getTime();
 const conversation: ChatMessage[] = [
   {
     ...createTextMessage(
