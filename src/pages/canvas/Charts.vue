@@ -382,7 +382,7 @@ const keyboardShortcuts: [string, string][] = [
               @bar-click="onBarClick"
             />
 
-            <div class="chart-status-bar vd-mt-3">
+            <div class="chart-status-bar vd-mt-5">
               <span class="status-chip">
                 <VdIcon name="hand-pointing" />
                 <template v-if="lastBarClick"
@@ -402,7 +402,7 @@ const keyboardShortcuts: [string, string][] = [
     <!-- ===================================================================== -->
     <!-- Core Chart Types Grid                                                 -->
     <!-- ===================================================================== -->
-    <h3 class="vd-mb-2" style="color: var(--vd-color-primary)">
+    <h3 class="vd-mb-4" style="color: var(--vd-color-primary)">
       <VdIcon name="chart-line-up" /> Core Chart Types
     </h3>
     <p class="vd-text-muted vd-mb-6">
@@ -473,7 +473,7 @@ const keyboardShortcuts: [string, string][] = [
           <div class="vd-card-body">
             <div class="vd-row">
               <div class="vd-col-12 vd-col-md-6">
-                <p class="vd-text-muted vd-mb-2" style="font-size: 0.85rem">
+                <p class="vd-text-muted vd-mb-4" style="font-size: 0.85rem">
                   Custom <code>centerLabel</code> string
                 </p>
                 <VdDonutChart
@@ -488,7 +488,7 @@ const keyboardShortcuts: [string, string][] = [
                 />
               </div>
               <div class="vd-col-12 vd-col-md-6">
-                <p class="vd-text-muted vd-mb-2" style="font-size: 0.85rem">
+                <p class="vd-text-muted vd-mb-4" style="font-size: 0.85rem">
                   <code>centerLabel: true</code> shows the computed total
                 </p>
                 <VdDonutChart
@@ -503,7 +503,7 @@ const keyboardShortcuts: [string, string][] = [
                 />
               </div>
             </div>
-            <div class="chart-status-bar vd-mt-2">
+            <div class="chart-status-bar vd-mt-4">
               <span class="status-chip">
                 <VdIcon name="hand-pointing" />
                 <template v-if="lastSliceClick"
@@ -537,7 +537,7 @@ const keyboardShortcuts: [string, string][] = [
     <!-- ===================================================================== -->
     <!-- Data Accuracy & Advanced Features                                    -->
     <!-- ===================================================================== -->
-    <h3 class="vd-mb-2" style="color: var(--vd-color-primary)">
+    <h3 class="vd-mb-4" style="color: var(--vd-color-primary)">
       <VdIcon name="sparkle" /> Data Accuracy & Advanced Features
     </h3>
     <p class="vd-text-muted vd-mb-6">
@@ -625,7 +625,7 @@ const keyboardShortcuts: [string, string][] = [
               :height="260"
               @point-click="onPointClick"
             />
-            <div class="chart-status-bar vd-mt-2">
+            <div class="chart-status-bar vd-mt-4">
               <span class="status-chip">
                 <VdIcon name="crosshair" />
                 <template v-if="lastPointClick"
@@ -656,7 +656,7 @@ const keyboardShortcuts: [string, string][] = [
               title="Activation funnel"
               :height="260"
             />
-            <div class="chart-status-bar vd-mt-2">
+            <div class="chart-status-bar vd-mt-4">
               <span class="status-chip">
                 <VdIcon name="tag" /> Top conversion stages highlighted in green
                 via per-row color callback.

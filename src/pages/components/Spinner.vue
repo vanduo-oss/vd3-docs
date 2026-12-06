@@ -143,7 +143,7 @@ const flexRow =
         <div id="demo-spinner-border" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Border Spinner</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Sizes</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Sizes</p>
             <div :style="flexRow">
               <VdSpinner size="xs" />
               <VdSpinner size="sm" />
@@ -151,7 +151,7 @@ const flexRow =
               <VdSpinner size="lg" />
               <VdSpinner size="xl" />
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Colors</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Colors</p>
             <div :style="flexRow">
               <VdSpinner />
               <VdSpinner variant="success" />
@@ -168,7 +168,7 @@ const flexRow =
               ></div>
               <div class="vd-spinner vd-spinner-dark"></div>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Inside buttons</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Inside buttons</p>
             <div
               style="
                 display: flex;
@@ -208,7 +208,7 @@ const flexRow =
             <h6>Dots &amp; Growing Spinner</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Dot bounce</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Dot bounce</p>
             <div :style="flexRow">
               <div class="vd-spinner-dots"><span></span></div>
               <div
@@ -224,7 +224,7 @@ const flexRow =
                 <span></span>
               </div>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Growing pulse</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Growing pulse</p>
             <div :style="flexRow">
               <div class="vd-spinner-grow vd-spinner-sm"></div>
               <div class="vd-spinner-grow"></div>
@@ -237,7 +237,7 @@ const flexRow =
                 style="--vd-spinner-color: var(--vd-color-error)"
               ></div>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Centering helper</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Centering helper</p>
             <div
               class="vd-spinner-center vd-mb-0"
               style="
@@ -290,7 +290,7 @@ const flexRow =
                 Loading your workspace...
               </div>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Overlay on a skeleton card
             </p>
             <div class="vd-dynamic-loader-card" style="min-height: 180px">

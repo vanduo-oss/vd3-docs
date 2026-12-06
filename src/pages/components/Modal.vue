@@ -742,14 +742,14 @@ A Fibonacci-scaled component library for modern web apps.</textarea>
           role="tabpanel"
         >
           <ul style="list-style: none; padding: 0; margin: 0">
-            <li class="vd-d-flex vd-align-items-center vd-gap-5 vd-mb-6">
+            <li class="vd-d-flex items-center vd-gap-5 vd-mb-6">
               <i
                 class="ph ph-check-circle"
                 style="color: var(--vd-color-success)"
               ></i
               ><span>Email me when a teammate joins</span>
             </li>
-            <li class="vd-d-flex vd-align-items-center vd-gap-5 vd-mb-0">
+            <li class="vd-d-flex items-center vd-gap-5 vd-mb-0">
               <i class="ph ph-circle"></i
               ><span>Push notifications for mentions</span>
             </li>
@@ -1057,7 +1057,7 @@ Viewport-bounded Golden Ratio proportions, stable tab heights, 2xl near-fullscre
 
     <div class="vd-row vd-mb-6">
       <div class="vd-col-12 vd-col-md-4 vd-mb-5">
-        <div class="vd-card vd-h-100">
+        <div class="vd-card h-full">
           <div class="vd-card-body">
             <span class="vd-badge vd-badge-primary vd-mb-5">Golden Ratio</span>
             <h6 class="vd-mb-5">1.618 : 1</h6>
@@ -1069,7 +1069,7 @@ Viewport-bounded Golden Ratio proportions, stable tab heights, 2xl near-fullscre
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-4 vd-mb-5">
-        <div class="vd-card vd-h-100">
+        <div class="vd-card h-full">
           <div class="vd-card-body">
             <span class="vd-badge vd-badge-success vd-mb-5">Viewport Fit</span>
             <h6 class="vd-mb-5">Always Bounded</h6>
@@ -1081,7 +1081,7 @@ Viewport-bounded Golden Ratio proportions, stable tab heights, 2xl near-fullscre
         </div>
       </div>
       <div class="vd-col-12 vd-col-md-4 vd-mb-5">
-        <div class="vd-card vd-h-100">
+        <div class="vd-card h-full">
           <div class="vd-card-body">
             <span class="vd-badge vd-badge-info vd-mb-5">Scroll Guard</span>
             <h6 class="vd-mb-5">Overscroll Contained</h6>

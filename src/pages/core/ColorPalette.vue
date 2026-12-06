@@ -352,18 +352,18 @@ const cssUsage = `/* Active scales follow the active palette (Fibonacci by defau
     <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header cp-card-header-row">
         <div>
-          <h6 class="vd-mb-1"><VdIcon name="swatches" /> Active Palette</h6>
+          <h6 class="vd-mb-3"><VdIcon name="swatches" /> Active Palette</h6>
           <p class="vd-text-sm vd-text-muted vd-mb-0">
             Select a palette to repaint every scale, semantic surface, and WCAG
             readout live. Click any swatch to copy.
           </p>
         </div>
         <div
-          class="vd-d-flex items-center vd-gap-2"
+          class="docs-control-group"
           role="group"
           aria-label="Swatch copy format"
         >
-          <span class="vd-text-xs vd-text-muted">Copy:</span>
+          <span class="docs-control-label">Copy:</span>
           <button
             type="button"
             class="vd-btn vd-btn-xs"
@@ -451,7 +451,7 @@ const cssUsage = `/* Active scales follow the active palette (Fibonacci by defau
             class="cp-surface-sample"
           >
             <p
-              class="vd-text-sm vd-text-muted vd-mb-2 vd-d-flex items-center vd-gap-1"
+              class="vd-text-sm vd-text-muted vd-mb-4 vd-d-flex items-center vd-gap-5"
             >
               <VdIcon :name="mode === 'light' ? 'sun' : 'moon'" size="sm" />
               {{ mode === "light" ? "Light" : "Dark" }}
@@ -469,7 +469,7 @@ const cssUsage = `/* Active scales follow the active palette (Fibonacci by defau
               <div class="cp-surface-row cp-surface-accent">
                 <code>--vd-color-secondary</code>
               </div>
-              <p class="vd-text-xs vd-text-muted vd-mb-0 vd-mt-2">
+              <p class="vd-text-xs vd-text-muted vd-mb-0 vd-mt-4">
                 Body copy &amp; <code>--vd-text-muted</code>
               </p>
             </div>
@@ -596,7 +596,7 @@ const cssUsage = `/* Active scales follow the active palette (Fibonacci by defau
           <h6>Plugging in External Palettes</h6>
         </div>
         <div class="vd-card-body">
-          <p class="vd-mb-3">
+          <p class="vd-mb-5">
             Register external CSS adapters via
             <code class="vd-code">paletteOptions</code> in your app bootstrap:
           </p>

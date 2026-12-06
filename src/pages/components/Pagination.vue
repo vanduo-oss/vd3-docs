@@ -143,7 +143,7 @@ const page = ref(1);
           <div class="vd-card-header"><h6>Basic</h6></div>
           <div class="vd-card-body">
             <VdPagination v-model="basicPage" :total="5" />
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               Current page: {{ basicPage }}
             </p>
             <DocCodeSnippet :vue="basicHtml" />
@@ -200,7 +200,7 @@ const page = ref(1);
               page, separated by “…”.
             </p>
             <VdPagination v-model="ellipsisPage" :total="20" :max-visible="7" />
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               Current page: {{ ellipsisPage }}
             </p>
             <DocCodeSnippet :vue="ellipsisHtml" />

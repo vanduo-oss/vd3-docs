@@ -114,7 +114,7 @@ import { VdFlowchart } from '@vanduo-oss/vd3-flowchart';`;
                 </tbody>
               </table>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               All three packages share theme tokens.
               <RouterLink to="/cbun"
                 >See charts and flowchart examples</RouterLink
@@ -133,17 +133,17 @@ import { VdFlowchart } from '@vanduo-oss/vd3-flowchart';`;
             <h6><VdIcon name="package" /> Install</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-mb-3">
+            <p class="vd-mb-5">
               Start with the design system; add charts, or flowchart only if you
               need them:
             </p>
             <DocCodeSnippet :shell="installVd3" :default-open="true" />
             <DocCodeSnippet
-              class="vd-mt-3"
+              class="vd-mt-5"
               :shell="installCbun"
               :default-open="true"
             />
-            <p class="vd-mt-5 vd-mb-3">
+            <p class="vd-mt-5 vd-mb-5">
               Then import from the packages you need:
             </p>
             <DocCodeSnippet :js="usageJs" :default-open="true" />

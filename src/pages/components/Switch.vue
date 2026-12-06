@@ -128,95 +128,67 @@ const vue3Api: [string, string][] = [
       <code>v-model</code>.
     </p>
 
-    <div class="vd-row">
-      <div class="vd-col-12 vd-col-md-6" style="display: flex">
-        <div
-          id="demo-switch-basic"
-          class="vd-card demo-card"
-          style="display: flex; flex-direction: column; height: 100%"
-        >
+    <div class="vd-row vd-mb-6">
+      <div class="vd-col-12 vd-col-md-6">
+        <div id="demo-switch-basic" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Basic Toggle</h6></div>
-          <div
-            class="vd-card-body"
-            style="display: flex; flex: 1; flex-direction: column"
-          >
+          <div class="vd-card-body">
             <VdSwitch v-model="wifi" label="Wi-Fi" />
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               Wi-Fi is {{ wifi ? "on" : "off" }}.
             </p>
             <VdSwitch
               v-model="notifications"
               label="Notifications"
-              class="vd-mt-4"
+              class="vd-mt-5"
             />
-            <DocCodeSnippet :html="basicHtml" style="margin-top: auto" />
+            <DocCodeSnippet class="vd-mt-6" :html="basicHtml" />
           </div>
         </div>
       </div>
-      <div class="vd-col-12 vd-col-md-6" style="display: flex">
-        <div
-          id="demo-switch-sizes"
-          class="vd-card demo-card"
-          style="display: flex; flex-direction: column; height: 100%"
-        >
+      <div class="vd-col-12 vd-col-md-6">
+        <div id="demo-switch-sizes" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><VdIcon name="ruler" /> Size Variants</h6>
           </div>
-          <div
-            class="vd-card-body"
-            style="display: flex; flex: 1; flex-direction: column"
-          >
-            <div class="vd-d-flex vd-flex-col vd-gap-4">
+          <div class="vd-card-body">
+            <div class="vd-d-flex vd-flex-col vd-gap-4 switch-demo-stack">
               <VdSwitch v-model="sizeSm" label="Small · 34×20" size="sm" />
               <VdSwitch v-model="sizeMd" label="Default · 44×26" />
               <VdSwitch v-model="sizeLg" label="Large · 55×34" size="lg" />
             </div>
-            <DocCodeSnippet :html="sizesHtml" style="margin-top: auto" />
+            <DocCodeSnippet class="vd-mt-6" :html="sizesHtml" />
           </div>
         </div>
       </div>
     </div>
 
-    <div class="vd-row">
-      <div class="vd-col-12 vd-col-md-6" style="display: flex">
-        <div
-          id="demo-switch-disabled"
-          class="vd-card demo-card"
-          style="display: flex; flex-direction: column; height: 100%"
-        >
+    <div class="vd-row vd-mb-6">
+      <div class="vd-col-12 vd-col-md-6">
+        <div id="demo-switch-disabled" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><VdIcon name="prohibit" /> Disabled &amp; States</h6>
           </div>
-          <div
-            class="vd-card-body"
-            style="display: flex; flex: 1; flex-direction: column"
-          >
-            <div class="vd-d-flex vd-flex-col vd-gap-4">
+          <div class="vd-card-body">
+            <div class="vd-d-flex vd-flex-col vd-gap-4 switch-demo-stack">
               <VdSwitch v-model="lockedOn" label="Locked on" disabled />
               <VdSwitch v-model="lockedOff" label="Locked off" disabled />
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               Disabled-ON keeps its tinted primary pill; disabled-OFF stays
               neutral — compare the two states side by side.
             </p>
-            <DocCodeSnippet :html="disabledHtml" style="margin-top: auto" />
+            <DocCodeSnippet class="vd-mt-6" :html="disabledHtml" />
           </div>
         </div>
       </div>
-      <div class="vd-col-12 vd-col-md-6" style="display: flex">
-        <div
-          id="demo-switch-variants"
-          class="vd-card demo-card"
-          style="display: flex; flex-direction: column; height: 100%"
-        >
+      <div class="vd-col-12 vd-col-md-6">
+        <div id="demo-switch-variants" class="vd-card demo-card">
           <div class="vd-card-header">
             <h6><VdIcon name="palette" /> Status Color Variants</h6>
           </div>
-          <div
-            class="vd-card-body"
-            style="display: flex; flex: 1; flex-direction: column"
-          >
-            <div class="vd-d-flex vd-flex-col vd-gap-4">
+          <div class="vd-card-body">
+            <div class="vd-d-flex vd-flex-col vd-gap-4 switch-demo-stack">
               <VdSwitch v-model="vPrimary" label="Primary" variant="primary" />
               <VdSwitch
                 v-model="vSecondary"
@@ -227,7 +199,7 @@ const vue3Api: [string, string][] = [
               <VdSwitch v-model="vWarning" label="Warning" variant="warning" />
               <VdSwitch v-model="vDanger" label="Danger" variant="danger" />
             </div>
-            <DocCodeSnippet :html="variantsHtml" style="margin-top: auto" />
+            <DocCodeSnippet class="vd-mt-6" :html="variantsHtml" />
           </div>
         </div>
       </div>
@@ -347,3 +319,9 @@ const vue3Api: [string, string][] = [
     </div>
   </section>
 </template>
+
+<style scoped>
+#switch .switch-demo-stack {
+  gap: var(--docs-space-sm, 0.8125rem);
+}
+</style>

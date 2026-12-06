@@ -397,8 +397,8 @@ const resultFields: [string, string][] = [
               @select="onSelect"
               @search="onSearch"
             />
-            <div class="vd-mt-4 vd-text-sm">
-              <p class="vd-text-muted vd-mb-1">
+            <div class="vd-mt-5 vd-text-sm">
+              <p class="vd-text-muted vd-mb-4">
                 Last <code>@search</code>:
                 <strong v-if="lastQuery">
                   “{{ lastQuery }}” → {{ lastCount }} result(s)
@@ -466,7 +466,7 @@ const resultFields: [string, string][] = [
             />
             <ul
               v-if="hlIsOpen && hlResults.length"
-              class="vd-mt-3"
+              class="vd-mt-5"
               style="list-style: none; margin: 0; padding: 0"
             >
               <li
@@ -490,10 +490,10 @@ const resultFields: [string, string][] = [
                 @mousemove="hlActive = i"
               >
                 <i class="ph" :class="r.icon" aria-hidden="true"></i>
-                <span class="vd-flex-1">
+                <span class="flex-1">
                   <!-- titleHtml is escaped + highlighted by the composable. -->
                   <span v-html="r.titleHtml"></span>
-                  <span class="vd-text-xs vd-text-muted vd-ms-2"
+                  <span class="vd-text-xs vd-text-muted ml-4"
                     >· {{ r.category }}</span
                   >
                 </span>
@@ -502,7 +502,7 @@ const resultFields: [string, string][] = [
             </ul>
             <p
               v-else-if="hlIsOpen"
-              class="vd-text-sm vd-text-muted vd-mt-3 vd-mb-0"
+              class="vd-text-sm vd-text-muted vd-mt-5 vd-mb-0"
             >
               No matches — try a different term.
             </p>

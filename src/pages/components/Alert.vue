@@ -163,27 +163,27 @@ const classRows: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Semantic Variants</h6></div>
           <div class="vd-card-body">
-            <div class="vd-alert vd-alert-primary vd-mb-3">
+            <div class="vd-alert vd-alert-primary vd-mb-5">
               <VdIcon name="info" />
               <div>
                 <strong>Primary.</strong> A general informational message for
                 the user.
               </div>
             </div>
-            <div class="vd-alert vd-alert-success vd-mb-3">
+            <div class="vd-alert vd-alert-success vd-mb-5">
               <VdIcon name="check-circle" />
               <div>
                 <strong>Success.</strong> Your changes have been saved
                 successfully.
               </div>
             </div>
-            <div class="vd-alert vd-alert-warning vd-mb-3">
+            <div class="vd-alert vd-alert-warning vd-mb-5">
               <VdIcon name="warning" />
               <div>
                 <strong>Warning.</strong> Your subscription expires in 3 days.
               </div>
             </div>
-            <div class="vd-alert vd-alert-danger vd-mb-3">
+            <div class="vd-alert vd-alert-danger vd-mb-5">
               <VdIcon name="x-circle" />
               <div>
                 <strong>Danger.</strong> Unable to connect to the server. Please
@@ -210,7 +210,7 @@ const classRows: [string, string][] = [
           <div class="vd-card-body">
             <div
               v-if="!dismissed"
-              class="vd-alert vd-alert-success vd-alert-dismissible vd-mb-3"
+              class="vd-alert vd-alert-success vd-alert-dismissible vd-mb-5"
             >
               <VdIcon name="check-circle" />
               <div>Profile updated successfully.</div>
@@ -222,7 +222,7 @@ const classRows: [string, string][] = [
                 &times;
               </button>
             </div>
-            <div class="vd-alert vd-alert-warning vd-mb-3">
+            <div class="vd-alert vd-alert-warning vd-mb-5">
               <VdIcon name="warning" />
               <div>
                 <strong>Storage warning.</strong> You are using 95% of your
@@ -295,7 +295,7 @@ const classRows: [string, string][] = [
           <div class="vd-card-body">
             <h4>VdAlert Component</h4>
             <div class="vd-mb-4">
-              <VdAlert variant="success" title="Saved" class="vd-mb-3">
+              <VdAlert variant="success" title="Saved" class="vd-mb-5">
                 Your changes are saved via <code>&lt;VdAlert&gt;</code>.
               </VdAlert>
               <VdAlert

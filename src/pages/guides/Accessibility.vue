@@ -322,7 +322,7 @@ const dontUndo: [string, string][] = [
             </tbody>
           </table>
         </div>
-        <p class="vd-text-sm vd-text-muted vd-mt-3">
+        <p class="vd-text-sm vd-text-muted vd-mt-5">
           Consult the component-specific guidance where available, and verify
           the keyboard and screen-reader behavior of your composed interface.
         </p>

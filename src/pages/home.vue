@@ -670,14 +670,14 @@ const ecosystemLedger = [
                   aria-label="Live component demo slider"
                 />
                 <div class="home-playground-controls">
-                  <div class="vd-d-flex vd-align-items-center vd-gap-2">
+                  <div class="vd-d-flex items-center vd-gap-5">
                     <VdSwitch
                       v-model="demoEnabled"
                       aria-label="Toggle live controls"
                     />
                     <span class="vd-text-sm">Controls ({{ demoSlider }}%)</span>
                   </div>
-                  <div class="vd-d-flex vd-gap-2">
+                  <div class="docs-actions-row">
                     <VdButton
                       size="sm"
                       outline

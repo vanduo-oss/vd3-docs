@@ -338,7 +338,7 @@ const dataAttrs: [string, string, string][] = [
             </div>
           </template>
         </VdFlow>
-        <p class="vd-text-sm vd-text-muted vd-mt-3">
+        <p class="vd-text-sm vd-text-muted vd-mt-5">
           <code>v-model</code> is the slide index. Slots are
           <code>#slide-0</code> through <code>#slide-n</code>. The exposed
           controller is <code>go</code>, <code>prev</code>, <code>next</code>,

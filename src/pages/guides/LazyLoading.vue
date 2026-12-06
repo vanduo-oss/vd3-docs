@@ -244,10 +244,7 @@ const tactics: [string, string][] = [
           </div>
         </div>
 
-        <div
-          class="vd-d-flex vd-gap-4 vd-mt-4"
-          style="align-items: center; flex-wrap: wrap"
-        >
+        <div class="vd-d-flex items-center vd-flex-wrap vd-gap-6 vd-mt-5">
           <button
             class="vd-btn vd-btn-secondary vd-btn-sm"
             @click="resetReveal"
@@ -277,7 +274,7 @@ const tactics: [string, string][] = [
             <h6><VdIcon name="download-simple" /> Fetch a section on demand</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               <code>loadSection</code> shows a skeleton, then fetches and
               injects the (sanitized) HTML the first time the container is seen.
             </p>
@@ -291,7 +288,7 @@ const tactics: [string, string][] = [
             <h6><VdIcon name="brackets-angle" /> Declarative wiring</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Pass a root ref and every <code>[data-vd-lazy]</code> descendant
               is auto-wired on mount.
             </p>
@@ -310,7 +307,7 @@ const tactics: [string, string][] = [
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :js="routeJs" :default-open="true" />
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               This site loads a small set of frequently browsed component pages
               upfront. Other pages, including the changelog and canvas demos,
               load on demand. Sidebar hover or keyboard focus can fetch a lazy
@@ -417,7 +414,7 @@ const tactics: [string, string][] = [
         </div>
 
         <h4 class="vd-mt-6">Events (loadSection)</h4>
-        <p class="vd-text-sm vd-text-muted vd-mb-3">
+        <p class="vd-text-sm vd-text-muted vd-mb-5">
           Dispatched on the container as bubbling <code>CustomEvent</code>s.
         </p>
         <div class="vd-table-responsive">

@@ -126,7 +126,7 @@ const classRows: [string, string][] = [
             <h6>Simple mode (live VdCodeSnippet)</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-mb-3 vd-text-sm vd-text-muted">
+            <p class="vd-mb-5 vd-text-sm vd-text-muted">
               Figure + header Copy (top-right). Color comes from
               <code>:highlight</code> (cbun), not from the component.
             </p>
@@ -135,7 +135,7 @@ const classRows: [string, string][] = [
               language="js"
               :highlight="highlightCode"
             />
-            <p class="vd-mt-4 vd-mb-3 vd-text-sm vd-text-muted">
+            <p class="vd-mt-4 vd-mb-5 vd-text-sm vd-text-muted">
               Same source without <code>highlight</code> — plain text.
             </p>
             <VdCodeSnippet :code="simpleDemo" language="js" />
@@ -151,7 +151,7 @@ const classRows: [string, string][] = [
             <h6>Collapsible (single language)</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-mb-3 vd-text-sm vd-text-muted">
+            <p class="vd-mb-5 vd-text-sm vd-text-muted">
               The “Show Code” toggle stays visible and flips to “Hide Code” once
               open. Expand to reveal HTML and Copy in the header. Docs snippets
               default to expanded, so this demo pins
@@ -166,7 +166,7 @@ const classRows: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Multiple language tabs</h6></div>
           <div class="vd-card-body">
-            <p class="vd-mb-3 vd-text-sm vd-text-muted">
+            <p class="vd-mb-5 vd-text-sm vd-text-muted">
               More than one tab prop yields HTML / CSS / JavaScript tabs. Copy
               sends the active tab’s raw source.
             </p>
@@ -181,7 +181,7 @@ const classRows: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Expanded by default</h6></div>
           <div class="vd-card-body">
-            <p class="vd-mb-3 vd-text-sm vd-text-muted">
+            <p class="vd-mb-5 vd-text-sm vd-text-muted">
               <code>default-open</code> renders the chrome open on load.
             </p>
             <DocCodeSnippet :js="demoJs" default-open />

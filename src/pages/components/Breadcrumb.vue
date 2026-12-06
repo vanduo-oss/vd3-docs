@@ -120,9 +120,9 @@ const vue3Api: [string, string][] = [
         <div id="demo-breadcrumb-sizes" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Size Variants</h6></div>
           <div class="vd-card-body" @click.prevent>
-            <p class="vd-text-sm vd-text-muted vd-mb-2">Small</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-4">Small</p>
             <VdBreadcrumb :items="trail" size="sm" separator="chevron" />
-            <p class="vd-text-sm vd-text-muted vd-mb-2 vd-mt-4">Large</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-4 vd-mt-6">Large</p>
             <VdBreadcrumb :items="trail" size="lg" separator="chevron" />
           </div>
         </div>
@@ -137,9 +137,9 @@ const vue3Api: [string, string][] = [
             <div
               v-for="(sep, i) in separators"
               :key="sep"
-              :class="{ 'vd-mb-4': i < separators.length - 1 }"
+              :class="{ 'vd-mb-5': i < separators.length - 1 }"
             >
-              <p class="vd-text-sm vd-text-muted vd-mb-1">
+              <p class="vd-text-sm vd-text-muted vd-mb-4">
                 <code>separator="{{ sep }}"</code>
               </p>
               <VdBreadcrumb :items="trail" :separator="sep" />

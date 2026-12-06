@@ -203,7 +203,7 @@ const aspectBadge = (v: "success" | "secondary"): string =>
               <code>--vd-space-fib-*</code> tokens are rem values that stop at
               55 (see the snippet below).
             </p>
-            <div class="vd-d-flex vd-flex-col vd-gap-2">
+            <div class="vd-d-flex vd-flex-col vd-gap-5">
               <div
                 v-for="n in fibScale"
                 :key="n"

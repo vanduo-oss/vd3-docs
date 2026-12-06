@@ -190,7 +190,7 @@ const splitLayoutHtml = `<!-- Two-column split: sidebar + content -->
               <p>First paragraph.</p>
               <p>Second paragraph.</p>
             </div>
-            <div class="vd-inline vd-gap-3 vd-mt-4">
+            <div class="docs-actions-row vd-mt-5">
               <span class="vd-badge">New</span>
               <span class="vd-badge">v1.6</span>
             </div>

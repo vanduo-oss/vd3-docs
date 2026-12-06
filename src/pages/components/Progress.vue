@@ -141,7 +141,7 @@ const apiRows: [string, string][] = [
           <div class="vd-card-header"><h6>Semantic Variants</h6></div>
           <div class="vd-card-body">
             <template v-for="v in variants" :key="v.label">
-              <p class="vd-text-sm vd-text-muted vd-mb-2">{{ v.label }}</p>
+              <p class="vd-text-sm vd-text-muted vd-mb-4">{{ v.label }}</p>
               <VdProgress :value="v.value" :variant="v.variant" :class="v.mb" />
             </template>
           </div>
@@ -153,17 +153,17 @@ const apiRows: [string, string][] = [
         <div id="demo-progress-sizes" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Sizes &amp; Striped</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-2">Extra Small (3px)</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-4">Extra Small (3px)</p>
             <VdProgress :value="60" size="xs" class="vd-mb-5" />
-            <p class="vd-text-sm vd-text-muted vd-mb-2">Small (5px)</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-4">Small (5px)</p>
             <VdProgress :value="60" size="sm" class="vd-mb-5" />
-            <p class="vd-text-sm vd-text-muted vd-mb-2">Default (8px)</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-4">Default (8px)</p>
             <VdProgress :value="60" class="vd-mb-5" />
-            <p class="vd-text-sm vd-text-muted vd-mb-2">Large (13px)</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-4">Large (13px)</p>
             <VdProgress :value="60" size="lg" class="vd-mb-5" />
-            <p class="vd-text-sm vd-text-muted vd-mb-2">Extra Large (21px)</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-4">Extra Large (21px)</p>
             <VdProgress :value="60" size="xl" label="60%" class="vd-mb-5" />
-            <p class="vd-text-sm vd-text-muted vd-mb-2">
+            <p class="vd-text-sm vd-text-muted vd-mb-4">
               Striped &amp; Animated
             </p>
             <div
@@ -183,7 +183,7 @@ const apiRows: [string, string][] = [
         <div id="demo-progress-indeterminate" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Indeterminate</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Use when the exact progress percentage is unknown.
             </p>
             <VdProgress indeterminate size="lg" />
@@ -198,7 +198,7 @@ const apiRows: [string, string][] = [
             <h6>Multiple Bars &amp; Labeled</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Stack multiple bars to show segmented progress.
             </p>
             <div class="vd-progress vd-progress-lg vd-mb-5">
@@ -216,7 +216,7 @@ const apiRows: [string, string][] = [
               </div>
               <div class="vd-progress-bar" style="width: 10%">10%</div>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               With percentage label (component)
             </p>
             <VdProgress :value="82" variant="success" size="xl" label="82%" />

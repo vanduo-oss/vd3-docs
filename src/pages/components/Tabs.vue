@@ -338,7 +338,7 @@ const classRows: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Pills &amp; Bordered</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Pills</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Pills</p>
             <div class="vd-tabs vd-tabs-pills vd-mb-5">
               <ul class="vd-tab-list" role="tablist">
                 <li class="vd-tab-item" role="presentation">
@@ -391,7 +391,7 @@ const classRows: [string, string][] = [
                 </div>
               </div>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Bordered</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Bordered</p>
             <div class="vd-tabs vd-tabs-bordered">
               <ul class="vd-tab-list" role="tablist">
                 <li class="vd-tab-item" role="presentation">

@@ -101,7 +101,7 @@ useSuggest(root); // only needed for [data-vd-suggest] markup
             </tbody>
           </table>
         </div>
-        <p class="vd-text-sm vd-text-muted vd-mt-3">
+        <p class="vd-text-sm vd-text-muted vd-mt-5">
           Still stuck? The
           <RouterLink to="/guides/runtime-architecture"
             >VD3 UI Architecture</RouterLink
@@ -116,7 +116,7 @@ useSuggest(root); // only needed for [data-vd-suggest] markup
         <h6><VdIcon name="plugs-connected" /> Vd* vs class-markup</h6>
       </div>
       <div class="vd-card-body">
-        <p class="vd-mb-3">
+        <p class="vd-mb-5">
           If you copied Getting started, you are on the Vd* path. Class names
           like <code>data-vd-suggest</code> need a composable; a
           <code>VdButton</code> does not.

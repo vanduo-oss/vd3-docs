@@ -200,13 +200,13 @@ const apiRows: [string, string, string][] = [
               <code>full-width</code> props.
             </p>
 
-            <p class="vd-text-sm vd-text-muted vd-mb-2">
+            <p class="vd-text-sm vd-text-muted vd-mb-4">
               Segmented toggle (<code>v-model</code>)
             </p>
             <VdButtonGroup
               v-model="period"
               aria-label="Billing period"
-              class="vd-mb-2"
+              class="vd-mb-4"
             >
               <VdButton variant="neutral" outline value="day">Day</VdButton>
               <VdButton variant="neutral" outline value="week">Week</VdButton>
@@ -218,7 +218,7 @@ const apiRows: [string, string, string][] = [
               <code>v-model</code> (currently <code>{{ period }}</code>).
             </p>
 
-            <p class="vd-text-sm vd-text-muted vd-mb-2">
+            <p class="vd-text-sm vd-text-muted vd-mb-4">
               Toolbar mode (<code>toolbar</code>) — single tab stop, arrow keys
               move between buttons
             </p>
@@ -237,9 +237,9 @@ const apiRows: [string, string, string][] = [
               </VdButton>
             </VdButtonGroup>
 
-            <div class="vd-row vd-gap-4 vd-mb-4">
+            <div class="vd-row vd-gap-6 vd-mb-6">
               <div class="vd-col-12 vd-col-sm-6">
-                <p class="vd-text-sm vd-text-muted vd-mb-2">
+                <p class="vd-text-sm vd-text-muted vd-mb-4">
                   Horizontal (default) — primary, crisp 1px inner dividers
                 </p>
                 <VdButtonGroup>
@@ -249,7 +249,7 @@ const apiRows: [string, string, string][] = [
                 </VdButtonGroup>
               </div>
               <div class="vd-col-12 vd-col-sm-6">
-                <p class="vd-text-sm vd-text-muted vd-mb-2">Vertical</p>
+                <p class="vd-text-sm vd-text-muted vd-mb-4">Vertical</p>
                 <VdButtonGroup vertical>
                   <VdButton variant="secondary">Top</VdButton>
                   <VdButton variant="secondary">Middle</VdButton>
@@ -258,7 +258,7 @@ const apiRows: [string, string, string][] = [
               </div>
             </div>
 
-            <p class="vd-text-sm vd-text-muted vd-mb-2">
+            <p class="vd-text-sm vd-text-muted vd-mb-4">
               Horizontal secondary — the 1px divider shows on filled siblings
               too
             </p>
@@ -268,14 +268,14 @@ const apiRows: [string, string, string][] = [
               <VdButton variant="secondary">Right</VdButton>
             </VdButtonGroup>
 
-            <p class="vd-text-sm vd-text-muted vd-mb-2">Full width · large</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-4">Full width · large</p>
             <VdButtonGroup full-width size="lg" class="vd-mb-5">
               <VdButton variant="primary">Left</VdButton>
               <VdButton variant="primary">Middle</VdButton>
               <VdButton variant="primary">Right</VdButton>
             </VdButtonGroup>
 
-            <h4 class="vd-mt-4">Usage</h4>
+            <h4 class="vd-mt-6">Usage</h4>
             <DocCodeSnippet :vue="vdBtnGroupUsage" :default-open="true" />
 
             <h4 class="vd-mt-6">Component API (Vue 3)</h4>
@@ -323,7 +323,7 @@ const apiRows: [string, string, string][] = [
               <button class="vd-btn vd-btn-primary">Right</button>
             </div>
             <div
-              class="vd-btn-group vd-mb-2"
+              class="vd-btn-group vd-mb-4"
               role="group"
               aria-label="Segmented example"
             >
@@ -359,7 +359,7 @@ const apiRows: [string, string, string][] = [
               Live: clicking One / Two / Three moves <code>.is-active</code> +
               <code>aria-pressed="true"</code> (wired to a ref in this demo).
             </p>
-            <p class="vd-mt-3">Full width (<code>.vd-btn-group-full</code>):</p>
+            <p class="vd-mt-5">Full width (<code>.vd-btn-group-full</code>):</p>
             <div class="vd-btn-group vd-btn-group-full vd-mb-5">
               <button class="vd-btn vd-btn-secondary">Left</button>
               <button class="vd-btn vd-btn-secondary">Middle</button>
@@ -387,13 +387,13 @@ const apiRows: [string, string, string][] = [
               <button class="vd-btn vd-btn-primary">Middle</button>
               <button class="vd-btn vd-btn-primary">Bottom</button>
             </div>
-            <p class="vd-mt-3">Small group (<code>.vd-btn-group-sm</code>):</p>
+            <p class="vd-mt-5">Small group (<code>.vd-btn-group-sm</code>):</p>
             <div class="vd-btn-group vd-btn-group-sm vd-mb-5">
               <button class="vd-btn vd-btn-outline">S1</button>
               <button class="vd-btn vd-btn-outline">S2</button>
               <button class="vd-btn vd-btn-outline">S3</button>
             </div>
-            <p class="vd-mt-3">Large group (<code>.vd-btn-group-lg</code>):</p>
+            <p class="vd-mt-5">Large group (<code>.vd-btn-group-lg</code>):</p>
             <div class="vd-btn-group vd-btn-group-lg">
               <button class="vd-btn vd-btn-outline">L1</button>
               <button class="vd-btn vd-btn-outline">L2</button>

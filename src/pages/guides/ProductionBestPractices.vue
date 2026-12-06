@@ -86,7 +86,7 @@ const practices: [string, string][] = [
           </div>
           <div class="vd-card-body">
             <DocCodeSnippet :js="entryJs" :default-open="true" />
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               Mount <code>VdToastContainer</code> once in
               <code>App.vue</code> if you call <code>useToast()</code>.
             </p>
@@ -118,7 +118,7 @@ const practices: [string, string][] = [
             </tbody>
           </table>
         </div>
-        <p class="vd-text-sm vd-text-muted vd-mt-3">
+        <p class="vd-text-sm vd-text-muted vd-mt-5">
           See also
           <RouterLink to="/guides/lazy-loading">Lazy loading</RouterLink>
           and

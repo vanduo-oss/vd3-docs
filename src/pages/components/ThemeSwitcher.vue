@@ -148,17 +148,17 @@ const compareRows: [string, boolean | string, boolean | string][] = [
         </p>
         <div class="vd-row vd-mb-5">
           <div class="vd-col-12 vd-col-md-4 vd-text-center">
-            <p class="vd-text-sm vd-font-semibold vd-mb-3">
+            <p class="vd-text-sm vd-font-semibold vd-mb-5">
               Icon Menu (default)
             </p>
             <VdThemeSwitcher @change="onChange" />
           </div>
           <div class="vd-col-12 vd-col-md-4 vd-text-center">
-            <p class="vd-text-sm vd-font-semibold vd-mb-3">Menu, align="end"</p>
+            <p class="vd-text-sm vd-font-semibold vd-mb-5">Menu, align="end"</p>
             <VdThemeSwitcher align="end" @change="onChange" />
           </div>
           <div class="vd-col-12 vd-col-md-4 vd-text-center">
-            <p class="vd-text-sm vd-font-semibold vd-mb-3">Cycle Button</p>
+            <p class="vd-text-sm vd-font-semibold vd-mb-5">Cycle Button</p>
             <VdThemeSwitcher :menu="false" @change="onChange" />
           </div>
         </div>

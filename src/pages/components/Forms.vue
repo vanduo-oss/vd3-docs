@@ -391,7 +391,7 @@ const classRef: [string, string, string][] = [
                   :min="0"
                   :step="1"
                 />
-                <p class="vd-text-sm vd-text-muted vd-mt-2">
+                <p class="vd-text-sm vd-text-muted vd-mt-4">
                   Bound value: <strong>{{ amount }}</strong> ({{
                     typeof amount
                   }})
@@ -456,27 +456,27 @@ const classRef: [string, string, string][] = [
             </p>
             <div class="vd-row">
               <div class="vd-col-12 vd-col-md-4">
-                <label class="vd-label vd-mb-2">Checkbox group</label>
+                <label class="vd-label vd-mb-4">Checkbox group</label>
                 <VdCheckboxGroup
                   v-model="checks"
                   :options="checkOptions"
                   name="features"
                 />
-                <p class="vd-text-sm vd-text-muted vd-mt-2">
+                <p class="vd-text-sm vd-text-muted vd-mt-4">
                   Selected: {{ checks.join(", ") || "none" }}
                 </p>
               </div>
               <div class="vd-col-12 vd-col-md-4">
-                <label class="vd-label vd-mb-2">Radio group</label>
+                <label class="vd-label vd-mb-4">Radio group</label>
                 <VdRadioGroup
                   v-model="plan"
                   :options="planOptions"
                   name="plan"
                 />
-                <p class="vd-text-sm vd-text-muted vd-mt-2">Plan: {{ plan }}</p>
+                <p class="vd-text-sm vd-text-muted vd-mt-4">Plan: {{ plan }}</p>
               </div>
               <div class="vd-col-12 vd-col-md-4">
-                <label class="vd-label vd-mb-2" for="framework-select"
+                <label class="vd-label vd-mb-4" for="framework-select"
                   >Native select</label
                 >
                 <VdSelect
@@ -486,7 +486,7 @@ const classRef: [string, string, string][] = [
                   name="framework"
                   placeholder="Choose a framework"
                 />
-                <p class="vd-text-sm vd-text-muted vd-mt-2">
+                <p class="vd-text-sm vd-text-muted vd-mt-4">
                   Framework: {{ framework || "—" }}
                 </p>
               </div>
@@ -577,7 +577,7 @@ const classRef: [string, string, string][] = [
                 id="custom-select-field"
               />
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mb-2">
+            <p class="vd-text-sm vd-text-muted vd-mb-4">
               Custom-select wiring (other inputs are pure CSS):
             </p>
             <DocCodeSnippet :vue="vue3CustomSelect" />

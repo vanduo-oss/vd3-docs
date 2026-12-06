@@ -145,7 +145,7 @@ import { VdCard, VdButton } from '@vanduo-oss/vd3';
               <VdButton variant="primary" size="lg">Get started</VdButton>
             </VdCard>
             <DocCodeSnippet :js="pageJs" :default-open="true" />
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               Add <code>@vanduo-oss/vd3-charts</code> or
               <code>@vanduo-oss/vd3-flowchart</code> for data visualization or
               diagram editing.

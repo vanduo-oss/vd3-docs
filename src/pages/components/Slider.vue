@@ -299,7 +299,7 @@ const vue3Api: [string, string][] = [
             class="vd-card-body"
             style="display: flex; flex: 1; flex-direction: column"
           >
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Selected:
               <strong
                 >{{ formatPrice(priceRange[0]) }} –
@@ -417,7 +417,7 @@ const vue3Api: [string, string][] = [
             class="vd-card-body"
             style="display: flex; flex: 1; flex-direction: column"
           >
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Zoom level: <strong>{{ zoom }}&times;</strong>
             </p>
             <VdSlider
@@ -446,7 +446,7 @@ const vue3Api: [string, string][] = [
             style="display: flex; flex: 1; flex-direction: column"
           >
             <VdSlider v-model="fixed" label="Read-only level" disabled />
-            <p class="vd-text-sm vd-text-muted vd-mt-3 vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5 vd-mb-5">
               Plain HTML sliders get the same live fill from
               <code>useSlider(root)</code> — no component needed.
             </p>

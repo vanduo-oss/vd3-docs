@@ -311,7 +311,7 @@ const pitfalls = [
         <h6><span class="fl-step">2</span> Add rows and responsive columns</h6>
       </div>
       <div class="vd-card-body">
-        <p class="vd-mb-3">
+        <p class="vd-mb-5">
           Columns stack on phones, go two-up on tablets, and three-up on
           desktops. Resize the window to watch them reflow.
         </p>
@@ -332,7 +332,7 @@ const pitfalls = [
         </div>
         <DocCodeSnippet :html="gridHtml" :default-open="true" />
 
-        <h6 class="vd-mt-6 vd-mb-3">
+        <h6 class="vd-mt-6 vd-mb-5">
           <span class="fl-step">3</span> Know your breakpoints
         </h6>
         <p class="vd-mb-4 vd-text-sm vd-text-muted">
@@ -434,7 +434,7 @@ const pitfalls = [
                 <div class="vd-card">
                   <div class="vd-card-body">
                     <strong>Recent activity</strong>
-                    <p class="vd-text-sm vd-text-muted vd-mb-0 vd-mt-2">
+                    <p class="vd-text-sm vd-text-muted vd-mb-0 vd-mt-4">
                       Main content lives here — it takes 9 of 12 columns from
                       <code>lg</code> up and the full width below.
                     </p>
@@ -482,8 +482,8 @@ const pitfalls = [
             <h6>{{ recipe.title }}</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">{{ recipe.desc }}</p>
-            <div v-if="recipe.golden" class="vd-row-golden vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">{{ recipe.desc }}</p>
+            <div v-if="recipe.golden" class="vd-row-golden vd-mb-5">
               <div class="vd-col-golden-minor">
                 <div class="first-layout-cell fl-mini">38.2%</div>
               </div>
@@ -491,7 +491,7 @@ const pitfalls = [
                 <div class="first-layout-cell fl-mini">61.8%</div>
               </div>
             </div>
-            <div v-else class="vd-row vd-mb-3">
+            <div v-else class="vd-row vd-mb-5">
               <div v-for="(col, i) in recipe.cols" :key="i" :class="col.cls">
                 <div class="first-layout-cell fl-mini">{{ col.label }}</div>
               </div>
@@ -514,7 +514,7 @@ const pitfalls = [
             :key="tip.title"
             class="vd-col-12 vd-col-md-6 vd-mb-4"
           >
-            <strong class="vd-d-block vd-mb-2">{{ tip.title }}</strong>
+            <strong class="vd-d-block vd-mb-4">{{ tip.title }}</strong>
             <p class="vd-text-sm vd-text-muted vd-mb-0">{{ tip.body }}</p>
           </div>
         </div>

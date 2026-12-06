@@ -629,7 +629,7 @@ const brandSpinApi: [string, string][] = [
             <h6><VdIcon name="drop-half" />Surface vs accent tint</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               <code>tintMode</code> decides what <code>:tint</code> paints.
               <code>surface</code> (the default, left) washes the pill itself.
               <code>accent</code> (right) holds the pill at constant ink and
@@ -681,7 +681,7 @@ const brandSpinApi: [string, string][] = [
             <h6><VdIcon name="code" />Fixed app chrome</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               <code>position="fixed"</code> pins to the viewport like oolasite.
               Default edge is <code>placement="bottom"</code>. Offset your main
               with <code>--vd-dock-height</code> and
@@ -742,7 +742,7 @@ const brandSpinApi: [string, string][] = [
                 </tr>
               </tbody>
             </table>
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               Dock items with tooltips automatically apply
               <code>data-tooltip-variant="dock"</code> (styled by
               <code>.vd-tooltip-dock</code>) and position the bubble away from
@@ -760,7 +760,7 @@ const brandSpinApi: [string, string][] = [
             <h6>useDockOrientation &amp; useDockBrandSpin API</h6>
           </div>
           <div class="vd-card-body">
-            <h6 class="vd-mb-2"><code>useDockOrientation(options?)</code></h6>
+            <h6 class="vd-mb-4"><code>useDockOrientation(options?)</code></h6>
             <table class="vd-table vd-mb-6">
               <thead>
                 <tr>
@@ -778,7 +778,7 @@ const brandSpinApi: [string, string][] = [
               </tbody>
             </table>
 
-            <h6 class="vd-mb-2">
+            <h6 class="vd-mb-4">
               <code>useDockBrandSpin(dockEl, enabled)</code>
             </h6>
             <table class="vd-table">

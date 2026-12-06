@@ -147,7 +147,7 @@ const varRows: [string, string][] = [
             <h6>Pill, Outlined &amp; Sizes</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Pill shape</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Pill shape</p>
             <div
               style="
                 display: flex;
@@ -160,7 +160,7 @@ const varRows: [string, string][] = [
               <VdBadge variant="success" pill>Done</VdBadge>
               <VdBadge variant="danger" pill>Blocked</VdBadge>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Outlined</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Outlined</p>
             <div
               style="
                 display: flex;
@@ -172,7 +172,7 @@ const varRows: [string, string][] = [
               <VdBadge outlined>Pro</VdBadge>
               <VdBadge variant="warning" outlined>Beta</VdBadge>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Sizes</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Sizes</p>
             <div
               style="
                 display: flex;

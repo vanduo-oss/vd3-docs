@@ -216,7 +216,7 @@ const stickyHtml = `<!-- Pin inside a framed scroller, not the page viewport -->
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Pagination (JavaScript)</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Pagination is the <code>VdPagination</code> component. Bind
               <code>v-model</code> and <code>:total</code>.
             </p>
@@ -322,7 +322,7 @@ const stickyHtml = `<!-- Pin inside a framed scroller, not the page viewport -->
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Sticky</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Scroll inside the frame. The bar pins to the top of this preview,
               not the page.
             </p>

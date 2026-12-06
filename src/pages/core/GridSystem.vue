@@ -342,7 +342,7 @@ const containers = [
                 proportionally to 1597px.</span
               >
             </p>
-            <div class="vd-d-flex vd-flex-col vd-gap-4">
+            <div class="vd-d-flex vd-flex-col vd-gap-6">
               <div v-for="c in containers" :key="c.cls" class="container-track">
                 <div
                   class="container-bar"
@@ -666,10 +666,7 @@ const containers = [
               (4&nbsp;cols).
             </p>
 
-            <div
-              class="vd-d-flex vd-gap-4 vd-mb-5"
-              style="align-items: center; flex-wrap: wrap"
-            >
+            <div class="vd-d-flex items-center vd-flex-wrap vd-gap-6 vd-mb-6">
               <button
                 class="vd-btn vd-btn-primary"
                 :aria-pressed="mode === 'fibonacci'"

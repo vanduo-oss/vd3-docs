@@ -157,7 +157,7 @@ const vue3Api: [string, string][] = [
         <div id="demo-menu-links" class="vd-card demo-card dropdown-demo-card">
           <div class="vd-card-header"><h6>Link Menu</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Items with an <code>href</code> navigate instead of emitting.
             </p>
             <VdMenu label="Resources" :items="linkItems" />

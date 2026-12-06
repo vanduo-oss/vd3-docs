@@ -184,7 +184,7 @@ const vue3Api: [string, string][] = [
     <!-- Interactive Pack Choice Cards -->
     <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header">
-        <h6>Live Icon Packs</h6>
+        <h6 class="vd-mb-3">Live Icon Packs</h6>
         <p class="vd-text-sm vd-text-muted vd-mb-0">
           Select a pack to switch every
           <code class="vd-code">&lt;VdIcon&gt;</code>
@@ -242,7 +242,7 @@ const vue3Api: [string, string][] = [
     <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header icons-explorer-header">
         <div>
-          <h6 class="vd-mb-1">Semantic Icon Explorer</h6>
+          <h6 class="vd-mb-3">Semantic Icon Explorer</h6>
           <p class="vd-text-sm vd-text-muted vd-mb-0">
             Click any icon to copy its
             <code class="vd-code">&lt;VdIcon /&gt;</code> markup. Active pack:
@@ -257,11 +257,7 @@ const vue3Api: [string, string][] = [
             placeholder="Filter icons..."
             aria-label="Filter semantic icons"
           />
-          <div
-            class="vd-d-flex items-center vd-gap-1"
-            role="group"
-            aria-label="Icon size"
-          >
+          <div class="docs-control-group" role="group" aria-label="Icon size">
             <button
               v-for="sz in ['sm', 'md', 'lg'] as const"
               :key="sz"
@@ -273,11 +269,7 @@ const vue3Api: [string, string][] = [
               {{ sz.toUpperCase() }}
             </button>
           </div>
-          <div
-            class="vd-d-flex items-center vd-gap-1"
-            role="group"
-            aria-label="Icon weight"
-          >
+          <div class="docs-control-group" role="group" aria-label="Icon weight">
             <button
               v-for="w in ['regular', 'filled', 'bold'] as const"
               :key="w"
@@ -454,7 +446,7 @@ const vue3Api: [string, string][] = [
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.75rem 1.25rem;
 }
 
 .icons-search-input {

@@ -107,7 +107,7 @@ const atEnd = computed(() => step.value >= last.value);
   <!-- clickable + animated: directional circle -> rail -> circle progression -->
   <VdStepper v-model="step" :steps="steps" clickable animated />
 
-  <div class="vd-d-flex vd-gap-2 justify-between vd-mt-6">
+  <div class="vd-d-flex vd-gap-5 justify-between vd-mt-6">
     <button :disabled="atStart" @click="step > 0 && step--">
       Previous
     </button>
@@ -376,7 +376,7 @@ const vue3Api: [string, string][] = [
             </p>
             <VdStepper v-model="vueStep" :steps="vueSteps" clickable animated />
             <div
-              class="vd-d-flex vd-gap-2 items-center justify-between vd-mt-6"
+              class="vd-d-flex vd-gap-6 items-center justify-between vd-mt-6"
             >
               <button
                 class="vd-btn vd-btn-outline vd-btn-sm"
@@ -385,7 +385,7 @@ const vue3Api: [string, string][] = [
               >
                 <VdIcon name="caret-left" /> Previous
               </button>
-              <div class="vd-d-flex vd-gap-2 items-center">
+              <div class="vd-d-flex vd-gap-5 items-center">
                 <button
                   class="vd-btn vd-btn-outline vd-btn-sm"
                   :disabled="vueAtStart"
@@ -403,7 +403,7 @@ const vue3Api: [string, string][] = [
                 </button>
               </div>
             </div>
-            <div style="margin-top: auto; padding-top: 1rem">
+            <div class="vd-mt-6">
               <DocCodeSnippet :vue="stepperVueSnippet" />
             </div>
           </div>
@@ -470,10 +470,7 @@ const vue3Api: [string, string][] = [
                 </div>
               </div>
             </div>
-            <div
-              class="vd-d-flex vd-gap-2 items-center vd-mt-6"
-              style="justify-content: center"
-            >
+            <div class="vd-d-flex vd-gap-5 items-center justify-center vd-mt-6">
               <button
                 class="vd-btn vd-btn-outline vd-btn-sm"
                 :disabled="hCurrent <= 0"
@@ -489,7 +486,7 @@ const vue3Api: [string, string][] = [
                 Next <VdIcon name="caret-right" />
               </button>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mt-4">
+            <p class="vd-text-sm vd-text-muted vd-mt-5 vd-mb-5">
               <VdIcon name="list-checks" /> Advancing swaps step numbers for
               checkmarks automatically; rewinding restores them.
               <strong>Previous</strong> disables at step 1 and
@@ -522,12 +519,12 @@ const vue3Api: [string, string][] = [
               orientation="vertical"
               clickable
             />
-            <p class="vd-text-sm vd-text-muted vd-mt-4">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               <VdIcon name="info" /> <code>orientation="vertical"</code> stacks
               the steps with a visible left connecting rail — click any step to
               navigate.
             </p>
-            <div style="margin-top: auto; padding-top: 1rem">
+            <div style="margin-top: auto; padding-top: 1.5rem">
               <DocCodeSnippet :vue="verticalVueSnippet" />
             </div>
           </div>
@@ -553,14 +550,14 @@ const vue3Api: [string, string][] = [
               variant="success"
               clickable
             />
-            <p class="vd-text-sm vd-text-muted vd-mt-4">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               <VdIcon name="warning" />
               <code>variant="success"</code> adds
               <code>.vd-stepper-success</code> (success-colored circles and
               rails); a step with <code>error: true</code> shows the warning
               state until completed.
             </p>
-            <div style="margin-top: auto; padding-top: 1rem">
+            <div style="margin-top: auto; padding-top: 1.5rem">
               <DocCodeSnippet :vue="successVueSnippet" />
             </div>
           </div>

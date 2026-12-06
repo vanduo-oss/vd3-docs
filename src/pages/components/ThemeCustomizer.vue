@@ -556,7 +556,7 @@ const storageRows: [string, string, string][] = [
           <code>Unified | Split</code> primary scope toggle:
         </p>
 
-        <div class="studio-demo-controls vd-mb-4">
+        <div class="studio-demo-controls vd-mb-6">
           <div class="studio-demo-control-row">
             <span class="studio-demo-control-label">Sequence</span>
             <div
@@ -628,7 +628,7 @@ const storageRows: [string, string, string][] = [
         </div>
 
         <div
-          class="vd-d-flex vd-flex-wrap vd-gap-3 vd-align-items-center theme-customizer-demo-row"
+          class="vd-d-flex vd-flex-wrap vd-gap-6 items-center theme-customizer-demo-row"
         >
           <VdThemeCustomizer
             ref="studioRef"
@@ -640,7 +640,7 @@ const storageRows: [string, string, string][] = [
             :studio-glass="demoStudioGlass"
           />
           <div
-            class="theme-customizer-demo-actions vd-d-flex vd-flex-wrap vd-gap-3 vd-align-items-center"
+            class="theme-customizer-demo-actions vd-d-flex vd-flex-wrap vd-gap-5 items-center"
           >
             <button
               type="button"
@@ -655,7 +655,7 @@ const storageRows: [string, string, string][] = [
             your choices across reloads.
           </span>
         </div>
-        <DocCodeSnippet class="vd-mt-5" :vue="studioVue" :default-open="true" />
+        <DocCodeSnippet class="vd-mt-6" :vue="studioVue" :default-open="true" />
       </div>
     </div>
 
@@ -673,9 +673,7 @@ const storageRows: [string, string, string][] = [
           Color hex on the left, Fibonacci step 6 on the right. Neither wheel
           writes the page theme.
         </p>
-        <div
-          class="vd-d-flex vd-flex-wrap vd-gap-8 vd-align-items-start vd-justify-content-center"
-        >
+        <div class="vd-d-flex vd-flex-wrap vd-gap-8 items-start justify-center">
           <div class="shape-swatch-demo">
             <p class="swatch-palette-label">Open Color</p>
             <VdColorRosette
@@ -711,11 +709,11 @@ const storageRows: [string, string, string][] = [
           this page immediately:
         </p>
         <div
-          class="vd-d-flex vd-flex-wrap vd-gap-3 vd-align-items-center theme-customizer-demo-row"
+          class="vd-d-flex vd-flex-wrap vd-gap-6 items-center theme-customizer-demo-row"
         >
           <VdThemeCustomizer ref="customizerRef" />
           <div
-            class="theme-customizer-demo-actions vd-d-flex vd-flex-wrap vd-gap-3 vd-align-items-center"
+            class="theme-customizer-demo-actions vd-d-flex vd-flex-wrap vd-gap-5 items-center"
           >
             <button
               type="button"
@@ -733,11 +731,11 @@ const storageRows: [string, string, string][] = [
             </button>
           </div>
         </div>
-        <p class="vd-text-sm vd-text-muted vd-mt-4">
+        <p class="vd-text-sm vd-text-muted vd-mt-5">
           The buttons demonstrate <code>open()</code> and <code>close()</code>.
           The built-in trigger toggles the panel.
         </p>
-        <p class="vd-text-sm vd-text-muted vd-mt-2">
+        <p class="vd-text-sm vd-text-muted vd-mt-4">
           Demo changes are temporary and reset on page reload. Only choices made
           in the site dock are saved.
         </p>
@@ -768,7 +766,7 @@ const storageRows: [string, string, string][] = [
           dock, say) should pass an explicit direction.
         </p>
         <div
-          class="vd-d-flex vd-flex-wrap vd-gap-8 vd-align-items-start theme-customizer-demo-row"
+          class="vd-d-flex vd-flex-wrap vd-gap-8 items-start theme-customizer-demo-row"
         >
           <div
             ref="openColorDemo"
@@ -780,7 +778,7 @@ const storageRows: [string, string, string][] = [
             <p id="swatch-palette-oc" class="swatch-palette-label">
               Open Color
             </p>
-            <div class="vd-d-flex vd-gap-3 vd-align-items-center">
+            <div class="vd-d-flex vd-gap-5 items-center">
               <VdThemeCustomizer
                 variant="swatches"
                 :swatches="DEMO_SWATCHES"
@@ -806,7 +804,7 @@ const storageRows: [string, string, string][] = [
             <p id="swatch-palette-fib" class="swatch-palette-label">
               Fibonacci
             </p>
-            <div class="vd-d-flex vd-gap-3 vd-align-items-center">
+            <div class="vd-d-flex vd-gap-5 items-center">
               <VdThemeCustomizer
                 variant="swatches"
                 :swatches="DEMO_SWATCHES"
@@ -911,7 +909,7 @@ const storageRows: [string, string, string][] = [
               </li>
               <li><strong>Reset:</strong> restore every field to defaults</li>
             </ul>
-            <p class="vd-mt-4 vd-text-sm vd-text-muted">
+            <p class="vd-mt-5 vd-text-sm vd-text-muted">
               Color mode (light / dark / system) is owned by
               <RouterLink to="/components/theme-switcher"
                 >VdThemeSwitcher</RouterLink
@@ -928,7 +926,7 @@ const storageRows: [string, string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Available Primary Colors</h6></div>
           <div class="vd-card-body">
-            <div class="vd-d-flex vd-flex-wrap vd-gap-3">
+            <div class="vd-d-flex vd-flex-wrap vd-gap-5">
               <span
                 v-for="c in primaryColors"
                 :key="c.key"
@@ -944,7 +942,7 @@ const storageRows: [string, string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Available Neutral Colors</h6></div>
           <div class="vd-card-body">
-            <div class="vd-d-flex vd-flex-wrap vd-gap-3 vd-mb-5">
+            <div class="vd-d-flex vd-flex-wrap vd-gap-5 vd-mb-6">
               <span
                 v-for="c in neutralColors"
                 :key="c.key"
@@ -1180,15 +1178,15 @@ const storageRows: [string, string, string][] = [
 <style scoped>
 .theme-customizer-demo-actions {
   margin-left: 0.25rem;
-  padding-left: 0.85rem;
+  padding-left: 1rem;
   border-left: 1px solid var(--vd-border-color);
 }
 
 .studio-demo-controls {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  padding: 0.75rem 0.9rem;
+  gap: 0.85rem;
+  padding: 1rem 1.25rem;
   border-radius: calc(var(--vd-radius-scale, 0.5) * 1.25rem + 0.25rem);
   border: 1px solid var(--vd-border-color);
   background: color-mix(in srgb, var(--vd-bg-secondary) 55%, transparent);
@@ -1198,7 +1196,7 @@ const storageRows: [string, string, string][] = [
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 0.75rem;
+  gap: 0.65rem 1rem;
 }
 
 .studio-demo-control-label {
@@ -1213,7 +1211,7 @@ const storageRows: [string, string, string][] = [
 .studio-demo-pills {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.5rem;
 }
 
 .studio-demo-pill {
@@ -1262,6 +1260,10 @@ const storageRows: [string, string, string][] = [
   margin: 0;
   font-size: var(--vd-font-size-sm);
   font-weight: var(--vd-font-weight-semibold);
+}
+
+.shape-swatch-demo .swatch-palette-label {
+  margin-bottom: 1rem;
 }
 
 .swatch-palette-chip {

@@ -43,11 +43,11 @@ const vue3Api: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Inline loading</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Use beside controls or inside buttons while work completes.
             </p>
             <div
-              class="vd-mb-3"
+              class="vd-mb-5"
               style="
                 display: flex;
                 gap: 1rem;
@@ -73,14 +73,14 @@ const vue3Api: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Progress handoff</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Switch from indeterminate spinners to a bar once you know
               completion percentage.
             </p>
-            <div class="vd-progress vd-mb-3">
+            <div class="vd-progress vd-mb-5">
               <div class="vd-progress-bar" style="width: 35%"></div>
             </div>
-            <div class="vd-progress vd-mb-3">
+            <div class="vd-progress vd-mb-5">
               <div
                 class="vd-progress-bar vd-progress-success"
                 style="width: 65%"
@@ -101,7 +101,7 @@ const vue3Api: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Page-level quad loader</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Same structure as this documentation site's placeholders:
               semantic-colored spinners inside
               <code>.vd-dynamic-loader</code>. Staggered rotation comes from
@@ -118,7 +118,7 @@ const vue3Api: [string, string][] = [
               </div>
               <div class="vd-dynamic-loader-text">Loading section...</div>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mt-3 vd-mb-0">
+            <p class="vd-text-sm vd-text-muted vd-mt-5 vd-mb-0">
               <RouterLink to="/components/spinner"
                 >Quad loader markup &amp; overlay variant →</RouterLink
               >
@@ -131,7 +131,7 @@ const vue3Api: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Skeleton + quad overlay</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Use <code>.vd-dynamic-loader-card</code> so the loader sits above
               skeleton placeholders with the built-in scrim (see
               <RouterLink to="/components/spinner">Spinners</RouterLink>).
@@ -170,7 +170,7 @@ const vue3Api: [string, string][] = [
             <h6>VdPreloader Component &amp; Copy-Paste Patterns</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Live <code>&lt;VdPreloader&gt;</code> instances (styled with
               <code>position: relative</code> here so they stay contained inside
               the demo card rather than covering the viewport):
@@ -229,7 +229,7 @@ const vue3Api: [string, string][] = [
                 </tbody>
               </table>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mt-3 vd-mb-0">
+            <p class="vd-text-sm vd-text-muted vd-mt-5 vd-mb-0">
               For scroll- or fetch-triggered placeholders in your own app, reach
               for the <code>useLazyLoad</code> composable — see the
               <RouterLink to="/guides/lazy-loading">Lazy Loading</RouterLink>

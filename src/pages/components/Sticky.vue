@@ -124,7 +124,7 @@ const events: [string, string][] = [
                   naturally into position, then let <code>useAffix</code>
                   pin it within the nearest scrollable parent.
                 </p>
-                <p class="vd-text-sm vd-text-muted vd-mt-3">
+                <p class="vd-text-sm vd-text-muted vd-mt-5">
                   If you drop the same markup into a normal page without an
                   overflow container, it will stick against the browser viewport
                   instead.

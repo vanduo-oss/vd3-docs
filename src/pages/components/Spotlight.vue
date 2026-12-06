@@ -163,7 +163,7 @@ const jsRows: [string, string][] = [
                     name="magnifying-glass"
                     style="font-size: 1.75rem; color: var(--vd-color-primary)"
                   />
-                  <p class="vd-mb-0 vd-mt-2"><strong>Search Bar</strong></p>
+                  <p class="vd-mb-0 vd-mt-4"><strong>Search Bar</strong></p>
                 </div>
               </div>
               <div
@@ -176,7 +176,7 @@ const jsRows: [string, string][] = [
                     name="bell"
                     style="font-size: 1.75rem; color: var(--vd-color-warning)"
                   />
-                  <p class="vd-mb-0 vd-mt-2"><strong>Notifications</strong></p>
+                  <p class="vd-mb-0 vd-mt-4"><strong>Notifications</strong></p>
                 </div>
               </div>
               <div
@@ -189,7 +189,7 @@ const jsRows: [string, string][] = [
                     name="user-circle"
                     style="font-size: 1.75rem; color: var(--vd-color-success)"
                   />
-                  <p class="vd-mb-0 vd-mt-2"><strong>Profile Menu</strong></p>
+                  <p class="vd-mb-0 vd-mt-4"><strong>Profile Menu</strong></p>
                 </div>
               </div>
             </div>

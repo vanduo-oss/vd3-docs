@@ -291,7 +291,7 @@ const apiRows: [string, string, string][] = [
               aria-label="Type scale step"
             />
             <div
-              class="vd-mt-3"
+              class="vd-mt-5"
               style="
                 display: flex;
                 justify-content: space-between;
@@ -394,7 +394,7 @@ const apiRows: [string, string, string][] = [
         <div class="vd-card demo-card vd-mb-8">
           <div class="vd-card-header"><h6>Weights &amp; styles</h6></div>
           <div class="vd-card-body">
-            <p v-for="w in weights" :key="w.cls" :class="w.cls" class="vd-mb-2">
+            <p v-for="w in weights" :key="w.cls" :class="w.cls" class="vd-mb-4">
               {{ w.label }} · <code>{{ w.token }}</code> {{ w.value }}
             </p>
             <p class="vd-text-italic vd-mb-0">
@@ -420,7 +420,7 @@ const apiRows: [string, string, string][] = [
                 <code>data-font</code> still switches the stack. The
                 <code>.woff2</code> files are yours to host — only the faces you
                 offer, or <code>system</code> if you want no files at all.
-                <p class="vd-mb-0 vd-mt-2">
+                <p class="vd-mb-0 vd-mt-4">
                   That keeps the package smaller, so installs do not carry
                   families a page never downloads. It also keeps font licensing,
                   subsetting, and weight updates in the app instead of inside

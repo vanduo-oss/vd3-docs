@@ -119,11 +119,11 @@ const vue3Api: [string, string][] = [
         <div id="demo-rating-sizes" class="vd-card demo-card">
           <div class="vd-card-header"><h6>Size Variants</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">Small</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-5">Small</p>
             <VdRating v-model="sizeSm" size="sm" />
-            <p class="vd-text-sm vd-text-muted vd-mb-3 vd-mt-4">Default</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-4 vd-mt-5">Default</p>
             <VdRating v-model="sizeMd" />
-            <p class="vd-text-sm vd-text-muted vd-mb-3 vd-mt-4">Large</p>
+            <p class="vd-text-sm vd-text-muted vd-mb-4 vd-mt-5">Large</p>
             <VdRating v-model="sizeLg" size="lg" />
             <DocCodeSnippet :html="sizesHtml" />
           </div>

@@ -164,7 +164,7 @@ const attrs: [string, string, string][] = [
                 </tbody>
               </table>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               The option lists (hue names, neutrals, radii, fonts) come from
               <code>@vanduo-oss/vd3</code> so they match its token catalog
               exactly — see

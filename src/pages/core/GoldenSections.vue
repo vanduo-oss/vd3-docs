@@ -115,7 +115,7 @@ import { VdGoldenSection } from "@vanduo-oss/vd3";
 <\/script>
 
 <template>
-  <div class="vd-row vd-g-4">
+  <div class="vd-row">
     <div class="vd-col-md-4">
       <VdGoldenSection
         variant="tile"
@@ -183,7 +183,7 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
         landscape/portrait/square golden tiles, and 13×8 Fibonacci spiral bento
         mosaics over Seemore Glass and surface shaders.
       </p>
-      <div class="vd-d-flex vd-flex-wrap vd-gap-2 vd-mt-3">
+      <div class="docs-actions-row vd-mt-5">
         <RouterLink
           to="/core/golden-ratio"
           class="vd-btn vd-btn-sm vd-btn-outline"
@@ -213,22 +213,22 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
         surface, glass step, and scroll parallax live below.
       </p>
 
-      <div class="vd-card vd-p-4 vd-mt-3 vd-mb-4">
-        <div class="vd-d-flex vd-flex-wrap vd-align-items-center vd-gap-4">
-          <div class="vd-d-flex vd-align-items-center vd-gap-2">
+      <div class="vd-card docs-control-panel vd-mt-5 vd-mb-6">
+        <div class="docs-control-bar">
+          <div class="docs-control-group">
             <VdSwitch v-model="reversed" aria-label="Reverse row columns" />
-            <span
+            <span class="docs-control-label"
               ><code>:reversed="{{ reversed }}"</code></span
             >
           </div>
-          <div class="vd-d-flex vd-align-items-center vd-gap-2">
+          <div class="docs-control-group">
             <VdSwitch v-model="parallax" aria-label="Toggle surface parallax" />
-            <span
+            <span class="docs-control-label"
               ><code>:parallax="{{ parallax }}"</code></span
             >
           </div>
-          <div class="vd-d-flex vd-flex-wrap vd-align-items-center vd-gap-2">
-            <span class="vd-text-sm vd-text-muted">Surface step:</span>
+          <div class="docs-control-group">
+            <span class="docs-control-label">Surface step:</span>
             <VdButton
               v-for="step in steps"
               :key="`s-${step}`"
@@ -240,8 +240,8 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
               {{ step }}
             </VdButton>
           </div>
-          <div class="vd-d-flex vd-flex-wrap vd-align-items-center vd-gap-2">
-            <span class="vd-text-sm vd-text-muted">Glass step:</span>
+          <div class="docs-control-group">
+            <span class="docs-control-label">Glass step:</span>
             <VdButton
               v-for="step in steps"
               :key="`g-${step}`"
@@ -255,20 +255,20 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
           </div>
         </div>
 
-        <div
-          class="vd-d-flex vd-flex-wrap vd-align-items-center vd-gap-2 vd-mt-3"
-        >
-          <span class="vd-text-sm vd-text-muted">Backdrop surface:</span>
-          <VdButton
-            v-for="opt in surfaceOptions"
-            :key="opt.id"
-            size="sm"
-            variant="primary"
-            :outline="surface !== opt.id"
-            @click="surface = opt.id"
-          >
-            {{ opt.label }}
-          </VdButton>
+        <div class="docs-control-bar vd-mt-5">
+          <div class="docs-control-group">
+            <span class="docs-control-label">Backdrop surface:</span>
+            <VdButton
+              v-for="opt in surfaceOptions"
+              :key="opt.id"
+              size="sm"
+              variant="primary"
+              :outline="surface !== opt.id"
+              @click="surface = opt.id"
+            >
+              {{ opt.label }}
+            </VdButton>
+          </div>
         </div>
       </div>
 
@@ -320,7 +320,7 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
       </VdGoldenSection>
 
       <DocCodeSnippet
-        class="vd-mt-4"
+        class="vd-mt-6"
         :vue="rowRecipeVue"
         toggle-label="Show Row Recipe"
         expanded-label="Hide Row Recipe"
@@ -338,53 +338,47 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
         <code>aspect="square"</code> (<code>1 : 1</code>).
       </p>
 
-      <div class="vd-row vd-g-4 vd-mt-3">
-        <div class="vd-col-md-4">
-          <VdGoldenSection
-            variant="tile"
-            orientation="landscape"
-            surface="golden-wave"
-            eyebrow="golden · 1.618:1"
-            title="Landscape"
-            as="article"
-          >
-            <p>Wide golden rectangle card.</p>
-          </VdGoldenSection>
-        </div>
-        <div class="vd-col-md-4">
-          <VdGoldenSection
-            variant="tile"
-            orientation="portrait"
-            surface="spiral"
-            eyebrow="golden · 1:1.618"
-            title="Portrait"
-            as="article"
-          >
-            <p>
-              Tall golden card proportion suited for feature cards or stacked
-              mobile rails.
-            </p>
-          </VdGoldenSection>
-        </div>
-        <div class="vd-col-md-4">
-          <VdGoldenSection
-            variant="tile"
-            aspect="square"
-            surface="caustic"
-            eyebrow="square · 1:1"
-            title="Square"
-            as="article"
-          >
-            <p>
-              Locks to <code>1 / 1</code> aspect ratio regardless of
-              <code>orientation</code>.
-            </p>
-          </VdGoldenSection>
-        </div>
+      <div class="gs-tiles-grid vd-mt-5">
+        <VdGoldenSection
+          variant="tile"
+          orientation="landscape"
+          surface="golden-wave"
+          eyebrow="golden · 1.618:1"
+          title="Landscape"
+          as="article"
+        >
+          <p>Wide golden rectangle card.</p>
+        </VdGoldenSection>
+        <VdGoldenSection
+          variant="tile"
+          orientation="portrait"
+          surface="spiral"
+          eyebrow="golden · 1:1.618"
+          title="Portrait"
+          as="article"
+        >
+          <p>
+            Tall golden card proportion suited for feature cards or stacked
+            mobile rails.
+          </p>
+        </VdGoldenSection>
+        <VdGoldenSection
+          variant="tile"
+          aspect="square"
+          surface="caustic"
+          eyebrow="square · 1:1"
+          title="Square"
+          as="article"
+        >
+          <p>
+            Locks to <code>1 / 1</code> aspect ratio regardless of
+            <code>orientation</code>.
+          </p>
+        </VdGoldenSection>
       </div>
 
       <DocCodeSnippet
-        class="vd-mt-4"
+        class="vd-mt-6"
         :vue="tileRecipeVue"
         toggle-label="Show Tile Recipe"
         expanded-label="Hide Tile Recipe"
@@ -402,11 +396,9 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
         (<code>ccw</code>) turns without touching grid markup.
       </p>
 
-      <div
-        class="vd-d-flex vd-flex-wrap vd-align-items-center vd-gap-4 vd-mt-3 vd-mb-4"
-      >
-        <div class="vd-d-flex vd-align-items-center vd-gap-2">
-          <span class="vd-text-sm vd-text-muted">Tiles:</span>
+      <div class="docs-control-bar vd-mt-5 vd-mb-6">
+        <div class="docs-control-group">
+          <span class="docs-control-label">Tiles:</span>
           <VdButton
             v-for="n in [2, 3, 4, 5, 6]"
             :key="n"
@@ -418,8 +410,8 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
             {{ n }}
           </VdButton>
         </div>
-        <div class="vd-d-flex vd-align-items-center vd-gap-2">
-          <span class="vd-text-sm vd-text-muted">Direction:</span>
+        <div class="docs-control-group">
+          <span class="docs-control-label">Direction:</span>
           <VdButton
             size="sm"
             variant="primary"
@@ -459,7 +451,7 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
       </VdGoldenBento>
 
       <DocCodeSnippet
-        class="vd-mt-4"
+        class="vd-mt-6"
         :vue="bentoRecipeVue"
         toggle-label="Show Bento Recipe"
         expanded-label="Hide Bento Recipe"
@@ -469,7 +461,7 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
     <section class="vd-mt-8 vd-mb-8">
       <h2><VdIcon name="code" /> API Reference</h2>
 
-      <h3 class="vd-mt-4"><code>VdGoldenSection</code> Props</h3>
+      <h3 class="vd-mt-6 vd-mb-4"><code>VdGoldenSection</code> Props</h3>
       <div class="vd-table-responsive">
         <table class="vd-table vd-table-bordered">
           <thead>
@@ -641,6 +633,18 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--vd-text-primary);
+}
+
+.gs-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--docs-space-md);
+}
+
+@media (max-width: 900px) {
+  .gs-tiles-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 600px) {

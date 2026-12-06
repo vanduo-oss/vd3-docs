@@ -108,7 +108,7 @@ theme.setTheme('dark');`;
               <h6 class="layer-head">
                 <i :class="`ph ${layer.icon}`"></i> {{ layer.title }}
               </h6>
-              <p class="vd-text-sm vd-text-muted vd-mb-0 vd-mt-2">
+              <p class="vd-text-sm vd-text-muted vd-mb-0 vd-mt-4">
                 {{ layer.desc }}
               </p>
             </div>
@@ -193,7 +193,7 @@ theme.setTheme('dark');`;
           Theme preferences and toast queues use module-wide state.
         </p>
         <DocCodeSnippet :js="behaviourJs" :default-open="true" />
-        <p class="vd-text-sm vd-text-muted vd-mt-3">
+        <p class="vd-text-sm vd-text-muted vd-mt-5">
           A storage prefix changes persistence keys; it does not isolate apps.
           Avoid writing request-specific theme or toast state during SSR.
         </p>

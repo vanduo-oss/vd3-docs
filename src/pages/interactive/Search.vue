@@ -149,7 +149,7 @@ registry.register({
             <h6><i class="ph ph-Sliders"></i> Live Search Filter Demo</h6>
           </div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               Type below to filter the live catalog items registered with
               <code>useSearch</code>:
             </p>

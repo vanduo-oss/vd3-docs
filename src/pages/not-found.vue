@@ -17,7 +17,7 @@
       That URL doesn't exist on vd3.vanduo.dev. Try the docs, search, or head
       back home.
     </p>
-    <div class="vd-d-flex vd-gap-3 vd-flex-wrap justify-center vd-mt-4">
+    <div class="docs-actions-row justify-center vd-mt-6">
       <RouterLink to="/" class="vd-btn vd-btn-primary">
         <VdIcon name="house" /> Home
       </RouterLink>

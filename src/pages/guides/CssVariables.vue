@@ -145,7 +145,7 @@ const tiers: [string, string][] = [
                 </tbody>
               </table>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               Semantic tokens reference palette tokens; component tokens
               reference semantic ones. Override at the tier that matches your
               intent.
@@ -161,7 +161,7 @@ const tiers: [string, string][] = [
       </div>
       <div class="vd-card-body">
         <DocCodeSnippet :css="darkCss" :default-open="true" />
-        <p class="vd-text-sm vd-text-muted vd-mt-3">
+        <p class="vd-text-sm vd-text-muted vd-mt-5">
           You rarely write this by hand —
           <code>useThemePreference().setTheme('dark')</code> or the
           <RouterLink to="/guides/theme-customizer"
@@ -188,7 +188,7 @@ const tiers: [string, string][] = [
           adding a second source of truth.
         </p>
         <DocCodeSnippet :js="bridgeJs" :default-open="true" />
-        <p class="vd-text-sm vd-text-muted vd-mt-3">
+        <p class="vd-text-sm vd-text-muted vd-mt-5">
           Pass a <code>Ref&lt;'light' | 'dark' | 'system'&gt;</code>. The bridge
           re-syncs on mount and whenever the ref changes — useful for SSR / Nuxt
           apps where the host framework owns color mode.

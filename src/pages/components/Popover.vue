@@ -183,7 +183,7 @@ const eventRows: [string, string][] = [
           "
         >
           <div style="min-height: 28rem; padding: 5rem 1rem 1rem">
-            <div class="vd-flex vd-flex-wrap vd-gap-3">
+            <div class="docs-actions-row">
               <button
                 type="button"
                 class="vd-btn vd-btn-primary"

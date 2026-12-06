@@ -5121,7 +5121,11 @@ useAffix(root);
    primary outline at the card radius while it floats. `top` clears the floating
    navbar pill; `--vd-affix-z-index` stays below `.vd-navbar-fixed` (1000). */
 .changelog-col-head.vd-affix {
-  padding: 0.7rem 1rem;
+  padding: 0.9rem 1.15rem;
+  min-height: 7.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background-color: var(--vd-card-bg);
   color: var(--vd-text-primary);
   border: 2px solid var(--vd-color-primary);

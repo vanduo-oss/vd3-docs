@@ -138,7 +138,7 @@ const apiRows: [string, string, string][] = [
               Wrap layers in a <code>.vd-parallax</code> container. Movement is
               wired by <code>useParallax(root)</code> (see Wiring below).
             </p>
-            <DocCodeSnippet :html="markupHtml" />
+            <DocCodeSnippet class="vd-mt-6" :html="markupHtml" />
           </div>
         </div>
       </div>
@@ -150,7 +150,7 @@ const apiRows: [string, string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Classes &amp; attributes</h6></div>
           <div class="vd-card-body">
-            <h4 class="vd-mt-0">Wiring</h4>
+            <h4 class="mt-0">Wiring</h4>
             <DocCodeSnippet :js="vue3Wiring" :default-open="true" />
 
             <h4 class="vd-mt-6">Classes &amp; attributes</h4>

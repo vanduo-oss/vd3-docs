@@ -273,7 +273,7 @@ const composableRows: [string, string][] = [
                 </template>
               </VdNavbar>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mt-3">
+            <p class="vd-text-sm vd-text-muted vd-mt-5">
               Mobile menu is
               <span class="vd-font-semibold">{{
                 menuOpen ? "open" : "closed"
@@ -391,14 +391,14 @@ const composableRows: [string, string][] = [
                 </template>
               </VdNavbar>
             </div>
-            <p class="vd-text-sm vd-text-muted vd-mt-3 vd-mb-0">
+            <p class="vd-text-sm vd-text-muted vd-mt-5 vd-mb-0">
               <strong>Light / dark:</strong> scrolled glass always paints
               <code>rgba(255,255,255,&lt;opacity&gt;)</code> — opacity ~0.42 in
               light, ~0.08 in dark — plus specular rim. Do not swap in
               <code>--vd-glass-bg-dark</code> for navbar chrome.
             </p>
             <DocCodeSnippet class="vd-mt-4" :vue="floatVue" />
-            <DocCodeSnippet class="vd-mt-3" :html="floatHtml" />
+            <DocCodeSnippet class="vd-mt-5" :html="floatHtml" />
           </div>
         </div>
       </div>
@@ -588,7 +588,7 @@ const composableRows: [string, string][] = [
 
         <h4 class="vd-mt-6">Composable API (useNavbarGlassScroll)</h4>
         <DocCodeSnippet :js="glassComposableJs" :default-open="true" />
-        <div class="vd-table-responsive vd-mt-3">
+        <div class="vd-table-responsive vd-mt-5">
           <table class="vd-table vd-table-striped">
             <thead>
               <tr>

@@ -190,7 +190,7 @@ const authCardApi: [string, string][] = [
                 <a href="#signup">Create an account</a>
               </template>
             </VdLogin>
-            <p v-if="lastLogin" class="vd-text-sm vd-text-muted vd-mt-3">
+            <p v-if="lastLogin" class="vd-text-sm vd-text-muted vd-mt-5">
               Last emit: {{ lastLogin }}
             </p>
           </div>
@@ -205,7 +205,7 @@ const authCardApi: [string, string][] = [
                 <a href="#login">Already have an account?</a>
               </template>
             </VdSignUp>
-            <p v-if="lastSignUp" class="vd-text-sm vd-text-muted vd-mt-3">
+            <p v-if="lastSignUp" class="vd-text-sm vd-text-muted vd-mt-5">
               Last emit: {{ lastSignUp }}
             </p>
           </div>
@@ -222,7 +222,7 @@ const authCardApi: [string, string][] = [
               :framed="false"
               @submit="(p) => (lastForgot = p.email)"
             />
-            <p v-if="lastForgot" class="vd-text-sm vd-text-muted vd-mt-3">
+            <p v-if="lastForgot" class="vd-text-sm vd-text-muted vd-mt-5">
               Last emit: {{ lastForgot }}
             </p>
           </div>
@@ -232,7 +232,7 @@ const authCardApi: [string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>OTP + checkbox</h6></div>
           <div class="vd-card-body">
-            <p class="vd-text-sm vd-text-muted vd-mb-3">
+            <p class="vd-text-sm vd-text-muted vd-mb-5">
               <code>VdOtpInput</code> paste-fills digits and marks the first
               cell <code>autocomplete="one-time-code"</code>.
               <code>VdCheckbox</code> is the boolean control (remember-me /
