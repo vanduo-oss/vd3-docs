@@ -704,11 +704,7 @@ const keyboardShortcuts: [string, string][] = [
         <DocCodeSnippet :vue="a11yUsage" :default-open="true" class="vd-mb-6" />
 
         <h4>Advanced Features Usage</h4>
-        <DocCodeSnippet
-          :vue="advancedUsage"
-          :default-open="false"
-          class="vd-mb-6"
-        />
+        <DocCodeSnippet :vue="advancedUsage" class="vd-mb-6" />
 
         <h4 class="vd-mt-6">Keyboard Navigation Shortcuts</h4>
         <div class="vd-table-responsive vd-mb-6">

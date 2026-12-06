@@ -669,7 +669,8 @@ onMounted(() => {
 
         <DocCodeSnippet
           :js="composableSnippet"
-          :toggle-label="'View Composable Code'"
+          :toggle-label="'Show Composable Code'"
+          :expanded-label="'Hide Composable Code'"
         />
       </div>
     </div>

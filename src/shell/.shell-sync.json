@@ -1,11 +1,11 @@
 {
   "sourceRepo": "vanduo-oss/vd3-docs-template",
-  "sourceCommit": "2b92d8311db843e5b43dee8d9a571d6bc052ed14",
+  "sourceCommit": "55d10bd2fe7fc8495ca524dce83b1aaf1d851381",
   "files": {
     "scripts/shell/generate-search.mjs": "a2d99cc0eeb95197354bdc541d29e81ab73ee5cac587d000596c785a58fd8619",
     "scripts/shell/generate-sitemap.mjs": "8569512975f49518d7359484490daee4dd4a4c899757426d0c12d06589a909b7",
     "src/shell/bootstrap.ts": "aa5b57fbfee46bc41f5e7db8dcf6c3826de5c62204d698309be5fbefd739a136",
-    "src/shell/components/DocCodeSnippet.vue": "16c1200e5ca933fe71a10f45e2052801b8bf8f53732c20d4fc3dfd1581ae3c26",
+    "src/shell/components/DocCodeSnippet.vue": "cbcfe24c71503e7efc71b30291d9f3db88277c832ece4c57ce51b1e3d6930131",
     "src/shell/components/GuideLinkCards.vue": "0a1a6a2d5fa5539d40781c67a1e76fb7f01fd4de2a5ca0968c843f32c4daec52",
     "src/shell/composables/siteDockBrandSpin.ts": "a0c53a33fd75a39eee442e6ba8839edd79c27f2d544aa85f26f43aa43318ccbc",
     "src/shell/composables/siteDockNarrowBrandMorph.ts": "6e8860586da0071b731368c9a973efaeef3d0fffb38f1d0a65811bdec40dc516",

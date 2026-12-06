@@ -88,7 +88,8 @@ const vd3Entries: CbunEntry[] = [
           class="cbun-install"
           :shell="entry.installShell"
           :js="entry.installCss"
-          toggle-label="Installation"
+          toggle-label="Show Installation"
+          expanded-label="Hide Installation"
           :default-open="true"
         />
       </template>

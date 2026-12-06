@@ -27,8 +27,15 @@ const vue3Api: [string, string][] = [
     ":html / :css / :js / :shell / :vue / :json",
     "Chrome mode: one tab per non-empty string. Presence of any tab prop selects chrome over simple mode.",
   ],
-  [":default-open", "Chrome mode: expand the block on load (default false)."],
-  [":toggle-label", 'Chrome mode: collapsed-row label (default "View Code").'],
+  [
+    ":default-open",
+    "Chrome mode: expand the block on load (VdCodeSnippet default false; the docs' DocCodeSnippet wrapper defaults to true, so all doc snippets start expanded).",
+  ],
+  [":toggle-label", 'Chrome mode: collapsed-row label (default "Show Code").'],
+  [
+    ":expanded-label",
+    'Chrome mode: expanded-row label (default "Hide Code").',
+  ],
   [
     ":collapsible",
     "Chrome mode: show the toggle and start from `defaultOpen` (default true).",
@@ -66,7 +73,7 @@ const classRows: [string, string][] = [
   ],
   [
     ".vd-code-snippet-toggle",
-    "Chrome “View Code” row. Hidden when collapsible is false.",
+    "Chrome “Show Code” / “Hide Code” row. Hidden when collapsible is false.",
   ],
   [
     ".vd-code-snippet-toggle-icon",
@@ -109,8 +116,8 @@ const classRows: [string, string][] = [
       <code>:code</code> and <code>:language</code> for a simple figure. Pass
       any tab prop (<code>html</code>, <code>css</code>, <code>js</code>,
       <code>shell</code>, <code>vue</code>, <code>json</code>) for collapsible
-      multi-tab chrome — the same “View Code” control used throughout these docs
-      via <code>DocCodeSnippet</code>. The component does
+      multi-tab chrome — the same “Show Code” / “Hide Code” control used
+      throughout these docs via <code>DocCodeSnippet</code>. The component does
       <strong>not</strong> color tokens unless you pass <code>highlight</code>.
       These pages pass the cbun tokenizer (<code>highlightCode</code>).
     </p>
@@ -148,10 +155,12 @@ const classRows: [string, string][] = [
           </div>
           <div class="vd-card-body">
             <p class="vd-mb-3 vd-text-sm vd-text-muted">
-              The “View Code” toggle stays visible. Expand to reveal HTML and
-              Copy in the header.
+              The “Show Code” toggle stays visible and flips to “Hide Code”
+              once open. Expand to reveal HTML and Copy in the header. Docs
+              snippets default to expanded, so this demo pins
+              <code>:default-open="false"</code> to show the folded row.
             </p>
-            <DocCodeSnippet :html="singleHtml" />
+            <DocCodeSnippet :html="singleHtml" :default-open="false" />
           </div>
         </div>
       </div>
