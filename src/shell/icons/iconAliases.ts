@@ -434,6 +434,13 @@ export const ICON_ALIASES: Readonly<Record<string, IconAliasEntry>> = {
     heroicons: "document-text",
     tabler: "file-text",
   },
+  robot: {
+    phosphor: "robot",
+    lucide: "bot",
+    "material-symbols": "smart-toy",
+    heroicons: "cpu-chip",
+    tabler: "robot",
+  },
   rocket: {
     phosphor: "rocket-launch",
     lucide: "rocket",

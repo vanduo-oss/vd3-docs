@@ -614,7 +614,7 @@ const ecosystemLedger = [
         data-home-chapter="04"
         class="home-chapter"
         eyebrow="04 · VUE 3 COMPONENTS"
-        title="73 Components Built for Production"
+        :title="`${VD3_COMPONENT_EXPORTS} Components Built for Production`"
         surface="mesh"
         :surface-step="5"
         :glass-step="3"
@@ -622,8 +622,9 @@ const ecosystemLedger = [
         :parallax="true"
       >
         <template #lead>
-          Accessible, keyboard-first Vue 3 components powered by 45 SSR-safe
-          composables — zero Pinia requirement and zero legacy DOM-scan globals.
+          Accessible, keyboard-first Vue 3 components powered by
+          {{ VD3_COMPOSABLE_MODULES }} SSR-safe composables — zero Pinia
+          requirement and zero legacy DOM-scan globals.
         </template>
         <ul class="home-chapter-list">
           <li>
@@ -918,8 +919,9 @@ const ecosystemLedger = [
           <li>
             <strong>Granular Package Skills</strong> — Lean
             <code>SKILL.md</code>
-            index linking 73 component skills, 45 composable skills, and
-            verified recipes.
+            index linking {{ VD3_COMPONENT_EXPORTS }} component skills,
+            {{ VD3_COMPOSABLE_MODULES }} composable skills, and verified
+            recipes.
           </li>
         </ul>
         <template #actions>

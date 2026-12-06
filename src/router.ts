@@ -66,6 +66,8 @@ const FlexDeckPage = () => import("@/pages/components/FlexDeck.vue");
 const SpotlightPage = () => import("@/pages/components/Spotlight.vue");
 const TimelinePage = () => import("@/pages/components/Timeline.vue");
 const DraggablePage = () => import("@/pages/interactive/Draggable.vue");
+const ChatPage = () => import("@/pages/components/Chat.vue");
+const InteractiveChatPage = () => import("@/pages/interactive/Chat.vue");
 const ImageBoxPage = () => import("@/pages/media/ImageBox.vue");
 const PopoverPage = () => import("@/pages/components/Popover.vue");
 const DocSearchPage = () => import("@/pages/components/DocSearch.vue");
@@ -165,6 +167,8 @@ const componentPages: Record<string, ReturnType<typeof definePage>> = {
   spotlight: SpotlightPage,
   timeline: TimelinePage,
   draggable: DraggablePage,
+  chat: ChatPage,
+  "interactive-chat": InteractiveChatPage,
   "image-box": ImageBoxPage,
   popover: PopoverPage,
   "doc-search": DocSearchPage,

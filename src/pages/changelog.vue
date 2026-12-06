@@ -185,6 +185,34 @@ useAffix(root);
                   <ul class="change-list">
                     <li class="change-item">
                       <VdIcon
+                        name="robot"
+                        style="color: var(--vd-color-success)"
+                      />
+                      <div>
+                        <strong>AI Chat component family</strong>
+                        <p>
+                          New
+                          <RouterLink to="/components/chat"
+                            >chat components</RouterLink
+                          >: <code>VdChat</code>, <code>VdChatMessages</code>,
+                          <code>VdChatMessage</code>, <code>VdChatPrompt</code>,
+                          <code>VdChatPromptSubmit</code>,
+                          <code>VdChatTyping</code>, <code>VdChatShimmer</code>,
+                          <code>VdChatReasoning</code>, <code>VdChatTool</code>,
+                          <code>VdChatAttachment</code>,
+                          <code>VdChatPalette</code> (modal / drawer /
+                          draggable-resizable floating window), the XSS-safe
+                          <code>VdMarkdown</code> +
+                          <code>renderMarkdown()</code>, and the headless
+                          transport-agnostic <code>useChat()</code> /
+                          <code>useChatWindow()</code> over an AI-SDK-aligned
+                          <code>parts</code> data model — all 100% first-party,
+                          zero new dependencies.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon
                         name="swatches"
                         style="color: var(--vd-color-success)"
                       />
