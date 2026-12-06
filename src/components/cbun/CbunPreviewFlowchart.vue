@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import { onBeforeUnmount } from "vue";
-import { VdFlowchart } from "@vanduo-oss/vd3-flowchart";
+import {
+  FLOWCHART_DOCUMENT_VERSION,
+  VdFlowchart,
+} from "@vanduo-oss/vd3-flowchart";
 
 const seedDoc = {
-  version: "1.2.0",
+  version: FLOWCHART_DOCUMENT_VERSION,
   viewport: { x: 0, y: 0, scale: 1 },
   nodes: [
     {

@@ -3,9 +3,9 @@ import { RouterLink } from "vue-router";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 
 const pinShell = `# Pin exact versions so visual output is reproducible
-pnpm add @vanduo-oss/vd3@1.9.5
-pnpm add @vanduo-oss/vd3-charts@1.2.1
-pnpm add @vanduo-oss/vd3-flowchart@1.6.1`;
+pnpm add @vanduo-oss/vd3@2.0.0
+pnpm add @vanduo-oss/vd3-charts@2.0.0
+pnpm add @vanduo-oss/vd3-flowchart@2.0.0`;
 
 const entryJs = `// main.ts — CSS once, plugin once, named JS imports elsewhere
 import { createApp } from 'vue';

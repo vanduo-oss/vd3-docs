@@ -81,7 +81,7 @@ const cards: DocsCard[] = [
     highlights: [
       {
         icon: "ph-chart-bar",
-        text: "@vanduo-oss/vd3-charts — SVG chart components",
+        text: "@vanduo-oss/vd3-charts — SVG + canvas chart components",
       },
       {
         icon: "ph-flow-arrow",
@@ -191,7 +191,7 @@ const ecosystemPackages: EcosystemPackage[] = [
     icon: "ph-chart-bar",
     accent: "#10b981",
     summary:
-      "Dependency-free SVG charts (bar, line, area, pie, donut, scatter) with Vue 3 wrappers.",
+      "Dependency-free charts: six SVG built-ins plus ten plugin types, opt-in canvas renderer to 100k points, zoom/crosshair/export, locales & RTL. Vue 3 wrappers + framework-agnostic ./core.",
     install: "pnpm add @vanduo-oss/vd3-charts",
     npmHref: "https://www.npmjs.com/package/@vanduo-oss/vd3-charts",
     githubHref: "https://github.com/vanduo-oss/vd3-charts",
@@ -207,7 +207,7 @@ const ecosystemPackages: EcosystemPackage[] = [
     icon: "ph-flow-arrow",
     accent: "#06b6d4",
     summary:
-      "Interactive node-and-edge flowchart editor with tree, radial, and grid layouts, minimap, and undo/redo.",
+      "Interactive node-and-edge editor: plugin API, ports v2 + waypoints, containers, step/bus/orthogonal routes, mermaid/DOT/BPMN, collaboration, undo/redo, fast at 10k nodes.",
     install: "pnpm add @vanduo-oss/vd3-flowchart",
     npmHref: "https://www.npmjs.com/package/@vanduo-oss/vd3-flowchart",
     githubHref: "https://github.com/vanduo-oss/vd3-flowchart",

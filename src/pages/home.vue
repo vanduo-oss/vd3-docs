@@ -209,14 +209,16 @@ const ecosystemLedger = [
   {
     name: "@vanduo-oss/vd3-charts",
     version: `v${chartsVersion}`,
-    summary: "6 SVG chart types · keyboard nav · data table",
+    summary:
+      "16 chart types · SVG + canvas · zoom · i18n/RTL · keyboard nav · data table",
     to: "/canvas/charts",
     icon: "chart-donut",
   },
   {
     name: "@vanduo-oss/vd3-flowchart",
     version: `v${flowchartVersion}`,
-    summary: "Node & edge editor · auto-layout · undo/redo",
+    summary:
+      "Plugin API · ports v2 · containers · mermaid/BPMN · collab · undo/redo",
     to: "/canvas/flowchart",
     icon: "flow-arrow",
   },

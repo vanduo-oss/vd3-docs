@@ -86,8 +86,8 @@ describe("VdFlowchart (@vanduo-oss/vd3-flowchart)", () => {
   });
 
   it("keeps the legacy camera unless both ends of a valid pair are set", () => {
-    expect(VD_FLOWCHART_VERSION).toBe("1.6.1");
-    expect(FLOWCHART_DOCUMENT_VERSION).toBe("1.3.0");
+    expect(VD_FLOWCHART_VERSION).toBe("2.0.0");
+    expect(FLOWCHART_DOCUMENT_VERSION).toBe("1.4.0");
 
     const legacy = mountEditor();
     legacy.core.zoomTo(0.05);
@@ -147,7 +147,7 @@ describe("VdFlowchart (@vanduo-oss/vd3-flowchart)", () => {
     const { wrapper, api, core } = mounted;
     expect(api.canUndo()).toBe(false);
     expect(api.canRedo()).toBe(false);
-    expect(core.toJSON().version).toBe("1.3.0");
+    expect(core.toJSON().version).toBe("1.4.0");
     expect(core.toJSON().nodes.find((node) => node.id === "note")?.width).toBe(
       6,
     );
@@ -179,11 +179,11 @@ describe("VdFlowchart (@vanduo-oss/vd3-flowchart)", () => {
     wrapper.unmount();
   });
 
-  it("documents the 1.6.1 editor without an infinite-canvas or WCAG claim and renders the Coloring & Arrange Toolbar", async () => {
+  it("documents the 2.0.0 editor without an infinite-canvas or WCAG claim and renders the Coloring & Arrange Toolbar", async () => {
     const wrapper = mount(FlowchartPage, { attachTo: document.body });
     const text = wrapper.text();
-    expect(text).toContain("1.6.1");
-    expect(text).toContain("1.3.0");
+    expect(text).toContain("2.0.0");
+    expect(text).toContain("1.4.0");
     expect(text).toContain("0.05");
     expect(text).toContain("fitNode");
     expect(text).toContain("canUndo");
@@ -232,9 +232,7 @@ describe("VdFlowchart (@vanduo-oss/vd3-flowchart)", () => {
     );
 
     // Apply a preset color via the demo stylebar (selects 'decision' when no selection is active)
-    await stylebar
-      .find("[data-demo-color-preset='violet']")
-      .trigger("click");
+    await stylebar.find("[data-demo-color-preset='violet']").trigger("click");
     expect(
       wrapper
         .find(".vd-flowchart-node[data-node-id='decision']")

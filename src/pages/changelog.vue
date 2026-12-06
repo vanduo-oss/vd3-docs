@@ -3680,6 +3680,160 @@ useAffix(root);
             Dedicated SVG charts package — bar, line, area, scatter, donut, pie.
           </p>
         </div>
+        <article class="version-card" id="charts-2-0-0">
+          <header class="version-header">
+            <span
+              class="vd-badge vd-badge-primary"
+              style="font-size: 1rem; padding: 0.5rem 1rem"
+              >v2.0.0</span
+            >
+            <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
+              <VdIcon name="calendar" class="mr-1" />December 2026
+            </span>
+            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
+              >Latest</span
+            >
+          </header>
+          <div class="version-body">
+            <div class="vd-row">
+              <div class="vd-col-12">
+                <p class="vd-text-muted" style="margin: 0 0 1.25rem">
+                  <strong
+                    >Plugin chart-type registry, canvas renderer, scales &amp;
+                    axes, zoom, export, i18n/RTL — purely additive</strong
+                  >
+                  — every new option defaults to the 1.x behavior;
+                  <code>./core</code> and <code>./vue</code> subpath exports
+                  join the unchanged root entry, and ten new plugin chart types
+                  (gauge, heatmap, boxplot, candlestick, histogram, waterfall,
+                  funnel, radar, bubble, combo) ship registered in the package.
+                  See the live v2 showcase on the
+                  <RouterLink to="/canvas/charts">Charts page</RouterLink>.
+                </p>
+                <div class="change-group">
+                  <h5>Added</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <VdIcon
+                        name="puzzle-piece"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong>Registry, renderers &amp; composable</strong>
+                        <p>
+                          <code>registerChartType</code> /
+                          <code>listChartTypes</code> /
+                          <code>createChart</code>, renderer registry with
+                          <code>setRenderer</code> (SVG default, canvas opt-in),
+                          lifecycle hooks
+                          <code
+                            >on('beforeRender' | 'afterRender' | 'beforeUpdate'
+                            | 'destroy')</code
+                          >, and <code>useChart(options)</code> returning
+                          <code>{ el, instance, update, refresh, destroy }</code
+                          >. <code>@vanduo-oss/vd3-charts/core</code> has zero
+                          imports and loads in Node/SSR.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon
+                        name="chart-line-up"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong>Scales, axes, curves, stacking</strong>
+                        <p>
+                          <code>yScale</code>/<code>yScaleRight</code>
+                          <code>'log' | 'sqrt' | 'symlog'</code>, calendar-aware
+                          time axes via <code>xTickCount</code> +
+                          <code>timeTicks</code>, secondary right y axis (<code
+                            >yAxisRight</code
+                          >
+                          + <code>series[].axis: 'right'</code>),
+                          <code>curve: 'step' | 'monotone'</code>,
+                          <code>connectNulls: false</code>,
+                          <code>stack: true | 'percent'</code>.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon
+                        name="crosshair"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong>Interaction &amp; animation</strong>
+                        <p>
+                          <code>zoom: { x, brush, wheel }</code> with
+                          <code>instance.resetZoom()</code>,
+                          <code>crosshair</code> shared tooltip, legend
+                          click-toggle with “+N more” paging, WAAPI
+                          <code>animation</code> (skipped under reduced motion).
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon
+                        name="download-simple"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong>Export, i18n &amp; theming</strong>
+                        <p>
+                          <code>instance.toSVG() / toCSV() / toPNG()</code>,
+                          <code>locale</code> (BCP-47 through every Intl
+                          output), <code>direction: 'rtl'</code>,
+                          <code>palette: 'colorblind'</code>, dark-chrome
+                          stylesheet fallbacks.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon
+                        name="lightning"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong>Performance</strong>
+                        <p>
+                          <code>renderer: 'svg' | 'canvas' | 'auto'</code>
+                          (autoThreshold 2000), LTTB
+                          <code>decimation</code>, keyed partial mark updates,
+                          event delegation, <code>appendData</code>/
+                          <code>prependData</code> streaming with
+                          <code>maxPoints</code>. Measured: canvas 100k points ≈
+                          38 ms update, hitTest p95 0.1 ms; gzip budgets in
+                          <code>scripts/check-size.mjs</code>.
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+                <div class="change-group">
+                  <h5>Backwards compatibility</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <VdIcon
+                        name="shield-check"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong>1.x surface unchanged</strong>
+                        <p>
+                          All 1.2.1 exports, props, events, and DOM output are
+                          byte-stable by default (pinned by a DOM-stability
+                          spec); unknown <code>type</code> values still fall
+                          back to a bar chart.
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
         <article class="version-card" id="charts-1-2-1">
           <header class="version-header">
             <span
@@ -3690,9 +3844,6 @@ useAffix(root);
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
               <VdIcon name="calendar" class="mr-1" />November 2026
             </span>
-            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
-              >Latest</span
-            >
           </header>
           <div class="version-body">
             <div class="vd-row">
@@ -4302,6 +4453,150 @@ useAffix(root);
             Dedicated SVG flowchart editor — nodes, edges, layout, undo/redo.
           </p>
         </div>
+        <article class="version-card" id="flowchart-2-0-0">
+          <header class="version-header">
+            <span
+              class="vd-badge vd-badge-primary"
+              style="font-size: 1rem; padding: 0.5rem 1rem"
+              >v2.0.0</span
+            >
+            <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
+              <VdIcon name="calendar" class="mr-1" />December 2026
+            </span>
+            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
+              >Latest</span
+            >
+          </header>
+          <div class="version-body">
+            <div class="vd-row">
+              <div class="vd-col-12">
+                <p class="vd-text-muted" style="margin: 0 0 1.25rem">
+                  <strong
+                    >Plugin API, ports v2 &amp; waypoints, containers, routes,
+                    mermaid/DOT/BPMN interop, collaboration, migrators —
+                    document format 1.3.0 → 1.4.0</strong
+                  >
+                  — purely additive: every 1.6.1 export, method, prop, event,
+                  and <code>vd-flowchart-*</code> DOM class is unchanged, and
+                  default serialization is byte-stable except the
+                  <code>version</code> field. See the live v2 playground on the
+                  <RouterLink to="/canvas/flowchart">Flowchart page</RouterLink
+                  >.
+                </p>
+                <div class="change-group">
+                  <h5>Added</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <VdIcon
+                        name="puzzle-piece"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong
+                          >Core split + plugin API + clean-room icons</strong
+                        >
+                        <p>
+                          <code>registerNodeType</code> /
+                          <code>registerEdgeRoute</code> /
+                          <code>registerLayout</code> /
+                          <code>registerTool</code>, the
+                          <code>:plugins</code> prop, and
+                          <code>beforeChange</code> / <code>afterRender</code> /
+                          <code>beforeExport</code> middleware. All icons are
+                          first-party SVGs — zero third-party icon data.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon
+                        name="circuitry"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong>Ports v2, waypoints, containers, routes</strong>
+                        <p>
+                          Labeled ports with <code>maxConnections</code> and
+                          per-node <code>ports</code> overrides,
+                          <code>canConnect</code> vetoes, draggable
+                          <code>edge.points</code> waypoints, swimlanes via
+                          <code>node.parentId</code> +
+                          <code>layout('lane')</code>, obstacle-aware orthogonal
+                          routing plus <code>'step'</code> /
+                          <code>'bus'</code> routes and
+                          <code>:auto-junction</code>.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon
+                        name="git-branch"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong>Interop &amp; subpaths</strong>
+                        <p>
+                          <code>importMermaid</code> / <code>toMermaid</code> /
+                          <code>importDot</code>, system clipboard under
+                          <code>application/vnd.vd3-flowchart+json</code>,
+                          <code>exportPng()</code> / <code>print()</code>, the
+                          <code>./bpmn</code> stencil + BPMN 2.0 XML subset, and
+                          the optional <code>./yjs</code> binding (dynamic
+                          import only).
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon
+                        name="users"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong
+                          >Collaboration, migrators &amp; UX options</strong
+                        >
+                        <p>
+                          <code>attachProvider</code> /
+                          <code>applyRemote</code> /
+                          <code>setPresence</code> presence cursors;
+                          <code>registerMigration</code> /
+                          <code>migrateDocument</code> and
+                          <code>load(doc, { migrate: true })</code> (1.1–1.4.0
+                          accepted, &gt;1.4.0 rejected atomically);
+                          <code>:snap-to-grid</code>, <code>:grid-lines</code>,
+                          <code>:theme</code>, <code>:labels</code> i18n,
+                          <code>zoomToSelection()</code>, <code>find()</code>,
+                          <code>markHistory()</code>.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon
+                        name="lightning"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong>Performance at 10k nodes</strong>
+                        <p>
+                          Render-only viewport culling (model, outline, minimap,
+                          keyboard and default
+                          <code>exportSvg()</code> stay full-graph;
+                          <code>exportSvg({ scope: 'viewport' })</code> is
+                          additive), rAF-batched renders with incremental
+                          drag/waypoint/resize updates, and
+                          <code>layoutInWorker</code> /
+                          <code>layoutAsync()</code> on
+                          <code>dist/layout-worker.js</code>. Measured at 10k
+                          nodes: edit 28 ms, pan frame 16.7 ms; budgets in
+                          <code>tests/e2e/perf.spec.ts</code>.
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
         <article class="version-card" id="flowchart-1-6-1">
           <header class="version-header">
             <span
@@ -4312,9 +4607,6 @@ useAffix(root);
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
               <VdIcon name="calendar" class="mr-1" />November 2026
             </span>
-            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
-              >Latest</span
-            >
           </header>
           <div class="version-body">
             <div class="vd-row">
