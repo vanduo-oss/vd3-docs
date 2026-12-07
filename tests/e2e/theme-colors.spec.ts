@@ -8,8 +8,13 @@ const tokenFile = JSON.parse(
 const hues = tokenFile.customizer.primary.map(
   (item: { key: string }) => item.key,
 ) as string[];
+// Built-in palette RGB/contrast invariants apply to package-owned palettes from tokens.json;
+// external docs adapters (open-color, radix, catppuccin) are covered by palette-switching.spec.ts.
+const palettes = tokenFile.customizer.palettes.map(
+  (item: { key: string }) => item.key,
+) as string[];
 
-for (const palette of ["open-color", "fibonacci"]) {
+for (const palette of palettes) {
   for (const system of ["light", "dark"] as const) {
     test(`${palette} / system ${system}: rendered primary, RGB, alpha and ink agree`, async ({
       page,
