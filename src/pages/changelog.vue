@@ -3708,6 +3708,182 @@ useAffix(root);
             Dedicated SVG charts package — bar, line, area, scatter, donut, pie.
           </p>
         </div>
+        <article class="version-card" id="charts-2-0-1">
+          <header class="version-header">
+            <span
+              class="vd-badge vd-badge-primary"
+              style="font-size: 1rem; padding: 0.5rem 1rem"
+              >v2.0.1</span
+            >
+            <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
+              <VdIcon name="calendar" class="mr-1" />December 2026
+            </span>
+            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
+              >Latest</span
+            >
+          </header>
+          <div class="version-body">
+            <div class="vd-row">
+              <div class="vd-col-12">
+                <p class="vd-text-muted" style="margin: 0 0 1.25rem">
+                  <strong
+                    >Stress-audit patch — adaptive layout, data correctness,
+                    palette precedence</strong
+                  >
+                  — library defects and visual-stress edge cases found across an
+                  8-page stress-test workbench, with expanded 2-tier
+                  visual/geometric QA gates. No API changes; rendering is
+                  unchanged for inputs that did not exhibit a defect. Merged on
+                  GitHub (<code>dev-v201</code>) and dogfooded by this docs
+                  build via a locally staged package —
+                  <strong>not yet published to npm</strong>. See the live demos
+                  on the
+                  <RouterLink to="/canvas/charts">Charts page</RouterLink>.
+                </p>
+                <div class="change-group">
+                  <h5>Fixed</h5>
+                  <ul class="change-list">
+                    <li class="change-item">
+                      <VdIcon
+                        name="sparkle"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong>Data correctness</strong>
+                        <p>
+                          Multi-series null gaps no longer corrupt the
+                          categorical X order or draw backwards-looping lines;
+                          <code>connectNulls: false</code> splits multi-series
+                          paths at gaps and <code>y: null</code> is never
+                          coerced to zero. Ordinal labels like
+                          <code>"Day 1"</code>, <code>"Cohort 2024"</code>, or
+                          <code>"2024-99-99"</code> stay categorical instead of
+                          corrupting into time axes, and sub-milli values keep
+                          significant digits instead of rounding to
+                          <code>"0"</code>.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon
+                        name="scales"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong>Scales, axes &amp; RTL</strong>
+                        <p>
+                          <code>ticks()</code> never emits phantom ticks beyond
+                          the domain; crowded X labels auto-fit via thinning,
+                          ellipsis, or -90° rotation with edge anchors adjusted;
+                          margins grow for wide Y labels and rotated axis
+                          labels; <code>stack: 'percent'</code> ticks read
+                          <code>0%..100%</code>; <code>direction: 'rtl'</code>
+                          mirrors categorical order on every categorical chart
+                          type.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon
+                        name="palette"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong>Palette &amp; theming</strong>
+                        <p>
+                          An explicit <code>palette</code> ('colorblind' or a
+                          custom array of any length) wins over the CSS
+                          <code>--vd-chart-N</code> tokens even when
+                          <code>/css</code> is imported;
+                          <code>theme: { colors }</code> still wins over
+                          everything, and the theme observer forwards
+                          <code>palette</code> while watching ancestor
+                          <code>data-theme</code> changes.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon
+                        name="layout"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong>Chrome layout &amp; re-render stability</strong>
+                        <p>
+                          <code>title</code> and a top legend share a row only
+                          when both fit (otherwise the legend wraps below and
+                          <code>margin.top</code> grows); data labels poking
+                          into the title band grow the top margin;
+                          <code>render()</code> recomputes adaptive margins
+                          against the base margin across bounded passes, so
+                          theme toggles, <code>update()</code>, resize, legend
+                          clicks, and <code>resetZoom()</code> don't oscillate;
+                          clashing data labels are pruned deterministically.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon
+                        name="list-checks"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong>Marks &amp; legend toggle</strong>
+                        <p>
+                          Negative bar labels render below negative bars; funnel
+                          stage labels keep a contrasting fill inside the stage
+                          or move outside only when that fits more characters;
+                          pie/donut labels adapt to slice luminance; donut
+                          center labels scale to the hole (truncated at the 9 px
+                          floor); donut/pie/radar
+                          <code>legend.toggle</code> is two-way — hiding all
+                          slices renders “No data” while the legend stays
+                          interactive.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon
+                        name="puzzle-piece"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong>Plugin parity</strong>
+                        <p>
+                          <code>bubble</code> supports <code>series</code> /
+                          <code>color</code> / <code>legend</code> and keeps
+                          categorical X labels in tooltips/aria; histogram,
+                          waterfall, and combo honor <code>dataLabels</code>;
+                          heatmap <code>colorScale</code> accepts
+                          <code>rgb()/rgba()</code> and 3-digit hex.
+                        </p>
+                      </div>
+                    </li>
+                    <li class="change-item">
+                      <VdIcon
+                        name="image"
+                        style="color: var(--vd-color-primary)"
+                      />
+                      <div>
+                        <strong>Canvas, export &amp; sizing</strong>
+                        <p>
+                          Canvas marks are clipped to the plot (zoom-safe) and
+                          hit-testing clamps both axes;
+                          <code>toSVG()</code>/<code>toPNG()</code> embed the
+                          canvas layer and strip the focus ring, so canvas-mode
+                          exports contain the marks. Explicit
+                          <code>width</code>/<code>height</code> are honored
+                          as-is (the 160/140 px floors apply only to measured
+                          sizes).
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
         <article class="version-card" id="charts-2-0-0">
           <header class="version-header">
             <span
@@ -3718,9 +3894,6 @@ useAffix(root);
             <span style="color: var(--vd-text-secondary); font-size: 0.95rem">
               <VdIcon name="calendar" class="mr-1" />December 2026
             </span>
-            <span class="vd-badge vd-badge-outline" style="font-size: 0.75rem"
-              >Latest</span
-            >
           </header>
           <div class="version-body">
             <div class="vd-row">
