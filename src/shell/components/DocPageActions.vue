@@ -6,7 +6,6 @@ import { docsConfig } from "@/docs.config";
 import { domToMarkdown } from "../lib/html-to-markdown";
 
 const route = useRoute();
-const isDev = import.meta.env.DEV;
 const copied = ref(false);
 let resetTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -24,16 +23,14 @@ const pageUrl = computed(() => {
 });
 
 async function resolveMarkdown(): Promise<string> {
-  if (!isDev) {
-    try {
-      const res = await fetch(mdPath.value);
-      if (res.ok) {
-        const text = await res.text();
-        if (text.trimStart().startsWith("---")) return text;
-      }
-    } catch {
-      /* fallback to live DOM conversion */
+  try {
+    const res = await fetch(mdPath.value);
+    if (res.ok) {
+      const text = await res.text();
+      if (text.trimStart().startsWith("---")) return text;
     }
+  } catch {
+    /* fallback to live DOM conversion */
   }
   const target =
     document.querySelector(".doc-content") ?? document.querySelector("main");
@@ -73,7 +70,6 @@ onBeforeUnmount(() => {
       <span>{{ copied ? "Copied" : "Copy as Markdown" }}</span>
     </button>
     <a
-      v-if="!isDev"
       :href="mdPath"
       target="_blank"
       rel="noopener"

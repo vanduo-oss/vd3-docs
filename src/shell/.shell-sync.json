@@ -1,14 +1,16 @@
 {
   "sourceRepo": "vanduo-oss/vd3-docs-template",
-  "sourceCommit": "c059103854fa07791bf43abccc2c1fdf11742ea6",
+  "sourceCommit": "50ec66589fdc3ee27cf6f6e10e663eb1277a0dc0",
   "files": {
-    "scripts/shell/generate-markdown.mjs": "6ec2ab183cbb08c5f2e6584c492a3a57b0e0ff39bdffdcff7b08bad12fdfc0dd",
+    "scripts/shell/dev-markdown-plugin.mjs": "93db3c8e6bd1a00fee34114376a0d0e63ba7d67393cafef694f7c1b5678b22e5",
+    "scripts/shell/generate-markdown.mjs": "19171d3bb9ae0525e0707f3d9f03dd604afa3ee98028ac7ec5d01dd1d3eaa391",
     "scripts/shell/generate-search.mjs": "f153f725256a9173b865b6dc4e6d3c37fa8b2d424f45505049f6d420535b2055",
     "scripts/shell/generate-sitemap.mjs": "8569512975f49518d7359484490daee4dd4a4c899757426d0c12d06589a909b7",
+    "scripts/shell/markdown-corpus.mjs": "374f7a754af24c079ab36f3210f61252abd1c6e2ccad54ba645879d6331af60c",
     "src/shell/bootstrap.ts": "aa5b57fbfee46bc41f5e7db8dcf6c3826de5c62204d698309be5fbefd739a136",
     "src/shell/components/AgentationToolbar.vue": "b7bf1abd26ca7f01ad29b2e6c0399b331c919e98696f2de0e3bc611248d4ad78",
     "src/shell/components/DocCodeSnippet.vue": "cbcfe24c71503e7efc71b30291d9f3db88277c832ece4c57ce51b1e3d6930131",
-    "src/shell/components/DocPageActions.vue": "31a147ab50768a1b81558998a9af67f462983997f821cb4a3475f36d6182172d",
+    "src/shell/components/DocPageActions.vue": "00f0930abb48ea6f106a4359098f5bf5b1be07c4e8351295b0fa55a1fca60df4",
     "src/shell/components/GuideLinkCards.vue": "0a1a6a2d5fa5539d40781c67a1e76fb7f01fd4de2a5ca0968c843f32c4daec52",
     "src/shell/composables/siteDockBrandSpin.ts": "a0c53a33fd75a39eee442e6ba8839edd79c27f2d544aa85f26f43aa43318ccbc",
     "src/shell/composables/siteDockNarrowBrandMorph.ts": "6e8860586da0071b731368c9a973efaeef3d0fffb38f1d0a65811bdec40dc516",
@@ -19,7 +21,7 @@
     "src/shell/composables/useSiteDockBrandSpin.ts": "2ce70f1cf5f3a681931102bd1a6573085b1c3f577c5e646515f476f92b49bd90",
     "src/shell/composables/useUnlockDockNarrowLock.ts": "eb8ce877d39c26725b66d77a65da2d36ea98d48cf3e2b0cf42b9793adbfea503",
     "src/shell/constants/docsPrimary.ts": "165f128aa079b88fcc64a070127bc016093d0e3705c0a6df34e71b237d5bbc0c",
-    "src/shell/DocsAppShell.vue": "fc174dbc69539264128811436ee252958940d7cfe70c71cf1db6837e3e6746aa",
+    "src/shell/DocsAppShell.vue": "f8832e55133d9387ce2b45db1afd1f37f99d6b39348704965e73692e958a042b",
     "src/shell/icons/iconAliases.ts": "8f7c3ab7757454dde7014632ece5724f569e1c4ee8675e728030b14f937b1ed3",
     "src/shell/icons/iconPacks.ts": "05f410eefdc3a0d4dd44e718d93ab5ced220bf37e596d1a006e4199e0762af88",
     "src/shell/layout/DocsLayout.vue": "e07a8185dd94144cba7cf02e48ca5c08594a4a43587fabcf15ebc0dd2a9932e3",
@@ -43,7 +45,7 @@
     "src/shell/styles/palettes/index.ts": "b433896c1515edcbb470a455b5941b572bb117aed12b3581928deb021a15d207",
     "src/shell/styles/palettes/open-color.css": "911586dbc1881760deddb82992f7b11782a6cc8ae8cf79913ced0cb89362623e",
     "src/shell/styles/palettes/radix.css": "52888cb6ef0846fbb7f8e4eb2bd9848ce09d012171d5fb1ac1254ac305518bc5",
-    "src/shell/styles/shell.css": "68fe58ce43170b4a0149903db5afab8bc15c7cf881622d1556535b3273f2aa02",
+    "src/shell/styles/shell.css": "862c07de1ae4a1789f2e96fbef169f5a982635265c4e4948342c44b3da433e6e",
     "src/shell/types.ts": "a3f65daab1e16f914c7ed8cf2ab9646de10866acb24be54ea16fd5c852312b36",
     "src/shell/utils/highlight.ts": "c061133ae858bf8bf67bf8d33b97c9a138fd58927eb48369d3cded56650d7fce"
   }
