@@ -165,10 +165,10 @@ const bentoSurfaces: {
   title: string;
   surface: GoldenSurfaceName;
 }[] = [
-  { eyebrow: "8×8", title: "phi-radial", surface: "phi-radial" },
+  { eyebrow: "8×8", title: "spiral", surface: "spiral" },
   { eyebrow: "5×5", title: "golden-wave", surface: "golden-wave" },
   { eyebrow: "3×3", title: "caustic", surface: "caustic" },
-  { eyebrow: "2×2", title: "grid", surface: "grid" },
+  { eyebrow: "2×2", title: "fib-lattice", surface: "fib-lattice" },
 ];
 
 const allFourteenSurfaces: Exclude<GoldenSurfaceName, "none">[] = [
@@ -447,7 +447,7 @@ const ecosystemLedger = [
         class="home-chapter"
         eyebrow="01 · PROPORTION & MOTION"
         title="Built on the Fibonacci Spine"
-        surface="grid"
+        surface="spiral"
         :surface-step="5"
         :glass-step="3"
         :parallax="true"
@@ -548,7 +548,7 @@ const ecosystemLedger = [
         class="home-chapter"
         eyebrow="02 · COLOR"
         title="Fibonacci Palette"
-        surface="dots"
+        surface="vortex"
         :surface-step="5"
         :glass-step="3"
         :reversed="true"
@@ -652,7 +652,7 @@ const ecosystemLedger = [
         class="home-chapter"
         eyebrow="03 · 14 SURFACES, LIVE"
         title="Geometric & Organic Backdrop Shaders"
-        surface="phi-radial"
+        surface="golden-wave"
         :surface-step="8"
         :glass-step="3"
         :parallax="true"
@@ -745,7 +745,7 @@ const ecosystemLedger = [
         class="home-chapter"
         eyebrow="04 · SEEMORE GLASS"
         title="Strength from 1 to 89"
-        surface="mesh"
+        surface="caustic"
         :surface-step="5"
         :glass-step="3"
         :reversed="true"
@@ -832,7 +832,7 @@ const ecosystemLedger = [
         class="home-chapter"
         eyebrow="05 · STEPPER"
         title="A Step You Can Click"
-        surface="stripe"
+        surface="fib-lattice"
         :surface-step="5"
         :glass-step="3"
         :parallax="true"
@@ -885,7 +885,7 @@ const ecosystemLedger = [
         class="home-chapter"
         eyebrow="06 · TIMELINE"
         title="Dated Events on a Spine"
-        surface="aurora"
+        surface="grid"
         :surface-step="5"
         :glass-step="3"
         :reversed="true"
@@ -958,7 +958,7 @@ const ecosystemLedger = [
         class="home-chapter"
         eyebrow="07 · TOAST"
         title="A Message That Leaves on Its Own"
-        surface="dots"
+        surface="vortex"
         :surface-step="5"
         :glass-step="3"
         :parallax="true"
@@ -1031,7 +1031,7 @@ const ecosystemLedger = [
         class="home-chapter"
         eyebrow="08 · CLEAN-ROOM MIT CORE"
         title="Zero Third-Party Code & Pluggable Icons"
-        surface="noise"
+        surface="grid"
         :surface-step="5"
         :glass-step="3"
         :parallax="true"
@@ -1163,7 +1163,7 @@ const ecosystemLedger = [
         class="home-chapter"
         eyebrow="10 · @VANDUO-OSS/VD3-FLOWCHART"
         title="Interactive Flowchart & Architecture Editor"
-        surface="phyllotaxis"
+        surface="caustic"
         :surface-step="5"
         :glass-step="3"
         :parallax="true"
