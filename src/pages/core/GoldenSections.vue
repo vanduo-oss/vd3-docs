@@ -175,7 +175,7 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
 </script>
 
 <template>
-  <div id="golden-sections-docs" class="vd-container">
+  <section id="golden-sections">
     <header class="docs-page-header">
       <h1><VdIcon name="grid-four" /> Golden Sections &amp; Bento</h1>
       <p class="vd-lead vd-text-muted">
@@ -581,7 +581,7 @@ import { VdGoldenBento, VdGoldenSection } from "@vanduo-oss/vd3";
         </table>
       </div>
     </section>
-  </div>
+  </section>
 </template>
 
 <style scoped>

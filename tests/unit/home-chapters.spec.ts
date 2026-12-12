@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { createPinia } from "pinia";
 import { describe, expect, it } from "vitest";
 import { mount } from "@vue/test-utils";
 import Home from "@/pages/home.vue";
@@ -20,10 +21,11 @@ const ALL_SURFACES = [
   "caustic",
 ];
 
-describe("home 8-chapter story", () => {
-  it("renders all 8 chapters, 14 live surfaces, Fibonacci hues, and zero Phosphor or --vd-oc-* leftovers", () => {
+describe("home chapter story", () => {
+  it("renders all 11 chapters, 14 live surfaces, Fibonacci hues, and zero Phosphor or --vd-oc-* leftovers", () => {
     const wrapper = mount(Home, {
       global: {
+        plugins: [createPinia()],
         stubs: {
           RouterLink: {
             props: ["to"],
@@ -35,7 +37,7 @@ describe("home 8-chapter story", () => {
     });
 
     const chapters = wrapper.findAll("[data-home-chapter]");
-    expect(chapters).toHaveLength(8);
+    expect(chapters).toHaveLength(11);
     expect(chapters.map((c) => c.attributes("data-home-chapter"))).toEqual([
       "01",
       "02",
@@ -45,6 +47,9 @@ describe("home 8-chapter story", () => {
       "06",
       "07",
       "08",
+      "09",
+      "10",
+      "11",
     ]);
 
     const surfaceTiles = wrapper

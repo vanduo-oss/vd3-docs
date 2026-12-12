@@ -48,6 +48,7 @@ format, build, unit tests, search corpus check, size budget, and Chromium
 `test:smoke` (global search, docs navigation, and CBUN flowchart breakpoints)
 and `test:theme` (rendered theme colors and contrast). The full visual-parity suite and the broader
 accessibility matrix stay local (`pnpm run test:e2e` / `test:a11y`).
+`pnpm run test:spacing` checks that demo controls on every content route keep at least 8px of clear air, including button rings. `test:e2e` runs that spec with the rest of the Chromium suite.
 
 `deploy.yml` build job is `timeout-minutes: 25` and also runs `test:a11y`.
 GitHub bills minutes used. Run remote workflows only as part of an authorized

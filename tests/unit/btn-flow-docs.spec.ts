@@ -52,7 +52,9 @@ describe("Wave 2 track D docs — Button / ButtonGroups / Flow", () => {
     expect(buttonSrc).toContain("height: 100%");
     expect(buttonSrc).toContain("margin-top: auto");
     // sizes row wrapped before the block button so it sits flush left
-    expect(buttonSrc).toContain('class="btn-demo-sizes vd-mb-4" data-demo="sizes"');
+    expect(buttonSrc).toContain(
+      'class="demo-control-row vd-mb-4" data-demo="sizes"',
+    );
     // last <template> is the SFC root (snippet strings contain earlier ones)
     const tpl = buttonSrc.slice(buttonSrc.lastIndexOf("<template>"));
     expect(tpl.indexOf('data-demo="sizes"')).toBeLessThan(

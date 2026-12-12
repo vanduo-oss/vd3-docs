@@ -639,9 +639,7 @@ const storageRows: [string, string, string][] = [
             :studio-motion-speed="demoStudioSpeed"
             :studio-glass="demoStudioGlass"
           />
-          <div
-            class="theme-customizer-demo-actions vd-d-flex vd-flex-wrap vd-gap-5 items-center"
-          >
+          <div class="theme-customizer-demo-actions demo-control-row">
             <button
               type="button"
               class="vd-btn vd-btn-sm vd-btn-primary"
@@ -712,9 +710,7 @@ const storageRows: [string, string, string][] = [
           class="vd-d-flex vd-flex-wrap vd-gap-6 items-center theme-customizer-demo-row"
         >
           <VdThemeCustomizer ref="customizerRef" />
-          <div
-            class="theme-customizer-demo-actions vd-d-flex vd-flex-wrap vd-gap-5 items-center"
-          >
+          <div class="theme-customizer-demo-actions demo-control-row">
             <button
               type="button"
               class="vd-btn vd-btn-sm vd-btn-primary"

@@ -9,7 +9,7 @@ function save() {
 </script>
 
 <template>
-  <div class="vd-d-flex vd-flex-wrap vd-gap-3 items-center">
+  <div class="demo-control-row">
     <VdButton variant="primary" @click="save">Save</VdButton>
     <VdButton variant="ink" ring @click="save">Save with ring</VdButton>
     <span role="status">Saved {{ saves }} times</span>

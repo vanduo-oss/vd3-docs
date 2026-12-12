@@ -3,6 +3,7 @@ import vue from "@vitejs/plugin-vue";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL, URL } from "node:url";
+import { devMarkdownPlugin } from "./scripts/shell/dev-markdown-plugin.mjs";
 
 const readPkgVersion = (pkgPath: string): string =>
   JSON.parse(
@@ -99,7 +100,7 @@ export default defineConfig({
   // non-root layout. vite-ssg feeds this to the router history base via
   // `import.meta.env.BASE_URL`.
   base: process.env.VITE_BASE ?? "/",
-  plugins: [stubSnippetAppVueDuringDepScan(), vue()],
+  plugins: [stubSnippetAppVueDuringDepScan(), devMarkdownPlugin(), vue()],
   define: {
     __APP_VERSION__: JSON.stringify(APP_VERSION),
     __VD3_VERSION__: JSON.stringify(VD3_VERSION),
@@ -159,6 +160,7 @@ export default defineConfig({
       "@vanduo-oss/vd3",
       "@vanduo-oss/vd3-charts",
       "@vanduo-oss/vd3-flowchart",
+      "vite-ssg",
     ],
   },
   build: {

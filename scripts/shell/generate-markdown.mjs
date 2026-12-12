@@ -7,10 +7,16 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { JSDOM } from "jsdom";
 import { nav } from "../../src/nav.ts";
 import { docsConfig } from "../../src/docs.config.ts";
-import { domToMarkdown } from "../../src/shell/lib/html-to-markdown.ts";
+import {
+  buildLlmsFull,
+  buildLlmsIndex,
+  collectGroupedEntries,
+  firstSentence,
+  markdownFromHtml,
+  toMdRoute,
+} from "./markdown-corpus.mjs";
 
 const baseUrl = docsConfig.site.baseUrl.replace(/\/+$/, "");
 const distDir = resolve("dist");
@@ -23,50 +29,11 @@ function toHtmlPath(route) {
     : resolve(distDir, `${route.replace(/^\/+/, "")}.html`);
 }
 
-function toMdRoute(route) {
-  return route === "/" ? "/index.md" : `${route}.md`;
-}
-
 function toMdFile(route) {
   return resolve(distDir, toMdRoute(route).replace(/^\/+/, ""));
 }
 
-function collectGroupedEntries() {
-  const groups = [];
-  const overviewItems = [];
-  for (const page of nav.pages) {
-    overviewItems.push({ ...page, section: "Overview" });
-    for (const child of page.children ?? []) {
-      overviewItems.push({ ...child, section: page.title, isChild: true });
-    }
-  }
-  groups.push({ heading: "Overview", items: overviewItems });
-
-  for (const tab of nav.tabs) {
-    for (const category of tab.categories) {
-      groups.push({
-        heading: category.title,
-        items: category.sections.map((section) => ({
-          ...section,
-          section: category.title,
-        })),
-      });
-    }
-  }
-  return groups;
-}
-
-function firstSentence(mdBody) {
-  const lines = mdBody
-    .replace(/^---[\s\S]*?---\s*/, "")
-    .split("\n")
-    .map((l) => l.trim())
-    .filter((l) => l && !l.startsWith("#") && !l.startsWith("```") && !l.startsWith("|"));
-  const line = lines[0] ?? "";
-  return line.length > 160 ? `${line.slice(0, 157)}...` : line;
-}
-
-const groups = collectGroupedEntries();
+const groups = collectGroupedEntries(nav);
 const allEntries = groups.flatMap((g) => g.items);
 
 if (checkOnly) {
@@ -117,21 +84,12 @@ for (const entry of allEntries) {
   if (!existsSync(htmlPath)) {
     throw new Error(`Missing prerendered HTML for ${entry.route}: ${htmlPath}`);
   }
-  const dom = new JSDOM(readFileSync(htmlPath, "utf8"));
-  const root =
-    dom.window.document.querySelector(".doc-content") ??
-    dom.window.document.querySelector("main");
-  if (!root) {
-    dom.window.close();
-    throw new Error(`No .doc-content or <main> found in ${htmlPath}`);
-  }
-  const md = domToMarkdown(root, {
+  const md = markdownFromHtml(readFileSync(htmlPath, "utf8"), {
     title: entry.title,
     url: `${baseUrl}${entry.route}`,
     section: entry.section,
     updated: today,
   });
-  dom.window.close();
 
   const mdFile = toMdFile(entry.route);
   mkdirSync(dirname(mdFile), { recursive: true });
@@ -140,31 +98,18 @@ for (const entry of allEntries) {
   fullDocs.push(md.trimEnd());
 }
 
-const llmsLines = [
-  `# ${docsConfig.site.name}`,
-  "",
-  `> ${docsConfig.site.defaultDescription}`,
-  "",
-];
-
-for (const group of groups) {
-  if (!group.items.length) continue;
-  llmsLines.push(`## ${group.heading}`, "");
-  for (const item of group.items) {
-    const mdHref = `${baseUrl}${toMdRoute(item.route)}`;
-    const blurb = summaries.get(item.route);
-    const indent = item.isChild ? "  " : "";
-    llmsLines.push(
-      blurb
-        ? `${indent}- [${item.title}](${mdHref}): ${blurb}`
-        : `${indent}- [${item.title}](${mdHref})`,
-    );
-  }
-  llmsLines.push("");
-}
-
-writeFileSync(resolve(distDir, "llms.txt"), `${llmsLines.join("\n").trimEnd()}\n`, "utf8");
-writeFileSync(resolve(distDir, "llms-full.txt"), `${fullDocs.join("\n\n---\n\n")}\n`, "utf8");
+writeFileSync(
+  resolve(distDir, "llms.txt"),
+  buildLlmsIndex({
+    siteName: docsConfig.site.name,
+    description: docsConfig.site.defaultDescription,
+    baseUrl,
+    groups,
+    summaries,
+  }),
+  "utf8",
+);
+writeFileSync(resolve(distDir, "llms-full.txt"), buildLlmsFull(fullDocs), "utf8");
 
 // eslint-disable-next-line no-console -- build script status output
 console.log(

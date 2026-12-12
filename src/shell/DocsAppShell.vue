@@ -93,6 +93,8 @@ onMounted(() => {
               <VdIcon name="arrow-left" size="sm" />
               <span>{{ navParent.title }}</span>
             </RouterLink>
+          </div>
+          <div class="doc-content-toolbar">
             <DocPageActions />
           </div>
           <slot>
