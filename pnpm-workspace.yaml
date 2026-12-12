@@ -15,7 +15,8 @@ overrides:
   glob@>=9.0.0 <14.0.2: ">=14.0.2"
   minimatch@<11.0.1: ">=11.0.1"
   source-map-js@<1.2.2: ^1.2.2
-  undici@>=7.0.0 <7.30.2: 7.30.2
+  undici@>=7.0.0 <7.30.5: 7.30.5
+  undici@>=8.0.0 <8.14.1: 8.14.1
   # ws below 8.23.0 is SNYK-JS-WS-23188836 via wrangler → miniflare. 8.23.1 is the patched release wrangler 4.171.0 pins; that wrangler is still inside the 24h release-age window.
   ws@>=8.0.0 <8.23.0: 8.23.1
 
