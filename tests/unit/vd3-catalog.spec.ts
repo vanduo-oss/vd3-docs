@@ -1,3 +1,4 @@
+import { createPinia } from "pinia";
 import { describe, expect, it } from "vitest";
 import { mount } from "@vue/test-utils";
 import * as vd3 from "@vanduo-oss/vd3";
@@ -19,6 +20,7 @@ describe("vd3 catalog constants", () => {
   it("home and about use the same catalog numbers", () => {
     const home = mount(Home, {
       global: {
+        plugins: [createPinia()],
         stubs: {
           RouterLink: true,
           Vd3Mark: true,
