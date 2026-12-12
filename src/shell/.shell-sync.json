@@ -1,6 +1,6 @@
 {
   "sourceRepo": "vanduo-oss/vd3-docs-template",
-  "sourceCommit": "50ec66589fdc3ee27cf6f6e10e663eb1277a0dc0",
+  "sourceCommit": "24c1f11930d234f577eece3f826ed7124e0317c9",
   "files": {
     "scripts/shell/dev-markdown-plugin.mjs": "93db3c8e6bd1a00fee34114376a0d0e63ba7d67393cafef694f7c1b5678b22e5",
     "scripts/shell/generate-markdown.mjs": "19171d3bb9ae0525e0707f3d9f03dd604afa3ee98028ac7ec5d01dd1d3eaa391",

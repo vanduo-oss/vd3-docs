@@ -3,6 +3,14 @@
 `@vanduo-oss/vd3-docs` is the **private** documentation site for the vd3 line.
 It is not published to npm and keeps no package release history of its own.
 
+## 2.0.202 — 2026-12-12
+
+### Changed
+
+- Docs site version is 2.0.202. The landing badge reads it from `package.json`.
+- `pnpm dev` serves the same `.md`, `/llms.txt`, and `/llms-full.txt` routes as production, and **Open .md** is available while developing.
+- **Copy as Markdown** and **Open .md** sit on the same row as each page title.
+
 ## 2.0.1 — 2026-12-11
 
 ### Changed
