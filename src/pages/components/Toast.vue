@@ -67,30 +67,32 @@ const apiRows: [string, string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Toast Types</h6></div>
           <div class="vd-card-body">
-            <button
-              class="vd-btn vd-btn-success"
-              @click="toast.success('Operation completed successfully!')"
-            >
-              Success Toast
-            </button>
-            <button
-              class="vd-btn vd-btn-danger"
-              @click="toast.error('An error occurred!')"
-            >
-              Error Toast
-            </button>
-            <button
-              class="vd-btn vd-btn-warning"
-              @click="toast.warning('Please review your input.')"
-            >
-              Warning Toast
-            </button>
-            <button
-              class="vd-btn vd-btn-info"
-              @click="toast.info('Here is some information.')"
-            >
-              Info Toast
-            </button>
+            <div class="demo-control-row">
+              <button
+                class="vd-btn vd-btn-success"
+                @click="toast.success('Operation completed successfully!')"
+              >
+                Success Toast
+              </button>
+              <button
+                class="vd-btn vd-btn-danger"
+                @click="toast.error('An error occurred!')"
+              >
+                Error Toast
+              </button>
+              <button
+                class="vd-btn vd-btn-warning"
+                @click="toast.warning('Please review your input.')"
+              >
+                Warning Toast
+              </button>
+              <button
+                class="vd-btn vd-btn-info"
+                @click="toast.info('Here is some information.')"
+              >
+                Info Toast
+              </button>
+            </div>
             <DocCodeSnippet :js="typesJs" />
           </div>
         </div>
@@ -100,42 +102,44 @@ const apiRows: [string, string, string][] = [
         <div class="vd-card demo-card">
           <div class="vd-card-header"><h6>Toast Options</h6></div>
           <div class="vd-card-body">
-            <button
-              class="vd-btn vd-btn-primary"
-              @click="
-                toast.show({
-                  title: 'With Title',
-                  message: 'This toast has a title and message.',
-                  type: 'info',
-                })
-              "
-            >
-              With Title
-            </button>
-            <button
-              class="vd-btn vd-btn-primary"
-              @click="
-                toast.show({
-                  message: 'This toast will stay for 10 seconds.',
-                  type: 'success',
-                  duration: 10000,
-                })
-              "
-            >
-              Long Duration
-            </button>
-            <button
-              class="vd-btn vd-btn-primary"
-              @click="
-                toast.show({
-                  message: 'Bottom left position.',
-                  type: 'warning',
-                  position: 'bottom-left',
-                })
-              "
-            >
-              Bottom Left
-            </button>
+            <div class="demo-control-row">
+              <button
+                class="vd-btn vd-btn-primary"
+                @click="
+                  toast.show({
+                    title: 'With Title',
+                    message: 'This toast has a title and message.',
+                    type: 'info',
+                  })
+                "
+              >
+                With Title
+              </button>
+              <button
+                class="vd-btn vd-btn-primary"
+                @click="
+                  toast.show({
+                    message: 'This toast will stay for 10 seconds.',
+                    type: 'success',
+                    duration: 10000,
+                  })
+                "
+              >
+                Long Duration
+              </button>
+              <button
+                class="vd-btn vd-btn-primary"
+                @click="
+                  toast.show({
+                    message: 'Bottom left position.',
+                    type: 'warning',
+                    position: 'bottom-left',
+                  })
+                "
+              >
+                Bottom Left
+              </button>
+            </div>
             <DocCodeSnippet :js="optionsJs" />
           </div>
         </div>

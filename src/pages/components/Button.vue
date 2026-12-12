@@ -377,7 +377,7 @@ const classRef: ClassRef[] = [
             class="vd-card-body"
             style="display: flex; flex: 1; flex-direction: column"
           >
-            <div class="btn-demo-sizes vd-mb-4" data-demo="sizes">
+            <div class="demo-control-row vd-mb-4" data-demo="sizes">
               <button class="vd-btn vd-btn-primary vd-btn-sm">Small</button>
               <button class="vd-btn vd-btn-primary">Default</button>
               <button class="vd-btn vd-btn-primary vd-btn-lg">Large</button>
@@ -406,9 +406,11 @@ const classRef: ClassRef[] = [
             <p class="vd-text-muted vd-mb-6">
               Press is the live <code>:active</code> state — hold it down.
             </p>
-            <button class="vd-btn vd-btn-primary">Normal</button>
-            <button class="vd-btn vd-btn-primary" disabled>Disabled</button>
-            <button class="vd-btn vd-btn-primary" type="button">Press</button>
+            <div class="demo-control-row">
+              <button class="vd-btn vd-btn-primary">Normal</button>
+              <button class="vd-btn vd-btn-primary" disabled>Disabled</button>
+              <button class="vd-btn vd-btn-primary" type="button">Press</button>
+            </div>
           </div>
         </div>
       </div>
@@ -470,7 +472,7 @@ const classRef: ClassRef[] = [
               <code>variant="ink"</code> or <code>.vd-btn-ink</code> on a link
               styled as a button.
             </p>
-            <div class="btn-demo-sizes" data-demo="ink-sizes">
+            <div class="demo-control-row" data-demo="ink-sizes">
               <button class="vd-btn vd-btn-ink vd-btn-sm">Small</button>
               <button class="vd-btn vd-btn-ink">Default</button>
               <button class="vd-btn vd-btn-ink vd-btn-lg">Large</button>
@@ -506,7 +508,7 @@ const classRef: ClassRef[] = [
               whatever button you already have. The gap is transparent, so it
               keeps working on cards, glass and imagery.
             </p>
-            <div class="btn-demo-sizes vd-mb-6">
+            <div class="demo-control-row vd-mb-6">
               <button class="vd-btn vd-btn-primary vd-btn-ring">Primary</button>
               <button class="vd-btn vd-btn-success vd-btn-ring">Success</button>
               <button class="vd-btn vd-btn-danger vd-btn-ring">Danger</button>
@@ -515,7 +517,7 @@ const classRef: ClassRef[] = [
                 Ghost
               </button>
             </div>
-            <div class="btn-demo-sizes">
+            <div class="demo-control-row">
               <button class="vd-btn vd-btn-primary vd-btn-ring vd-btn-sm">
                 Small
               </button>
@@ -552,7 +554,7 @@ const classRef: ClassRef[] = [
               <code>.vd-btn-circle</code> to round it. Icon-only buttons need an
               explicit <code>aria-label</code>.
             </p>
-            <div class="btn-demo-sizes vd-mb-4" data-demo="icon-sizes">
+            <div class="demo-control-row vd-mb-4" data-demo="icon-sizes">
               <button
                 class="vd-btn vd-btn-icon vd-btn-primary vd-btn-sm"
                 aria-label="Add small"
@@ -572,7 +574,7 @@ const classRef: ClassRef[] = [
                 <VdIcon name="plus" />
               </button>
             </div>
-            <div class="btn-demo-sizes vd-mb-4" data-demo="icon-variants">
+            <div class="demo-control-row vd-mb-4" data-demo="icon-variants">
               <button
                 class="vd-btn vd-btn-icon vd-btn-secondary"
                 aria-label="Edit"
@@ -598,7 +600,7 @@ const classRef: ClassRef[] = [
                 <VdIcon name="dots-three" />
               </button>
             </div>
-            <div class="btn-demo-sizes" data-demo="icon-circle">
+            <div class="demo-control-row" data-demo="icon-circle">
               <button
                 class="vd-btn vd-btn-icon vd-btn-circle vd-btn-primary"
                 aria-label="Add round"
@@ -633,7 +635,7 @@ const classRef: ClassRef[] = [
             class="vd-card-body"
             style="display: flex; flex: 1; flex-direction: column"
           >
-            <div class="btn-demo-sizes vd-mb-6" data-demo="loading-sizes">
+            <div class="demo-control-row vd-mb-6" data-demo="loading-sizes">
               <button
                 class="vd-btn vd-btn-primary vd-btn-sm is-loading"
                 aria-busy="true"
@@ -815,14 +817,4 @@ const classRef: ClassRef[] = [
   }
 }
 
-.btn-demo-sizes {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--vd-space-fib-8, 0.75rem);
-}
-
-.btn-demo-sizes > .vd-btn {
-  margin: 0;
-}
 </style>

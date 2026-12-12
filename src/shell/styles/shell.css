@@ -4114,11 +4114,32 @@ html[data-palette]:not([data-font]) {
   margin-bottom: 0;
 }
 
-.docs-actions-row .vd-btn + .vd-btn,
-.docs-control-bar .vd-btn + .vd-btn,
-.docs-control-group .vd-btn + .vd-btn,
-#docs-view .vd-d-flex:where([class*="vd-gap-"]) > .vd-btn + .vd-btn {
+.docs-actions-row .vd-btn + .vd-btn:not(.vd-btn-ring),
+.docs-control-bar .vd-btn + .vd-btn:not(.vd-btn-ring),
+.docs-control-group .vd-btn + .vd-btn:not(.vd-btn-ring),
+#docs-view
+  .vd-d-flex:where([class*="vd-gap-"])
+  > .vd-btn
+  + .vd-btn:not(.vd-btn-ring) {
   margin-left: 0;
+}
+
+/* One spacing owner for demo controls. `gap` separates border boxes.
+   A ring paints outside that box, so it keeps its own inline offset. */
+.demo-control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--vd-spacing-6, 0.8125rem);
+}
+
+.demo-control-row > .vd-btn:not(.vd-btn-ring) {
+  margin: 0;
+}
+
+.demo-control-row > .vd-btn-ring {
+  margin-block: 0;
+  margin-inline: var(--vd-btn-ring-offset);
 }
 
 #docs-view .doc-content,

@@ -385,7 +385,7 @@ const vue3Api: [string, string][] = [
               >
                 <VdIcon name="caret-left" /> Previous
               </button>
-              <div class="vd-d-flex vd-gap-5 items-center">
+              <div class="demo-control-row">
                 <button
                   class="vd-btn vd-btn-outline vd-btn-sm"
                   :disabled="vueAtStart"
@@ -470,7 +470,7 @@ const vue3Api: [string, string][] = [
                 </div>
               </div>
             </div>
-            <div class="vd-d-flex vd-gap-5 items-center justify-center vd-mt-6">
+            <div class="demo-control-row justify-center vd-mt-6">
               <button
                 class="vd-btn vd-btn-outline vd-btn-sm"
                 :disabled="hCurrent <= 0"

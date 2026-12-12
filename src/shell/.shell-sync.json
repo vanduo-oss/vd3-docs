@@ -1,6 +1,7 @@
 {
   "sourceRepo": "vanduo-oss/vd3-docs-template",
-  "sourceCommit": "24c1f11930d234f577eece3f826ed7124e0317c9",
+  "sourceVersion": "2.0.1",
+  "sourceCommit": "f2fa710d173156766447a01a353e3bdfc3fb802b",
   "files": {
     "scripts/shell/dev-markdown-plugin.mjs": "93db3c8e6bd1a00fee34114376a0d0e63ba7d67393cafef694f7c1b5678b22e5",
     "scripts/shell/generate-markdown.mjs": "19171d3bb9ae0525e0707f3d9f03dd604afa3ee98028ac7ec5d01dd1d3eaa391",
@@ -45,7 +46,7 @@
     "src/shell/styles/palettes/index.ts": "b433896c1515edcbb470a455b5941b572bb117aed12b3581928deb021a15d207",
     "src/shell/styles/palettes/open-color.css": "911586dbc1881760deddb82992f7b11782a6cc8ae8cf79913ced0cb89362623e",
     "src/shell/styles/palettes/radix.css": "52888cb6ef0846fbb7f8e4eb2bd9848ce09d012171d5fb1ac1254ac305518bc5",
-    "src/shell/styles/shell.css": "862c07de1ae4a1789f2e96fbef169f5a982635265c4e4948342c44b3da433e6e",
+    "src/shell/styles/shell.css": "81b8a055f2125465a1ccb97912515e9256f62e1d420668a3619e4491e6802df2",
     "src/shell/types.ts": "a3f65daab1e16f914c7ed8cf2ab9646de10866acb24be54ea16fd5c852312b36",
     "src/shell/utils/highlight.ts": "c061133ae858bf8bf67bf8d33b97c9a138fd58927eb48369d3cded56650d7fce"
   }

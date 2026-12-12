@@ -126,9 +126,19 @@ if (process.argv.includes("--check")) {
     /* non-git directory */
   }
 
+  let sourceVersion = "unknown";
+  try {
+    sourceVersion = JSON.parse(
+      readFileSync(path.join(templateDir, "package.json"), "utf8"),
+    ).version;
+  } catch {
+    /* template manifest unreadable */
+  }
+
   const files = collectHashes(rootDir);
   const lock = {
     sourceRepo: "vanduo-oss/vd3-docs-template",
+    sourceVersion,
     sourceCommit,
     files,
   };
