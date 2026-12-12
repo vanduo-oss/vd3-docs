@@ -3734,7 +3734,7 @@ useAffix(root);
                   8-page stress-test workbench, with expanded 2-tier
                   visual/geometric QA gates. No API changes; rendering is
                   unchanged for inputs that did not exhibit a defect. Published
-                  to npm as <code>@vanduo-oss/vd3-charts@2.0.1</code>. See the
+                  to npm as <code>@vanduo-oss/vd3-charts</code> 2.0.1. See the
                   live demos on the
                   <RouterLink to="/canvas/charts">Charts page</RouterLink>.
                 </p>
