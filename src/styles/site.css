@@ -1076,14 +1076,23 @@ html[data-motion="off"] #home .vd-parallax-bg {
   }
 }
 
-/* Canvas child pages have no docs sidebar, so the 13px container padding
-   reads as flush to the viewport. Keep a real side gutter on both. */
+/* Canvas child pages have no docs sidebar. The docs shell clears the
+   container cap, so restore the 1597px column and center it. Padding
+   keeps the column off the viewport edge below that cap. */
 #docs-view.is-child-page .vd-container-responsive {
+  max-width: var(--vd-container-2xl, 1597px);
+  margin-inline: auto;
   padding-inline: max(
     var(--docs-space-lg, 2.125rem),
     env(safe-area-inset-left, 0px),
     env(safe-area-inset-right, 0px)
   );
+}
+
+/* The title-row actions share row 2 with the page. Pin them to that
+   column so they overlay the title instead of opening a second track. */
+#docs-view.is-child-page .doc-content-toolbar {
+  grid-column: 1;
 }
 
 @media (min-width: 1200px) {

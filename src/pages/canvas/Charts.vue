@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { VdIcon } from "@vanduo-oss/vd3";
+import { useWaypoint, VdIcon } from "@vanduo-oss/vd3";
 import { nextTick, onMounted, ref } from "vue";
 import DocCodeSnippet from "@/shell/components/DocCodeSnippet.vue";
 import {
@@ -15,6 +15,9 @@ import {
   type Series,
   type VdChartType,
 } from "@vanduo-oss/vd3-charts";
+
+const chartsRoot = ref<HTMLElement | null>(null);
+useWaypoint(chartsRoot);
 
 // ---------------------------------------------------------------------------
 // Demo Datasets
@@ -1049,8 +1052,26 @@ const perfTable: [string, string][] = [
 </script>
 
 <template>
-  <section id="vd-charts">
-    <h5 class="demo-title charts-page-title">
+  <section id="vd-charts" ref="chartsRoot" class="charts-with-index">
+    <nav
+      class="charts-section-nav vd-waypoint-nav vd-waypoint-border"
+      data-vd-waypoint-nav="window"
+      aria-label="Chart sections"
+    >
+      <a href="#charts-overview">Overview</a>
+      <a href="#charts-core">Core Chart Types</a>
+      <a href="#charts-accuracy">Data Accuracy</a>
+      <a href="#charts-plugins">Plugin Chart Types</a>
+      <a href="#charts-scales">Scales &amp; Stacking</a>
+      <a href="#charts-zoom">Zoom &amp; Legend</a>
+      <a href="#charts-animation">Animation &amp; Locales</a>
+      <a href="#charts-export">Export</a>
+      <a href="#charts-performance">Performance</a>
+      <a href="#charts-custom">Custom Chart Types</a>
+      <a href="#charts-adaptive">Adaptive Layout</a>
+    </nav>
+    <div class="charts-article">
+    <h5 id="charts-overview" class="demo-title charts-page-title">
       <VdIcon name="chart-donut" />Charts
     </h5>
     <div class="vd-badge-group vd-mt-8 vd-mb-8">
@@ -1163,7 +1184,7 @@ const perfTable: [string, string][] = [
     <!-- ===================================================================== -->
     <!-- Core Chart Types Grid                                                 -->
     <!-- ===================================================================== -->
-    <h3 class="vd-mb-4" style="color: var(--vd-color-primary)">
+    <h3 id="charts-core" class="vd-mb-4" style="color: var(--vd-color-primary)">
       <VdIcon name="chart-line-up" /> Core Chart Types
     </h3>
     <p class="vd-text-muted vd-mb-6">
@@ -1298,7 +1319,7 @@ const perfTable: [string, string][] = [
     <!-- ===================================================================== -->
     <!-- Data Accuracy & Advanced Features                                    -->
     <!-- ===================================================================== -->
-    <h3 class="vd-mb-4" style="color: var(--vd-color-primary)">
+    <h3 id="charts-accuracy" class="vd-mb-4" style="color: var(--vd-color-primary)">
       <VdIcon name="sparkle" /> Data Accuracy & Advanced Features
     </h3>
     <p class="vd-text-muted vd-mb-6">
@@ -1431,7 +1452,7 @@ const perfTable: [string, string][] = [
     <!-- ===================================================================== -->
     <!-- v2 · Plugin chart types                                              -->
     <!-- ===================================================================== -->
-    <h3 class="vd-mb-4" style="color: var(--vd-color-primary)">
+    <h3 id="charts-plugins" class="vd-mb-4" style="color: var(--vd-color-primary)">
       <VdIcon name="puzzle-piece" /> Plugin Chart Types
       <span class="v2-tag">v2</span>
     </h3>
@@ -1639,7 +1660,7 @@ const perfTable: [string, string][] = [
     <!-- ===================================================================== -->
     <!-- v2 · Scales, time axes, curves, gaps, stacking                        -->
     <!-- ===================================================================== -->
-    <h3 class="vd-mb-4" style="color: var(--vd-color-primary)">
+    <h3 id="charts-scales" class="vd-mb-4" style="color: var(--vd-color-primary)">
       <VdIcon name="scales" /> Scales, Time Axes, Curves & Stacking
       <span class="v2-tag">v2</span>
     </h3>
@@ -1805,7 +1826,7 @@ const perfTable: [string, string][] = [
     <!-- ===================================================================== -->
     <!-- v2 · Zoom, crosshair, legend toggle                                   -->
     <!-- ===================================================================== -->
-    <h3 class="vd-mb-4" style="color: var(--vd-color-primary)">
+    <h3 id="charts-zoom" class="vd-mb-4" style="color: var(--vd-color-primary)">
       <VdIcon name="crosshair" /> Zoom, Crosshair & Legend Toggle
       <span class="v2-tag">v2</span>
     </h3>
@@ -1885,7 +1906,7 @@ const perfTable: [string, string][] = [
     <!-- ===================================================================== -->
     <!-- v2 · Animation, i18n / RTL / palettes                                 -->
     <!-- ===================================================================== -->
-    <h3 class="vd-mb-4" style="color: var(--vd-color-primary)">
+    <h3 id="charts-animation" class="vd-mb-4" style="color: var(--vd-color-primary)">
       <VdIcon name="globe" /> Animation, Locales, RTL & Palettes
       <span class="v2-tag">v2</span>
     </h3>
@@ -1975,7 +1996,7 @@ const perfTable: [string, string][] = [
     <!-- ===================================================================== -->
     <!-- v2 · Export                                                           -->
     <!-- ===================================================================== -->
-    <h3 class="vd-mb-4" style="color: var(--vd-color-primary)">
+    <h3 id="charts-export" class="vd-mb-4" style="color: var(--vd-color-primary)">
       <VdIcon name="download-simple" /> Export SVG / CSV / PNG
       <span class="v2-tag">v2</span>
     </h3>
@@ -2029,7 +2050,7 @@ const perfTable: [string, string][] = [
     <!-- ===================================================================== -->
     <!-- v2 · Performance at scale                                             -->
     <!-- ===================================================================== -->
-    <h3 class="vd-mb-4" style="color: var(--vd-color-primary)">
+    <h3 id="charts-performance" class="vd-mb-4" style="color: var(--vd-color-primary)">
       <VdIcon name="lightning" /> Performance at Scale
       <span class="v2-tag">v2</span>
     </h3>
@@ -2151,7 +2172,7 @@ const perfTable: [string, string][] = [
     <!-- ===================================================================== -->
     <!-- v2 · Custom chart types via the registry                              -->
     <!-- ===================================================================== -->
-    <h3 class="vd-mb-4" style="color: var(--vd-color-primary)">
+    <h3 id="charts-custom" class="vd-mb-4" style="color: var(--vd-color-primary)">
       <VdIcon name="puzzle-piece" /> Custom Chart Types
       <span class="v2-tag">v2</span>
     </h3>
@@ -2193,7 +2214,7 @@ const perfTable: [string, string][] = [
     <!-- ===================================================================== -->
     <!-- v2.0.1 · Stress-tested layout & data correctness                       -->
     <!-- ===================================================================== -->
-    <h3 class="vd-mb-4" style="color: var(--vd-color-primary)">
+    <h3 id="charts-adaptive" class="vd-mb-4" style="color: var(--vd-color-primary)">
       <VdIcon name="ruler" /> Adaptive Layout &amp; Data Correctness
       <span class="v2-tag">v2.0.1</span>
     </h3>
@@ -2541,12 +2562,68 @@ const perfTable: [string, string][] = [
         </div>
       </div>
     </div>
+    </div>
   </section>
 </template>
 
 <style scoped>
 .charts-page-title {
   margin-bottom: 0;
+}
+
+.charts-section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.85rem;
+  width: calc(100% - 18.5rem);
+  margin-bottom: var(--docs-space-md, 1.3125rem);
+}
+
+@container doc-content (max-width: 34rem) {
+  .charts-section-nav {
+    width: auto;
+  }
+}
+
+.charts-section-nav a {
+  color: var(--vd-text-secondary);
+  font-size: var(--vd-font-size-base, 1rem);
+  line-height: var(--vd-line-height-normal, 1.5);
+  text-decoration: none;
+}
+
+.charts-section-nav a:hover,
+.charts-section-nav a:focus-visible {
+  color: var(--vd-color-primary);
+}
+
+@media (min-width: 1920px) {
+  .charts-with-index {
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: start;
+    width: calc(100% + 12.5rem + 1rem);
+    margin-inline-start: calc(-12.5rem - 1rem);
+  }
+
+  .charts-section-nav {
+    position: sticky;
+    top: calc(var(--docs-sticky-offset, 1rem) + 0.5rem);
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0.2rem;
+    width: auto;
+    max-height: calc(100dvh - var(--docs-sticky-offset, 1rem) - 1.5rem);
+    margin-bottom: 0;
+    overflow: auto;
+  }
+
+  .charts-section-nav a {
+    padding-block: 0.2rem;
+  }
 }
 
 .v2-tag {
