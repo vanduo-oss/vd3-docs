@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  computed,
   defineAsyncComponent,
   onMounted,
   onScopeDispose,
@@ -8,14 +9,18 @@ import {
 } from "vue";
 import { RouterLink } from "vue-router";
 import {
+  PRIMARY_COLORS,
   VdBadge,
   VdButton,
+  VdColorRosette,
   VdGoldenBento,
   VdGoldenSection,
   VdIcon,
   VdSlider,
   VdStepper,
   VdSwitch,
+  useToast,
+  type ColorRosetteOption,
   type GoldenSurfaceName,
   type StepperStep,
 } from "@vanduo-oss/vd3";
@@ -24,6 +29,8 @@ import {
   VD3_COMPONENT_EXPORTS,
   VD3_COMPOSABLE_MODULES,
 } from "@/constants/vd3Catalog";
+import { DOCS_PRIMARY_SWATCH_KEYS } from "@/shell/constants/docsPrimary";
+import { useThemeStore } from "@/shell/stores/theme";
 import "@/styles/hero-display-font.css";
 
 const vd3Version = __VD3_VERSION__;
@@ -116,33 +123,42 @@ const pluggablePaletteSamples = [
   { name: "Catppuccin", color: "#8839ef" },
 ];
 
-const glassTiers = [
-  {
-    label: "Subtle · Step 2",
-    codes: [".vd-glass", ".vd-glass-2"],
-    detail: "Lightweight chrome wash for dense panels.",
-  },
-  {
-    label: "Adaptive · Step 3",
-    codes: [".vd-glass-3", ".vd-glass-caustic"],
-    detail: "Golden-angle 137.508° specular rim refraction.",
-  },
-  {
-    label: "Obsidian · Step 5",
-    codes: [".vd-glass-5", ".vd-glass-obsidian"],
-    detail: "Deep dark frost with contrast-safe fallback.",
-  },
-];
+const primaryKeySet = new Set<string>(DOCS_PRIMARY_SWATCH_KEYS);
+const primaryRosetteOptions: ColorRosetteOption[] = PRIMARY_COLORS.filter(
+  (color) => primaryKeySet.has(color.key),
+).map((color) => ({
+  value: color.key,
+  label: color.name,
+  color: color.color,
+}));
 
-const rootAttrs = [
-  "data-theme",
-  "data-palette",
-  "data-primary",
-  "data-neutral",
-  "data-radius",
-  "data-font",
-  "data-motion",
-];
+const theme = useThemeStore();
+const hoveredPrimary = ref<string | null>(null);
+
+function committedPrimary(): string {
+  const mode = theme.theme;
+  const dark =
+    mode === "dark" ||
+    (mode === "system" &&
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches);
+  return dark ? theme.primaryDark : theme.primaryLight;
+}
+
+function previewHomePrimary(key: string): void {
+  hoveredPrimary.value = key;
+  theme.previewPrimary(key);
+}
+
+function restoreHomePrimary(): void {
+  hoveredPrimary.value = null;
+  theme.previewPrimary(committedPrimary());
+}
+
+function commitHomePrimary(key: string): void {
+  hoveredPrimary.value = null;
+  theme.setPrimary(key);
+}
 
 const bentoSurfaces: {
   eyebrow: string;
@@ -172,14 +188,154 @@ const allFourteenSurfaces: Exclude<GoldenSurfaceName, "none">[] = [
   "caustic",
 ];
 
+const GLASS_STEPS = [
+  {
+    step: 1,
+    blur: "2px",
+    saturate: "1.2",
+    opacity: "0.08",
+    border: "0.12",
+    highlight: "0.12",
+    noise: "0.015",
+    shadow: "0 2px 10px rgba(0, 0, 0, 0.06)",
+  },
+  {
+    step: 2,
+    blur: "3px",
+    saturate: "1.3",
+    opacity: "0.12",
+    border: "0.16",
+    highlight: "0.14",
+    noise: "0.02",
+    shadow: "0 3px 14px rgba(0, 0, 0, 0.08)",
+  },
+  {
+    step: 3,
+    blur: "5px",
+    saturate: "1.45",
+    opacity: "0.16",
+    border: "0.2",
+    highlight: "0.18",
+    noise: "0.025",
+    shadow: "0 5px 18px rgba(0, 0, 0, 0.1)",
+  },
+  {
+    step: 5,
+    blur: "8px",
+    saturate: "1.7",
+    opacity: "0.2",
+    border: "0.24",
+    highlight: "0.22",
+    noise: "0.035",
+    shadow: "0 8px 28px rgba(0, 0, 0, 0.14)",
+  },
+  {
+    step: 8,
+    blur: "13px",
+    saturate: "1.9",
+    opacity: "0.28",
+    border: "0.3",
+    highlight: "0.26",
+    noise: "0.04",
+    shadow: "0 12px 36px rgba(0, 0, 0, 0.16)",
+  },
+  {
+    step: 13,
+    blur: "16px",
+    saturate: "2.05",
+    opacity: "0.32",
+    border: "0.34",
+    highlight: "0.28",
+    noise: "0.045",
+    shadow: "0 14px 40px rgba(0, 0, 0, 0.18)",
+  },
+  {
+    step: 21,
+    blur: "20px",
+    saturate: "2.2",
+    opacity: "0.38",
+    border: "0.38",
+    highlight: "0.3",
+    noise: "0.05",
+    shadow: "0 16px 48px rgba(0, 0, 0, 0.2)",
+  },
+  {
+    step: 34,
+    blur: "22px",
+    saturate: "2.35",
+    opacity: "0.46",
+    border: "0.44",
+    highlight: "0.34",
+    noise: "0.06",
+    shadow: "0 20px 56px rgba(0, 0, 0, 0.24)",
+  },
+  {
+    step: 55,
+    blur: "24px",
+    saturate: "2.5",
+    opacity: "0.55",
+    border: "0.5",
+    highlight: "0.38",
+    noise: "0.07",
+    shadow: "0 24px 64px rgba(0, 0, 0, 0.28)",
+  },
+  {
+    step: 89,
+    blur: "26px",
+    saturate: "2.7",
+    opacity: "0.66",
+    border: "0.58",
+    highlight: "0.42",
+    noise: "0.085",
+    shadow: "0 28px 72px rgba(0, 0, 0, 0.32)",
+  },
+] as const;
+
+const DEFAULT_GLASS_INDEX = GLASS_STEPS.findIndex((item) => item.step === 3);
+
 const demoEnabled = ref(true);
-const demoSlider = ref(62);
+const demoGlassIndex = ref(DEFAULT_GLASS_INDEX);
+const demoGlass = computed(
+  () => GLASS_STEPS[demoGlassIndex.value] ?? GLASS_STEPS[DEFAULT_GLASS_INDEX],
+);
+const playgroundGlassStyle = computed(() => {
+  const glass = demoGlass.value;
+  return {
+    "--home-glass-blur": glass.blur,
+    "--home-glass-saturate": glass.saturate,
+    "--home-glass-bg-opacity": glass.opacity,
+    "--home-glass-border-alpha": glass.border,
+    "--home-glass-highlight-alpha": glass.highlight,
+    "--home-glass-noise-opacity": glass.noise,
+    "--home-glass-shadow": glass.shadow,
+  };
+});
+
+function formatGlassIndex(index: number): string {
+  return String(GLASS_STEPS[index]?.step ?? demoGlass.value.step);
+}
+
 const demoStep = ref(1);
 const demoSteps: StepperStep[] = [
   { id: "tokens", label: "Tokens" },
   { id: "components", label: "Components" },
   { id: "publish", label: "Publish" },
 ];
+
+const toast = useToast();
+
+function advanceDemoStep(): void {
+  demoStep.value = (demoStep.value + 1) % demoSteps.length;
+}
+
+function showHomeToast(kind: "success" | "info" | "warning"): void {
+  const message = {
+    success: "Theme choice saved.",
+    info: "Toast, modal, and tooltip share this feedback set.",
+    warning: "Check the message before it dismisses.",
+  }[kind];
+  toast[kind](message);
+}
 
 const packBadges = [
   "Phosphor",
@@ -385,13 +541,13 @@ const ecosystemLedger = [
         </template>
       </VdGoldenSection>
 
-      <!-- 02 · Color, Palettes & Seemore Glass -->
+      <!-- 02 · Color & Palettes -->
       <VdGoldenSection
         id="home-chapter-02"
         data-home-chapter="02"
         class="home-chapter"
-        eyebrow="02 · COLOR & GLASS"
-        title="Fibonacci Palette & Seemore Glass"
+        eyebrow="02 · COLOR"
+        title="Fibonacci Palette"
         surface="dots"
         :surface-step="5"
         :glass-step="3"
@@ -410,11 +566,6 @@ const ecosystemLedger = [
             <code>--vd-fib-*</code>.
           </li>
           <li>
-            <strong>Seemore Glass Tiers</strong> — <code>.vd-glass-2</code>,
-            <code>.vd-glass-3</code>, <code>.vd-glass-caustic</code>, and
-            <code>.vd-glass-obsidian</code> with reduced-transparency fallbacks.
-          </li>
-          <li>
             <strong>SSR-Safe Root Attributes</strong> — Live theme state lives
             on <code>&lt;html data-*&gt;</code> with zero flicker.
           </li>
@@ -425,9 +576,6 @@ const ecosystemLedger = [
             class="vd-btn vd-btn-outline vd-btn-ring"
           >
             <VdIcon name="palette" /> Color Palette
-          </RouterLink>
-          <RouterLink to="/effects/glass" class="vd-btn vd-btn-outline">
-            <VdIcon name="sparkle" /> Seemore Glass
           </RouterLink>
           <RouterLink
             to="/components/theme-customizer"
@@ -480,39 +628,18 @@ const ecosystemLedger = [
               </div>
             </div>
 
-            <hr class="home-spec-divider" />
-
-            <div class="home-spec-block">
-              <div class="home-spec-header">
-                <h4 class="home-spec-title">
-                  <VdIcon name="sparkle" /> Seemore Glass &amp; Root Contract
-                </h4>
-                <code class="home-spec-badge">137.508°</code>
-              </div>
-              <div class="home-glass-tiers">
-                <div
-                  v-for="tier in glassTiers"
-                  :key="tier.label"
-                  class="home-glass-tier-card"
-                >
-                  <div class="home-glass-tier-label">{{ tier.label }}</div>
-                  <div class="home-glass-tier-codes">
-                    <code v-for="code in tier.codes" :key="code">{{
-                      code
-                    }}</code>
-                  </div>
-                  <div class="home-glass-tier-detail">{{ tier.detail }}</div>
-                </div>
-              </div>
-              <div class="home-attr-pills">
-                <code
-                  v-for="attr in rootAttrs"
-                  :key="attr"
-                  class="home-attr-pill"
-                >
-                  {{ attr }}
-                </code>
-              </div>
+            <div class="home-primary-rosette">
+              <VdColorRosette
+                shape="blade"
+                ariaLabel="Primary color"
+                :legend="`Primary · ${primaryRosetteOptions.length}`"
+                :options="primaryRosetteOptions"
+                :model-value="theme.primary"
+                :hovered="hoveredPrimary"
+                @update:model-value="commitHomePrimary"
+                @hover="previewHomePrimary"
+                @leave="restoreHomePrimary"
+              />
             </div>
           </div>
         </template>
@@ -611,50 +738,46 @@ const ecosystemLedger = [
         </template>
       </VdGoldenSection>
 
-      <!-- 04 · Components Built for Vue 3 -->
+      <!-- 04 · Seemore Glass -->
       <VdGoldenSection
         id="home-chapter-04"
         data-home-chapter="04"
         class="home-chapter"
-        eyebrow="04 · VUE 3 COMPONENTS"
-        :title="`${VD3_COMPONENT_EXPORTS} Components Built for Production`"
+        eyebrow="04 · SEEMORE GLASS"
+        title="Strength from 1 to 89"
         surface="mesh"
         :surface-step="5"
         :glass-step="3"
         :reversed="true"
         :parallax="true"
+        :style="playgroundGlassStyle"
       >
         <template #lead>
-          Accessible, keyboard-first Vue 3 components powered by
-          {{ VD3_COMPOSABLE_MODULES }} SSR-safe composables — zero Pinia
-          requirement and zero legacy DOM-scan globals.
+          The slider walks that panel through the ten Seemore Glass steps.
+          Each step bundles blur, tint, edge, and shadow.
         </template>
         <ul class="home-chapter-list">
           <li>
-            <strong>v2.0 Additions</strong> — <code>&lt;VdStepper&gt;</code>,
-            <code>&lt;VdDatepicker&gt;</code>,
-            <code>&lt;VdTimepicker&gt;</code>, <code>&lt;VdFlexDeck&gt;</code>,
-            <code>&lt;VdGoldenSection&gt;</code>, and
-            <code>&lt;VdGoldenBento&gt;</code>.
+            <strong>Fibonacci steps</strong> —
+            <code>.vd-glass-1</code> through <code>.vd-glass-89</code>: 1, 2,
+            3, 5, 8, 13, 21, 34, 55, 89.
           </li>
           <li>
-            <strong>Clean-Room Polish</strong> — Progress-synced sliders,
-            dual-thumb range support, roving toolbars, and module-scoped
-            singletons.
+            <strong>Adaptive wash</strong> —
+            <code>.vd-glass-adaptive</code> follows the active primary.
+            <code>prefers-reduced-transparency</code> falls back to a solid
+            panel.
           </li>
         </ul>
         <template #actions>
           <RouterLink
-            to="/components/button"
+            to="/effects/glass"
             class="vd-btn vd-btn-outline vd-btn-ring"
           >
-            <VdIcon name="cube" /> Components Reference
+            <VdIcon name="sparkle" /> Seemore Glass
           </RouterLink>
-          <RouterLink to="/components/stepper" class="vd-btn vd-btn-outline">
-            <VdIcon name="check-circle" /> Stepper
-          </RouterLink>
-          <RouterLink to="/components/flex-deck" class="vd-btn vd-btn-outline">
-            <VdIcon name="layers" /> Flex Deck
+          <RouterLink to="/core/golden-sections" class="vd-btn vd-btn-outline">
+            <VdIcon name="grid-four" /> Golden Sections
           </RouterLink>
         </template>
         <template #aside>
@@ -662,48 +785,39 @@ const ecosystemLedger = [
             <div class="home-spec-block">
               <div class="home-spec-header">
                 <h4 class="home-spec-title">
-                  <VdIcon name="puzzle-piece" /> Live Component Playground
+                  <VdIcon name="drop-half-bottom" /> Glass strength
                 </h4>
                 <VdBadge :variant="demoEnabled ? 'primary' : 'secondary'">
                   {{ demoEnabled ? "Interactive" : "Paused" }}
                 </VdBadge>
               </div>
-              <VdStepper v-model="demoStep" :steps="demoSteps" />
               <div class="home-playground-row">
                 <VdSlider
-                  v-model="demoSlider"
+                  v-model="demoGlassIndex"
+                  :min="0"
+                  :max="GLASS_STEPS.length - 1"
+                  :step="1"
+                  :ticks="true"
+                  :format-value="formatGlassIndex"
                   :disabled="!demoEnabled"
-                  aria-label="Live component demo slider"
+                  :aria-label="`Glass strength, step ${demoGlass.step}`"
                 />
                 <div class="home-playground-controls">
                   <div class="vd-d-flex items-center vd-gap-5">
                     <VdSwitch
                       v-model="demoEnabled"
-                      aria-label="Toggle live controls"
+                      aria-label="Toggle glass strength"
                     />
-                    <span class="vd-text-sm">Controls ({{ demoSlider }}%)</span>
+                    <span class="vd-text-sm">Glass {{ demoGlass.step }}</span>
                   </div>
-                  <div class="docs-actions-row">
-                    <VdButton
-                      size="sm"
-                      outline
-                      :disabled="!demoEnabled"
-                      @click="demoStep = (demoStep + 1) % demoSteps.length"
-                    >
-                      Next Step
-                    </VdButton>
-                    <VdButton
-                      size="sm"
-                      variant="primary"
-                      :disabled="!demoEnabled"
-                      @click="
-                        demoSlider = 62;
-                        demoStep = 1;
-                      "
-                    >
-                      Reset
-                    </VdButton>
-                  </div>
+                  <VdButton
+                    size="sm"
+                    variant="primary"
+                    :disabled="!demoEnabled"
+                    @click="demoGlassIndex = DEFAULT_GLASS_INDEX"
+                  >
+                    Reset
+                  </VdButton>
                 </div>
               </div>
             </div>
@@ -711,12 +825,211 @@ const ecosystemLedger = [
         </template>
       </VdGoldenSection>
 
-      <!-- 05 · Clean-Room Core & Pluggable Icon Packs -->
+      <!-- 05 · Stepper -->
       <VdGoldenSection
         id="home-chapter-05"
         data-home-chapter="05"
         class="home-chapter"
-        eyebrow="05 · CLEAN-ROOM MIT CORE"
+        eyebrow="05 · STEPPER"
+        title="A Step You Can Click"
+        surface="stripe"
+        :surface-step="5"
+        :glass-step="3"
+        :parallax="true"
+      >
+        <template #lead>
+          <code>&lt;VdStepper&gt;</code> keeps a short sequence in view. Click
+          a step, or advance with Next.
+        </template>
+        <ul class="home-chapter-list">
+          <li>
+            <strong>Clickable steps</strong> — Each circle is a button when
+            <code>clickable</code> is set, and completed steps show a check.
+          </li>
+          <li>
+            <strong>v-model</strong> — The active index is yours. Next wraps
+            this demo back to Tokens.
+          </li>
+        </ul>
+        <template #actions>
+          <RouterLink
+            to="/components/stepper"
+            class="vd-btn vd-btn-outline vd-btn-ring"
+          >
+            <VdIcon name="check-circle" /> Stepper
+          </RouterLink>
+        </template>
+        <template #aside>
+          <div class="home-spec-panel">
+            <div class="home-spec-block">
+              <div class="home-spec-header">
+                <h4 class="home-spec-title">
+                  <VdIcon name="check-circle" /> Release steps
+                </h4>
+              </div>
+              <VdStepper v-model="demoStep" :steps="demoSteps" clickable />
+              <div class="demo-control-row vd-mt-6">
+                <VdButton size="sm" variant="primary" @click="advanceDemoStep">
+                  Next
+                </VdButton>
+              </div>
+            </div>
+          </div>
+        </template>
+      </VdGoldenSection>
+
+      <!-- 06 · Timeline -->
+      <VdGoldenSection
+        id="home-chapter-06"
+        data-home-chapter="06"
+        class="home-chapter"
+        eyebrow="06 · TIMELINE"
+        title="Dated Events on a Spine"
+        surface="aurora"
+        :surface-step="5"
+        :glass-step="3"
+        :reversed="true"
+        :parallax="true"
+      >
+        <template #lead>
+          <code>.vd-timeline</code> stacks dated entries on a vertical spine.
+          Markers and cards style independently.
+        </template>
+        <ul class="home-chapter-list">
+          <li>
+            <strong>Markers</strong> — Success, warning, and danger classes
+            color the dot without changing the layout.
+          </li>
+          <li>
+            <strong>Static or played</strong> — Leave it as markup, or add
+            <code>.vd-timeline-playback</code> and drive it with buttons.
+          </li>
+        </ul>
+        <template #actions>
+          <RouterLink
+            to="/components/timeline"
+            class="vd-btn vd-btn-outline vd-btn-ring"
+          >
+            <VdIcon name="list-numbers" /> Timeline
+          </RouterLink>
+        </template>
+        <template #aside>
+          <div class="home-spec-panel">
+            <div class="vd-timeline">
+              <div class="vd-timeline-item vd-timeline-success">
+                <div class="vd-timeline-marker"></div>
+                <div class="vd-timeline-content">
+                  <span class="vd-timeline-date">2026</span>
+                  <h4 class="vd-timeline-title">Charts and flowchart</h4>
+                  <p class="vd-timeline-text">
+                    Canvas packages ship beside the core.
+                  </p>
+                </div>
+              </div>
+              <div class="vd-timeline-item">
+                <div class="vd-timeline-marker"></div>
+                <div class="vd-timeline-content">
+                  <span class="vd-timeline-date">v2</span>
+                  <h4 class="vd-timeline-title">Stepper, toast, timeline</h4>
+                  <p class="vd-timeline-text">
+                    Feedback and sequence components join the set.
+                  </p>
+                </div>
+              </div>
+              <div class="vd-timeline-item vd-timeline-warning">
+                <div class="vd-timeline-marker"></div>
+                <div class="vd-timeline-content">
+                  <span class="vd-timeline-date">Tokens</span>
+                  <h4 class="vd-timeline-title">Fibonacci spine</h4>
+                  <p class="vd-timeline-text">
+                    Spacing, type, and glass share one scale.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </template>
+      </VdGoldenSection>
+
+      <!-- 07 · Toast -->
+      <VdGoldenSection
+        id="home-chapter-07"
+        data-home-chapter="07"
+        class="home-chapter"
+        eyebrow="07 · TOAST"
+        title="A Message That Leaves on Its Own"
+        surface="dots"
+        :surface-step="5"
+        :glass-step="3"
+        :parallax="true"
+      >
+        <template #lead>
+          <code>useToast()</code> queues a short message. Modal and tooltip
+          cover the longer conversation and the hover hint.
+        </template>
+        <ul class="home-chapter-list">
+          <li>
+            <strong>Four tones</strong> — Success, info, warning, and error,
+            each with its own icon and color.
+          </li>
+          <li>
+            <strong>One container</strong> —
+            <code>&lt;VdToastContainer&gt;</code> renders the queue. These
+            buttons only enqueue.
+          </li>
+        </ul>
+        <template #actions>
+          <RouterLink
+            to="/components/toast"
+            class="vd-btn vd-btn-outline vd-btn-ring"
+          >
+            <VdIcon name="bell" /> Toast
+          </RouterLink>
+          <RouterLink to="/components/modal" class="vd-btn vd-btn-outline">
+            <VdIcon name="frame-corners" /> Modal
+          </RouterLink>
+          <RouterLink to="/components/tooltip" class="vd-btn vd-btn-outline">
+            <VdIcon name="chat-centered" /> Tooltip
+          </RouterLink>
+        </template>
+        <template #aside>
+          <div class="home-spec-panel">
+            <div class="home-spec-block">
+              <div class="home-spec-header">
+                <h4 class="home-spec-title">
+                  <VdIcon name="bell" /> Send a toast
+                </h4>
+              </div>
+              <div class="demo-control-row">
+                <VdButton
+                  size="sm"
+                  variant="success"
+                  @click="showHomeToast('success')"
+                >
+                  Success
+                </VdButton>
+                <VdButton size="sm" outline @click="showHomeToast('info')">
+                  Info
+                </VdButton>
+                <VdButton
+                  size="sm"
+                  variant="warning"
+                  @click="showHomeToast('warning')"
+                >
+                  Warning
+                </VdButton>
+              </div>
+            </div>
+          </div>
+        </template>
+      </VdGoldenSection>
+
+      <!-- 08 · Clean-Room Core & Pluggable Icon Packs -->
+      <VdGoldenSection
+        id="home-chapter-08"
+        data-home-chapter="08"
+        class="home-chapter"
+        eyebrow="08 · CLEAN-ROOM MIT CORE"
         title="Zero Third-Party Code & Pluggable Icons"
         surface="noise"
         :surface-step="5"
@@ -787,12 +1100,12 @@ const ecosystemLedger = [
         </template>
       </VdGoldenSection>
 
-      <!-- 06 · @vanduo-oss/vd3-charts -->
+      <!-- 09 · @vanduo-oss/vd3-charts -->
       <VdGoldenSection
-        id="home-chapter-06"
-        data-home-chapter="06"
+        id="home-chapter-09"
+        data-home-chapter="09"
         class="home-chapter"
-        eyebrow="06 · @VANDUO-OSS/VD3-CHARTS"
+        eyebrow="09 · @VANDUO-OSS/VD3-CHARTS"
         title="SVG Data Visualization on the Same Token Spine"
         surface="golden-wave"
         :surface-step="5"
@@ -843,12 +1156,12 @@ const ecosystemLedger = [
         </template>
       </VdGoldenSection>
 
-      <!-- 07 · @vanduo-oss/vd3-flowchart -->
+      <!-- 10 · @vanduo-oss/vd3-flowchart -->
       <VdGoldenSection
-        id="home-chapter-07"
-        data-home-chapter="07"
+        id="home-chapter-10"
+        data-home-chapter="10"
         class="home-chapter"
-        eyebrow="07 · @VANDUO-OSS/VD3-FLOWCHART"
+        eyebrow="10 · @VANDUO-OSS/VD3-FLOWCHART"
         title="Interactive Flowchart & Architecture Editor"
         surface="phyllotaxis"
         :surface-step="5"
@@ -896,12 +1209,12 @@ const ecosystemLedger = [
         </template>
       </VdGoldenSection>
 
-      <!-- 08 · Docs for Humans & Agents -->
+      <!-- 11 · Docs for Humans & Agents -->
       <VdGoldenSection
-        id="home-chapter-08"
-        data-home-chapter="08"
+        id="home-chapter-11"
+        data-home-chapter="11"
         class="home-chapter home-chapter-last"
-        eyebrow="08 · HUMANS & AGENTS"
+        eyebrow="11 · HUMANS & AGENTS"
         title="One Corpus for Browsers and Coding Agents"
         surface="spiral"
         :surface-step="5"
@@ -1016,6 +1329,54 @@ const ecosystemLedger = [
   .hero-title-copy {
     align-items: center;
     text-align: center;
+  }
+}
+
+.home-primary-rosette {
+  width: min(23.75rem, 100%);
+  margin-inline: auto;
+  margin-top: var(--docs-space-md, 1.3125rem);
+}
+
+.home-primary-rosette :deep(.vd-color-rosette) {
+  --vd-rosette-size: 100%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* The golden-section panel paints a fixed frost over .vd-glass-3.
+   Restate the material here so the slider's step variables show. */
+#home-chapter-04 :deep(.vd-golden-section-aside) {
+  --vd-glass-blur: var(--home-glass-blur);
+  --vd-glass-saturate: var(--home-glass-saturate);
+  --vd-glass-bg-opacity: var(--home-glass-bg-opacity);
+  --vd-glass-border-alpha: var(--home-glass-border-alpha);
+  --vd-glass-highlight-alpha: var(--home-glass-highlight-alpha);
+  --vd-glass-noise-opacity: var(--home-glass-noise-opacity);
+  --vd-glass-shadow: var(--home-glass-shadow);
+  background: linear-gradient(
+    var(--vd-golden-angle, 137.508deg),
+    color-mix(in oklab, var(--vd-color-primary) 22%, var(--vd-glass-bg-light))
+      0%,
+    color-mix(in oklab, var(--vd-bg-primary) 36%, var(--vd-glass-bg-light)) 100%
+  );
+  border-color: color-mix(
+    in oklab,
+    var(--vd-color-primary) 22%,
+    var(--vd-glass-border-light)
+  );
+  box-shadow: var(--vd-glass-shadow);
+  backdrop-filter: blur(var(--vd-glass-blur)) saturate(var(--vd-glass-saturate));
+  -webkit-backdrop-filter: blur(var(--vd-glass-blur))
+    saturate(var(--vd-glass-saturate));
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #home-chapter-04 :deep(.vd-golden-section-aside) {
+    background: var(--vd-bg-primary);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
 </style>
