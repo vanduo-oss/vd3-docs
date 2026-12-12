@@ -135,7 +135,8 @@ describe("package changelog", () => {
     expect(chartsCards[0].attributes("id")).toBe("charts-2-0-1");
     expect(headerText(chartsCards[0])).toContain("v2.0.1");
     expect(headerText(chartsCards[0])).toContain("December 2026");
-    expect(chartsCards[0].text()).toContain("not yet published to npm");
+    expect(chartsCards[0].text()).toContain("@vanduo-oss/vd3-charts@2.0.1");
+    expect(chartsCards[0].text()).not.toContain("not yet published to npm");
     expect(chartsCards[0].text()).not.toContain("release candidate");
     expect(headerText(chartsCards[0])).toContain("Latest");
     expect(chartsCards[0].text()).toContain("connectNulls: false");

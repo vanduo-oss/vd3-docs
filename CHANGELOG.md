@@ -7,9 +7,9 @@ It is not published to npm and keeps no package release history of its own.
 
 ### Changed
 
-- Dogfood `@vanduo-oss/vd3-charts@2.0.1` (merged on GitHub via `dev-v201`, not yet published to npm): pin the dependency to `2.0.1` and stage the local `../vd3-charts` build over `node_modules` with `node scripts/local-pkg.mjs stage vd3-charts` — this also refreshes the staged `SKILL.md`, `CHANGELOG.md`, `README.md`, and `recipes/` the agentic skills consume. Lockfile intentionally stale until 2.0.1 publishes. Docs version bumped to 2.0.1.
+- Dogfood published `@vanduo-oss/vd3-charts@2.0.1`: pin the dependency to `2.0.1` and resolve the registry tarball in the lockfile. Docs version bumped to 2.0.1.
 - `/canvas/charts`: new "Adaptive Layout & Data Correctness (v2.0.1)" section dogfooding the stress-audit fixes live — multi-series null gaps with `connectNulls: false`, ordinal labels staying categorical, crowded X-tick auto-fit, adaptive margins for wide Y labels and the title+legend row, explicit `palette` winning over CSS `--vd-chart-N` tokens, two-way legend toggle ("No data" while hidden), pruned data labels with negatives below bars, and funnel stage-label contrast. Component API table rows updated for 2.0.1 semantics, plus a "v2.0.1 Hardening" code snippet.
-- `/changelog`: new `charts-2-0-1` card marked Latest with a "not yet published to npm" note (merged `dev-v201`, dogfooded locally); `charts-2-0-0` loses the Latest badge. Unit specs updated (`VD_CHARTS_VERSION` 2.0.1, changelog cards).
+- `/changelog`: new `charts-2-0-1` card marked Latest now that 2.0.1 is on npm; `charts-2-0-0` loses the Latest badge. Unit specs updated (`VD_CHARTS_VERSION` 2.0.1, changelog cards).
 - Guides: `@vanduo-oss/vd3-charts@2.0.1` pin in Production Best Practices and "dogfood 2.0.1" in the ecosystem overview (vd3 and vd3-flowchart stay at 2.0.0). Home and docs-landing version badges pick up 2.0.1 automatically via `__VD3_CHARTS_VERSION__`.
 
 ## 1.10.0 — 2026-12-04

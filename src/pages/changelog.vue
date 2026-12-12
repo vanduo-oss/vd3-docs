@@ -3733,11 +3733,9 @@ useAffix(root);
                   — library defects and visual-stress edge cases found across an
                   8-page stress-test workbench, with expanded 2-tier
                   visual/geometric QA gates. No API changes; rendering is
-                  unchanged for inputs that did not exhibit a defect. Merged on
-                  GitHub (<code>dev-v201</code>) and dogfooded by this docs
-                  build via a locally staged package —
-                  <strong>not yet published to npm</strong>. See the live demos
-                  on the
+                  unchanged for inputs that did not exhibit a defect. Published
+                  to npm as <code>@vanduo-oss/vd3-charts@2.0.1</code>. See the
+                  live demos on the
                   <RouterLink to="/canvas/charts">Charts page</RouterLink>.
                 </p>
                 <div class="change-group">
