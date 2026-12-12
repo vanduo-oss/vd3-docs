@@ -44,7 +44,7 @@ const repos: [string, string, string][] = [
   [
     "vd3-charts",
     "@vanduo-oss/vd3-charts",
-    "Dedicated charts package: six SVG built-ins plus ten plugin types (gauge…combo), an opt-in canvas renderer with LTTB decimation for 100k points, zoom/crosshair, export, and i18n/RTL. Same tokens as VD3 UI. These docs dogfood 2.0.0.",
+    "Dedicated charts package: six SVG built-ins plus ten plugin types (gauge…combo), an opt-in canvas renderer with LTTB decimation for 100k points, zoom/crosshair, export, and i18n/RTL. Same tokens as VD3 UI. These docs dogfood 2.0.1.",
   ],
   [
     "vd3-flowchart",

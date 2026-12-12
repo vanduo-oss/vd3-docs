@@ -298,6 +298,78 @@ const legendSeries = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
 }));
 
 // ---------------------------------------------------------------------------
+// v2.0.1 · Stress-tested layout & data correctness
+// ---------------------------------------------------------------------------
+
+// Multi-series null gaps: y: null is a gap (never coerced to zero), the
+// categorical X order survives, and connectNulls: false splits the paths.
+const gapSeriesData = [
+  { x: "Day 1", alpha: 3, beta: 5 },
+  { x: "Day 2", alpha: null, beta: 4 },
+  { x: "Day 3", alpha: 7, beta: null },
+  { x: "Day 4", alpha: 6, beta: 8 },
+  { x: "Day 5", alpha: null, beta: 6 },
+  { x: "Day 6", alpha: 9, beta: 7 },
+];
+const gapSeries: Series[] = [
+  { name: "Alpha", y: "alpha" },
+  { name: "Beta", y: "beta" },
+];
+
+// Ordinal labels that look date-ish stay categorical (no time-axis corruption).
+const ordinalData = [
+  { label: "Day 1", v: 4 },
+  { label: "Cohort 2024", v: 9 },
+  { label: "Wave 1 2024", v: 6 },
+  { label: "Plan 2024", v: 3 },
+  { label: "2024-99-99", v: 7 },
+];
+
+// Crowded X labels auto-fit: thinning, ellipsis truncation, or -90° rotation —
+// with the bottom/left margins growing to fit.
+const crowdedData = Array.from({ length: 14 }, (_, i) => ({
+  label: `Enterprise rollout phase ${String(i + 1).padStart(2, "0")}`,
+  v: 20 + ((i * 37) % 60),
+}));
+
+// Wide Y tick labels grow the left margin; a title and a top legend share one
+// row only when both fit, otherwise the legend wraps below and margin.top grows.
+const wideYData = [
+  { month: "Jan", product: 12_400_000, service: 8_200_000 },
+  { month: "Feb", product: 15_900_000, service: 9_750_000 },
+  { month: "Mar", product: 14_100_000, service: 11_300_000 },
+  { month: "Apr", product: 18_600_000, service: 10_900_000 },
+];
+const wideYSeries: Series[] = [
+  { name: "Product", y: "product" },
+  { name: "Service", y: "service" },
+];
+
+// Overlapping data labels are pruned deterministically; negative bar labels
+// render below the bar.
+const denseLabelData = [
+  { k: "A", v: 42 },
+  { k: "B", v: -18 },
+  { k: "C", v: 55 },
+  { k: "D", v: 39 },
+  { k: "E", v: -7 },
+  { k: "F", v: 61 },
+  { k: "G", v: 33 },
+  { k: "H", v: -25 },
+  { k: "I", v: 48 },
+  { k: "J", v: 52 },
+];
+
+// Funnel stage labels keep a contrasting fill inside the stage, or move outside
+// only when that fits more characters.
+const funnelLongStages = [
+  { label: "Visited the marketing site", value: 10_000 },
+  { label: "Signed up for a free trial", value: 4_200 },
+  { label: "Activated the workspace", value: 2_500 },
+  { label: "Converted to a paid plan", value: 900 },
+];
+
+// ---------------------------------------------------------------------------
 // v2 · Animation / i18n / RTL / palettes
 // ---------------------------------------------------------------------------
 
@@ -568,6 +640,30 @@ const v2CapabilitiesUsage = `<!-- Scales, calendar time axis, curves, stacking, 
 <VdChart type="bar" :data="rows" x="month" :series="series" palette="colorblind" />
 <VdChart type="bar" :data="rows" x="month" :series="manySeries" legend-toggle />`;
 
+const v201Usage = `<!-- v2.0.1: stress-tested layout & data correctness -->
+<!-- Null gaps never corrupt the categorical X order; connectNulls: false
+     splits multi-series paths at gaps, and y: null is a gap, never zero. -->
+<VdChart type="line" :data="rows" x="x" :series="series" :connect-nulls="false" />
+
+<!-- Ordinal labels like "Day 1", "Cohort 2024", or "2024-99-99" stay categorical -->
+<VdChart type="bar" :data="rows" x="label" y="v" />
+
+<!-- Crowded X labels auto-fit (thin / ellipsize / rotate -90°); margins grow for
+     wide Y labels, the title+legend row, and labels poking into chrome.
+     Overlapping data labels are pruned; negative bar labels sit below bars. -->
+<VdChart type="bar" :data="many" x="label" y="v" :data-labels="true" />
+
+<!-- An explicit palette wins over the CSS --vd-chart-N tokens even with
+     '@vanduo-oss/vd3-charts/css' imported; custom arrays keep their full length.
+     theme: { colors: [...] } still wins over everything. -->
+<VdChart type="bar" :data="rows" x="month" :series="series" palette="colorblind" />
+
+<!-- Legend toggle is two-way: hiding every slice renders "No data" while the
+     legend stays interactive (also radar). direction="rtl" mirrors categorical
+     order on every categorical chart type. stack="percent" ticks read 0%..100%. -->
+<VdChart type="donut" :data="slices" label="label" value="value" :legend="{ toggle: true }" />
+<VdChart type="bar" :data="rows" x="month" :series="series" stack="percent" direction="rtl" />`;
+
 const customTypeUsage = `<script setup lang="ts">
 import { VdChart, registerChartType, type ChartInstance } from '@vanduo-oss/vd3-charts';
 
@@ -740,7 +836,7 @@ const vue3Api: [string, string][] = [
   ],
   [
     ":width / :height / :margin",
-    "Explicit SVG width, container min-height in px (default 300), and plot margin override ({ top, right, bottom, left } or number).",
+    "Explicit SVG width, container min-height in px (default 300), and plot margin override ({ top, right, bottom, left } or number). v2.0.1: explicit width/height are honored as-is — the 160/140 px floors apply only to measured sizes.",
   ],
   [
     ":theme / :tooltip / :responsive",
@@ -764,11 +860,11 @@ const vue3Api: [string, string][] = [
   ],
   [
     ":bar-padding / :x-scale",
-    "Bar band padding (0–0.8, default 0.18) and horizontal scale type ('band' | 'point' | 'linear' | 'time'; date-like strings auto-detect as time).",
+    "Bar band padding (0–0.8, default 0.18) and horizontal scale type ('band' | 'point' | 'linear' | 'time'; date-like strings auto-detect as time). v2.0.1: only real date formats auto-detect — ordinal labels like 'Day 1', 'Cohort 2024', or '2024-99-99' stay categorical.",
   ],
   [
     ":data-labels",
-    "true or { format, color } — draw value labels on each mark.",
+    "true or { format, color } — draw value labels on each mark. v2.0.1: overlapping labels are pruned deterministically, and negative bar labels render below the bar.",
   ],
   [":annotations", "Reference lines: [{ y?, x?, label?, color?, dash? }]."],
   [
@@ -781,7 +877,7 @@ const vue3Api: [string, string][] = [
   ],
   [
     ":legend / :legend-toggle",
-    "true, false, or { position: 'top' | 'right', toggle: true } — shown by default for multi-series and polar charts. Toggle renders legend items as buttons that hide/show series; long legends page as '+N more'.",
+    "true, false, or { position: 'top' | 'right', toggle: true } — shown by default for multi-series and polar charts. Toggle renders legend items as buttons that hide/show series; long legends page as '+N more'. v2.0.1: toggle is two-way — hiding every slice renders 'No data' while the legend stays interactive (also radar series).",
   ],
   [
     "@bar-click / @point-click / @slice-click",
@@ -805,11 +901,11 @@ const vue3Api: [string, string][] = [
   ],
   [
     ":connect-nulls",
-    "v2: bridge null y gaps (default true = 1.x behavior); false leaves a gap.",
+    "v2: bridge null y gaps (default true = 1.x behavior); false leaves a gap. v2.0.1: multi-series paths split at gaps and null y is never coerced to zero.",
   ],
   [
     ":stack",
-    "v2: stack bar/area series — true, 'percent' (100% stack), or a group key string.",
+    "v2: stack bar/area series — true, 'percent' (100% stack), or a group key string. v2.0.1: 'percent' formats Y ticks as 0%..100% unless yFormat is set.",
   ],
   [
     ":zoom",
@@ -827,10 +923,13 @@ const vue3Api: [string, string][] = [
     ":locale",
     "v2: BCP-47 locale for all Intl number/date output (axes, tooltips, data table, toCSV). Pair with setNumberFormatter() for a global override.",
   ],
-  [":direction", "v2: 'ltr' (default) | 'rtl' layout direction."],
+  [
+    ":direction",
+    "v2: 'ltr' (default) | 'rtl' layout direction. v2.0.1: 'rtl' mirrors categorical order on every categorical chart type (line, area, scatter, bubble, histogram, boxplot, candlestick included).",
+  ],
   [
     ":palette",
-    "v2: 'default' | 'colorblind' | array of CSS colors for categorical series.",
+    "v2: 'default' | 'colorblind' | array of CSS colors for categorical series. v2.0.1: an explicit palette wins over the CSS --vd-chart-N tokens even when /css is imported, and custom arrays keep their full length (> 8); theme.colors still wins over everything.",
   ],
   [
     "plugin accessors",
@@ -972,6 +1071,9 @@ const perfTable: [string, string][] = [
         ><VdIcon name="crosshair" /> zoom &amp; crosshair</span
       >
       <span class="a11y-pill"><VdIcon name="globe" /> locales &amp; RTL</span>
+      <span class="a11y-pill"
+        ><VdIcon name="ruler" /> v2.0.1 stress-tested layout</span
+      >
     </div>
 
     <p class="vd-mb-6">
@@ -2088,6 +2190,201 @@ const perfTable: [string, string][] = [
       </div>
     </div>
 
+    <!-- ===================================================================== -->
+    <!-- v2.0.1 · Stress-tested layout & data correctness                       -->
+    <!-- ===================================================================== -->
+    <h3 class="vd-mb-4" style="color: var(--vd-color-primary)">
+      <VdIcon name="ruler" /> Adaptive Layout &amp; Data Correctness
+      <span class="v2-tag">v2.0.1</span>
+    </h3>
+    <p class="vd-text-muted vd-mb-6">
+      v2.0.1 hardened every chart type against an 8-page stress workbench:
+      <code>y: null</code> is always a gap (never coerced to zero) and no longer
+      corrupts the categorical X order or loops lines backwards; ordinal labels
+      like <code>"Day 1"</code> stay categorical; crowded X labels auto-fit
+      (thinning, ellipsis, or -90° rotation) while margins grow for wide Y
+      labels, the title/legend row, and labels poking into chrome; an explicit
+      <code>palette</code> wins over the CSS <code>--vd-chart-N</code> tokens;
+      legend toggle is two-way; overlapping data labels are pruned. Charts that
+      already fit render exactly as in 2.0.0.
+    </p>
+
+    <div class="vd-row vd-mb-8">
+      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+        <div class="vd-card demo-card">
+          <div class="vd-card-header">
+            <h6><VdIcon name="chart-line-up" /> Multi-series null gaps</h6>
+          </div>
+          <div class="vd-card-body">
+            <VdChart
+              type="line"
+              :data="gapSeriesData"
+              x="x"
+              :series="gapSeries"
+              :connect-nulls="false"
+              title="connectNulls: false splits paths at null gaps"
+              description="Default connectNulls: true bridges the gaps; the 'Day N' labels keep their categorical order either way."
+              :height="260"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+        <div class="vd-card demo-card">
+          <div class="vd-card-header">
+            <h6><VdIcon name="text-aa" /> Ordinal labels stay categorical</h6>
+          </div>
+          <div class="vd-card-body">
+            <VdChart
+              type="bar"
+              :data="ordinalData"
+              x="label"
+              y="v"
+              title="'Day 1', 'Cohort 2024', '2024-99-99'… stay categories"
+              description="Only real date formats auto-detect as a time axis."
+              :height="260"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+        <div class="vd-card demo-card">
+          <div class="vd-card-header">
+            <h6><VdIcon name="arrows-out" /> Crowded X labels auto-fit</h6>
+          </div>
+          <div class="vd-card-body">
+            <VdChart
+              type="bar"
+              :data="crowdedData"
+              x="label"
+              y="v"
+              title="14 long labels — thinned, ellipsized, or rotated -90°"
+              description="Bottom and left margins grow so rotated ticks never intrude or overlap."
+              :height="260"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+        <div class="vd-card demo-card">
+          <div class="vd-card-header">
+            <h6>
+              <VdIcon name="text-aa" /> Wide Y labels grow the margin; title +
+              top legend share a row
+            </h6>
+          </div>
+          <div class="vd-card-body">
+            <VdChart
+              type="bar"
+              :data="wideYData"
+              x="month"
+              :series="wideYSeries"
+              :legend="{ position: 'top' }"
+              title="A deliberately long chart title next to a top legend"
+              description="The legend wraps below the title and the top margin grows when both don't fit one row."
+              :height="260"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+        <div class="vd-card demo-card">
+          <div class="vd-card-header">
+            <h6><VdIcon name="palette" /> Explicit palette beats CSS tokens</h6>
+          </div>
+          <div class="vd-card-body">
+            <p class="vd-text-muted vd-mb-3" style="font-size: 0.85rem">
+              Default <code>--vd-chart-N</code> cascade (the /css stylesheet is
+              imported on this page)
+            </p>
+            <VdChart
+              type="bar"
+              :data="seriesData"
+              x="month"
+              :series="series"
+              title="Default CSS token palette"
+              :height="200"
+            />
+            <p class="vd-text-muted vd-mt-4 vd-mb-3" style="font-size: 0.85rem">
+              <code>palette="colorblind"</code> wins over the tokens
+            </p>
+            <VdChart
+              type="bar"
+              :data="seriesData"
+              x="month"
+              :series="series"
+              palette="colorblind"
+              title="colorblind palette prop"
+              :height="200"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+        <div class="vd-card demo-card">
+          <div class="vd-card-header">
+            <h6><VdIcon name="list-checks" /> Two-way legend toggle</h6>
+          </div>
+          <div class="vd-card-body">
+            <VdDonutChart
+              :data="donutData"
+              label="channel"
+              value="revenue"
+              :legend="{ toggle: true }"
+              title="Click legend items to hide/show slices"
+              :height="260"
+            />
+            <div class="chart-status-bar vd-mt-4">
+              <span class="status-chip">
+                <VdIcon name="eye-off" /> Hide every slice and the chart renders
+                “No data” — the legend itself stays interactive.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+        <div class="vd-card demo-card">
+          <div class="vd-card-header">
+            <h6>
+              <VdIcon name="tag" /> Data labels: pruned overlaps, negatives
+              below
+            </h6>
+          </div>
+          <div class="vd-card-body">
+            <VdChart
+              type="bar"
+              :data="denseLabelData"
+              x="k"
+              y="v"
+              :data-labels="true"
+              title="10 dense bars with mixed signs"
+              description="Clashing value labels are hidden deterministically; negative labels render below their bars."
+              :height="260"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+        <div class="vd-card demo-card">
+          <div class="vd-card-header">
+            <h6><VdIcon name="funnel" /> Funnel labels stay readable</h6>
+          </div>
+          <div class="vd-card-body">
+            <VdChart
+              type="funnel"
+              :data="funnelLongStages"
+              label="label"
+              value="value"
+              title="Long stage names on narrow stages"
+              description="Stage labels keep a contrasting fill inside the trapezoid or move outside only when that fits more characters."
+              :height="260"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="vd-card demo-card vd-mb-8">
       <div class="vd-card-header"><h6>Accessibility</h6></div>
       <div class="vd-card-body">
@@ -2127,6 +2424,9 @@ const perfTable: [string, string][] = [
 
         <h4>v2 Capabilities</h4>
         <DocCodeSnippet :vue="v2CapabilitiesUsage" class="vd-mb-6" />
+
+        <h4>v2.0.1 Hardening (stress-tested layout &amp; data)</h4>
+        <DocCodeSnippet :vue="v201Usage" class="vd-mb-6" />
 
         <h4>Custom Chart Type (registry)</h4>
         <DocCodeSnippet :vue="customTypeUsage" class="vd-mb-6" />
