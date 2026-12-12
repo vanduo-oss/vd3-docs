@@ -1071,1497 +1071,1559 @@ const perfTable: [string, string][] = [
       <a href="#charts-adaptive">Adaptive Layout</a>
     </nav>
     <div class="charts-article">
-    <h5 id="charts-overview" class="demo-title charts-page-title">
-      <VdIcon name="chart-donut" />Charts
-    </h5>
-    <div class="vd-badge-group vd-mt-8 vd-mb-8">
-      <span class="a11y-pill"
-        ><VdIcon name="shield-check" /> Labelled SVG marks</span
-      >
-      <span class="a11y-pill"
-        ><VdIcon name="keyboard" /> Arrow Key Navigation</span
-      >
-      <span class="a11y-pill"><VdIcon name="table" /> Data table</span>
-      <span class="a11y-pill"
-        ><VdIcon name="puzzle-piece" /> 16 chart types</span
-      >
-      <span class="a11y-pill"
-        ><VdIcon name="lightning" /> canvas renderer · 100k points</span
-      >
-      <span class="a11y-pill"
-        ><VdIcon name="crosshair" /> zoom &amp; crosshair</span
-      >
-      <span class="a11y-pill"><VdIcon name="globe" /> locales &amp; RTL</span>
-      <span class="a11y-pill"
-        ><VdIcon name="ruler" /> v2.0.1 stress-tested layout</span
-      >
-    </div>
-
-    <p class="vd-mb-6">
-      <strong>VdChart</strong> renders bar, line, area, scatter, donut, and pie
-      charts, plus ten plugin types (gauge, heatmap, boxplot, candlestick,
-      histogram, waterfall, funnel, radar, bubble, combo). Supply data and field
-      names. Every chart includes labelled marks, keyboard navigation, tooltips,
-      and an accessible data table. This page runs package
-      <code>v{{ VD_CHARTS_VERSION }}</code> with an SVG marks layer by default
-      and an opt-in canvas renderer for large datasets.
-    </p>
-
-    <!-- ===================================================================== -->
-    <!-- Feature Showcase: Accessibility & Keyboard Navigation                -->
-    <!-- ===================================================================== -->
-    <div class="vd-row vd-mb-8">
-      <div class="vd-col-12">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6>
-              <VdIcon name="keyboard" style="color: var(--vd-color-primary)" />
-              Keyboard navigation and data table
-            </h6>
-          </div>
-          <div class="vd-card-body">
-            <div class="a11y-instructions vd-mb-4">
-              <div class="instruction-item">
-                <VdIcon name="cursor-click" />
-                <span
-                  ><strong>Tab</strong> into the chart or click a bar to focus
-                  it.</span
-                >
-              </div>
-              <div class="instruction-item">
-                <VdIcon name="arrows-horizontal" />
-                <span
-                  >Use <kbd>→</kbd> / <kbd>←</kbd> or <kbd>↓</kbd> /
-                  <kbd>↑</kbd> to cycle between bars with roving focus and live
-                  tooltip.</span
-                >
-              </div>
-              <div class="instruction-item">
-                <VdIcon name="arrow-fat-lines-right" />
-                <span
-                  >Use <kbd>Home</kbd> / <kbd>End</kbd> to jump to first/last
-                  bar; press <kbd>Enter</kbd> or <kbd>Space</kbd> to
-                  select.</span
-                >
-              </div>
-            </div>
-
-            <p class="vd-text-sm vd-text-muted vd-mb-4">
-              Show the data table with
-              <code>data-table="visible"</code>. Production default is
-              <code>true</code> (sr-only, for assistive tech only);
-              <code>false</code> suppresses it.
-            </p>
-
-            <VdChart
-              type="bar"
-              :data="quarterlyRevenue"
-              x="quarter"
-              y="revenue"
-              title="Quarterly Revenue ($k)"
-              data-table="visible"
-              :height="260"
-              @bar-click="onBarClick"
-            />
-
-            <div class="chart-status-bar vd-mt-5">
-              <span class="status-chip">
-                <VdIcon name="hand-pointing" />
-                <template v-if="lastBarClick"
-                  >Last selection: <strong>{{ lastBarClick }}</strong></template
-                >
-                <template v-else
-                  >No bar selected yet — press <kbd>Enter</kbd> on a focused
-                  bar.</template
-                >
-              </span>
-            </div>
-          </div>
-        </div>
+      <h5 id="charts-overview" class="demo-title charts-page-title">
+        <VdIcon name="chart-donut" />Charts
+      </h5>
+      <div class="vd-badge-group vd-mt-8 vd-mb-8">
+        <span class="a11y-pill"
+          ><VdIcon name="shield-check" /> Labelled SVG marks</span
+        >
+        <span class="a11y-pill"
+          ><VdIcon name="keyboard" /> Arrow Key Navigation</span
+        >
+        <span class="a11y-pill"><VdIcon name="table" /> Data table</span>
+        <span class="a11y-pill"
+          ><VdIcon name="puzzle-piece" /> 16 chart types</span
+        >
+        <span class="a11y-pill"
+          ><VdIcon name="lightning" /> canvas renderer · 100k points</span
+        >
+        <span class="a11y-pill"
+          ><VdIcon name="crosshair" /> zoom &amp; crosshair</span
+        >
+        <span class="a11y-pill"><VdIcon name="globe" /> locales &amp; RTL</span>
+        <span class="a11y-pill"
+          ><VdIcon name="ruler" /> v2.0.1 stress-tested layout</span
+        >
       </div>
-    </div>
 
-    <!-- ===================================================================== -->
-    <!-- Core Chart Types Grid                                                 -->
-    <!-- ===================================================================== -->
-    <h3 id="charts-core" class="vd-mb-4" style="color: var(--vd-color-primary)">
-      <VdIcon name="chart-line-up" /> Core Chart Types
-    </h3>
-    <p class="vd-text-muted vd-mb-6">
-      Bar, line, area, scatter, donut, and pie — automatic dimension measurement
-      and responsive resize. Click a donut or pie slice to see
-      <code>@slice-click</code>.
-    </p>
+      <p class="vd-mb-6">
+        <strong>VdChart</strong> renders bar, line, area, scatter, donut, and
+        pie charts, plus ten plugin types (gauge, heatmap, boxplot, candlestick,
+        histogram, waterfall, funnel, radar, bubble, combo). Supply data and
+        field names. Every chart includes labelled marks, keyboard navigation,
+        tooltips, and an accessible data table. This page runs package
+        <code>v{{ VD_CHARTS_VERSION }}</code> with an SVG marks layer by default
+        and an opt-in canvas renderer for large datasets.
+      </p>
 
-    <div class="vd-row vd-mb-8">
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="chart-bar" /> Bar Chart</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="bar"
-              :data="barData"
-              x="month"
-              y="sales"
-              title="Monthly sales"
-              :height="280"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="chart-line-up" /> Line Chart</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="line"
-              :data="lineData"
-              x="month"
-              y="visits"
-              title="Site visits"
-              :height="280"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="chart-line" /> Area Chart</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="area"
-              :data="areaData"
-              x="month"
-              y="sessions"
-              :fill-opacity="0.28"
-              :stroke-width="2.5"
-              title="Sessions"
-              :height="280"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="chart-donut" /> Donut Chart</h6>
-          </div>
-          <div class="vd-card-body">
-            <div class="vd-row">
-              <div class="vd-col-12 vd-col-md-6">
-                <p class="vd-text-muted vd-mb-4" style="font-size: 0.85rem">
-                  Custom <code>centerLabel</code> string
-                </p>
-                <VdDonutChart
-                  :data="donutData"
-                  label="channel"
-                  value="revenue"
-                  center-label="$11.5k"
-                  center-sub-label="revenue"
-                  title="Revenue mix"
-                  :height="280"
-                  @slice-click="onSliceClick"
+      <!-- ===================================================================== -->
+      <!-- Feature Showcase: Accessibility & Keyboard Navigation                -->
+      <!-- ===================================================================== -->
+      <div class="vd-row vd-mb-8">
+        <div class="vd-col-12">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6>
+                <VdIcon
+                  name="keyboard"
+                  style="color: var(--vd-color-primary)"
                 />
+                Keyboard navigation and data table
+              </h6>
+            </div>
+            <div class="vd-card-body">
+              <div class="a11y-instructions vd-mb-4">
+                <div class="instruction-item">
+                  <VdIcon name="cursor-click" />
+                  <span
+                    ><strong>Tab</strong> into the chart or click a bar to focus
+                    it.</span
+                  >
+                </div>
+                <div class="instruction-item">
+                  <VdIcon name="arrows-horizontal" />
+                  <span
+                    >Use <kbd>→</kbd> / <kbd>←</kbd> or <kbd>↓</kbd> /
+                    <kbd>↑</kbd> to cycle between bars with roving focus and
+                    live tooltip.</span
+                  >
+                </div>
+                <div class="instruction-item">
+                  <VdIcon name="arrow-fat-lines-right" />
+                  <span
+                    >Use <kbd>Home</kbd> / <kbd>End</kbd> to jump to first/last
+                    bar; press <kbd>Enter</kbd> or <kbd>Space</kbd> to
+                    select.</span
+                  >
+                </div>
               </div>
-              <div class="vd-col-12 vd-col-md-6">
-                <p class="vd-text-muted vd-mb-4" style="font-size: 0.85rem">
-                  <code>centerLabel: true</code> shows the computed total
-                </p>
-                <VdDonutChart
-                  :data="donutData"
-                  label="channel"
-                  value="revenue"
-                  :center-label="true"
-                  center-sub-label="total"
-                  title="Revenue mix (auto total)"
-                  :height="280"
-                  @slice-click="onSliceClick"
-                />
+
+              <p class="vd-text-sm vd-text-muted vd-mb-4">
+                Show the data table with
+                <code>data-table="visible"</code>. Production default is
+                <code>true</code> (sr-only, for assistive tech only);
+                <code>false</code> suppresses it.
+              </p>
+
+              <VdChart
+                type="bar"
+                :data="quarterlyRevenue"
+                x="quarter"
+                y="revenue"
+                title="Quarterly Revenue ($k)"
+                data-table="visible"
+                :height="260"
+                @bar-click="onBarClick"
+              />
+
+              <div class="chart-status-bar vd-mt-5">
+                <span class="status-chip">
+                  <VdIcon name="hand-pointing" />
+                  <template v-if="lastBarClick"
+                    >Last selection:
+                    <strong>{{ lastBarClick }}</strong></template
+                  >
+                  <template v-else
+                    >No bar selected yet — press <kbd>Enter</kbd> on a focused
+                    bar.</template
+                  >
+                </span>
               </div>
             </div>
-            <div class="chart-status-bar vd-mt-4">
-              <span class="status-chip">
-                <VdIcon name="hand-pointing" />
-                <template v-if="lastSliceClick"
-                  >Last slice: <strong>{{ lastSliceClick }}</strong></template
-                >
-                <template v-else>Click a slice to emit @slice-click.</template>
-              </span>
-            </div>
           </div>
         </div>
       </div>
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="chart-pie" /> Pie Chart</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdPieChart
-              :data="donutData"
-              label="channel"
-              value="revenue"
-              title="Revenue mix (pie)"
-              :height="280"
-              @slice-click="onSliceClick"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- ===================================================================== -->
-    <!-- Data Accuracy & Advanced Features                                    -->
-    <!-- ===================================================================== -->
-    <h3 id="charts-accuracy" class="vd-mb-4" style="color: var(--vd-color-primary)">
-      <VdIcon name="sparkle" /> Data Accuracy & Advanced Features
-    </h3>
-    <p class="vd-text-muted vd-mb-6">
-      Handles mixed positive and negative values from zero baseline,
-      multi-series grouped bars with legends, reference line annotations, and 2D
-      scatter plots.
-    </p>
-
-    <div class="vd-row vd-mb-8">
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6>
-              <VdIcon name="trend-up" /> Profit & Loss (Negative Y-values)
-            </h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="bar"
-              :data="profitLossData"
-              x="quarter"
-              y="profit"
-              title="Net Profit / Loss ($k)"
-              :height="280"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6>
-              <VdIcon name="chart-bar" /> Multi-Series Grouped Bar (right
-              legend)
-            </h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="bar"
-              :data="seriesData"
-              x="month"
-              :series="series"
-              :legend="{ position: 'right' }"
-              title="Product vs service revenue"
-              :height="280"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="target" /> Annotations & Pinned Range</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="line"
-              :data="trendData"
-              x="week"
-              y="mrr"
-              :y-min="0"
-              :y-max="300"
-              :annotations="targetLine"
-              title="MRR vs Target"
-              :height="280"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="vd-row vd-mb-8">
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="dots-nine" /> Scatter Plot (2D Coordinates)</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="scatter"
-              :data="scatterData"
-              x="x"
-              y="y"
-              title="Scatter correlation"
-              :height="260"
-              @point-click="onPointClick"
-            />
-            <div class="chart-status-bar vd-mt-4">
-              <span class="status-chip">
-                <VdIcon name="crosshair" />
-                <template v-if="lastPointClick"
-                  >Point clicked:
-                  <strong>{{ lastPointClick }}</strong></template
-                >
-                <template v-else
-                  >Click a scatter point to inspect coordinates.</template
-                >
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="funnel" /> Data Labels & Stage Colors</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="bar"
-              :data="funnelStageData"
-              x="stage"
-              y="users"
-              :data-labels="true"
-              :color="barColor"
-              title="Activation funnel"
-              :height="260"
-            />
-            <div class="chart-status-bar vd-mt-4">
-              <span class="status-chip">
-                <VdIcon name="tag" /> Top conversion stages highlighted in green
-                via per-row color callback.
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- v2 · Plugin chart types                                              -->
-    <!-- ===================================================================== -->
-    <h3 id="charts-plugins" class="vd-mb-4" style="color: var(--vd-color-primary)">
-      <VdIcon name="puzzle-piece" /> Plugin Chart Types
-      <span class="v2-tag">v2</span>
-    </h3>
-    <p class="vd-text-muted vd-mb-6">
-      Ten more chart types ship registered in the package entry —
-      <code>gauge</code>, <code>heatmap</code>, <code>boxplot</code>,
-      <code>candlestick</code>, <code>histogram</code>, <code>waterfall</code>,
-      <code>funnel</code>, <code>radar</code>, <code>bubble</code>, and
-      <code>combo</code> — each with graphics roles, a data table, and roving
-      keyboard focus like the six built-ins. Register your own with
-      <code>registerChartType</code> (see the last demo section).
-    </p>
-
-    <div class="vd-row vd-mb-8">
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="target" /> Gauge</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="gauge"
-              :data="gaugeData"
-              :min="0"
-              :max="100"
-              :thresholds="gaugeThresholds"
-              label="Completion"
-              title="Quarterly completion"
-              description="72 of 100 quarterly points reached."
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="grid-four" /> Heatmap</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="heatmap"
-              :data="heatmapCells"
-              :color-scale="['#e7f5ff', '#1971c2']"
-              title="Weekly activity"
-              description="Activity per weekday and daypart; darker cells are busier."
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="chart-bar" /> Boxplot</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="boxplot"
-              :data="boxplotGroups"
-              values="values"
-              label="label"
-              title="Response by group"
-              description="Treatment shifts the median up and widens the upper range."
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="chart-line-up" /> Candlestick</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="candlestick"
-              :data="ohlcDays"
-              x="x"
-              open="open"
-              high="high"
-              low="low"
-              close="close"
-              title="Daily OHLC"
-              description="Wednesday closed at the high; Thursday gave most of it back."
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="chart-bar" /> Histogram</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="histogram"
-              :data="histogramSample"
-              :bins="8"
-              title="Score distribution"
-              description="Sixty samples binned into eight buckets."
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="chart-line" /> Waterfall</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="waterfall"
-              :data="waterfallSteps"
-              label="label"
-              value="value"
-              title="Profit walk"
-              description="From 100 start to 103 end after sales, costs, and tax."
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="funnel" /> Funnel</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="funnel"
-              :data="funnelStages"
-              label="label"
-              value="value"
-              title="Conversion funnel"
-              description="1000 visitors narrow to 90 buyers."
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="compass" /> Radar</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="radar"
-              :data="radarAxes"
-              x="axis"
-              :series="radarSeries"
-              title="Model comparison"
-              description="Model A leads on speed and range; B on power and safety."
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="circles-three" /> Bubble</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="bubble"
-              :data="bubblePoints"
-              x="x"
-              y="y"
-              r="r"
-              title="Impact vs effort"
-              description="Bubble area scales with the r field."
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6>
-              <VdIcon name="chart-bar" /> Combo — bars on the left axis, line on
-              the right axis
-            </h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="combo"
-              :data="comboMonths"
-              x="x"
-              :series="comboSeries"
-              :y-axis-right="{ label: 'Deals' }"
-              title="Revenue and deals"
-              description="Revenue bars on the left axis, deals line on the right axis (series axis: 'right')."
-              :height="300"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- v2 · Scales, time axes, curves, gaps, stacking                        -->
-    <!-- ===================================================================== -->
-    <h3 id="charts-scales" class="vd-mb-4" style="color: var(--vd-color-primary)">
-      <VdIcon name="scales" /> Scales, Time Axes, Curves & Stacking
-      <span class="v2-tag">v2</span>
-    </h3>
-    <p class="vd-text-muted vd-mb-6">
-      Vertical scales <code>log</code>, <code>sqrt</code>, and
-      <code>symlog</code>; calendar-aware time axes with
-      <code>xTickCount</code>; step and monotone curves;
-      <code>connectNulls</code> gap control; and stacking including 100% stacks.
-    </p>
-
-    <div class="vd-row vd-mb-8">
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="chart-line-up" /> Log scale (yScale)</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="line"
-              :data="logData"
-              x="label"
-              y="v"
-              y-scale="log"
-              title="Latency percentiles (log)"
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="chart-line-up" /> Symlog scale</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="line"
-              :data="symlogData"
-              x="label"
-              y="v"
-              y-scale="symlog"
-              title="Signed deltas (symlog)"
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="chart-line" /> Step curve</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="line"
-              :data="stepData"
-              x="x"
-              y="v"
-              curve="step"
-              title="Quota held until it changes"
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="chart-line" /> Monotone curve</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="area"
-              :data="monotoneData"
-              x="x"
-              y="v"
-              curve="monotone"
-              :fill-opacity="0.25"
-              title="Smoothed growth (monotone, no overshoot)"
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="chart-line" /> Null gaps</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="line"
-              :data="gapData"
-              x="x"
-              y="y"
-              :connect-nulls="false"
-              title="connectNulls: false leaves a gap"
-              description="Default connectNulls: true bridges the gap between A–C and C–E."
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="stack" /> Stacked bars</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="bar"
-              :data="stackData"
-              x="month"
-              :series="stackSeries"
-              stack
-              title="Stacked revenue (stack: true)"
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="chart-pie" /> 100% stack</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="bar"
-              :data="stackData"
-              x="month"
-              :series="stackSeries"
-              stack="percent"
-              title="Share of revenue (stack: 'percent')"
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="calendar-dots" /> Calendar-aware time axis</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="area"
-              :data="timeData"
-              x="d"
-              y="v"
-              x-scale="time"
-              :x-tick-count="6"
-              time-ticks="calendar"
-              title="2026 monthly active users"
-              description="xTickCount picks calendar intervals that land on month boundaries; timeTicks: 'linear' keeps the 1.x epoch ticks."
-              :height="280"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- v2 · Zoom, crosshair, legend toggle                                   -->
-    <!-- ===================================================================== -->
-    <h3 id="charts-zoom" class="vd-mb-4" style="color: var(--vd-color-primary)">
-      <VdIcon name="crosshair" /> Zoom, Crosshair & Legend Toggle
-      <span class="v2-tag">v2</span>
-    </h3>
-    <p class="vd-text-muted vd-mb-6">
-      <code>:zoom="{ x, brush, wheel }"</code> adds brush-drag, wheel, and
-      keyboard zoom with <code>instance.resetZoom()</code>;
-      <code>crosshair</code> shares a nearest-x tooltip across series;
-      <code>legend-toggle</code> turns legend items into hide/show buttons and
-      pages long legends as “+N more”.
-    </p>
-
-    <div class="vd-row vd-mb-8">
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="magnifying-glass-plus" /> Brush / wheel zoom</h6>
-          </div>
-          <div class="vd-card-body">
-            <div ref="zoomEl" style="min-height: 300px"></div>
-            <div class="chart-status-bar vd-mt-4">
-              <button
-                type="button"
-                class="vd-btn vd-btn-outline vd-btn-sm"
-                @click="zoomInstance()?.resetZoom()"
-              >
-                Reset zoom
-              </button>
-              <span class="status-chip">
-                <VdIcon name="cursor-click" /> Drag a region on the plot, scroll
-                to zoom around the cursor, or use <kbd>+</kbd> / <kbd>-</kbd> /
-                <kbd>0</kbd>.
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="crosshair" /> Shared crosshair tooltip</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="line"
-              :data="crosshairData"
-              x="month"
-              :series="crosshairSeries"
-              crosshair
-              title="Two series, one nearest-x tooltip"
-              :height="300"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6>
-              <VdIcon name="list-checks" /> Legend toggle + “+N more” paging
-            </h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="bar"
-              :data="legendData"
-              x="month"
-              :series="legendSeries"
-              legend-toggle
-              title="Eight series — click a legend item to hide it"
-              :height="300"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- v2 · Animation, i18n / RTL / palettes                                 -->
-    <!-- ===================================================================== -->
-    <h3 id="charts-animation" class="vd-mb-4" style="color: var(--vd-color-primary)">
-      <VdIcon name="globe" /> Animation, Locales, RTL & Palettes
-      <span class="v2-tag">v2</span>
-    </h3>
-    <p class="vd-text-muted vd-mb-6">
-      WAAPI mark animation (skipped under
-      <code>prefers-reduced-motion</code>), BCP-47 <code>locale</code> for all
-      Intl output, <code>direction="rtl"</code>, and a
-      <code>colorblind</code> palette.
-    </p>
-
-    <div class="vd-row vd-mb-8">
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="play" /> WAAPI animation</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="bar"
-              :data="localeData"
-              x="month"
-              y="revenue"
-              :animation="{ duration: 500, stagger: 60 }"
-              title="Animated bars (reduced-motion safe)"
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="globe" /> locale="de-DE"</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="bar"
-              :data="localeData"
-              x="month"
-              y="revenue"
-              locale="de-DE"
-              title="German number formatting (12.400)"
-              description="Axes, tooltips, the data table, and toCSV() all use the locale."
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="arrows-left-right" /> direction="rtl"</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="bar"
-              :data="barData"
-              x="month"
-              y="sales"
-              direction="rtl"
-              title="Mirrored layout (RTL)"
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="palette" /> palette="colorblind"</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="bar"
-              :data="seriesData"
-              x="month"
-              :series="series"
-              palette="colorblind"
-              title="Color-vision-deficiency-safe palette"
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- v2 · Export                                                           -->
-    <!-- ===================================================================== -->
-    <h3 id="charts-export" class="vd-mb-4" style="color: var(--vd-color-primary)">
-      <VdIcon name="download-simple" /> Export SVG / CSV / PNG
-      <span class="v2-tag">v2</span>
-    </h3>
-    <p class="vd-text-muted vd-mb-6">
-      Every core instance exports itself:
-      <code>toSVG()</code> (standalone SVG with the resolved theme inlined),
-      <code>toCSV()</code> (the visible data table as CSV),
-      <code>toPNG()</code> (rasterized data URL). Reach the instance through
-      <code>useChart</code> or a core factory.
-    </p>
-
-    <div class="vd-row vd-mb-8">
-      <div class="vd-col-12">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="file-code" /> Exportable chart</h6>
-          </div>
-          <div class="vd-card-body">
-            <div ref="exportEl" style="min-height: 300px"></div>
-            <div class="chart-status-bar vd-mt-4">
-              <button
-                type="button"
-                class="vd-btn vd-btn-outline vd-btn-sm"
-                @click="exportSvg"
-              >
-                toSVG()
-              </button>
-              <button
-                type="button"
-                class="vd-btn vd-btn-outline vd-btn-sm"
-                @click="exportCsv"
-              >
-                toCSV()
-              </button>
-              <button
-                type="button"
-                class="vd-btn vd-btn-outline vd-btn-sm"
-                @click="exportPng"
-              >
-                toPNG()
-              </button>
-              <span class="status-chip" aria-live="polite">
-                <VdIcon name="info" /> {{ exportMessage || "Pick an export." }}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- v2 · Performance at scale                                             -->
-    <!-- ===================================================================== -->
-    <h3 id="charts-performance" class="vd-mb-4" style="color: var(--vd-color-primary)">
-      <VdIcon name="lightning" /> Performance at Scale
-      <span class="v2-tag">v2</span>
-    </h3>
-    <p class="vd-text-muted vd-mb-6">
-      <code>renderer</code> switches the marks layer between
-      <code>svg</code> (default) and a DPR-aware <code>canvas</code>;
-      <code>auto</code> picks canvas above <code>autoThreshold</code> marks
-      (default 2000). Line/area/scatter paths above the decimation threshold
-      draw an LTTB-sampled path while tooltips still map to the nearest original
-      point. <code>appendData()</code> / <code>prependData()</code> stream rows
-      into a <code>maxPoints</code> ring buffer with keyed partial updates —
-      only the changed marks re-render.
-    </p>
-
-    <div class="vd-row vd-mb-6">
-      <div class="vd-col-12">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6>
-              <VdIcon name="wave-sine" /> Live renderer / decimation / streaming
-              demo
-            </h6>
-          </div>
-          <div class="vd-card-body">
-            <div ref="perfEl" style="min-height: 320px"></div>
-            <div class="chart-status-bar vd-mt-4 vd-mb-3">
-              <span class="status-chip"
-                >renderer: <strong>{{ perfStats.renderer }}</strong></span
-              >
-              <span class="status-chip"
-                >marks rendered: <strong>{{ perfStats.marks }}</strong></span
-              >
-              <span class="status-chip"
-                >data rows: <strong>{{ perfStats.estimate }}</strong></span
-              >
-            </div>
-            <div class="chart-status-bar">
-              <span class="vd-text-sm vd-text-muted vd-mr-2">Renderer:</span>
-              <button
-                v-for="name in PERF_RENDERERS"
-                :key="name"
-                type="button"
-                class="vd-btn vd-btn-sm"
-                :class="
-                  perfRenderer === name ? 'vd-btn-primary' : 'vd-btn-outline'
-                "
-                @click="setPerfRenderer(name)"
-              >
-                {{ name }}
-              </button>
-              <span class="vd-text-sm vd-text-muted vd-mx-2">Data:</span>
-              <button
-                type="button"
-                class="vd-btn vd-btn-outline vd-btn-sm"
-                @click="loadPerfPoints(10_000)"
-              >
-                10k points
-              </button>
-              <button
-                type="button"
-                class="vd-btn vd-btn-outline vd-btn-sm"
-                @click="loadPerfPoints(100_000)"
-              >
-                100k points
-              </button>
-              <button
-                type="button"
-                class="vd-btn vd-btn-outline vd-btn-sm"
-                @click="appendPerfPoints"
-              >
-                append 1k (streaming)
-              </button>
-            </div>
-            <p class="vd-text-sm vd-text-muted vd-mt-4 vd-mb-0">
-              With <code>renderer: 'auto'</code> the 10k/100k loads switch to
-              canvas automatically. Keyboard focus in canvas mode uses an SVG
-              focus ring over <code>instance.getMarks()</code>; hit testing
-              delegates to <code>instance.hitTest(x, y)</code>. Measured on this
-              machine (Chromium, 800×420, built dist, 5-trial median): see the
-              table below.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="vd-row vd-mb-8">
-      <div class="vd-col-12">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="timer" /> Measured numbers (e2e budgets)</h6>
-          </div>
-          <div class="vd-card-body">
-            <div class="vd-table-responsive">
-              <table class="vd-table vd-table-striped">
-                <thead>
-                  <tr>
-                    <th style="width: 320px">Scenario</th>
-                    <th>
-                      Measured (budget enforced in tests/e2e/perf.spec.ts)
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="row in perfTable" :key="row[0]">
-                    <td>
-                      <code>{{ row[0] }}</code>
-                    </td>
-                    <td>{{ row[1] }}</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- v2 · Custom chart types via the registry                              -->
-    <!-- ===================================================================== -->
-    <h3 id="charts-custom" class="vd-mb-4" style="color: var(--vd-color-primary)">
-      <VdIcon name="puzzle-piece" /> Custom Chart Types
-      <span class="v2-tag">v2</span>
-    </h3>
-    <p class="vd-text-muted vd-mb-6">
-      <code>registerChartType(name, { render })</code> adds a chart kind through
-      the same registry the built-ins use. Type resolution is registry →
-      built-ins → bar fallback, so unknown <code>type</code> values still render
-      a bar chart. Registered right now:
-    </p>
-    <div class="vd-badge-group vd-mb-6">
-      <span v-for="kind in registeredTypes" :key="kind" class="a11y-pill"
-        ><code>{{ kind }}</code></span
+      <!-- ===================================================================== -->
+      <!-- Core Chart Types Grid                                                 -->
+      <!-- ===================================================================== -->
+      <h3
+        id="charts-core"
+        class="vd-mb-4"
+        style="color: var(--vd-color-primary)"
       >
-    </div>
+        <VdIcon name="chart-line-up" /> Core Chart Types
+      </h3>
+      <p class="vd-text-muted vd-mb-6">
+        Bar, line, area, scatter, donut, and pie — automatic dimension
+        measurement and responsive resize. Click a donut or pie slice to see
+        <code>@slice-click</code>.
+      </p>
 
-    <div class="vd-row vd-mb-8">
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="chart-donut" /> Live custom “meter” type</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              :type="meterType"
-              :data="[{ value: 72 }]"
-              title="Custom meter"
-              :height="220"
-            />
-            <p class="vd-text-sm vd-text-muted vd-mt-4 vd-mb-0">
-              Registered at module scope of this page with
-              <code>registerChartType('meter', …)</code> — the render function
-              owns the target DOM (see the snippet below).
-            </p>
+      <div class="vd-row vd-mb-8">
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="chart-bar" /> Bar Chart</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="bar"
+                :data="barData"
+                x="month"
+                y="sales"
+                title="Monthly sales"
+                :height="280"
+              />
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- v2.0.1 · Stress-tested layout & data correctness                       -->
-    <!-- ===================================================================== -->
-    <h3 id="charts-adaptive" class="vd-mb-4" style="color: var(--vd-color-primary)">
-      <VdIcon name="ruler" /> Adaptive Layout &amp; Data Correctness
-      <span class="v2-tag">v2.0.1</span>
-    </h3>
-    <p class="vd-text-muted vd-mb-6">
-      v2.0.1 hardened every chart type against an 8-page stress workbench:
-      <code>y: null</code> is always a gap (never coerced to zero) and no longer
-      corrupts the categorical X order or loops lines backwards; ordinal labels
-      like <code>"Day 1"</code> stay categorical; crowded X labels auto-fit
-      (thinning, ellipsis, or -90° rotation) while margins grow for wide Y
-      labels, the title/legend row, and labels poking into chrome; an explicit
-      <code>palette</code> wins over the CSS <code>--vd-chart-N</code> tokens;
-      legend toggle is two-way; overlapping data labels are pruned. Charts that
-      already fit render exactly as in 2.0.0.
-    </p>
-
-    <div class="vd-row vd-mb-8">
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="chart-line-up" /> Multi-series null gaps</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="line"
-              :data="gapSeriesData"
-              x="x"
-              :series="gapSeries"
-              :connect-nulls="false"
-              title="connectNulls: false splits paths at null gaps"
-              description="Default connectNulls: true bridges the gaps; the 'Day N' labels keep their categorical order either way."
-              :height="260"
-            />
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="chart-line-up" /> Line Chart</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="line"
+                :data="lineData"
+                x="month"
+                y="visits"
+                title="Site visits"
+                :height="280"
+              />
+            </div>
           </div>
         </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="text-aa" /> Ordinal labels stay categorical</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="bar"
-              :data="ordinalData"
-              x="label"
-              y="v"
-              title="'Day 1', 'Cohort 2024', '2024-99-99'… stay categories"
-              description="Only real date formats auto-detect as a time axis."
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="arrows-out" /> Crowded X labels auto-fit</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="bar"
-              :data="crowdedData"
-              x="label"
-              y="v"
-              title="14 long labels — thinned, ellipsized, or rotated -90°"
-              description="Bottom and left margins grow so rotated ticks never intrude or overlap."
-              :height="260"
-            />
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="chart-line" /> Area Chart</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="area"
+                :data="areaData"
+                x="month"
+                y="sessions"
+                :fill-opacity="0.28"
+                :stroke-width="2.5"
+                title="Sessions"
+                :height="280"
+              />
+            </div>
           </div>
         </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6>
-              <VdIcon name="text-aa" /> Wide Y labels grow the margin; title +
-              top legend share a row
-            </h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="bar"
-              :data="wideYData"
-              x="month"
-              :series="wideYSeries"
-              :legend="{ position: 'top' }"
-              title="A deliberately long chart title next to a top legend"
-              description="The legend wraps below the title and the top margin grows when both don't fit one row."
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="palette" /> Explicit palette beats CSS tokens</h6>
-          </div>
-          <div class="vd-card-body">
-            <p class="vd-text-muted vd-mb-3" style="font-size: 0.85rem">
-              Default <code>--vd-chart-N</code> cascade (the /css stylesheet is
-              imported on this page)
-            </p>
-            <VdChart
-              type="bar"
-              :data="seriesData"
-              x="month"
-              :series="series"
-              title="Default CSS token palette"
-              :height="200"
-            />
-            <p class="vd-text-muted vd-mt-4 vd-mb-3" style="font-size: 0.85rem">
-              <code>palette="colorblind"</code> wins over the tokens
-            </p>
-            <VdChart
-              type="bar"
-              :data="seriesData"
-              x="month"
-              :series="series"
-              palette="colorblind"
-              title="colorblind palette prop"
-              :height="200"
-            />
+        <div class="vd-col-12 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="chart-donut" /> Donut Chart</h6>
+            </div>
+            <div class="vd-card-body">
+              <div class="vd-row">
+                <div class="vd-col-12 vd-col-md-6">
+                  <p class="vd-text-muted vd-mb-4" style="font-size: 0.85rem">
+                    Custom <code>centerLabel</code> string
+                  </p>
+                  <VdDonutChart
+                    :data="donutData"
+                    label="channel"
+                    value="revenue"
+                    center-label="$11.5k"
+                    center-sub-label="revenue"
+                    title="Revenue mix"
+                    :height="280"
+                    @slice-click="onSliceClick"
+                  />
+                </div>
+                <div class="vd-col-12 vd-col-md-6">
+                  <p class="vd-text-muted vd-mb-4" style="font-size: 0.85rem">
+                    <code>centerLabel: true</code> shows the computed total
+                  </p>
+                  <VdDonutChart
+                    :data="donutData"
+                    label="channel"
+                    value="revenue"
+                    :center-label="true"
+                    center-sub-label="total"
+                    title="Revenue mix (auto total)"
+                    :height="280"
+                    @slice-click="onSliceClick"
+                  />
+                </div>
+              </div>
+              <div class="chart-status-bar vd-mt-4">
+                <span class="status-chip">
+                  <VdIcon name="hand-pointing" />
+                  <template v-if="lastSliceClick"
+                    >Last slice: <strong>{{ lastSliceClick }}</strong></template
+                  >
+                  <template v-else
+                    >Click a slice to emit @slice-click.</template
+                  >
+                </span>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="list-checks" /> Two-way legend toggle</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdDonutChart
-              :data="donutData"
-              label="channel"
-              value="revenue"
-              :legend="{ toggle: true }"
-              title="Click legend items to hide/show slices"
-              :height="260"
-            />
-            <div class="chart-status-bar vd-mt-4">
-              <span class="status-chip">
-                <VdIcon name="eye-off" /> Hide every slice and the chart renders
-                “No data” — the legend itself stays interactive.
-              </span>
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="chart-pie" /> Pie Chart</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdPieChart
+                :data="donutData"
+                label="channel"
+                value="revenue"
+                title="Revenue mix (pie)"
+                :height="280"
+                @slice-click="onSliceClick"
+              />
             </div>
           </div>
         </div>
       </div>
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6>
-              <VdIcon name="tag" /> Data labels: pruned overlaps, negatives
-              below
-            </h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="bar"
-              :data="denseLabelData"
-              x="k"
-              y="v"
-              :data-labels="true"
-              title="10 dense bars with mixed signs"
-              description="Clashing value labels are hidden deterministically; negative labels render below their bars."
-              :height="260"
-            />
-          </div>
-        </div>
-      </div>
-      <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
-        <div class="vd-card demo-card">
-          <div class="vd-card-header">
-            <h6><VdIcon name="funnel" /> Funnel labels stay readable</h6>
-          </div>
-          <div class="vd-card-body">
-            <VdChart
-              type="funnel"
-              :data="funnelLongStages"
-              label="label"
-              value="value"
-              title="Long stage names on narrow stages"
-              description="Stage labels keep a contrasting fill inside the trapezoid or move outside only when that fits more characters."
-              :height="260"
-            />
+
+      <!-- ===================================================================== -->
+      <!-- Data Accuracy & Advanced Features                                    -->
+      <!-- ===================================================================== -->
+      <h3
+        id="charts-accuracy"
+        class="vd-mb-4"
+        style="color: var(--vd-color-primary)"
+      >
+        <VdIcon name="sparkle" /> Data Accuracy & Advanced Features
+      </h3>
+      <p class="vd-text-muted vd-mb-6">
+        Handles mixed positive and negative values from zero baseline,
+        multi-series grouped bars with legends, reference line annotations, and
+        2D scatter plots.
+      </p>
+
+      <div class="vd-row vd-mb-8">
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6>
+                <VdIcon name="trend-up" /> Profit & Loss (Negative Y-values)
+              </h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="bar"
+                :data="profitLossData"
+                x="quarter"
+                y="profit"
+                title="Net Profit / Loss ($k)"
+                :height="280"
+              />
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-
-    <div class="vd-card demo-card vd-mb-8">
-      <div class="vd-card-header"><h6>Accessibility</h6></div>
-      <div class="vd-card-body">
-        <p>
-          Give the chart a title and a description of the takeaway. Marks expose
-          value labels; the generated table exposes the data through standard
-          table navigation. Test your labels, colors, and interactions with your
-          users’ assistive technology.
-        </p>
-        <p>
-          Graphics roles and a data table are features, not a claim of WCAG
-          conformance for the finished page.
-        </p>
-      </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- Code Snippets & API Reference                                         -->
-    <!-- ===================================================================== -->
-    <div class="vd-card demo-card">
-      <div class="vd-card-header">
-        <h6>
-          <VdIcon name="list-dashes" style="color: var(--vd-color-primary)" />
-          API & Keyboard Reference
-        </h6>
-      </div>
-      <div class="vd-card-body">
-        <h4>Installation</h4>
-        <DocCodeSnippet :shell="installShell" class="vd-mb-4" />
-        <DocCodeSnippet :js="installSnippet" class="vd-mb-6" />
-
-        <h4>Accessible Chart Usage</h4>
-        <DocCodeSnippet :vue="a11yUsage" :default-open="true" class="vd-mb-6" />
-
-        <h4>Plugin Chart Types</h4>
-        <DocCodeSnippet :vue="pluginTypesUsage" class="vd-mb-6" />
-
-        <h4>v2 Capabilities</h4>
-        <DocCodeSnippet :vue="v2CapabilitiesUsage" class="vd-mb-6" />
-
-        <h4>v2.0.1 Hardening (stress-tested layout &amp; data)</h4>
-        <DocCodeSnippet :vue="v201Usage" class="vd-mb-6" />
-
-        <h4>Custom Chart Type (registry)</h4>
-        <DocCodeSnippet :vue="customTypeUsage" class="vd-mb-6" />
-
-        <h4>Performance: renderer, decimation, streaming</h4>
-        <DocCodeSnippet :vue="perfUsage" class="vd-mb-6" />
-
-        <h4>Export</h4>
-        <DocCodeSnippet :vue="exportUsage" class="vd-mb-6" />
-
-        <h4>Lifecycle Hooks (core)</h4>
-        <DocCodeSnippet :js="hooksUsage" class="vd-mb-6" />
-
-        <h4 class="vd-mt-6">Keyboard Navigation Shortcuts</h4>
-        <div class="vd-table-responsive vd-mb-6">
-          <table class="vd-table vd-table-striped">
-            <thead>
-              <tr>
-                <th style="width: 280px">Key</th>
-                <th>Behavior</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="row in keyboardShortcuts" :key="row[0]">
-                <td>
-                  <kbd>{{ row[0] }}</kbd>
-                </td>
-                <td>{{ row[1] }}</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6>
+                <VdIcon name="chart-bar" /> Multi-Series Grouped Bar (right
+                legend)
+              </h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="bar"
+                :data="seriesData"
+                x="month"
+                :series="series"
+                :legend="{ position: 'right' }"
+                title="Product vs service revenue"
+                :height="280"
+              />
+            </div>
+          </div>
         </div>
-
-        <h4 class="vd-mt-6">Entry Points</h4>
-        <div class="vd-table-responsive vd-mb-6">
-          <table class="vd-table vd-table-striped">
-            <thead>
-              <tr>
-                <th style="width: 300px">Import</th>
-                <th>What it gives you</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="row in entriesTable" :key="row[0]">
-                <td>
-                  <code>{{ row[0] }}</code>
-                </td>
-                <td>{{ row[1] }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h4 class="vd-mt-6">Chart Types</h4>
-        <div class="vd-table-responsive vd-mb-6">
-          <table class="vd-table vd-table-striped">
-            <thead>
-              <tr>
-                <th style="width: 220px">Type</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="row in chartTypes" :key="row[0]">
-                <td>
-                  <code>{{ row[0] }}</code>
-                </td>
-                <td>{{ row[1] }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h4 class="vd-mt-6">Component API (Props & Events)</h4>
-        <div class="vd-table-responsive vd-mb-6">
-          <table class="vd-table vd-table-striped">
-            <thead>
-              <tr>
-                <th style="width: 280px">Prop / Event</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="row in vue3Api" :key="row[0]">
-                <td>
-                  <code>{{ row[0] }}</code>
-                </td>
-                <td>{{ row[1] }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h4 class="vd-mt-6">Core & Registry API</h4>
-        <div class="vd-table-responsive">
-          <table class="vd-table vd-table-striped">
-            <thead>
-              <tr>
-                <th style="width: 380px">Function / handle</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="row in coreApi" :key="row[0]">
-                <td>
-                  <code>{{ row[0] }}</code>
-                </td>
-                <td>{{ row[1] }}</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="target" /> Annotations & Pinned Range</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="line"
+                :data="trendData"
+                x="week"
+                y="mrr"
+                :y-min="0"
+                :y-max="300"
+                :annotations="targetLine"
+                title="MRR vs Target"
+                :height="280"
+              />
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+
+      <div class="vd-row vd-mb-8">
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="dots-nine" /> Scatter Plot (2D Coordinates)</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="scatter"
+                :data="scatterData"
+                x="x"
+                y="y"
+                title="Scatter correlation"
+                :height="260"
+                @point-click="onPointClick"
+              />
+              <div class="chart-status-bar vd-mt-4">
+                <span class="status-chip">
+                  <VdIcon name="crosshair" />
+                  <template v-if="lastPointClick"
+                    >Point clicked:
+                    <strong>{{ lastPointClick }}</strong></template
+                  >
+                  <template v-else
+                    >Click a scatter point to inspect coordinates.</template
+                  >
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="funnel" /> Data Labels & Stage Colors</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="bar"
+                :data="funnelStageData"
+                x="stage"
+                y="users"
+                :data-labels="true"
+                :color="barColor"
+                title="Activation funnel"
+                :height="260"
+              />
+              <div class="chart-status-bar vd-mt-4">
+                <span class="status-chip">
+                  <VdIcon name="tag" /> Top conversion stages highlighted in
+                  green via per-row color callback.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- v2 · Plugin chart types                                              -->
+      <!-- ===================================================================== -->
+      <h3
+        id="charts-plugins"
+        class="vd-mb-4"
+        style="color: var(--vd-color-primary)"
+      >
+        <VdIcon name="puzzle-piece" /> Plugin Chart Types
+        <span class="v2-tag">v2</span>
+      </h3>
+      <p class="vd-text-muted vd-mb-6">
+        Ten more chart types ship registered in the package entry —
+        <code>gauge</code>, <code>heatmap</code>, <code>boxplot</code>,
+        <code>candlestick</code>, <code>histogram</code>,
+        <code>waterfall</code>, <code>funnel</code>, <code>radar</code>,
+        <code>bubble</code>, and <code>combo</code> — each with graphics roles,
+        a data table, and roving keyboard focus like the six built-ins. Register
+        your own with <code>registerChartType</code> (see the last demo
+        section).
+      </p>
+
+      <div class="vd-row vd-mb-8">
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="target" /> Gauge</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="gauge"
+                :data="gaugeData"
+                :min="0"
+                :max="100"
+                :thresholds="gaugeThresholds"
+                label="Completion"
+                title="Quarterly completion"
+                description="72 of 100 quarterly points reached."
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="grid-four" /> Heatmap</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="heatmap"
+                :data="heatmapCells"
+                :color-scale="['#e7f5ff', '#1971c2']"
+                title="Weekly activity"
+                description="Activity per weekday and daypart; darker cells are busier."
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="chart-bar" /> Boxplot</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="boxplot"
+                :data="boxplotGroups"
+                values="values"
+                label="label"
+                title="Response by group"
+                description="Treatment shifts the median up and widens the upper range."
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="chart-line-up" /> Candlestick</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="candlestick"
+                :data="ohlcDays"
+                x="x"
+                open="open"
+                high="high"
+                low="low"
+                close="close"
+                title="Daily OHLC"
+                description="Wednesday closed at the high; Thursday gave most of it back."
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="chart-bar" /> Histogram</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="histogram"
+                :data="histogramSample"
+                :bins="8"
+                title="Score distribution"
+                description="Sixty samples binned into eight buckets."
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="chart-line" /> Waterfall</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="waterfall"
+                :data="waterfallSteps"
+                label="label"
+                value="value"
+                title="Profit walk"
+                description="From 100 start to 103 end after sales, costs, and tax."
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="funnel" /> Funnel</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="funnel"
+                :data="funnelStages"
+                label="label"
+                value="value"
+                title="Conversion funnel"
+                description="1000 visitors narrow to 90 buyers."
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="compass" /> Radar</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="radar"
+                :data="radarAxes"
+                x="axis"
+                :series="radarSeries"
+                title="Model comparison"
+                description="Model A leads on speed and range; B on power and safety."
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="circles-three" /> Bubble</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="bubble"
+                :data="bubblePoints"
+                x="x"
+                y="y"
+                r="r"
+                title="Impact vs effort"
+                description="Bubble area scales with the r field."
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6>
+                <VdIcon name="chart-bar" /> Combo — bars on the left axis, line
+                on the right axis
+              </h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="combo"
+                :data="comboMonths"
+                x="x"
+                :series="comboSeries"
+                :y-axis-right="{ label: 'Deals' }"
+                title="Revenue and deals"
+                description="Revenue bars on the left axis, deals line on the right axis (series axis: 'right')."
+                :height="300"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- v2 · Scales, time axes, curves, gaps, stacking                        -->
+      <!-- ===================================================================== -->
+      <h3
+        id="charts-scales"
+        class="vd-mb-4"
+        style="color: var(--vd-color-primary)"
+      >
+        <VdIcon name="scales" /> Scales, Time Axes, Curves & Stacking
+        <span class="v2-tag">v2</span>
+      </h3>
+      <p class="vd-text-muted vd-mb-6">
+        Vertical scales <code>log</code>, <code>sqrt</code>, and
+        <code>symlog</code>; calendar-aware time axes with
+        <code>xTickCount</code>; step and monotone curves;
+        <code>connectNulls</code> gap control; and stacking including 100%
+        stacks.
+      </p>
+
+      <div class="vd-row vd-mb-8">
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="chart-line-up" /> Log scale (yScale)</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="line"
+                :data="logData"
+                x="label"
+                y="v"
+                y-scale="log"
+                title="Latency percentiles (log)"
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="chart-line-up" /> Symlog scale</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="line"
+                :data="symlogData"
+                x="label"
+                y="v"
+                y-scale="symlog"
+                title="Signed deltas (symlog)"
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-4 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="chart-line" /> Step curve</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="line"
+                :data="stepData"
+                x="x"
+                y="v"
+                curve="step"
+                title="Quota held until it changes"
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="chart-line" /> Monotone curve</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="area"
+                :data="monotoneData"
+                x="x"
+                y="v"
+                curve="monotone"
+                :fill-opacity="0.25"
+                title="Smoothed growth (monotone, no overshoot)"
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="chart-line" /> Null gaps</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="line"
+                :data="gapData"
+                x="x"
+                y="y"
+                :connect-nulls="false"
+                title="connectNulls: false leaves a gap"
+                description="Default connectNulls: true bridges the gap between A–C and C–E."
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="stack" /> Stacked bars</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="bar"
+                :data="stackData"
+                x="month"
+                :series="stackSeries"
+                stack
+                title="Stacked revenue (stack: true)"
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="chart-pie" /> 100% stack</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="bar"
+                :data="stackData"
+                x="month"
+                :series="stackSeries"
+                stack="percent"
+                title="Share of revenue (stack: 'percent')"
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="calendar-dots" /> Calendar-aware time axis</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="area"
+                :data="timeData"
+                x="d"
+                y="v"
+                x-scale="time"
+                :x-tick-count="6"
+                time-ticks="calendar"
+                title="2026 monthly active users"
+                description="xTickCount picks calendar intervals that land on month boundaries; timeTicks: 'linear' keeps the 1.x epoch ticks."
+                :height="280"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- v2 · Zoom, crosshair, legend toggle                                   -->
+      <!-- ===================================================================== -->
+      <h3
+        id="charts-zoom"
+        class="vd-mb-4"
+        style="color: var(--vd-color-primary)"
+      >
+        <VdIcon name="crosshair" /> Zoom, Crosshair & Legend Toggle
+        <span class="v2-tag">v2</span>
+      </h3>
+      <p class="vd-text-muted vd-mb-6">
+        <code>:zoom="{ x, brush, wheel }"</code> adds brush-drag, wheel, and
+        keyboard zoom with <code>instance.resetZoom()</code>;
+        <code>crosshair</code> shares a nearest-x tooltip across series;
+        <code>legend-toggle</code> turns legend items into hide/show buttons and
+        pages long legends as “+N more”.
+      </p>
+
+      <div class="vd-row vd-mb-8">
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6>
+                <VdIcon name="magnifying-glass-plus" /> Brush / wheel zoom
+              </h6>
+            </div>
+            <div class="vd-card-body">
+              <div ref="zoomEl" style="min-height: 300px"></div>
+              <div class="chart-status-bar vd-mt-4">
+                <button
+                  type="button"
+                  class="vd-btn vd-btn-outline vd-btn-sm"
+                  @click="zoomInstance()?.resetZoom()"
+                >
+                  Reset zoom
+                </button>
+                <span class="status-chip">
+                  <VdIcon name="cursor-click" /> Drag a region on the plot,
+                  scroll to zoom around the cursor, or use <kbd>+</kbd> /
+                  <kbd>-</kbd> / <kbd>0</kbd>.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="crosshair" /> Shared crosshair tooltip</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="line"
+                :data="crosshairData"
+                x="month"
+                :series="crosshairSeries"
+                crosshair
+                title="Two series, one nearest-x tooltip"
+                :height="300"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6>
+                <VdIcon name="list-checks" /> Legend toggle + “+N more” paging
+              </h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="bar"
+                :data="legendData"
+                x="month"
+                :series="legendSeries"
+                legend-toggle
+                title="Eight series — click a legend item to hide it"
+                :height="300"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- v2 · Animation, i18n / RTL / palettes                                 -->
+      <!-- ===================================================================== -->
+      <h3
+        id="charts-animation"
+        class="vd-mb-4"
+        style="color: var(--vd-color-primary)"
+      >
+        <VdIcon name="globe" /> Animation, Locales, RTL & Palettes
+        <span class="v2-tag">v2</span>
+      </h3>
+      <p class="vd-text-muted vd-mb-6">
+        WAAPI mark animation (skipped under
+        <code>prefers-reduced-motion</code>), BCP-47 <code>locale</code> for all
+        Intl output, <code>direction="rtl"</code>, and a
+        <code>colorblind</code> palette.
+      </p>
+
+      <div class="vd-row vd-mb-8">
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="play" /> WAAPI animation</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="bar"
+                :data="localeData"
+                x="month"
+                y="revenue"
+                :animation="{ duration: 500, stagger: 60 }"
+                title="Animated bars (reduced-motion safe)"
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="globe" /> locale="de-DE"</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="bar"
+                :data="localeData"
+                x="month"
+                y="revenue"
+                locale="de-DE"
+                title="German number formatting (12.400)"
+                description="Axes, tooltips, the data table, and toCSV() all use the locale."
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="arrows-left-right" /> direction="rtl"</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="bar"
+                :data="barData"
+                x="month"
+                y="sales"
+                direction="rtl"
+                title="Mirrored layout (RTL)"
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="palette" /> palette="colorblind"</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="bar"
+                :data="seriesData"
+                x="month"
+                :series="series"
+                palette="colorblind"
+                title="Color-vision-deficiency-safe palette"
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- v2 · Export                                                           -->
+      <!-- ===================================================================== -->
+      <h3
+        id="charts-export"
+        class="vd-mb-4"
+        style="color: var(--vd-color-primary)"
+      >
+        <VdIcon name="download-simple" /> Export SVG / CSV / PNG
+        <span class="v2-tag">v2</span>
+      </h3>
+      <p class="vd-text-muted vd-mb-6">
+        Every core instance exports itself:
+        <code>toSVG()</code> (standalone SVG with the resolved theme inlined),
+        <code>toCSV()</code> (the visible data table as CSV),
+        <code>toPNG()</code> (rasterized data URL). Reach the instance through
+        <code>useChart</code> or a core factory.
+      </p>
+
+      <div class="vd-row vd-mb-8">
+        <div class="vd-col-12">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="file-code" /> Exportable chart</h6>
+            </div>
+            <div class="vd-card-body">
+              <div ref="exportEl" style="min-height: 300px"></div>
+              <div class="chart-status-bar vd-mt-4">
+                <button
+                  type="button"
+                  class="vd-btn vd-btn-outline vd-btn-sm"
+                  @click="exportSvg"
+                >
+                  toSVG()
+                </button>
+                <button
+                  type="button"
+                  class="vd-btn vd-btn-outline vd-btn-sm"
+                  @click="exportCsv"
+                >
+                  toCSV()
+                </button>
+                <button
+                  type="button"
+                  class="vd-btn vd-btn-outline vd-btn-sm"
+                  @click="exportPng"
+                >
+                  toPNG()
+                </button>
+                <span class="status-chip" aria-live="polite">
+                  <VdIcon name="info" />
+                  {{ exportMessage || "Pick an export." }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- v2 · Performance at scale                                             -->
+      <!-- ===================================================================== -->
+      <h3
+        id="charts-performance"
+        class="vd-mb-4"
+        style="color: var(--vd-color-primary)"
+      >
+        <VdIcon name="lightning" /> Performance at Scale
+        <span class="v2-tag">v2</span>
+      </h3>
+      <p class="vd-text-muted vd-mb-6">
+        <code>renderer</code> switches the marks layer between
+        <code>svg</code> (default) and a DPR-aware <code>canvas</code>;
+        <code>auto</code> picks canvas above <code>autoThreshold</code> marks
+        (default 2000). Line/area/scatter paths above the decimation threshold
+        draw an LTTB-sampled path while tooltips still map to the nearest
+        original point. <code>appendData()</code> /
+        <code>prependData()</code> stream rows into a
+        <code>maxPoints</code> ring buffer with keyed partial updates — only the
+        changed marks re-render.
+      </p>
+
+      <div class="vd-row vd-mb-6">
+        <div class="vd-col-12">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6>
+                <VdIcon name="wave-sine" /> Live renderer / decimation /
+                streaming demo
+              </h6>
+            </div>
+            <div class="vd-card-body">
+              <div ref="perfEl" style="min-height: 320px"></div>
+              <div class="chart-status-bar vd-mt-4 vd-mb-3">
+                <span class="status-chip"
+                  >renderer: <strong>{{ perfStats.renderer }}</strong></span
+                >
+                <span class="status-chip"
+                  >marks rendered: <strong>{{ perfStats.marks }}</strong></span
+                >
+                <span class="status-chip"
+                  >data rows: <strong>{{ perfStats.estimate }}</strong></span
+                >
+              </div>
+              <div class="chart-status-bar">
+                <span class="vd-text-sm vd-text-muted vd-mr-2">Renderer:</span>
+                <button
+                  v-for="name in PERF_RENDERERS"
+                  :key="name"
+                  type="button"
+                  class="vd-btn vd-btn-sm"
+                  :class="
+                    perfRenderer === name ? 'vd-btn-primary' : 'vd-btn-outline'
+                  "
+                  @click="setPerfRenderer(name)"
+                >
+                  {{ name }}
+                </button>
+                <span class="vd-text-sm vd-text-muted vd-mx-2">Data:</span>
+                <button
+                  type="button"
+                  class="vd-btn vd-btn-outline vd-btn-sm"
+                  @click="loadPerfPoints(10_000)"
+                >
+                  10k points
+                </button>
+                <button
+                  type="button"
+                  class="vd-btn vd-btn-outline vd-btn-sm"
+                  @click="loadPerfPoints(100_000)"
+                >
+                  100k points
+                </button>
+                <button
+                  type="button"
+                  class="vd-btn vd-btn-outline vd-btn-sm"
+                  @click="appendPerfPoints"
+                >
+                  append 1k (streaming)
+                </button>
+              </div>
+              <p class="vd-text-sm vd-text-muted vd-mt-4 vd-mb-0">
+                With <code>renderer: 'auto'</code> the 10k/100k loads switch to
+                canvas automatically. Keyboard focus in canvas mode uses an SVG
+                focus ring over <code>instance.getMarks()</code>; hit testing
+                delegates to <code>instance.hitTest(x, y)</code>. Measured on
+                this machine (Chromium, 800×420, built dist, 5-trial median):
+                see the table below.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vd-row vd-mb-8">
+        <div class="vd-col-12">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="timer" /> Measured numbers (e2e budgets)</h6>
+            </div>
+            <div class="vd-card-body">
+              <div class="vd-table-responsive">
+                <table class="vd-table vd-table-striped">
+                  <thead>
+                    <tr>
+                      <th style="width: 320px">Scenario</th>
+                      <th>
+                        Measured (budget enforced in tests/e2e/perf.spec.ts)
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="row in perfTable" :key="row[0]">
+                      <td>
+                        <code>{{ row[0] }}</code>
+                      </td>
+                      <td>{{ row[1] }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- v2 · Custom chart types via the registry                              -->
+      <!-- ===================================================================== -->
+      <h3
+        id="charts-custom"
+        class="vd-mb-4"
+        style="color: var(--vd-color-primary)"
+      >
+        <VdIcon name="puzzle-piece" /> Custom Chart Types
+        <span class="v2-tag">v2</span>
+      </h3>
+      <p class="vd-text-muted vd-mb-6">
+        <code>registerChartType(name, { render })</code> adds a chart kind
+        through the same registry the built-ins use. Type resolution is registry
+        → built-ins → bar fallback, so unknown <code>type</code> values still
+        render a bar chart. Registered right now:
+      </p>
+      <div class="vd-badge-group vd-mb-6">
+        <span v-for="kind in registeredTypes" :key="kind" class="a11y-pill"
+          ><code>{{ kind }}</code></span
+        >
+      </div>
+
+      <div class="vd-row vd-mb-8">
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="chart-donut" /> Live custom “meter” type</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                :type="meterType"
+                :data="[{ value: 72 }]"
+                title="Custom meter"
+                :height="220"
+              />
+              <p class="vd-text-sm vd-text-muted vd-mt-4 vd-mb-0">
+                Registered at module scope of this page with
+                <code>registerChartType('meter', …)</code> — the render function
+                owns the target DOM (see the snippet below).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- v2.0.1 · Stress-tested layout & data correctness                       -->
+      <!-- ===================================================================== -->
+      <h3
+        id="charts-adaptive"
+        class="vd-mb-4"
+        style="color: var(--vd-color-primary)"
+      >
+        <VdIcon name="ruler" /> Adaptive Layout &amp; Data Correctness
+        <span class="v2-tag">v2.0.1</span>
+      </h3>
+      <p class="vd-text-muted vd-mb-6">
+        v2.0.1 hardened every chart type against an 8-page stress workbench:
+        <code>y: null</code> is always a gap (never coerced to zero) and no
+        longer corrupts the categorical X order or loops lines backwards;
+        ordinal labels like <code>"Day 1"</code> stay categorical; crowded X
+        labels auto-fit (thinning, ellipsis, or -90° rotation) while margins
+        grow for wide Y labels, the title/legend row, and labels poking into
+        chrome; an explicit <code>palette</code> wins over the CSS
+        <code>--vd-chart-N</code> tokens; legend toggle is two-way; overlapping
+        data labels are pruned. Charts that already fit render exactly as in
+        2.0.0.
+      </p>
+
+      <div class="vd-row vd-mb-8">
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="chart-line-up" /> Multi-series null gaps</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="line"
+                :data="gapSeriesData"
+                x="x"
+                :series="gapSeries"
+                :connect-nulls="false"
+                title="connectNulls: false splits paths at null gaps"
+                description="Default connectNulls: true bridges the gaps; the 'Day N' labels keep their categorical order either way."
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="text-aa" /> Ordinal labels stay categorical</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="bar"
+                :data="ordinalData"
+                x="label"
+                y="v"
+                title="'Day 1', 'Cohort 2024', '2024-99-99'… stay categories"
+                description="Only real date formats auto-detect as a time axis."
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="arrows-out" /> Crowded X labels auto-fit</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="bar"
+                :data="crowdedData"
+                x="label"
+                y="v"
+                title="14 long labels — thinned, ellipsized, or rotated -90°"
+                description="Bottom and left margins grow so rotated ticks never intrude or overlap."
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6>
+                <VdIcon name="text-aa" /> Wide Y labels grow the margin; title +
+                top legend share a row
+              </h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="bar"
+                :data="wideYData"
+                x="month"
+                :series="wideYSeries"
+                :legend="{ position: 'top' }"
+                title="A deliberately long chart title next to a top legend"
+                description="The legend wraps below the title and the top margin grows when both don't fit one row."
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6>
+                <VdIcon name="palette" /> Explicit palette beats CSS tokens
+              </h6>
+            </div>
+            <div class="vd-card-body">
+              <p class="vd-text-muted vd-mb-3" style="font-size: 0.85rem">
+                Default <code>--vd-chart-N</code> cascade (the /css stylesheet
+                is imported on this page)
+              </p>
+              <VdChart
+                type="bar"
+                :data="seriesData"
+                x="month"
+                :series="series"
+                title="Default CSS token palette"
+                :height="200"
+              />
+              <p
+                class="vd-text-muted vd-mt-4 vd-mb-3"
+                style="font-size: 0.85rem"
+              >
+                <code>palette="colorblind"</code> wins over the tokens
+              </p>
+              <VdChart
+                type="bar"
+                :data="seriesData"
+                x="month"
+                :series="series"
+                palette="colorblind"
+                title="colorblind palette prop"
+                :height="200"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="list-checks" /> Two-way legend toggle</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdDonutChart
+                :data="donutData"
+                label="channel"
+                value="revenue"
+                :legend="{ toggle: true }"
+                title="Click legend items to hide/show slices"
+                :height="260"
+              />
+              <div class="chart-status-bar vd-mt-4">
+                <span class="status-chip">
+                  <VdIcon name="eye-off" /> Hide every slice and the chart
+                  renders “No data” — the legend itself stays interactive.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6>
+                <VdIcon name="tag" /> Data labels: pruned overlaps, negatives
+                below
+              </h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="bar"
+                :data="denseLabelData"
+                x="k"
+                y="v"
+                :data-labels="true"
+                title="10 dense bars with mixed signs"
+                description="Clashing value labels are hidden deterministically; negative labels render below their bars."
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="vd-col-12 vd-col-lg-6 vd-mb-4">
+          <div class="vd-card demo-card">
+            <div class="vd-card-header">
+              <h6><VdIcon name="funnel" /> Funnel labels stay readable</h6>
+            </div>
+            <div class="vd-card-body">
+              <VdChart
+                type="funnel"
+                :data="funnelLongStages"
+                label="label"
+                value="value"
+                title="Long stage names on narrow stages"
+                description="Stage labels keep a contrasting fill inside the trapezoid or move outside only when that fits more characters."
+                :height="260"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vd-card demo-card vd-mb-8">
+        <div class="vd-card-header"><h6>Accessibility</h6></div>
+        <div class="vd-card-body">
+          <p>
+            Give the chart a title and a description of the takeaway. Marks
+            expose value labels; the generated table exposes the data through
+            standard table navigation. Test your labels, colors, and
+            interactions with your users’ assistive technology.
+          </p>
+          <p>
+            Graphics roles and a data table are features, not a claim of WCAG
+            conformance for the finished page.
+          </p>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- Code Snippets & API Reference                                         -->
+      <!-- ===================================================================== -->
+      <div class="vd-card demo-card">
+        <div class="vd-card-header">
+          <h6>
+            <VdIcon name="list-dashes" style="color: var(--vd-color-primary)" />
+            API & Keyboard Reference
+          </h6>
+        </div>
+        <div class="vd-card-body">
+          <h4>Installation</h4>
+          <DocCodeSnippet :shell="installShell" class="vd-mb-4" />
+          <DocCodeSnippet :js="installSnippet" class="vd-mb-6" />
+
+          <h4>Accessible Chart Usage</h4>
+          <DocCodeSnippet
+            :vue="a11yUsage"
+            :default-open="true"
+            class="vd-mb-6"
+          />
+
+          <h4>Plugin Chart Types</h4>
+          <DocCodeSnippet :vue="pluginTypesUsage" class="vd-mb-6" />
+
+          <h4>v2 Capabilities</h4>
+          <DocCodeSnippet :vue="v2CapabilitiesUsage" class="vd-mb-6" />
+
+          <h4>v2.0.1 Hardening (stress-tested layout &amp; data)</h4>
+          <DocCodeSnippet :vue="v201Usage" class="vd-mb-6" />
+
+          <h4>Custom Chart Type (registry)</h4>
+          <DocCodeSnippet :vue="customTypeUsage" class="vd-mb-6" />
+
+          <h4>Performance: renderer, decimation, streaming</h4>
+          <DocCodeSnippet :vue="perfUsage" class="vd-mb-6" />
+
+          <h4>Export</h4>
+          <DocCodeSnippet :vue="exportUsage" class="vd-mb-6" />
+
+          <h4>Lifecycle Hooks (core)</h4>
+          <DocCodeSnippet :js="hooksUsage" class="vd-mb-6" />
+
+          <h4 class="vd-mt-6">Keyboard Navigation Shortcuts</h4>
+          <div class="vd-table-responsive vd-mb-6">
+            <table class="vd-table vd-table-striped">
+              <thead>
+                <tr>
+                  <th style="width: 280px">Key</th>
+                  <th>Behavior</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in keyboardShortcuts" :key="row[0]">
+                  <td>
+                    <kbd>{{ row[0] }}</kbd>
+                  </td>
+                  <td>{{ row[1] }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="vd-mt-6">Entry Points</h4>
+          <div class="vd-table-responsive vd-mb-6">
+            <table class="vd-table vd-table-striped">
+              <thead>
+                <tr>
+                  <th style="width: 300px">Import</th>
+                  <th>What it gives you</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in entriesTable" :key="row[0]">
+                  <td>
+                    <code>{{ row[0] }}</code>
+                  </td>
+                  <td>{{ row[1] }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="vd-mt-6">Chart Types</h4>
+          <div class="vd-table-responsive vd-mb-6">
+            <table class="vd-table vd-table-striped">
+              <thead>
+                <tr>
+                  <th style="width: 220px">Type</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in chartTypes" :key="row[0]">
+                  <td>
+                    <code>{{ row[0] }}</code>
+                  </td>
+                  <td>{{ row[1] }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="vd-mt-6">Component API (Props & Events)</h4>
+          <div class="vd-table-responsive vd-mb-6">
+            <table class="vd-table vd-table-striped">
+              <thead>
+                <tr>
+                  <th style="width: 280px">Prop / Event</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in vue3Api" :key="row[0]">
+                  <td>
+                    <code>{{ row[0] }}</code>
+                  </td>
+                  <td>{{ row[1] }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4 class="vd-mt-6">Core & Registry API</h4>
+          <div class="vd-table-responsive">
+            <table class="vd-table vd-table-striped">
+              <thead>
+                <tr>
+                  <th style="width: 380px">Function / handle</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in coreApi" :key="row[0]">
+                  <td>
+                    <code>{{ row[0] }}</code>
+                  </td>
+                  <td>{{ row[1] }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 </template>

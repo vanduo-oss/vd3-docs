@@ -753,14 +753,13 @@ const ecosystemLedger = [
         :style="playgroundGlassStyle"
       >
         <template #lead>
-          The slider walks that panel through the ten Seemore Glass steps.
-          Each step bundles blur, tint, edge, and shadow.
+          The slider walks that panel through the ten Seemore Glass steps. Each
+          step bundles blur, tint, edge, and shadow.
         </template>
         <ul class="home-chapter-list">
           <li>
-            <strong>Fibonacci steps</strong> —
-            <code>.vd-glass-1</code> through <code>.vd-glass-89</code>: 1, 2,
-            3, 5, 8, 13, 21, 34, 55, 89.
+            <strong>Fibonacci steps</strong> — <code>.vd-glass-1</code> through
+            <code>.vd-glass-89</code>: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89.
           </li>
           <li>
             <strong>Adaptive wash</strong> —
@@ -838,8 +837,8 @@ const ecosystemLedger = [
         :parallax="true"
       >
         <template #lead>
-          <code>&lt;VdStepper&gt;</code> keeps a short sequence in view. Click
-          a step, or advance with Next.
+          <code>&lt;VdStepper&gt;</code> keeps a short sequence in view. Click a
+          step, or advance with Next.
         </template>
         <ul class="home-chapter-list">
           <li>
