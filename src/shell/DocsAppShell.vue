@@ -68,6 +68,14 @@ onMounted(() => {
 <template>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
+  <div class="sunset-banner" role="status">
+    <p>
+      🌅 <strong>vd3 is in its final maintenance period and will be archived on 31 January 2027.</strong>
+      vanduo-oss cannot continue maintaining it due to lack of time resources — no new features, critical fixes only.
+      Takeover inquiries: see the <a href="https://github.com/vanduo-oss/vd3/issues/44">pinned issue on GitHub</a>.
+    </p>
+  </div>
+
   <VdSiteDock />
   <NavigationStatus />
 
@@ -112,3 +120,20 @@ onMounted(() => {
   <VdToastContainer />
   <AgentationToolbar :key="route.fullPath" />
 </template>
+
+<style scoped>
+.sunset-banner {
+  background: var(--vd-bg-secondary, #f5f5f5);
+  border-bottom: 1px solid var(--vd-border-color, #ddd);
+  padding: 0.5rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.sunset-banner p {
+  margin: 0;
+}
+.sunset-banner a {
+  text-decoration: underline;
+}
+</style>
