@@ -1,7 +1,7 @@
 {
   "sourceRepo": "vanduo-oss/vd3-docs-template",
   "sourceVersion": "2.0.1",
-  "sourceCommit": "5c7678b35488789322a70cec49bcd7057ee974d2",
+  "sourceCommit": "550a7e9581a3540fcf6719aa70e9119da39140de",
   "files": {
     "scripts/shell/dev-markdown-plugin.mjs": "93db3c8e6bd1a00fee34114376a0d0e63ba7d67393cafef694f7c1b5678b22e5",
     "scripts/shell/generate-markdown.mjs": "19171d3bb9ae0525e0707f3d9f03dd604afa3ee98028ac7ec5d01dd1d3eaa391",
@@ -23,7 +23,7 @@
     "src/shell/composables/useSiteDockBrandSpin.ts": "2ce70f1cf5f3a681931102bd1a6573085b1c3f577c5e646515f476f92b49bd90",
     "src/shell/composables/useUnlockDockNarrowLock.ts": "eb8ce877d39c26725b66d77a65da2d36ea98d48cf3e2b0cf42b9793adbfea503",
     "src/shell/constants/docsPrimary.ts": "165f128aa079b88fcc64a070127bc016093d0e3705c0a6df34e71b237d5bbc0c",
-    "src/shell/DocsAppShell.vue": "2a7f9b41fa8302e8faf838c834f186612f23d411ccc78de3b951daba4cdb0326",
+    "src/shell/DocsAppShell.vue": "315bc69f8279b3191adc7e74a30faffbfa241b2097fd3f2aca02004c1125804a",
     "src/shell/icons/iconAliases.ts": "8f7c3ab7757454dde7014632ece5724f569e1c4ee8675e728030b14f937b1ed3",
     "src/shell/icons/iconPacks.ts": "05f410eefdc3a0d4dd44e718d93ab5ced220bf37e596d1a006e4199e0762af88",
     "src/shell/layout/DocsLayout.vue": "e07a8185dd94144cba7cf02e48ca5c08594a4a43587fabcf15ebc0dd2a9932e3",
