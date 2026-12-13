@@ -10,6 +10,7 @@ import NavigationStatus from "./layout/NavigationStatus.vue";
 import GlobalSearchModal from "./overlays/GlobalSearchModal.vue";
 import AgentationToolbar from "./components/AgentationToolbar.vue";
 import DocPageActions from "./components/DocPageActions.vue";
+import SunsetBanner from "./components/SunsetBanner.vue";
 import { useThemeStore } from "./stores/theme";
 import { useSearchStore } from "./stores/search";
 import { useNavigation } from "./navigation";
@@ -21,6 +22,11 @@ const theme = useThemeStore();
 const search = useSearchStore();
 const { pending } = useNavigation();
 const navParent = useNavParent();
+
+/** Landing pages that render the notice under their own hero set this meta. */
+const pagePlacesSunsetBanner = computed(
+  () => route.meta.sunsetBanner === "hero",
+);
 
 const baseUrl = docsConfig.site.baseUrl.replace(/\/+$/, "");
 
@@ -68,21 +74,6 @@ onMounted(() => {
 <template>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <div class="sunset-banner" role="status">
-    <p>
-      🌅
-      <strong
-        >vd3 is in its final maintenance period and will be archived on 31
-        January 2027.</strong
-      >
-      vanduo-oss cannot continue maintaining it due to lack of time resources —
-      no new features, critical fixes only. Takeover inquiries: see the
-      <a href="https://github.com/vanduo-oss/vd3/issues/44"
-        >pinned issue on GitHub</a
-      >.
-    </p>
-  </div>
-
   <VdSiteDock />
   <NavigationStatus />
 
@@ -98,6 +89,7 @@ onMounted(() => {
       class="is-active is-child-page"
     >
       <div class="vd-container-responsive">
+        <SunsetBanner class="sunset-banner-column" />
         <div class="doc-content">
           <div class="doc-child-header">
             <RouterLink
@@ -118,9 +110,17 @@ onMounted(() => {
         </div>
       </div>
     </div>
-    <slot v-else>
-      <RouterView />
-    </slot>
+    <template v-else>
+      <div
+        v-if="!pagePlacesSunsetBanner"
+        class="vd-container-responsive sunset-banner-wrap"
+      >
+        <SunsetBanner />
+      </div>
+      <slot>
+        <RouterView />
+      </slot>
+    </template>
   </main>
 
   <GlobalSearchModal />
@@ -129,18 +129,11 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.sunset-banner {
-  background: var(--vd-bg-secondary, #f5f5f5);
-  border-bottom: 1px solid var(--vd-border-color, #ddd);
-  padding: 0.5rem 1rem;
-  text-align: center;
-  font-size: 0.875rem;
-  line-height: 1.45;
+.sunset-banner-wrap {
+  margin-bottom: 1rem;
 }
-.sunset-banner p {
-  margin: 0;
-}
-.sunset-banner a {
-  text-decoration: underline;
+
+.sunset-banner-column {
+  margin-bottom: 0.75rem;
 }
 </style>

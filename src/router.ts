@@ -231,7 +231,11 @@ export const buildRoutes = (): RouteRecordRaw[] => {
         path: page.route,
         name: `page-${page.id}`,
         component,
-        meta: { title: page.title, keywords: page.keywords },
+        meta: {
+          title: page.title,
+          keywords: page.keywords,
+          ...(page.id === "home" ? { sunsetBanner: "hero" } : {}),
+        },
       });
     }
     for (const child of page.children ?? []) {

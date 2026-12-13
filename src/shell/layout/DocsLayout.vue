@@ -4,6 +4,7 @@ import { useRoute } from "vue-router";
 import { docsConfig } from "@/docs.config";
 import { resolveSidebarMode } from "../sidebarModes";
 import DocPageActions from "../components/DocPageActions.vue";
+import SunsetBanner from "../components/SunsetBanner.vue";
 import VdSidebar from "./VdSidebar.vue";
 
 const route = useRoute();
@@ -22,13 +23,26 @@ const docTab = computed(
         >
           <VdSidebar />
         </aside>
-        <div class="vd-col-12 vd-col-lg-10 doc-content">
-          <div class="doc-content-toolbar">
-            <DocPageActions />
+        <div class="vd-col-12 vd-col-lg-10 docs-main-column">
+          <SunsetBanner class="docs-column-sunset" />
+          <div class="doc-content">
+            <div class="doc-content-toolbar">
+              <DocPageActions />
+            </div>
+            <slot />
           </div>
-          <slot />
         </div>
       </div>
     </div>
   </div>
 </template>
+
+<style scoped>
+.docs-main-column {
+  min-width: 0;
+}
+
+.docs-column-sunset {
+  margin-bottom: 0.75rem;
+}
+</style>

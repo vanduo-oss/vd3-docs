@@ -29,6 +29,7 @@ import {
   VD3_COMPONENT_EXPORTS,
   VD3_COMPOSABLE_MODULES,
 } from "@/constants/vd3Catalog";
+import SunsetBanner from "@/shell/components/SunsetBanner.vue";
 import { DOCS_PRIMARY_SWATCH_KEYS } from "@/shell/constants/docsPrimary";
 import { useThemeStore } from "@/shell/stores/theme";
 import "@/styles/hero-display-font.css";
@@ -436,6 +437,7 @@ const ecosystemLedger = [
             </RouterLink>
           </div>
         </div>
+        <SunsetBanner class="home-sunset-banner" />
       </section>
     </div>
 
@@ -1294,6 +1296,15 @@ const ecosystemLedger = [
 </template>
 
 <style scoped>
+.home-sunset-banner {
+  position: relative;
+  z-index: 2;
+  width: calc(100% - 4rem);
+  max-width: 1100px;
+  margin-top: 1.25rem;
+  box-sizing: border-box;
+}
+
 .hero-title {
   /* Wordmark 1.2em + tagline margin + tagline line box — logo wrap keys off this. */
   --hero-copy-height: calc(1.2em + 0.5rem + 0.9375rem * 1.4);
